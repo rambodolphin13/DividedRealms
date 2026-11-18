@@ -3747,8 +3747,14 @@ namespace DOL.AI.Brain
 
                 if (protectionTarget != null && TryPriorityTaunt(protectionTarget))
                 {
-                    Body.StopAttack();
-                    return;
+                    // An instant taunt (a Paladin's Provoke) keeps the swing going, like any instant (issue #126).
+                    if (!BotHybridMeleePolicy.ContinueMeleeAfterInstant(!PrefersCurrentSpellRange(), true, Body.IsCasting,
+                            Body.castingComponent?.SpellHandler?.Spell, Body.castingComponent?.HasPendingSkillRequests == true,
+                            PendingSpellOrNull()))
+                    {
+                        Body.StopAttack();
+                        return;
+                    }
                 }
 
                 // A caster steps aside now and then right after a cast ended, never during one (BotBrain.CombatMovement).
@@ -4509,6 +4515,14 @@ namespace DOL.AI.Brain
         /// <summary>A monster on a group member is a protection threat unless it is mesmerized or rooted (don't break mez).</summary>
         public static bool IsProtectionThreat(bool targetsProtectedMember, bool breakablyControlled) =>
             targetsProtectedMember && !breakablyControlled;
+
+        private Spell PendingSpellOrNull()
+        {
+            Spell pending = null;
+            if (Body.castingComponent?.HasPendingSkillRequests == true)
+                Body.castingComponent.TryPeekPendingSpell(out pending);
+            return pending;
+        }
 
         private bool TryPriorityTaunt(GameLiving target)
         {
