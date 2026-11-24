@@ -4886,6 +4886,9 @@ namespace DOL.AI.Brain
                             BotTesterLog.Skipped(Body, held, "cast: saving power for a damage spell");
                         return Body.IsCasting;
                     }
+                    // DR-533: drop spells that cannot hurt this target (Spellbinder's Torrent on a monster).
+                    spellsToCast.RemoveAll(spell => !BotCasterPriority.CanHurt(spell, Body.TargetObject as GameLiving));
+                    if (spellsToCast.Count == 0) return Body.IsCasting;
                     bool shamanHybrid = ShamanBotCombatPolicy.CastsBetweenSwings((eCharacterClass)BotBody.CharacterClass.ID);
                     // Two or more monsters in the fight within an area damage spell's reach: that spell, when its total
                     // beats the best single nuke. Area spells that would wake a mez or pull a monster are dropped here.

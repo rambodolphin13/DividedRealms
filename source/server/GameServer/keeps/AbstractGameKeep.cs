@@ -680,10 +680,12 @@ namespace DOL.GS.Keeps
 			if (player.Group != null)
 			{
 				int count = 0;
-				foreach (GamePlayer p in player.Group.GetPlayersInTheGroup())
+				// DR-531: companions and other bots in the group count too (GetPlayersInTheGroup skips GameBot,
+				// so a player with 7 companions only had 1/8 here).
+				foreach (GameLiving member in player.Group.GetMembersInTheGroup())
 				{
-					// if (GameServer.KeepManager.GetKeepCloseToSpot(p.CurrentRegionID, p, 1000) == this)
-					if (p.CurrentAreas.Contains(this.Area)) //Check if player is in keep area
+					if (member != null && member.ObjectState == GameObject.eObjectState.Active && member.IsAlive &&
+					    member.CurrentRegion == CurrentRegion && member.CurrentAreas.Contains(this.Area))
 						count++;
 				}
 
