@@ -9,7 +9,8 @@ namespace DOL.GS.Trials
     public static class Ml1
     {
         private const ushort FireGiantModel = 1349;
-        private const ushort OrbModel = 1391;
+        // DR-358: 1391 is in no monster row of the 1.130 client and no world mob uses it; 966 is the client's Wisp (as in ML2).
+        private const ushort OrbModel = 966;
         private const ushort TritonModel = 33745;
         private const ushort TritonMageModel = 33746;
         private const ushort TritonChiefModel = 33747;

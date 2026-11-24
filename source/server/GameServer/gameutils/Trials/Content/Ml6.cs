@@ -19,7 +19,8 @@ namespace DOL.GS.Trials
         private const ushort MauModel = 1040;
         private const ushort PartModel = 997;
         private const ushort GateModel = 998;
-        private const ushort OrbModel = 1391;
+        // DR-358: 1391 is in no monster row of the 1.130 client and no world mob uses it; 966 is the client's Wisp (as in ML2).
+        private const ushort OrbModel = 966;
 
         public const int GlandsNeeded = 20;
         public const int FlameSeconds = 60;

@@ -579,7 +579,7 @@ namespace DOL.GS.Keeps
 				{
 					foreach (GamePlayer player in target.Group.GetPlayersInTheGroup())
 					{
-						if (!IsEnemy(keep, target, false))
+						if (!IsEnemy(keep, player, false)) // was target: a friendly group member never counted
 							return false;
 					}
 				}
