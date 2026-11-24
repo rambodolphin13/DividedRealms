@@ -3496,6 +3496,11 @@ namespace DOL.GS
                 return false;
 
             RandomNumberDeck = new PlayerDeck();
+            // DR-534: every remove/add (MoveTo teleports such as Tuatha's Faerie Step, recalls, zoning, release) gives the
+            // bot a new ObjectID. The group window names members by ObjectID, so the players' windows kept the old one:
+            // clicking the bot there targeted whatever took the slot (a mob, an Animist mushroom) and the bot showed blue
+            // as if ungrouped. Resend the window with the new id.
+            Group?.UpdateGroupWindow();
             // An intentional MoveTo keeps both registrations alive across the
             // brief remove/add cycle. Re-registering here reset watchdog clocks
             // and dirtied the persistent record on every region transition.

@@ -177,7 +177,8 @@ namespace DOL.AI.Brain
         /// <summary>The caster's best point blank damage spell with a cast time (Wizard, Theurgist, Eldritch, Enchanter, Mentalist, Spiritmaster, Runemaster, Bonedancer).</summary>
         private Spell BestPointBlankSpell() =>
             Body.HarmfulSpells?.Where(spell => spell != null && spell.IsPBAoE && spell.CastTime > 0 &&
-                    spell.Target == eSpellTarget.ENEMY && BotCasterPriority.IsDamage(spell) && PointBlankReady(spell))
+                    spell.Target == eSpellTarget.ENEMY && BotCasterPriority.IsDamage(spell) && PointBlankReady(spell) &&
+                    BotCasterPriority.CanHurt(spell, Body.TargetObject as GameLiving))
                 .OrderByDescending(spell => spell.Damage).ThenByDescending(spell => spell.Level).FirstOrDefault();
 
         private void EndPointBlankWalk(bool failed, long backoff)

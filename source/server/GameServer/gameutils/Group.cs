@@ -32,7 +32,8 @@ namespace DOL.GS
             lock (_groupMembersLock)
             {
                 if (capacity is not (40 or 80) || _groupMembers.Count > capacity ||
-                    owner == null || owner.Level != 50 || LivingLeader != owner ||
+                    owner == null || owner.Level < 50 || // DR-532: level 50 and up (GM /player level 255 too).
+LivingLeader != owner ||
                     !_groupMembers.Contains(owner) || _groupMembers.Any(member => member != owner &&
                         (member is not GameBot bot || !bot.IsTemporaryGroupHelper || bot.IsAutonomousWorldBot || bot.Owner != owner)))
                     return false;

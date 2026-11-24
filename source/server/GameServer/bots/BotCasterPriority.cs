@@ -11,6 +11,17 @@ namespace DOL.GS
                 eSpellType.Bolt or eSpellType.DirectDamageWithDebuff or eSpellType.DamageSpeedDecrease or
                 eSpellType.CommanderCommand);
 
+        /// <summary>
+        /// DR-533: Spellbinder's Torrent (Warlock Cursing 50) only hurts enemy realm players, pets and guards, never a
+        /// monster, yet it has the highest listed damage, so a Warlock companion kept casting it into packs for nothing.
+        /// Pure.
+        /// </summary>
+        public static bool CanHurt(Spell spell, bool targetIsRealmTarget) =>
+            spell != null && (spell.SpellType != eSpellType.WarlockTorrent || targetIsRealmTarget);
+
+        public static bool CanHurt(Spell spell, GameLiving target) =>
+            CanHurt(spell, target != null && DOL.GS.Spells.WarlockTorrentHandler.IsRealmTarget(target));
+
         public static bool AllowInstant(Spell spell, bool rangedCaster, bool meleePressure) =>
             !rangedCaster || IsDamage(spell) || meleePressure;
 
