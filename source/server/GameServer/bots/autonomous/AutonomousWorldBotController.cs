@@ -1577,6 +1577,10 @@ namespace DOL.GS
             using var aiProfile = AiProfile.Scope(AiSystem.ControllerRendezvous); // AI_PROFILE: measures only
             GameBot leader = directive.Leader;
             bool leaderStaging = directive.Phase == "Leader staging";
+            if (AutonomousFrontierTransport.IsStaleForRendezvous(
+                    bot.TempProperties.GetProperty<AutonomousFrontierTransport.Request>(AutonomousFrontierTransport.RequestKey)?.Passage,
+                    directive.RendezvousRegion))
+                bot.TempProperties.RemoveProperty(AutonomousFrontierTransport.RequestKey);
             if ((leaderStaging || directive.Phase == "Regrouping" && !directive.LeaderReadyForAssembly) && bot != leader)
             {
                 bot.WakeRecoveryRest();
@@ -1828,6 +1832,19 @@ namespace DOL.GS
             }
         }
 
+        /// <summary>
+        /// DR-538: a member in another realm's frontier (or its own, with the group elsewhere) has no zone connection to
+        /// the group. It used to fail three routes and be escaped to its capital, then walk back to the medallion merchant
+        /// (11-25 night: about 3,000 escapes from the five porter arrival points). It now rides its realm's porter there.
+        /// </summary>
+        private bool TryRidePorterToGroup(GameBot bot, ushort targetRegion, int targetX, int targetY, string label)
+        {
+            if (!AutonomousFrontierTransport.ShouldRidePorterToGroup(bot.CurrentRegionID, targetRegion))
+                return false;
+            return TryFrontierTransport(bot, new("group-frontier-return", label, "frontier",
+                targetRegion, targetX, targetY, 0, bot.Level, false, true));
+        }
+
         private bool TravelToGroupRegion(
             GameBot bot,
             AutonomousBotGroupCoordinator.Directive directive,
@@ -1852,6 +1869,8 @@ namespace DOL.GS
             DbZonePoint crossing = FindNextCrossing(bot, targetRegion, targetX, targetY);
             if (crossing == null)
             {
+                if (TryRidePorterToGroup(bot, targetRegion, targetX, targetY, destinationLabel))
+                    return true;
                 if (TryRecoverUnroutedPartyMember(bot, destinationLabel))
                     return true;
                 SetStatus(bot, "Replanning group rendezvous", directive.SharedGoal,
@@ -1959,6 +1978,9 @@ namespace DOL.GS
             {
                 DbZonePoint crossing = FindNextCrossing(bot, directive.Camp.RegionId,
                     directive.Camp.X, directive.Camp.Y);
+                if (crossing == null && TryRidePorterToGroup(bot, directive.Camp.RegionId,
+                        directive.Camp.X, directive.Camp.Y, directive.Camp.ZoneName))
+                    return true;
                 if (bot.CurrentRegionID != leader.CurrentRegionID || crossing == null ||
                     Distance(bot.X, bot.Y, crossing.SourceX, crossing.SourceY) <=
                         AutonomousDungeonPolicy.DungeonEntranceStagingRadius)
