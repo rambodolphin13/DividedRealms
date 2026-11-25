@@ -50,7 +50,8 @@ namespace OfflineDaoc.TestClient
             All.Add(Make("login", "Log a character in, creating it on first use. Classes: " + string.Join(", ", TestSession.Presets.Keys)
                 + ". The account is a normal player that mobs can hit, with GM commands such as /jump, /player, /mob and /item granted.",
                 Login, none, ("name", "string", "Character name, letters only"), ("class", "string", "Class, to create the character")));
-            All.Add(Make("logout", "Disconnect a character.", Logout, none));
+            All.Add(Make("logout", "Disconnect a character.", Logout, none,
+                ("clean", "boolean", "Wait (20-60 s) for the server to finish the /quit, so the same account can log in again at once. Default false")));
             All.Add(Make("status", "Position, zone, health, power, level, target and whether walking.", Status, none));
             All.Add(Make("nearby", "What the character can see, nearest first.", Nearby, none,
                 ("kind", "string", "npc, player or object"), ("name", "string", "Part of the name"),
@@ -217,7 +218,7 @@ namespace OfflineDaoc.TestClient
                 Close(name);
         }
 
-        void Close(string name)
+        void Close(string name, bool clean = false)
         {
             TestSession session;
             lock (_sessions)
@@ -227,10 +228,23 @@ namespace OfflineDaoc.TestClient
                 if (!_sessions.Remove(name, out session))
                     return;
             }
+            // DR-419: a player's /quit runs a 20-60 s timer. Hanging up before it ends makes the character linkdead,
+            // and the next login of the same account is refused until the link death runs out. A clean logout waits
+            // for the server's quit packet when it accepted the /quit (it falls back to the short wait on a refusal).
+            long seq = session.LastSeq;
             session.Command("/quit");
-            TestSession.WaitUntil(() => !session.IsConnected, 1000);
+            if (clean && TestSession.WaitUntil(() => QuitStarted(session, seq), 2000))
+                TestSession.WaitUntil(() => !session.IsConnected || session.EventsSince(seq, QuitKinds).Count > 0, 65000);
+            else
+                TestSession.WaitUntil(() => !session.IsConnected, 1000);
             session.Dispose();
         }
+
+        static readonly HashSet<string> QuitKinds = new() { "quit" };
+
+        static bool QuitStarted(TestSession session, long seq) =>
+            !session.IsConnected || session.EventsSince(seq, null, 50).Any(e => e.Kind == "quit"
+                || (e.Kind == "message" && JsonSerializer.Serialize(e.Data).Contains("You will quit", StringComparison.OrdinalIgnoreCase)));
 
         object Status(JsonObject a)
         {
