@@ -231,9 +231,17 @@ namespace OfflineDaoc.TestClient
             // DR-419: a player's /quit runs a 20-60 s timer. Hanging up before it ends makes the character linkdead,
             // and the next login of the same account is refused until the link death runs out. A clean logout waits
             // for the server's quit packet when it accepted the /quit (it falls back to the short wait on a refusal).
+            // Right after login the server can ignore the first /quit, so a clean logout asks up to three times.
             long seq = session.LastSeq;
             session.Command("/quit");
-            if (clean && TestSession.WaitUntil(() => QuitStarted(session, seq), 2000))
+            bool started = false;
+            for (int attempt = 0; clean && attempt < 3 && !started; attempt++)
+            {
+                if (attempt > 0)
+                    session.Command("/quit");
+                started = TestSession.WaitUntil(() => QuitStarted(session, seq), 2000);
+            }
+            if (started)
                 TestSession.WaitUntil(() => !session.IsConnected || session.EventsSince(seq, QuitKinds).Count > 0, 65000);
             else
                 TestSession.WaitUntil(() => !session.IsConnected, 1000);
