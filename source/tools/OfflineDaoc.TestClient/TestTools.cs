@@ -205,7 +205,7 @@ namespace OfflineDaoc.TestClient
         object Logout(JsonObject a)
         {
             string name = Text(a, "session") ?? "main";
-            Close(name);
+            Close(name, a["clean"] != null && bool.Parse(a["clean"].ToString()));
             return new { logged_out = name };
         }
 
