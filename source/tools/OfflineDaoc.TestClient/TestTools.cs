@@ -241,9 +241,13 @@ namespace OfflineDaoc.TestClient
                     session.Command("/quit");
                 started = TestSession.WaitUntil(() => QuitStarted(session, seq), 2000);
             }
-            if (started)
-                TestSession.WaitUntil(() => !session.IsConnected || session.EventsSince(seq, QuitKinds).Count > 0, 65000);
-            else
+            if (started && TestSession.WaitUntil(() => !session.IsConnected || session.EventsSince(seq, QuitKinds).Count > 0, 65000)
+                && session.IsConnected)
+            {
+                session.ToCharacterScreen();
+                TestSession.WaitUntil(() => !session.IsConnected, 1500);
+            }
+            else if (!started)
                 TestSession.WaitUntil(() => !session.IsConnected, 1000);
             session.Dispose();
         }
