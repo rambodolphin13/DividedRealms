@@ -707,6 +707,10 @@ namespace OfflineDaoc.TestClient
             _client.Command(text.StartsWith('/') ? "&" + text[1..] : "&say " + text);
         }
 
+        // After the server's quit packet a real client asks for the character list, which moves the server to the
+        // character screen; hanging up without it leaves the account "playing" and the server link-kills it (DR-419).
+        public void ToCharacterScreen() => _client.RequestCharacters(0);
+
         public void SetTarget(int oid)
         {
             TargetOid = oid;
