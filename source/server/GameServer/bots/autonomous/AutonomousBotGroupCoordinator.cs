@@ -145,6 +145,9 @@ public static partial class AutonomousBotGroupCoordinator
         // was last logged. See ShouldLogPullGate.
         public long NoGroupFightSinceTick { get; set; }
         public long PullGateLoggedTick { get; set; }
+        // DR-537: when a started RvR warband's leader was last free to start a fight (0 = free, fighting or not
+        // started). See HasRvrHoldTimedOut.
+        public long RvrHeldSinceTick { get; set; }
         public AutonomousGroupRecoveryState Recovery { get; } = new();
         public bool RecoveryRendezvousChosen { get; set; }
         public long NextRecoveryReadinessTick { get; set; }
@@ -1244,6 +1247,23 @@ public static partial class AutonomousBotGroupCoordinator
 
     public static bool HasTargetChoiceTimedOut(long choosingSinceTick, long nowTick) =>
         choosingSinceTick > 0 && nowTick - choosingSinceTick >= TargetChoiceDeadlineMilliseconds;
+
+    /// <summary>DR-537 (overnight 2026-11-25): 171 of 820 RvR warbands sat "Holding group formation: Waiting for the
+    /// complete party" for their whole 110-minute task, mostly because members were walking alone to a medallion
+    /// merchant 10,000-50,000 units away or looping through an enemy-frontier porter. The PvE target-choice deadline
+    /// above never covered RvR. A warband whose leader has been unable to start a fight this long ends its task, so its
+    /// members choose new work and new warbands form. Long enough for a normal medallion walk and porter ride.</summary>
+    public const long RvrHoldDeadlineMilliseconds = 15 * 60_000;
+
+    public static bool HasRvrHoldTimedOut(long heldSinceTick, long nowTick) =>
+        heldSinceTick > 0 && nowTick - heldSinceTick >= RvrHoldDeadlineMilliseconds;
+
+    /// <summary>Only a started RvR task between targets counts: assembly, regroups and sieges have their own rules,
+    /// and any group fight is progress.</summary>
+    public static bool CountsAsRvrHold(eAutonomousObjectiveKind kind, bool raid, bool taskStarted, string phase,
+        bool groupCombatActive, bool leaderBlocked) =>
+        kind == eAutonomousObjectiveKind.RvR && !raid && taskStarted && phase == "Choosing group target" &&
+        !groupCombatActive && leaderBlocked;
 
     public static bool HasLeaderStagingTimedOut(string phase, long deadlineTick, long nowTick) =>
         phase == "Leader staging" && deadlineTick > 0 && nowTick >= deadlineTick;
@@ -2636,6 +2656,37 @@ public static partial class AutonomousBotGroupCoordinator
             {
                 session.PullGateLoggedTick = GameLoop.GameLoopTime;
                 Log.Warn(DescribePullGate(session, members, session.NoGroupFightSinceTick));
+            }
+        }
+
+        // DR-537: the RvR counterpart. The leader's own gate (the one HoldBeforeNewGroupPull asks) decides whether the
+        // warband is held; the gate is logged after 5 minutes and the task ends after RvrHoldDeadlineMilliseconds.
+        if (session.ObjectiveKind == eAutonomousObjectiveKind.RvR)
+        {
+            GameBot holdLeader = ChooseLeader(session, members);
+            PullBlock leaderBlocks = holdLeader == null ? PullBlock.NoLeader
+                : PullBlocks(session, holdLeader, members, false, firstOnly: false);
+            bool held = CountsAsRvrHold(session.ObjectiveKind, raidView != null, session.TaskClock.HasStarted,
+                session.Phase, groupCombatActive, leaderBlocks != PullBlock.None);
+            session.RvrHeldSinceTick = held
+                ? session.RvrHeldSinceTick > 0 ? session.RvrHeldSinceTick : GameLoop.GameLoopTime
+                : 0;
+            if (BotDiagnostics.Enabled &&
+                ShouldLogPullGate(session.RvrHeldSinceTick, session.PullGateLoggedTick, GameLoop.GameLoopTime))
+            {
+                session.PullGateLoggedTick = GameLoop.GameLoopTime;
+                Log.Warn(DescribePullGate(session, members, session.RvrHeldSinceTick));
+            }
+            if (HasRvrHoldTimedOut(session.RvrHeldSinceTick, GameLoop.GameLoopTime))
+            {
+                Log.Warn($"AUTONOMOUS_GROUP_RVR_HOLD_TIMEOUT group={session.Id} leader=\"{holdLeader?.Name}\" " +
+                         $"heldSeconds={(GameLoop.GameLoopTime - session.RvrHeldSinceTick) / 1000} " +
+                         $"blocks={PullBlockNames(leaderBlocks)} size={members.Length} " +
+                         $"remainingSeconds={session.TaskClock.RemainingMilliseconds(GameLoop.GameLoopTime) / 1000}");
+                FinishGroupTask(session,
+                    $"The warband could not start a fight for {RvrHoldDeadlineMilliseconds / 60_000} minutes " +
+                    $"({PullBlockNames(leaderBlocks)})");
+                return false;
             }
         }
 

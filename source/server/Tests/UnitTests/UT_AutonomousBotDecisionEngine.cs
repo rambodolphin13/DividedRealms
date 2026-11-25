@@ -248,6 +248,41 @@ public class UT_AutonomousBotDecisionEngine
     }
 
     [Test]
+    public void RvrHoldDeadlineEndsAWarbandHeldFifteenMinutes()
+    {
+        const long since = 1_000_000;
+        long deadline = AutonomousBotGroupCoordinator.RvrHoldDeadlineMilliseconds;
+        Assert.Multiple(() =>
+        {
+            Assert.That(deadline, Is.EqualTo(15 * 60_000));
+            Assert.That(AutonomousBotGroupCoordinator.HasRvrHoldTimedOut(0, long.MaxValue / 2), Is.False,
+                "0 means the leader is free, fighting or the task has not started");
+            Assert.That(AutonomousBotGroupCoordinator.HasRvrHoldTimedOut(since, since + deadline - 1), Is.False);
+            Assert.That(AutonomousBotGroupCoordinator.HasRvrHoldTimedOut(since, since + deadline), Is.True);
+        });
+    }
+
+    [Test]
+    public void RvrHoldCountsOnlyAStartedWarbandBetweenTargets()
+    {
+        static bool Held(eAutonomousObjectiveKind kind = eAutonomousObjectiveKind.RvR, bool raid = false,
+            bool started = true, string phase = "Choosing group target", bool fighting = false, bool blocked = true) =>
+            AutonomousBotGroupCoordinator.CountsAsRvrHold(kind, raid, started, phase, fighting, blocked);
+        Assert.Multiple(() =>
+        {
+            Assert.That(Held(), Is.True, "overnight 2026-11-25: 171 warbands held like this for 110 minutes");
+            Assert.That(Held(kind: eAutonomousObjectiveKind.GroupPve), Is.False, "PvE has its own deadlines");
+            Assert.That(Held(raid: true), Is.False, "realm raids follow their own staging order");
+            Assert.That(Held(started: false), Is.False);
+            Assert.That(Held(phase: "Meeting up"), Is.False, "assembly has its own no-show timeout");
+            Assert.That(Held(phase: "Regrouping"), Is.False);
+            Assert.That(Held(phase: "Siege in progress"), Is.False);
+            Assert.That(Held(fighting: true), Is.False, "a group fight is progress");
+            Assert.That(Held(blocked: false), Is.False, "a free leader is roaming, not held");
+        });
+    }
+
+    [Test]
     public void PullBlockNamesListEveryFailedCondition()
     {
         Assert.Multiple(() =>
