@@ -936,6 +936,27 @@ namespace DOL.GS.PacketHandler.Client.v168
 								}
 							}
 						}
+						else
+						{
+							// DR-548: the index copy is always level 1; show the level of the effect on the player
+							// (the rank that was cast), else the level a spell line teaches it at.
+							int level = 0;
+
+							foreach (ECSGameSpellEffect spellEffect in client.Player.effectListComponent.GetSpellEffects())
+							{
+								if (spellEffect.SpellHandler?.Spell is Spell cast && cast.ID == spell.ID && cast.Level > 1)
+								{
+									level = cast.Level;
+									break;
+								}
+							}
+
+							if (level == 0)
+								level = SkillBase.GetLowestSpellLineLevel(spell.ID);
+
+							if (level > 1)
+								spell.Level = level;
+						}
 
 						client.Out.SendDelveInfo(DelveSpell(client, spell));
 					}

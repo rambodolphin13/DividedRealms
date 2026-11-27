@@ -337,6 +337,7 @@ namespace DOL.GS
             // an enter/leave loop. Stop and clear it with the normal combat and
             // group-defense systems; death handling remains authoritative if
             // the encounter really is too difficult.
+            bool holdRanOut = false;
             if (!rejoiningLeader && (!AutonomousBotGroupCoordinator.CanInitiateNewPull(bot, corridorBlocker: true, raidTrash) ||
                 (_groupDirective?.IsDynamic == true && _groupDirective.Puller != bot && !pullerAway)))
             {
@@ -362,6 +363,7 @@ namespace DOL.GS
                 }
                 // Past the limit the hold stays expired while the bot keeps meeting threats (the clock is not reset here),
                 // so it clears them instead of waiting another 90 s at the next scan.
+                holdRanOut = true;
             }
             else _dungeonThreatHoldLast = 0;
             // The status says what the bot does now, also when a ranged pull below takes the turn (it kept saying
@@ -416,9 +418,14 @@ namespace DOL.GS
                 RejectDungeonRoute(bot, $"Route blocked by {blocker.Name} (level {blocker.Level}, {nearbyAdds + 1} together) in the dungeon corridor");
                 return true;
             }
-            // A party pull (ranged pull, flying handoff) needs the party: a member alone in another region fights it itself.
-            if (!separated && !pullerAway && AutonomousDefensivePull.TryBeginFlyingHandoff(bot, blocker, corridorBlocker: true)) return true;
-            if (!separated && !pullerAway && !SavageBotCombatPolicy.MustMeleePull((eCharacterClass)bot.CharacterClass.ID) &&
+            // A party pull (ranged pull, flying handoff) needs the party: a member alone in another region fights it itself,
+            // and so does one whose hold ran out while its puller is far off in this region (DR-546).
+            GameBot farPuller = designated ?? AutonomousBotGroupCoordinator.PartyPuller(bot);
+            bool noPartyPull = separated || pullerAway || AutonomousDungeonPolicy.FightsWithoutFarPuller(holdRanOut,
+                farPuller != null && farPuller != bot && farPuller.CurrentRegionID == bot.CurrentRegionID,
+                farPuller != null ? bot.GetDistanceTo(farPuller) : 0);
+            if (!noPartyPull && AutonomousDefensivePull.TryBeginFlyingHandoff(bot, blocker, corridorBlocker: true)) return true;
+            if (!noPartyPull && !SavageBotCombatPolicy.MustMeleePull((eCharacterClass)bot.CharacterClass.ID) &&
                 AutonomousDefensivePull.TryBegin(bot, blocker)) return true;
             bot.TargetObject = blocker;
             _lastEngagedCon = con;

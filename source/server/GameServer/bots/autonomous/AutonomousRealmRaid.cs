@@ -596,6 +596,13 @@ namespace DOL.GS
                         // A forced raid's staging patience counts from when it left the hub (it has no staging before that).
                         long waited = !raid.Clocked ? raid.HubDeparted ? now - raid.HubDepartedTick : 0 : now - raid.Created;
                         bool ready = RealmRaidRecruitmentPolicy.Ready(!raid.Clocked, waited, present, DragonLanded(raid), raid.Required);
+                        if (!ready && raid.Clocked && raid.StagingArrivalTick > 0 && RealmRaidRecruitmentPolicy.GoesWithoutStragglers(
+                                waited, present, raid.Required, now - raid.StagingArrivalTick, DragonLanded(raid)))
+                        {
+                            ready = true;
+                            Log.Info($"REALM_RAID_QUIET_START event={raid.Definition.Id} present={present} required={raid.Required} " +
+                                     $"recruited={raid.Support.Length} minutes={waited / 60_000} quietMinutes={(now - raid.StagingArrivalTick) / 60_000}");
+                        }
                         if (ready && !raid.Clocked && present < raid.Required)
                             Log.Info($"REALM_RAID_FORCED_PATIENCE event={raid.Definition.Id} step=staging present={present} required={raid.Required} " +
                                      $"recruited={raid.Support.Length} minutes={waited / 60_000} reason=\"the rest follow as late members\"");

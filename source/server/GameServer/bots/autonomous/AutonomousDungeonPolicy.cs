@@ -210,6 +210,19 @@ namespace DOL.GS
         public static bool HoldsForPuller(bool partyMemberInRegion, long heldMilliseconds, long limitMilliseconds) =>
             partyMemberInRegion && heldMilliseconds < limitMilliseconds;
 
+        /// <summary>Further than this from its party's puller, a member whose hold has run out no longer waits on a party pull.</summary>
+        public const float PullerFarDistance = 2500f;
+
+        /// <summary>
+        /// Whether a member whose hold before a corridor threat has run out fights the threat itself instead of asking its
+        /// party for a pull (pure): its puller is in this region but too far away to pull here. DR-546, owner's PC
+        /// 2026-11-25 (Tuscaran Glacier): three raiders stood just inside the door for up to 48 minutes
+        /// (AUTONOMOUS_DUNGEON_HOLD_LONG unbroken_s=2881 puller="Tythix" pullerRegion=160) while their party fought Icelord
+        /// Kvasir: the 90-second hold had long run out, but every scan asked the far puller for a pull that never came.
+        /// </summary>
+        public static bool FightsWithoutFarPuller(bool holdRanOut, bool pullerInRegion, float pullerDistance) =>
+            holdRanOut && pullerInRegion && pullerDistance > PullerFarDistance;
+
         /// <summary>
         /// Whether a raid party may clear a corridor monster while its raid holds (pure): at a crossing (as before), or a
         /// monster that is not an epic encounter, inside the raid's own dungeon. PC test 2026-11-09 (forced Krondon): the raid
