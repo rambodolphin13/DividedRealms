@@ -3470,7 +3470,11 @@ namespace DOL.GS
             }
 
             Spell shot = BotArcheryShots.Choose(ArcheryShots, GetDistanceTo(target), Group != null, EndurancePercent,
-                spell => spell.CalculateEffectiveRange(this), spell => GetSkillDisabledDuration(spell) <= 0);
+                spell => spell.CalculateEffectiveRange(this),
+                // DR-546: not a shot whose damage type a dungeon rule forbids on the target (a Hunter's cold Benthic Shot
+                // healed Icelord Kvasir 1,640 times in one raid, 2026-11-25); with none left the classic bow shoots.
+                spell => GetSkillDisabledDuration(spell) <= 0 &&
+                         !(target is GameNPC forbidding && EpicEncounterTactics.ForbidsDamage(forbidding, spell.DamageType)));
             if (shot == null)
                 return false;
 
