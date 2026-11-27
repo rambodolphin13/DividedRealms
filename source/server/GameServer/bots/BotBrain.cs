@@ -5607,6 +5607,22 @@ namespace DOL.AI.Brain
             return false;
         }
 
+        /// <summary>
+        /// True when <paramref name="better"/> is a stronger rank of the same buff for the same target: same spell
+        /// type, target kind and effect group, and a higher value (or level when the values match).
+        /// </summary>
+        public static bool IsBetterRankOf((Spell spell, GameLiving target) better, (Spell spell, GameLiving target) worse)
+        {
+            Spell a = better.spell, b = worse.spell;
+            if (ReferenceEquals(a, b) || a == null || b == null || better.target != worse.target ||
+                a.SpellType != b.SpellType || a.Target != b.Target || a.EffectGroup != b.EffectGroup)
+            {
+                return false;
+            }
+
+            return a.Value > b.Value || a.Value == b.Value && a.Level > b.Level;
+        }
+
         bool CheckDefensiveSpells(List<Spell> spells)
         {
             List<(Spell, GameLiving)> spellsToCast = new(spells.Count);
@@ -5638,6 +5654,10 @@ namespace DOL.AI.Brain
 
             if (spellsToCast.Count == 0)
                 return false;
+
+            // DR-548: a Healer or Shaman knows both Might of the Viking (41) and Greater Might of the Viking (50);
+            // the random pick below often landed the weaker one, which then blocked the better buff.
+            spellsToCast.RemoveAll(entry => spellsToCast.Any(other => IsBetterRankOf(other, entry)));
 
             GameObject oldTarget = Body.TargetObject;
             (Spell spell, GameLiving target) spellToCast = BotBody.IsEndgameCompanion
