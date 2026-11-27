@@ -330,6 +330,20 @@ public static class RealmRaidRecruitmentPolicy
     /// (<see cref="UnderStrength"/>) is not a result for its size or the Special Forces, so sizes do not climb on
     /// raids the realm could not fill.
     /// </remarks>
+    /// <summary>With no new arrival at the staging for this long, the bots still missing are not about to come.</summary>
+    public const long QuietArrivalsMilliseconds = 10 * 60_000L;
+
+    /// <summary>
+    /// Whether an automatic raid stops waiting for its last members (pure): the minimum staging time is over, the
+    /// late-start share (<see cref="LateStartMinimum"/>, 70%) is there, and nobody new has arrived for
+    /// <see cref="QuietArrivalsMilliseconds"/>. The rest follow as late members. DR-546, owner's PC 2026-11-25: three
+    /// Tuscaran Glacier raids stood at the door 66-75 minutes (121 of 125 there, the missing four looping on "No legal
+    /// region route" in other regions) and only went in at the 75-minute late start.
+    /// </summary>
+    public static bool GoesWithoutStragglers(long elapsed, int present, int required, long sinceLastArrival, bool landed) =>
+        landed && elapsed >= AutonomousMinimumStagingMilliseconds && present >= LateStartMinimum(required) &&
+        sinceLastArrival >= QuietArrivalsMilliseconds;
+
     public static bool GoesInShortAtDeadline(bool forced, int present, int required) =>
         !forced && present >= Math.Min(MinimumRaidBots, Math.Max(1, required));
 
