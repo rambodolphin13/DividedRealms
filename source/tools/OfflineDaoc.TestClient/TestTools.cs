@@ -103,6 +103,19 @@ namespace OfflineDaoc.TestClient
                 KeepDoor, none, ("door", "integer", "Whole door id"), ("keep", "integer", "Owner keep id (KeepID & 0xFF)"),
                 ("tower", "integer", "Tower number (KeepID >> 8), default 0"), ("component", "integer", "Component id, default 0"),
                 ("index", "integer", "Door index, default 1"), ("open", "boolean", "Default true")));
+            All.Add(Make("delve", "Ask for a delve (the right-click information) as the client does and return the 'delve' or 'detail' " +
+                "event. Type 24 spell, 25 style, 26 song, 27 realm ability, 28 ability, with the tooltip id; type 1 with an inventory slot. " +
+                "The server sends each new-style tooltip once per login.", Delve, new[] { "type", "id" },
+                ("type", "integer", ""), ("id", "integer", "Tooltip id or slot"), ("wait_ms", "integer", "Default 800")));
+            All.Add(Make("keep_hookpoint", "Use a keep component's hookpoint window as the client does: action 0 asks for the component's " +
+                "info, 1 for its free hookpoints, 2 picks a hookpoint and returns what it sells. Only your own realm's keeps answer.",
+                KeepHookpoint, new[] { "keep", "component" }, ("keep", "integer", "KeepID"), ("component", "integer", "Component id"),
+                ("action", "integer", "0 info, 1 list (default), 2 pick"), ("hookpoint", "integer", "Hookpoint id, default 0")));
+            All.Add(Make("trade", "Trade with another player. 'open' drops a backpack item on who (stand close), which opens the window " +
+                "for both; 'offer' sets your side (slots, copper); 'accept' accepts; 'cancel' closes. Both sides must accept.",
+                Trade, new[] { "action" }, ("action", "string", "open, offer, accept or cancel"), ("who", "string", "Partner, for open"),
+                ("slot", "integer", "Backpack slot, for open"), ("slots", "string", "Comma list of backpack slots, for offer"),
+                ("copper", "integer", "Money to offer, in copper"), ("wait_ms", "integer", "Default 1000")));
             All.Add(Make("buy", "Buy from the open merchant window.", Buy, new[] { "item_slot" }, ("item_slot", "integer", ""),
                 ("count", "integer", "Default 1"), ("menu", "integer", "Default 0")));
             All.Add(Make("answer_dialog", "Answer the open yes / no dialog.", AnswerDialog, none, ("response", "integer", "1 yes (default), 0 no")));
@@ -706,6 +719,49 @@ namespace OfflineDaoc.TestClient
                 : 700000000 + Whole(a, "keep", 0) * 100000 + Whole(a, "tower", 0) * 10000 + Whole(a, "component", 0) * 100 + Whole(a, "index", 1);
             s.DoorRequest(id, a["open"] == null || bool.Parse(a["open"].ToString()));
             return Collect(s, since, 1200);
+        }
+
+        object Delve(JsonObject a)
+        {
+            TestSession s = Session(a);
+            long since = s.LastSeq;
+            s.Delve(Whole(a, "type", 24), Whole(a, "id", 0));
+            return Collect(s, since, Whole(a, "wait_ms", 800));
+        }
+
+        object KeepHookpoint(JsonObject a)
+        {
+            TestSession s = Session(a);
+            long since = s.LastSeq;
+            s.KeepInteract(Whole(a, "keep", 0), Whole(a, "component", 0), Whole(a, "action", 1), Whole(a, "hookpoint", 0));
+            return Collect(s, since, 1000);
+        }
+
+        object Trade(JsonObject a)
+        {
+            TestSession s = Session(a);
+            long since = s.LastSeq;
+            int wait = Whole(a, "wait_ms", 1000);
+            switch (Text(a, "action"))
+            {
+                case "open":
+                    Entity partner = Living(s, Text(a, "who"));
+                    s.MoveItem(Whole(a, "slot", 40), 1000 + partner.Oid, 1);
+                    return Collect(s, since, wait, Show(s, partner));
+                case "offer":
+                    var slots = (a["slots"]?.ToString() ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                        .Select(int.Parse).ToList();
+                    s.ModifyTrade(1, slots, a["copper"] != null ? long.Parse(a["copper"].ToString()) : 0);
+                    return Collect(s, since, wait);
+                case "accept":
+                    s.ModifyTrade(2, System.Array.Empty<int>(), 0);
+                    return Collect(s, since, wait);
+                case "cancel":
+                    s.ModifyTrade(0, System.Array.Empty<int>(), 0);
+                    return Collect(s, since, wait);
+                default:
+                    throw new ArgumentException("action is open, offer, accept or cancel");
+            }
         }
 
         object Buy(JsonObject a)

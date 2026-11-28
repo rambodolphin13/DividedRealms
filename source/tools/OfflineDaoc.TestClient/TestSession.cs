@@ -395,6 +395,8 @@ namespace OfflineDaoc.TestClient
                 case DaocClient.SignalName.Packet when (int)args[0] == 0xA9:
                     OnPlayerPosition((byte[])args[1]);
                     break;
+                case DaocClient.SignalName.Packet when OnTesterPacket((int)args[0], (byte[])args[1]):
+                    break;
                 case DaocClient.SignalName.Packet:
                     lock (UnknownPackets)
                         UnknownPackets[(int)args[0]] = UnknownPackets.GetValueOrDefault((int)args[0]) + 1;
@@ -403,6 +405,78 @@ namespace OfflineDaoc.TestClient
                     OnWorld((string)args[0], (Dictionary)args[1]);
                     break;
             }
+        }
+
+        /// <summary>Packets only the tester reads: delve info, the keep hookpoint packets and the trade window. The new
+        /// client does not decode them, so they are decoded here and recorded as events.</summary>
+        bool OnTesterPacket(int code, byte[] data)
+        {
+            var r = new DaocClient.Reader(data);
+            switch (code)
+            {
+                case 0xD8:                                // DelveInfo (1.110+): one tooltip as a text tree
+                    Record("delve", new { text = r.CString() });
+                    return true;
+                case 0x61:                                // KeepComponentInteractResponse (PacketLib170)
+                    Record("keep_info", new
+                    {
+                        keep = r.Short(), realm = (int)r.Byte(), health_pct = (int)r.Byte(), level = (int)r.Byte(),
+                        max_level = (int)r.Byte(), type = (int)r.Byte(), guild = r.CString(),
+                    });
+                    return true;
+                case 0x65:                                // KeepComponentHookpointUpdate: the free hookpoints of a component
+                {
+                    int keep = r.Short(), component = r.Short(), count = r.Byte(), selected = r.Byte();
+                    var ids = new List<int>();
+                    for (int i = 0; i < count && r.Left > 0; i++)
+                        ids.Add(r.Byte());
+                    Record("hookpoints", new { keep, component, selected, hookpoints = ids });
+                    return true;
+                }
+                case 0x63:                                // KeepComponentHookpointStore (PacketLib1127): what a hookpoint sells
+                {
+                    int count = r.Byte();
+                    r.Skip(4);
+                    int keep = r.ShortLE(), component = r.ShortLE(), hookpoint = r.ShortLE();
+                    var items = new List<object>();
+                    for (int i = 0; i < count && r.Left > 0; i++)
+                    {
+                        int index = r.Byte();
+                        r.Skip(6);
+                        r.ShortLE();
+                        long gold = r.IntLE();
+                        int icon = r.ShortLE();
+                        items.Add(new { index, name = r.IntPascal(), gold, icon });
+                    }
+                    Record("hookpoint_store", new { keep, component, hookpoint, count, items, bytes_left = r.Left });
+                    return true;
+                }
+                case 0xEA:                                // TradeWindow (PacketLib1109): both sides of the open trade
+                {
+                    var slots = new List<int>();
+                    for (int i = 0; i < 10; i++)
+                    {
+                        int slot = r.Byte();
+                        if (slot != 0)
+                            slots.Add(slot);
+                    }
+                    r.Short();
+                    long mine = TradeMoney(r);
+                    r.Short();
+                    long theirs = TradeMoney(r);
+                    r.Short();
+                    int partnerItems = r.Byte();
+                    Record("trade", new { my_slots = slots, my_copper = mine, partner_copper = theirs, partner_items = partnerItems });
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        static long TradeMoney(DaocClient.Reader r)
+        {
+            long mithril = r.Short(), platinum = r.Short(), gold = r.Short(), silver = r.Short(), copper = r.Short();
+            return (((mithril * 1000 + platinum) * 1000 + gold) * 100 + silver) * 100 + copper;
         }
 
         void OnCharacters(int realm, Godot.Collections.Array list)
@@ -825,6 +899,32 @@ namespace OfflineDaoc.TestClient
         public void Buy(int itemSlot, int count, int menu)
         {
             _client.BuyItem((int)X, (int)Y, itemSlot, count, menu);
+        }
+
+        /// <summary>DetailDisplayHandler: ask for a delve. Type 24 spell, 25 style, 26 song, 27 realm ability, 28 ability
+        /// (id = tooltip id); 1 an inventory slot.</summary>
+        public void Delve(int type, int id) => _client.Detail(type, id);
+
+        /// <summary>KeepComponentInteractHandler: keep id, component id, 0 info / 1 hookpoint list / 2 pick a hookpoint,
+        /// hookpoint id.</summary>
+        public void KeepInteract(int keep, int component, int action, int hookpoint)
+        {
+            var w = new DaocClient.Writer();
+            w.Short((ushort)keep); w.Short((ushort)component); w.Short((ushort)action); w.Short((ushort)hookpoint);
+            _client.Send(0x6F, w);
+        }
+
+        /// <summary>PlayerModifyTradeHandler: 0 cancel, 1 set my side (backpack slots and money), 2 accept.</summary>
+        public void ModifyTrade(int action, IReadOnlyList<int> slots, long copper)
+        {
+            var w = new DaocClient.Writer();
+            w.Byte((byte)action); w.Byte(0); w.Byte(0); w.Byte(0);
+            for (int i = 0; i < 10; i++)
+                w.Byte((byte)(i < slots.Count ? slots[i] : 0));
+            w.Short(0);
+            w.Short((ushort)(copper / 10_000_000_000)); w.Short((ushort)(copper / 10_000_000 % 1000));
+            w.Short((ushort)(copper / 10_000 % 1000)); w.Short((ushort)(copper / 100 % 100)); w.Short((ushort)(copper % 100));
+            _client.Send(0xEB, w);
         }
 
         public void AnswerDialog(int response)
