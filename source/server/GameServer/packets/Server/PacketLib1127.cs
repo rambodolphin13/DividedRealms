@@ -57,7 +57,7 @@ namespace DOL.GS.PacketHandler
             {
                 HookPointInventory inventory = HookPointInventory.GetInventory(hookPoint.ID);
                 var items = inventory.GetAllItems();
-                int count = Math.Min(items.Count, 30); // client caps at 0x1e
+                int count = System.Math.Min(items.Count, 30); // client caps at 0x1e
 
                 // 1127 header: count, unknown/ref byte, argA, argB, argC, keepId, componentId, hookPointId
                 pak.WriteByte((byte)count);
