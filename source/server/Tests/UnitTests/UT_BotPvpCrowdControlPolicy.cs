@@ -96,6 +96,10 @@ namespace DOL.UnitTests
                 var first = (Bot)RuntimeHelpers.GetUninitializedObject(typeof(Bot));
                 var second = (Bot)RuntimeHelpers.GetUninitializedObject(typeof(Bot));
                 var enemy = (Bot)RuntimeHelpers.GetUninitializedObject(typeof(Bot));
+                // Our GameNPC.Brain reads m_brains, which an uninitialized object lacks.
+                foreach (Bot bare in new[] { first, second, enemy })
+                    typeof(GameNPC).GetField("m_brains", BindingFlags.NonPublic | BindingFlags.Instance)!
+                        .SetValue(bare, new System.Collections.ArrayList(1));
                 first.Realm = second.Realm = eRealm.Albion;
                 enemy.Realm = eRealm.Midgard;
                 SetLoopTime(100_000);
