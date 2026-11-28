@@ -104,6 +104,22 @@ namespace DOL.GS
         /// caster's cast animation and cast bar each pulse, and left the client mid-cast when the focus ended, since a held focus gets
         /// no interrupt. The Heretic's ramping focus pulses every 1.5 s on a 2 s cast, so each replay also cut off the one before it.
         /// </summary>
+        /// <summary>
+        /// DR-558: a pulsing spell with the custom value "PulseLifetime" (seconds) stops pulsing that long after it was cast.
+        /// Live's Bainshee sight debuffs (Vanquish Sight ... Expel Sight) pulse for 30 s; ours ran until the focus was dropped.
+        /// A spell without the value is not capped.
+        /// </summary>
+        public const string PulseLifetimeParam = "PulseLifetime";
+
+        public static int PulseLifetimeMs(Spell spell) =>
+            spell is { IsPulsing: true } &&
+            spell.TryGetParamSingle(PulseLifetimeParam, out int seconds) is CustomParamsExtensions.RetrievalResult.Success
+                or CustomParamsExtensions.RetrievalResult.SuccessFromConversion && seconds > 0
+                ? seconds * 1000
+                : 0;
+
+        public static bool PulseLifetimeOver(int lifetimeMs, long startTick, long now) => lifetimeMs > 0 && now - startTick >= lifetimeMs;
+
         public static bool ReplaysCastOnPulse(Spell spell) =>
             spell.IsHarmful && !spell.IsFocus && spell.SpellType is not eSpellType.SpeedDecrease;
 
@@ -217,6 +233,14 @@ namespace DOL.GS
                 // This should be unreachable.
                 if (!caster.ActivePulseSpells.ContainsKey(spell.SpellType))
                 {
+                    pulseEffect.End();
+                    return;
+                }
+
+                if (PulseLifetimeOver(PulseLifetimeMs(spell), pulseEffect.StartTick, GameLoop.GameLoopTime))
+                {
+                    if (caster is not GameBot)
+                        (spellHandler as SpellHandler).MessageToCaster($"Your {spell.Name} spell has run its course.", eChatType.CT_SpellExpires);
                     pulseEffect.End();
                     return;
                 }
