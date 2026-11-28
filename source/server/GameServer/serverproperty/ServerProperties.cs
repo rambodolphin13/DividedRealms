@@ -359,8 +359,11 @@ namespace DOL.GS.ServerProperties
 		[ServerProperty("system", "use_npcguildscripts", "Use the NPC Guild Scripts", true)]
 		public static bool USE_NPCGUILDSCRIPTS;
 
-		[ServerProperty("system", "game_loop_tick_rate", "How many ticks per second the game loop tries to run at. If it can't keep up, the logic will effectively run slower than intended.", 30)]
+		[ServerProperty("system", "game_loop_tick_rate", "How many ticks per second the game loop tries to run at. If it can't keep up, it runs fewer ticks; see game_loop_max_tick_advance for what happens to game time.", 30)]
 		public static int GAME_LOOP_TICK_RATE;
+
+		[ServerProperty("system", "game_loop_max_tick_advance", "The most game time (ms) one tick may add to the game clock when the game loop falls behind. Time lost to slow ticks up to this much is kept, so casts, swings and durations keep real length on a busy server. 0 (or anything up to one tick length) gives the old behaviour: the game runs in slow motion whenever ticks overrun.", 500)]
+		public static int GAME_LOOP_MAX_TICK_ADVANCE;
 
 		#endregion
 
