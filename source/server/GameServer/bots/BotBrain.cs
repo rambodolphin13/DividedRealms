@@ -3747,8 +3747,14 @@ namespace DOL.AI.Brain
 
                 if (protectionTarget != null && TryPriorityTaunt(protectionTarget))
                 {
-                    Body.StopAttack();
-                    return;
+                    // An instant taunt (a Paladin's Provoke) keeps the swing going, like any instant (issue #126).
+                    if (!BotHybridMeleePolicy.ContinueMeleeAfterInstant(!PrefersCurrentSpellRange(), true, Body.IsCasting,
+                            Body.castingComponent?.SpellHandler?.Spell, Body.castingComponent?.HasPendingSkillRequests == true,
+                            PendingSpellOrNull()))
+                    {
+                        Body.StopAttack();
+                        return;
+                    }
                 }
 
                 // A caster steps aside now and then right after a cast ended, never during one (BotBrain.CombatMovement).
@@ -3784,7 +3790,10 @@ namespace DOL.AI.Brain
                 bool continueMinstrelMelee = MinstrelBotCombatPolicy.ContinueAfterInstantDamage(
                     UsesMinstrelHybridCombat, spellAction, Body.IsCasting,
                     Body.castingComponent?.SpellHandler?.Spell, hasPendingSpell, pendingSpell);
-                if (spellAction && !continueSavageMelee && !preserveRangedDraw && !continueMinstrelMelee)
+                bool continueHybridMelee = BotHybridMeleePolicy.ContinueMeleeAfterInstant(
+                    !rangedCaster, spellAction, Body.IsCasting,
+                    Body.castingComponent?.SpellHandler?.Spell, hasPendingSpell, pendingSpell);
+                if (spellAction && !continueSavageMelee && !preserveRangedDraw && !continueMinstrelMelee && !continueHybridMelee)
                 {
                     Body.StopAttack();
                 }
@@ -4507,6 +4516,14 @@ namespace DOL.AI.Brain
         public static bool IsProtectionThreat(bool targetsProtectedMember, bool breakablyControlled) =>
             targetsProtectedMember && !breakablyControlled;
 
+        private Spell PendingSpellOrNull()
+        {
+            Spell pending = null;
+            if (Body.castingComponent?.HasPendingSkillRequests == true)
+                Body.castingComponent.TryPeekPendingSpell(out pending);
+            return pending;
+        }
+
         private bool TryPriorityTaunt(GameLiving target)
         {
             if (!IsTankClass || target?.TargetObject is not GameLiving victim || Body.Group == null ||
@@ -4598,13 +4615,19 @@ namespace DOL.AI.Brain
 
                         case Abilities.Stag:
                         {
-                            if (Body.TargetObject is GameLiving target)
+                            if (Body.TargetObject is GameLiving target &&
+                                EffectListService.GetAbilityEffectOnTarget(Body, eEffect.Stag) == null)
                             {
                                 if (Body.IsWithinRadius(Body.TargetObject, Body.MeleeAttackRange) &&
                                     GameServer.ServerRules.IsAllowedToAttack(Body, target, true))
                                 {
-                                    new StagECSGameEffect(new ECSGameEffectInitParams(Body, StagAbilityHandler.DURATION * 1000, 1), ab.Level);
-                                    Body.DisableSkill(ab, StagAbilityHandler.DURATION * 5000);
+                                    // DURATION is already in milliseconds, and constructing an ECS effect does not
+                                    // start it. Start it the way Berserk does and only spend the real reuse timer
+                                    // once the effect was accepted (was: never started, skill locked ~42 hours).
+                                    var stag = new StagECSGameEffect(
+                                        new ECSGameEffectInitParams(Body, StagAbilityHandler.DURATION, 1), ab.Level);
+                                    if (stag.Start())
+                                        Body.DisableSkill(ab, StagAbilityHandler.REUSE_TIMER);
                                 }
                             }
                             break;
@@ -4730,7 +4753,10 @@ namespace DOL.AI.Brain
                 if (TryShamanPveAddRoot()) return true;
                 if (TryShortCombatShield()) return true;
                 if (TryClassKitCombatSupport()) return true;
-                if (BotBody.CharacterClass.ID == (int)eCharacterClass.Cleric)
+                // A solo Cleric saves power for its own heals. In a group the support idle-combat rules already keep a
+                // power floor (MaySupportIdleCombatAssist), so the extra dice roll only kept a healthy group's Cleric
+                // from ever smiting: 5% a turn below 55% power (issue #126, Jay 2026-11-18).
+                if (BotBody.CharacterClass.ID == (int)eCharacterClass.Cleric && !BotPartyRoles.IsSupport(BotBody))
                 {
                     if (!Util.Chance(Math.Max(5, Body.ManaPercent - 50)))
                         return false;
