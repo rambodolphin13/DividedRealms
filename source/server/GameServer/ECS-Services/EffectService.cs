@@ -118,7 +118,12 @@ namespace DOL.GS
                 ? seconds * 1000
                 : 0;
 
-        public static bool PulseLifetimeOver(int lifetimeMs, long startTick, long now) => lifetimeMs > 0 && now - startTick >= lifetimeMs;
+        /// <summary>
+        /// Checked on each pulse tick. Ticks land a few ms either side of their slot, so the pulse due at the lifetime mark counts
+        /// as reached from half a pulse before it: a 30 s lifetime on 3 s pulses fires at 0 ... 27 s and ends at 30 s, not 33 s.
+        /// </summary>
+        public static bool PulseLifetimeOver(int lifetimeMs, long startTick, long now, int pulseFreqMs = 0) =>
+            lifetimeMs > 0 && now - startTick >= lifetimeMs - pulseFreqMs / 2;
 
         public static bool ReplaysCastOnPulse(Spell spell) =>
             spell.IsHarmful && !spell.IsFocus && spell.SpellType is not eSpellType.SpeedDecrease;
@@ -237,7 +242,7 @@ namespace DOL.GS
                     return;
                 }
 
-                if (PulseLifetimeOver(PulseLifetimeMs(spell), pulseEffect.StartTick, GameLoop.GameLoopTime))
+                if (PulseLifetimeOver(PulseLifetimeMs(spell), pulseEffect.StartTick, GameLoop.GameLoopTime, pulseEffect.PulseFreq))
                 {
                     if (caster is not GameBot)
                         (spellHandler as SpellHandler).MessageToCaster($"Your {spell.Name} spell has run its course.", eChatType.CT_SpellExpires);

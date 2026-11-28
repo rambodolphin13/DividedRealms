@@ -29,10 +29,12 @@ public sealed class UT_PulseLifetime
         Assert.That(EffectService.PulseLifetimeMs(null), Is.EqualTo(0));
     }
 
-    [TestCase(30000, 1000, 28000, false, TestName = "The 27 s pulse still fires")]
-    [TestCase(30000, 1000, 31000, true, TestName = "The 30 s pulse ends the spell")]
-    [TestCase(30000, 1000, 40000, true, TestName = "Later ticks end it too")]
-    [TestCase(0, 1000, 999999, false, TestName = "No cap never ends a pulse")]
-    public void LifetimeOver(int lifetimeMs, long start, long now, bool over) =>
-        Assert.That(EffectService.PulseLifetimeOver(lifetimeMs, start, now), Is.EqualTo(over));
+    [TestCase(30000, 1000, 28000, 3000, false, TestName = "The 27 s pulse still fires")]
+    [TestCase(30000, 1000, 30950, 3000, true, TestName = "A tick just short of 30 s ends the spell (seen on the sandbox: 29.95 s)")]
+    [TestCase(30000, 1000, 31000, 3000, true, TestName = "The 30 s pulse ends the spell")]
+    [TestCase(30000, 1000, 40000, 3000, true, TestName = "Later ticks end it too")]
+    [TestCase(30000, 1000, 31000, 0, true, TestName = "Unknown pulse length uses the exact mark")]
+    [TestCase(0, 1000, 999999, 3000, false, TestName = "No cap never ends a pulse")]
+    public void LifetimeOver(int lifetimeMs, long start, long now, int pulseFreqMs, bool over) =>
+        Assert.That(EffectService.PulseLifetimeOver(lifetimeMs, start, now, pulseFreqMs), Is.EqualTo(over));
 }
