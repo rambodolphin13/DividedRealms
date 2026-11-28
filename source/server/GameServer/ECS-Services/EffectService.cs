@@ -122,7 +122,7 @@ namespace DOL.GS
         /// Checked on each pulse tick. Ticks land a few ms either side of their slot, so the pulse due at the lifetime mark counts
         /// as reached from half a pulse before it: a 30 s lifetime on 3 s pulses fires at 0 ... 27 s and ends at 30 s, not 33 s.
         /// </summary>
-        public static bool PulseLifetimeOver(int lifetimeMs, long startTick, long now, int pulseFreqMs = 0) =>
+        public static bool PulseLifetimeOver(int lifetimeMs, long startTick, long now, long pulseFreqMs = 0) =>
             lifetimeMs > 0 && now - startTick >= lifetimeMs - pulseFreqMs / 2;
 
         public static bool ReplaysCastOnPulse(Spell spell) =>
