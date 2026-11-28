@@ -446,7 +446,7 @@ namespace OfflineDaoc.TestClient
                         r.ShortLE();
                         long gold = r.IntLE();
                         int icon = r.ShortLE();
-                        items.Add(new { index, name = r.IntPascal(), gold, icon });
+                        items.Add(new { index, name = r.IntPascal().TrimEnd(' '), gold, icon });
                     }
                     Record("hookpoint_store", new { keep, component, hookpoint, count, items, bytes_left = r.Left });
                     return true;
