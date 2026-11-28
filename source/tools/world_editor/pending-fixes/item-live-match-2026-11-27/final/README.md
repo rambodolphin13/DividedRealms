@@ -49,3 +49,7 @@ generators and replan the whole chain on a copy.
   a store item).
 - 9 realm-0 ToA staffs that stand for three realm versions with different bonus lines.
 - Class locks live does not have (544 rows) and the 0.1 s speed ties were not part of this round.
+
+## Applied
+
+2026-11-28 08:42-08:43 to the test world with the owner's OK ("Yes, stop and apply"), server stopped, issue DR-571. Undo ids in `apply-log-20261128.txt` (undo newest first: 11 down to 01). After: 0 item spell ids without a Spell row, 0 loot rows naming a missing item, world lint counts unchanged. Not booted or played since.
