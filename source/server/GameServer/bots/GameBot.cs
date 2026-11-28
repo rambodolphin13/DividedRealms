@@ -5326,10 +5326,26 @@ namespace DOL.GS
         public static bool CompanionPrefersTwoHand(int oneHandSkill, int twoHandSkill, bool planIs2H) =>
             twoHandSkill > oneHandSkill || twoHandSkill == oneHandSkill && planIs2H;
 
+        /// <summary>
+        /// Discord 2026-11-28 (BornToReignGamingYT): with both lines trained the same (an alt with every line trained), the
+        /// build plan decided, so a sword-and-shield Hero swung the Large Weapon it also carried and a Large Weapons Champion
+        /// its one-hander. On a tie the set the character itself last held decides (its saved weapon slot); the plan only
+        /// when that was its bow or nothing.
+        /// </summary>
+        public static bool CompanionPrefersTwoHand(int oneHandSkill, int twoHandSkill, bool planIs2H, eActiveWeaponSlot? lastHeld) =>
+            twoHandSkill != oneHandSkill ? twoHandSkill > oneHandSkill
+            : lastHeld == eActiveWeaponSlot.TwoHanded ? true
+            : lastHeld == eActiveWeaponSlot.Standard ? false
+            : planIs2H;
+
+        /// <summary>The weapon set a character had in hand when it was last played (the low bits of its saved slot). Pure.</summary>
+        public static eActiveWeaponSlot SavedWeaponSet(byte savedActiveWeaponSlot) => (eActiveWeaponSlot)(savedActiveWeaponSlot & 0x0F);
+
         internal bool CompanionPrefersTwoHand() => CompanionPrefersTwoHand(
             WeaponLineLevel(Inventory?.GetItem(eInventorySlot.RightHandWeapon)),
             WeaponLineLevel(Inventory?.GetItem(eInventorySlot.TwoHandWeapon)),
-            BotSpec?.Is2H == true);
+            BotSpec?.Is2H == true,
+            CompanionCharacter == null ? null : SavedWeaponSet(CompanionCharacter.ActiveWeaponSlot));
 
         private int WeaponLineLevel(DbInventoryItem item)
         {
