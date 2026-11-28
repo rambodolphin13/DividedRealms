@@ -92,6 +92,38 @@ namespace DOL.UnitTests
         }
 
         [Test]
+        public void AccountCompanionsWithBothLinesTrainedAlikeUseTheSetTheyLastHeld()
+        {
+            // Discord 2026-11-28: every line at 50. The Hero last played with sword and shield, the Champion with its Large Weapon.
+            Assert.That(GameBot.CompanionPrefersTwoHand(50, 50, planIs2H: true, eActiveWeaponSlot.Standard), Is.False);
+            Assert.That(GameBot.CompanionPrefersTwoHand(50, 50, planIs2H: false, eActiveWeaponSlot.TwoHanded), Is.True);
+            // Last held its bow, or never played: the plan decides, as before.
+            Assert.That(GameBot.CompanionPrefersTwoHand(50, 50, planIs2H: true, eActiveWeaponSlot.Distance), Is.True);
+            Assert.That(GameBot.CompanionPrefersTwoHand(50, 50, planIs2H: false, null), Is.False);
+            // The better-trained line still wins over the set last held (DR-525).
+            Assert.That(GameBot.CompanionPrefersTwoHand(1, 50, planIs2H: false, eActiveWeaponSlot.Standard), Is.True);
+            Assert.That(GameBot.CompanionPrefersTwoHand(50, 1, planIs2H: true, eActiveWeaponSlot.TwoHanded), Is.False);
+            // The saved slot carries the quiver in its high bits.
+            Assert.That(GameBot.SavedWeaponSet(0x11), Is.EqualTo(eActiveWeaponSlot.TwoHanded));
+            Assert.That(GameBot.SavedWeaponSet(0x20), Is.EqualTo(eActiveWeaponSlot.Standard));
+        }
+
+        [Test]
+        public void ValewalkerBotsSwingTheirScytheInsteadOfChainCasting()
+        {
+            // In reach of the target, or on a target already hurt: the cast-time nuke waits and the scythe swings.
+            Assert.That(ValewalkerBotCombatPolicy.HoldsCast(eCharacterClass.Valewalker, true, true, inMeleeReach: true, targetAlreadyHurt: false), Is.True);
+            Assert.That(ValewalkerBotCombatPolicy.HoldsCast(eCharacterClass.Valewalker, true, true, inMeleeReach: false, targetAlreadyHurt: true), Is.True);
+            // The opening nuke on an unhurt monster out of reach is still cast, and so are instant spells.
+            Assert.That(ValewalkerBotCombatPolicy.HoldsCast(eCharacterClass.Valewalker, true, true, inMeleeReach: false, targetAlreadyHurt: false), Is.False);
+            Assert.That(ValewalkerBotCombatPolicy.HoldsCast(eCharacterClass.Valewalker, false, true, inMeleeReach: true, targetAlreadyHurt: true), Is.False);
+            // No scythe it can swing: it casts as before. Other classes are untouched.
+            Assert.That(ValewalkerBotCombatPolicy.HoldsCast(eCharacterClass.Valewalker, true, false, inMeleeReach: true, targetAlreadyHurt: true), Is.False);
+            Assert.That(ValewalkerBotCombatPolicy.HoldsCast(eCharacterClass.Eldritch, true, true, inMeleeReach: true, targetAlreadyHurt: true), Is.False);
+            Assert.That(ValewalkerBotCombatPolicy.HoldsCast(eCharacterClass.Thane, true, true, inMeleeReach: true, targetAlreadyHurt: true), Is.False);
+        }
+
+        [Test]
         public void TheRaidTakesTheDoorThePlayerStandsAtAndTargets()
         {
             // DR-491: the player's targeted door leads the squads when it stands, is the enemy's and the player is at it.

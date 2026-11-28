@@ -4274,7 +4274,10 @@ namespace DOL.AI.Brain
         }
 
         /// <summary>Whether the bot holds a main-hand or two-hand weapon it can swing (instruments are not weapons).</summary>
-        internal static bool CompanionHasMeleeWeapon(GameBot bot) =>
+        internal static bool CompanionHasMeleeWeapon(GameBot bot) => HoldsUsableMeleeWeapon(bot);
+
+        /// <summary>Whether any bot holds a main-hand or two-hand weapon it can swing.</summary>
+        internal static bool HoldsUsableMeleeWeapon(GameBot bot) =>
             BotWeaponStats.FitsConfiguredSlot(bot, bot?.Inventory?.GetItem(eInventorySlot.RightHandWeapon), eInventorySlot.RightHandWeapon) ||
             BotWeaponStats.FitsConfiguredSlot(bot, bot?.Inventory?.GetItem(eInventorySlot.TwoHandWeapon), eInventorySlot.TwoHandWeapon);
 
@@ -5146,6 +5149,9 @@ namespace DOL.AI.Brain
             if (ModernMauler.IsPlayer(Body) && !MaulerBotCombatPolicy.AllowsCast(spell,
                     Body.IsWithinRadius(target, Body.MeleeAttackRange + 35), Body.EndurancePercent))
                 return "cast: Mauler swings instead";
+            if (ValewalkerBotCombatPolicy.HoldsCast((eCharacterClass)BotBody.CharacterClass.ID, spell.CastTime > 0,
+                    HoldsUsableMeleeWeapon(BotBody), Body.IsWithinRadius(target, Body.MeleeAttackRange + 35), target.HealthPercent < 100))
+                return "cast: Valewalker swings its scythe instead";
             if (!NeedsOffensiveSpellApplication(target, spell)) return "cast: target already has it";
             if (WarlockChainNotReady(spell, target, Body)) return "cast: earlier Witchcraft steps not on the target";
             if (Body.GetSkillDisabledDuration(spell) > 0) return "cast: on cooldown";
