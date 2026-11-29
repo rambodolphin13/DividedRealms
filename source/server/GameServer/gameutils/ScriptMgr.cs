@@ -795,6 +795,12 @@ namespace DOL.GS
                             return baseClass;
                     }
                 }
+
+                // Classes that do not inherit their base class (Death Knight keeps clear of ClassDisciple's shade
+                // behavior) still name it in their attribute; find it by that name.
+                var byName = FindCharacterClass(charClass.BaseName);
+                if (byName != null && byName.ID != charClass.ID && !byName.HasAdvancedFromBaseClass())
+                    return byName;
             }
             catch (Exception e)
             {
