@@ -43,7 +43,10 @@ import uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, *(['..'] * 8)))      # ...\DAoC Offline
-TOPIC = 'live-drop-links-2026-11-29'
+# DR591_OWN_SYSTEMS=1 (owner 2026-11-29 "add the drops too"): also give Atlas-orb / Bountycraft rows as live drops,
+# written as a separate patch. Run it on a world that already has the first patch: already-linked pairs are skipped.
+INCLUDE_OWN = os.environ.get('DR591_OWN_SYSTEMS') == '1'
+TOPIC = 'live-drop-links-own-systems-2026-11-29' if INCLUDE_OWN else 'live-drop-links-2026-11-29'
 WORLD = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
     ROOT, 'Source', 'artifacts', 'modern-client-test', 'runtime', 'data', 'opendaoc.sqlite3.db')
 REF = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'Research', 'Reference', 'reference.sqlite3')
@@ -70,7 +73,7 @@ W, R = ro(WORLD), ro(REF)
 ITEMS = {r['Id_nb'].lower(): dict(r) for r in W.execute(
     'SELECT Id_nb, Name, Realm, PackageID, Object_Type, Item_Type, Level FROM ItemTemplate')}
 ARTIFACT = {r[0].lower() for r in W.execute('SELECT ItemID FROM ArtifactXItem') if r[0]}
-OWN_SYSTEMS = {'atlas_orbs_item', 'offlinebountycraft'}    # orb / bounty point gear: stays where those systems give it
+OWN_SYSTEMS = set() if os.environ.get('DR591_OWN_SYSTEMS') == '1' else {'atlas_orbs_item', 'offlinebountycraft'}    # orb / bounty point gear: stays where those systems give it
 SOLD_OR_CRAFTED = {r[0].lower() for r in W.execute('SELECT ItemTemplateID FROM MerchantItem') if r[0]} | {
     r[0].lower() for r in W.execute('SELECT Id_nb FROM CraftedItem') if r[0]}
 REFI = {r['id']: dict(r) for r in R.execute('SELECT id, name, realm, category, artifact, our_ids FROM ref_items')}
