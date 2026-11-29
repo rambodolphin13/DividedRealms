@@ -1965,6 +1965,15 @@ namespace DOL.GS
             return Math.Max(1, weaponSkill * GetModified(eProperty.WeaponSkill) * 0.01);
         }
 
+        /// <summary>
+        /// Shown like a player: the 1.130 client is sent at most level 50 (GamePlayer does the same). A /spawn helper of a
+        /// level 255 player was sent as a level 255 player model (DR-517).
+        /// </summary>
+        public override byte GetDisplayLevel(GamePlayer player)
+        {
+            return Math.Min((byte)50, Level);
+        }
+
         public override int WeaponSpecLevel(eObjectType objectType, int slotPosition)
         {
             if (DOL.GS.Spells.DeathKnight.Is(this))
