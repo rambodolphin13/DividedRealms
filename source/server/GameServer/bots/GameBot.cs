@@ -4300,7 +4300,7 @@ namespace DOL.GS
             if (level == previousLevel)
                 index = level;
 
-            for (byte i = index; i <= Level; i++)
+            for (int i = index; i <= Level; i++) // DR-517: a byte counter wraps at Level 255 and never ends
             {
                 spentPoints = true;
                 spendLeftOverPoints = false;
