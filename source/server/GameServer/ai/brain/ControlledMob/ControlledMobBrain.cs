@@ -351,14 +351,25 @@ namespace DOL.AI.Brain
 			if (Body.IsAttacking)
 				Disengage();
 
-			if (Owner is GamePlayer
-			    && IsMainPet
-			    && ((GamePlayer)Owner).CharacterClass.ID != (int)eCharacterClass.Animist
-			    && ((GamePlayer)Owner).CharacterClass.ID != (int)eCharacterClass.Theurgist)
-				Body.Follow(Owner, MIN_OWNER_FOLLOW_DIST, MAX_OWNER_FOLLOW_DIST);
-			else if (Owner is GameNPC)
+			if (ShouldFollowOwner(Owner, IsMainPet))
 				Body.Follow(Owner, MIN_OWNER_FOLLOW_DIST, MAX_OWNER_FOLLOW_DIST);
 		}
+
+		/// <summary>
+		/// Whether a pet goes back to its owner after a fight, on passive and when summoned.
+		/// Animist turrets never follow because TurretBrain overrides FollowOwner; the Animist main pets that
+		/// summon like a Spiritmaster pet (DR-302) use this brain and must follow (DR-604).
+		/// </summary>
+		public static bool ShouldFollowOwner(GameLiving owner, bool isMainPet)
+		{
+			if (owner is GameNPC)
+				return true;
+
+			return owner is GamePlayer player && isMainPet && PlayerMainPetFollows(player.CharacterClass?.ID ?? 0);
+		}
+
+		/// <summary>Theurgist pets stay put; every other class's main pet, Animist included, follows its player.</summary>
+		public static bool PlayerMainPetFollows(int classId) => classId != (int)eCharacterClass.Theurgist;
 
 		#endregion
 

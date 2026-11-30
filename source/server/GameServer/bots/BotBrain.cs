@@ -676,6 +676,7 @@ namespace DOL.AI.Brain
         private int _activeTwistedSongId;
         private long _songHoldUntil, _songMovingSince, _songStoppedSince;   // holding one song (owner 2026-10-30)
         private bool _songTraveling;
+        private long _songFightSeenAt;   // DR-607: last tick a performer was in combat
         private readonly Dictionary<int, SpellLine> _knownSpellLines = new();
         private GamePlayer _subscribedAssistedPlayer;
         private GameLiving _orderedPullTarget;
@@ -2514,6 +2515,11 @@ namespace DOL.AI.Brain
             // casts and pet/group combat. A lingering combat flag after the
             // fight must not stop the resting performer's harmless songs.
             bool immediateCombat = !bot.IsEnhancedResting && (bot.InCombat || HasAggro || bot.IsAttacking);
+            if (immediateCombat)
+                _songFightSeenAt = GameLoop.GameLoopTime;
+            else if (bot.IsEnhancedResting)
+                _songFightSeenAt = 0;
+            bool fightPosture = BotSongTwistPolicy.HoldsFightPosture(immediateCombat, GameLoop.GameLoopTime, _songFightSeenAt);
 
             // Bard and Skald preserve the last song's child buff, swap back to
             // their legal melee weapon, and fight in both solo and group play.
@@ -2529,8 +2535,8 @@ namespace DOL.AI.Brain
             if (skaldFighting)
                 SwitchToUsableMeleeWeapon();
             // DR-490: an account companion its player left without a melee weapon keeps playing through the fight.
-            bool unarmedCompanion = immediateCombat && bot.IsAccountCompanion && !CompanionHasMeleeWeapon(bot);
-            if (immediateCombat && !minstrelAtRange && !skaldFighting && !unarmedCompanion)
+            bool unarmedCompanion = fightPosture && bot.IsAccountCompanion && !CompanionHasMeleeWeapon(bot);
+            if (fightPosture && !minstrelAtRange && !skaldFighting && !unarmedCompanion)
             {
                 StopTwistedSong();
                 SwitchToUsableMeleeWeapon();

@@ -36,5 +36,24 @@ namespace DOL.UnitTests
 
         [Test]
         public void NoSpellIsNotMovable() => Assert.That(SummonAnimistMainPet.IsMobilePet(null), Is.False);
+
+        // DR-604: the movable pet stayed where a fight ended or where it was set to passive, because
+        // ControlledMobBrain.FollowOwner skipped every player Animist's main pet (a rule from when they were all turrets).
+        [Test]
+        public void AnimistMainPetFollowsItsPlayer() =>
+            Assert.That(DOL.AI.Brain.ControlledMobBrain.PlayerMainPetFollows((int)eCharacterClass.Animist), Is.True);
+
+        [Test]
+        public void SpiritmasterMainPetStillFollows() =>
+            Assert.That(DOL.AI.Brain.ControlledMobBrain.PlayerMainPetFollows((int)eCharacterClass.Spiritmaster), Is.True);
+
+        [Test]
+        public void TheurgistPetsStillStayPut() =>
+            Assert.That(DOL.AI.Brain.ControlledMobBrain.PlayerMainPetFollows((int)eCharacterClass.Theurgist), Is.False);
+
+        [Test]
+        public void TurretsKeepTheirNoFollowOverride() =>
+            Assert.That(typeof(DOL.AI.Brain.TurretBrain).GetMethod(nameof(DOL.AI.Brain.TurretBrain.FollowOwner))!.DeclaringType,
+                Is.EqualTo(typeof(DOL.AI.Brain.TurretBrain)));
     }
 }
