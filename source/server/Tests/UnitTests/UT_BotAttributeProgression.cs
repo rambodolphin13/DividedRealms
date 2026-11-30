@@ -257,6 +257,17 @@ namespace DOL.UnitTests
             Assert.That(credited, Is.SameAs(accountCompanion ? bot : owner));
         }
 
+        [Test]
+        public void SpawnHelperOfALevel255PlayerIsShownAtMost50()
+        {
+            // DR-517: the 1.130 client is never sent a player-shaped level above 50 (players already clamp).
+            var owner = (Owner)RuntimeHelpers.GetUninitializedObject(typeof(Owner)); owner.Level = 255;
+            var bot = new GameBot(owner, (byte)eCharacterClass.Healer, "LevelCapTester", (byte)eRace.Norseman,
+                temporaryGroupHelper: true, botLevel: 255);
+            _constructed.Add(bot);
+            Assert.That(bot.GetDisplayLevel(owner), Is.LessThanOrEqualTo(50));
+        }
+
         [TestCase(false, 7, 7)] [TestCase(false, 0, 20)] [TestCase(true, 7, 20)]
         public void RealOwnerBoundConstructorUsesSavedLevelBeforeStatsSpecsAndEquipment(bool temporary, byte requested, byte expected)
         {
