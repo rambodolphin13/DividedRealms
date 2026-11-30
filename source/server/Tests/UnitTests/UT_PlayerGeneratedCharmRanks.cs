@@ -1,5 +1,6 @@
 using DOL.GS;
 using DOL.Database;
+using DOL.GS.Spells;
 using NUnit.Framework;
 
 namespace DOL.UnitTests
