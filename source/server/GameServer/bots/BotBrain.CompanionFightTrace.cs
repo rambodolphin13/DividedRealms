@@ -28,7 +28,8 @@ namespace DOL.AI.Brain
                       $"leaderDist={Body.GetDistanceTo(leader)} casting=\"{(Body.IsCasting ? Body.castingComponent?.SpellHandler?.Spell?.Name : null)}\" " +
                       $"pending={Body.castingComponent?.HasPendingSkillRequests == true} hitBy={Body.IsBeingInterruptedByOther} ownSwing={Body.IsBeingSelfInterrupted} " +
                       $"attacking={Body.attackComponent?.AttackState == true} moving={Body.IsMoving} resting={bot.IsRecoveryResting} " +
-                      $"aggro={HasAggro} ordered=\"{ActiveOrderedPullTarget?.Name}\" hp={Body.HealthPercent} power={Body.ManaPercent}");
+                      $"aggro={HasAggro} ordered=\"{ActiveOrderedPullTarget?.Name}\" hp={Body.HealthPercent} power={Body.ManaPercent} " +
+                      $"gate={_lastGate}");
         }
     }
 }

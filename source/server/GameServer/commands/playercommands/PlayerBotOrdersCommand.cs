@@ -174,6 +174,7 @@ namespace DOL.GS.Commands
         "/bots follow - stop hunting, drop the fight and come back to you",
         "/bots stay - hold the spot they stand on (they still defend themselves); /bots follow brings them back",
         "/bots status - who is following you and what they are doing",
+        "/bots why [name] - what each bot in your group is doing right now and why (or target a bot, or give its name)",
         "/bots invites on|off - whether bots invite you to groups")]
     public sealed class PlayerBotOrdersCommand : AbstractCommandHandler, ICommandHandler
     {
@@ -185,6 +186,34 @@ namespace DOL.GS.Commands
                    (away.Length > 0 ? $"On the way to you: {string.Join(", ", away)}. " : "") +
                    (PlayerBotStay.Names(player, bots) is { Length: > 0 } staying ? $"Staying put: {staying}. " : "") +
                    (PlayerBotHunt.Status(player) is string status ? $"Hunting: {status}." : "Not hunting.");
+        }
+
+        /// <summary>
+        /// /bots why: one line per bot in the player's group, or only the named bot (a name prefix), or only the
+        /// targeted bot when no name is given and the player targets one of their group's bots.
+        /// </summary>
+        private static IEnumerable<string> WhyLines(GamePlayer player, string name)
+        {
+            GameBot[] bots = player?.Group?.GetMembersInTheGroup().OfType<GameBot>().ToArray() ?? [];
+            if (bots.Length == 0)
+            {
+                yield return "There are no bots in your group.";
+                yield break;
+            }
+
+            GameBot[] chosen = !string.IsNullOrWhiteSpace(name)
+                ? bots.Where(bot => bot.Name.StartsWith(name.Trim(), StringComparison.OrdinalIgnoreCase)).ToArray()
+                : player.TargetObject is GameBot targeted && bots.Contains(targeted) ? [targeted] : bots;
+            if (chosen.Length == 0)
+            {
+                yield return $"No bot in your group is called '{name}'.";
+                yield break;
+            }
+
+            foreach (GameBot bot in chosen)
+                yield return bot.Brain is BotBrain brain
+                    ? CompanionWhy.Describe(brain.WhyFacts())
+                    : $"{bot.Name} has no bot brain right now.";
         }
 
         public void OnCommand(GameClient client, string[] args)
@@ -220,6 +249,10 @@ namespace DOL.GS.Commands
                 case "status":
                     GameBot[] bots = PlayerBotHunt.BotsOf(player);
                     DisplayMessage(client, bots.Length == 0 ? "No bots are following you." : BotsStatus(player, bots));
+                    break;
+                case "why":
+                    foreach (string line in WhyLines(player, args.Length > 2 ? string.Join(" ", args, 2, args.Length - 2) : null))
+                        DisplayMessage(client, line);
                     break;
                 case "invites":
                     bool off = args.Length > 2 && args[2].Equals("off", StringComparison.OrdinalIgnoreCase);

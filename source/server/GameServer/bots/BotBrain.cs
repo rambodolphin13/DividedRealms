@@ -1427,7 +1427,7 @@ namespace DOL.AI.Brain
 
         public override void Think()
         {
-            if (BotGroupRelease.TryUnstick(BotBody)) return; // Fork: first, whatever below would keep a released bot from its player
+            if (BotGroupRelease.TryUnstick(BotBody)) { Gate("released-unstick"); return; } // Fork: first, whatever below would keep a released bot from its player
             TraceCompanionFight();
             // Living Server linkdead (bot_living_breaks): the bot stands still and does nothing until it
             // "reconnects" (30-90 s) or is attacked (AutonomousBotSchedule.OnAttacked wakes it).
@@ -1435,21 +1435,21 @@ namespace DOL.AI.Brain
             {
                 if (BotBody.IsMoving)
                     BotBody.StopMoving();
-                return;
+                { Gate("linkdead-break"); return; }
             }
             // Beggars (bot_living_beggars): a few Crafters live on a corner of their capital and do nothing else.
             if (AutonomousBeggars.Think(this))
-                return;
+                { Gate("beggar"); return; }
             // 1.2: thrown, teleported or jailed by an encounter script: land, then get back to the raid (or wait in the jail),
             // before any follow, pull or rally order of this turn can send it elsewhere.
             if (EncounterDisplacementRecovery.Think(BotBody))
-                return;
+                { Gate("encounter-displaced"); return; }
             // 1.2: a raid party sent on an encounter errand (Jailer Vifil's tunnel guards) walks there, clears it and comes back.
             if (EpicEncounterTactics.ThinkErrand(BotBody))
-                return;
+                { Gate("encounter-errand"); return; }
             // Out of a boss's blast before anything else (Xanxicar's stomp), whatever the bot is doing.
             if (EpicEncounterTactics.ThinkBlast(BotBody))
-                return;
+                { Gate("boss-blast"); return; }
             bool nativeSpeedTravelStarted;
             if (CompanionFollowPolicy.ObserveAndCancelBuffs(BotBody, out nativeSpeedTravelStarted))
             {
@@ -1484,19 +1484,19 @@ namespace DOL.AI.Brain
             BotBody?.EnsureAutonomousRecoveryTimers();
 
             if (AutonomousStuckWatchdog.Observe(BotBody))
-                return;
+                { Gate("stuck-watchdog"); return; }
 
             FaceMeleeTarget();
 
             // put away for its player's horse ride: nothing to do until it is back at the player's side. Checked on every
             // think, not only when the stable master hands over the ride (owner 2026-10-31: companions still ran behind)
             if (TemporaryGroupStableTravel.SyncStowWithLeaderRide(BotBody) || Body.StowedForRide)
-                return;
+                { Gate("stowed-for-ride"); return; }
 
             // True 1.65 (veteran review M6): a party that called RUN, a solo bot bailing out, a hired healer surviving
             // to raise its player: run, fight nothing (BotBrain.Retreat)
             if (BotBody?.IsOnStableMasterRoute == false && TryHoldRetreat())
-                return;
+                { Gate("retreat"); return; }
 
             AutonomousBotRealmAbilities.UseActives(BotBody);
 
@@ -1508,16 +1508,16 @@ namespace DOL.AI.Brain
                 ThinkInterval = 1_500 + BotBody.ObjectID % 350;
                 BotBody.MaintainStableMasterRoute();
                 if (BotBody.IsMovingOnPath || BotBody.CurrentPathPoint != null)
-                    return;
+                    { Gate("stable-route"); return; }
                 BotBody.TryCompleteStableMasterRouteAfterArrival();
-                return;
+                { Gate("stable-route"); return; }
             }
 
             CompanionPvpEngagement.Observe(BotBody);
             KeepSupportPetFighting();
             // Goal 11: a /raid 40 or /raid 80 on a keep siege works its squad job (rams, engines) on its own.
             if (CompanionRaidSiege.Think(this))
-                return;
+                { Gate("raid-siege-job"); return; }
 
             // Frontier enemies take priority over rally/follow/rest and optional
             // buffs, even on a PvE task. Horse travel above stays authoritative.
@@ -1529,17 +1529,17 @@ namespace DOL.AI.Brain
                     ThinkInterval = AutonomousFidelityPolicy.IntervalMilliseconds(eAutonomousThinkMode.Combat,
                         CurrentFidelity(), AutonomousBotRegistry.PopulationForBrainTick);
                     FSM.Think();
-                    return;
+                    { Gate("frontier-threat"); return; }
                 }
             }
 
             if (TryResurrectNearbyPlayer())
-                return;
+                { Gate("resurrect-player"); return; }
 
             if (AutonomousDefensivePull.Hold(BotBody))
             {
                 if (!Body.IsCasting) CheckHeals();
-                return;
+                { Gate("defensive-pull-hold"); return; }
             }
 
             // A Necromancer servant's long self-buff is cast by the zombie,
@@ -1550,13 +1550,13 @@ namespace DOL.AI.Brain
             // releases it immediately, and the unchanged goal controller
             // resumes the route as soon as the buff completes.
             if (TryHoldForNecromancerServantSelfBuff())
-                return;
+                { Gate("necro-servant-buff"); return; }
 
             ClearIdleOwnedPetTarget();
 
             if (BotBody?.IsTemporaryGroupHelper == true &&
                 (BotBody.TryReturnTemporaryCompanionToLeader() || TryResurrectCompanionOwner()))
-                return;
+                { Gate("return-to-leader"); return; }
 
             if (PlayerLedPullCoordinator.IsWaiting(BotBody))
             {
@@ -1567,7 +1567,7 @@ namespace DOL.AI.Brain
                 if (BotBody.IsRecoveryResting)
                     BotBody.WakeTemporaryCompanionRest();
                 if (!CheckHeals()) CheckSpells(eCheckSpellType.Defensive);
-                return;
+                { Gate("waiting-for-pull"); return; }
             }
 
             // The player's mesmerize, stun or root joins the fight on another monster of the pack (owner 2026-10-29).
@@ -1578,7 +1578,7 @@ namespace DOL.AI.Brain
                 AssistPlayerAttack(leaderTarget);
 
             if (BotBody?.TryApplyEndgameCompanionUpgrade() == true)
-                return;
+                { Gate("endgame-upgrade"); return; }
 
             WakeNearbyNaturalAggroBrains();
 
@@ -1586,15 +1586,15 @@ namespace DOL.AI.Brain
             // player's group, whose leader's completed portal/region transfer was
             // not observed by its event. Independent gamebots never enter it.
             if (TemporaryGroupStableTravel.EnsureOwnerTransferCohesion(BotBody))
-                return;
+                { Gate("follow-leader-transfer"); return; }
 
             // A used-up self bladeturn goes back up as soon as nothing is fighting
             // the bot, before rest and the rest of the upkeep (gamebots and companions).
             if (TryRestoreSelfBladeturn())
-                return;
+                { Gate("self-bladeturn"); return; }
 
             if (TryMaintainTemporaryCompanionBonedancerArmy())
-                return;
+                { Gate("bonedancer-army"); return; }
 
             // A parked /spawn party rests before optional songs, chants, buffs,
             // pet upkeep, or ambient roleplay can claim the AI turn. Combat,
@@ -1602,7 +1602,7 @@ namespace DOL.AI.Brain
             // recovery all release the lock and continue through normal AI.
             // Persistent autonomous playerbots never enter this branch.
             if (TryMaintainTemporaryCompanionRest())
-                return;
+                { Gate("resting"); return; }
 
             eAutonomousThinkMode mode = CurrentThinkMode();
             eAutonomousFidelity fidelity = CurrentFidelity();
@@ -1640,11 +1640,11 @@ namespace DOL.AI.Brain
             if (companionPerformerBuffPriority &&
                 !BotRestRecovery.DeferOptionalCasterUpkeep(BotBody) &&
                 TryMaintainTravelAndClassBuffs())
-                return;
+                { Gate("performer-buffs"); return; }
 
             FollowTravelingCompanionPerformer();
             if (TryMaintainClassicSongTwist())
-                return;
+                { Gate("songs"); return; }
 
             // Instant tank chants must not consume the attack/follow turn.
             TryMaintainTankChant();
@@ -1681,7 +1681,7 @@ namespace DOL.AI.Brain
                     FSM.GetCurrentState()?.StateType == eFSMStateType.AGGRO)
                 {
                     FSM.Think();
-                    return;
+                    { Gate("dungeon-pull"); return; }
                 }
             }
 
@@ -1691,7 +1691,7 @@ namespace DOL.AI.Brain
             bool deferCasterUpkeep = BotRestRecovery.DeferOptionalCasterUpkeep(BotBody);
             if (!companionPerformerBuffPriority && !movementFirstPetClass && !deferCasterUpkeep &&
                 TryMaintainTravelAndClassBuffs())
-                return;
+                { Gate("buff-upkeep"); return; }
 
             // Adopt a live target from our own pet before optional pet upkeep.
             // Previously this ran after Maintain(), so a pet heal/buff/summon
@@ -1734,7 +1734,7 @@ namespace DOL.AI.Brain
                 (BotAnimistPolicy.AppliesTo(BotBody) || requiredPetUpkeep ||
                  (!movementFirstPetClass && !deferCasterUpkeep)) &&
                 AutonomousPetSupport.Maintain(Body, petCombatTarget, ref _nextDeployablePetTick, out _))
-                return;
+                { Gate("pet-upkeep"); return; }
 
             // A controlled pet may reach the camp first while its persistent
             // owner loses a stale/expired aggro entry. Re-adopt only the live
@@ -1749,10 +1749,10 @@ namespace DOL.AI.Brain
             MaybeAutonomousWorldChat();
 
             if (TryHandleAutonomousMerchantService())
-                return;
+                { Gate("merchant"); return; }
 
             if (TryHandleAutonomousRealmExchange())
-                return;
+                { Gate("realm-exchange"); return; }
 
             if (BotBody?.IsAutonomousWorldBot == true && !BotBody.IsPlayerLedGroup)
             {
@@ -1767,10 +1767,11 @@ namespace DOL.AI.Brain
                     if (mode != eAutonomousThinkMode.Combat && HasAggro)
                         ThinkInterval = AutonomousFidelityPolicy.IntervalMilliseconds(eAutonomousThinkMode.Combat,
                             fidelity, AutonomousBotRegistry.PopulationForBrainTick);
-                    return;
+                    { Gate("world-goal"); return; }
                 }
             }
 
+            Gate("fsm");
             FSM.Think();
         }
 
@@ -6394,8 +6395,20 @@ namespace DOL.AI.Brain
                 if (markedPatient.HealthPercent < 40) numEmergency = Math.Max(1, numEmergency);
             }
 
+            // DR-572: the player who leads the party comes out of mez before anyone's emergency heal. Ordinary cure-mez
+            // (below) only ran when nobody was under 40%, which in a Darkness Falls fight is almost never, so the player
+            // stood mezzed for the whole mez. A mezzed player is not the one taking damage: any hit breaks the mez.
+            if (AssistedPlayer is { IsAlive: true, IsMezzed: true } mezzedLeader &&
+                CompanionCureMez.LeaderComesFirst(BotBody.IsPlayerLedGroup, mezzedLeader.IsMezzed,
+                    Body.Group?.IsInTheGroup(mezzedLeader) == true && InSupportReach(mezzedLeader),
+                    CheckHealSpell(BotBody.CureMezz)))
+            {
+                spellToCast = BotBody.CureMezz;
+                spellTarget = mezzedLeader;
+            }
+
             // Emergency heal
-            if (numEmergency > 0)
+            if (spellToCast == null && numEmergency > 0)
             {
                 if (canCastInstantHeal)
                     spellToCast = BotBody.HealInstant;
