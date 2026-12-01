@@ -14,10 +14,19 @@ namespace DOL.GS
         Passive,
     }
 
+    /// <summary>Whether a healing companion heals first or fights first. Auto is the class's usual habit.</summary>
+    public enum CompanionRole
+    {
+        Auto,
+        Heal,
+        Fight,
+    }
+
     /// <summary>
-    /// Standing orders a player gives each companion by name (/bots stance, /bots assist). Orders are kept per player
+    /// Standing orders a player gives each companion by name (/bots stance, /bots assist, /bots role). Orders are kept per player
     /// character and companion name, not per spawned object, so they survive zoning, dismiss and re-summon, and logging
-    /// out, until the server restarts. A companion with no stance of its own takes the player's group-wide /defensive or
+    /// out. An account companion's orders are also saved on its row (account_companions.Orders) and come back when it
+    /// is summoned again, after a restart too; a /spawn helper's last until the server restarts. A companion with no stance of its own takes the player's group-wide /defensive or
     /// /aggressive setting (<see cref="CompanionEngagementMode"/>). Only companions take orders here; autonomous gamebots
     /// in the player's group keep their own judgement.
     /// </summary>
@@ -27,6 +36,7 @@ namespace DOL.GS
         {
             public CompanionStance? Stance;
             public string Assist;
+            public CompanionRole Role;
         }
 
         private static readonly ConcurrentDictionary<string, Orders> Store = new(StringComparer.OrdinalIgnoreCase);
@@ -45,7 +55,7 @@ namespace DOL.GS
             lock (orders)
             {
                 change(orders);
-                if (orders.Stance == null && orders.Assist == null)
+                if (orders.Stance == null && orders.Assist == null && orders.Role == CompanionRole.Auto)
                     Store.TryRemove(key, out _);
             }
         }
@@ -61,6 +71,115 @@ namespace DOL.GS
 
         public static void SetAssist(GamePlayer leader, string botName, string memberName) =>
             Update(leader, botName, orders => orders.Assist = string.IsNullOrWhiteSpace(memberName) ? null : memberName.Trim());
+
+        /// <summary>The bot's heal-or-fight order (Auto when none).</summary>
+        public static CompanionRole Role(GamePlayer leader, string botName) => Find(leader, botName)?.Role ?? CompanionRole.Auto;
+
+        public static void SetRole(GamePlayer leader, string botName, CompanionRole role) =>
+            Update(leader, botName, orders => orders.Role = role);
+
+        /// <summary>The role order of a companion (Auto for anything that is not a player's companion).</summary>
+        public static CompanionRole RoleOf(GameBot bot) =>
+            CompanionOf(bot, out GamePlayer leader) is GameBot companion ? Role(leader, companion.Name) : CompanionRole.Auto;
+
+        /// <summary>
+        /// Whether a healer heals before it fights this turn. Heal: always. Fight: only when a member is below
+        /// <see cref="BotPartyRoles.HybridTankHealPercent"/> (the Paladin's tank-first rule, DR-122). Auto: the class's
+        /// usual answer. Pure.
+        /// </summary>
+        public static bool HealsFirst(CompanionRole role, bool usualAnswer, int lowestMemberHealthPercent) => role switch
+        {
+            CompanionRole.Heal => true,
+            CompanionRole.Fight => lowestMemberHealthPercent < BotPartyRoles.HybridTankHealPercent,
+            _ => usualAnswer,
+        };
+
+        public static bool TryParseRole(string word, out CompanionRole role)
+        {
+            switch (word?.Trim().ToLowerInvariant())
+            {
+                case "heal": case "healer": case "heals": case "heal-first":
+                    role = CompanionRole.Heal; return true;
+                case "fight": case "fighter": case "damage": case "dps": case "fight-first":
+                    role = CompanionRole.Fight; return true;
+                case "auto": case "default": case "normal":
+                    role = CompanionRole.Auto; return true;
+                default:
+                    role = CompanionRole.Auto; return false;
+            }
+        }
+
+        /// <summary>"stance=passive;assist=Gwarp;role=heal" for the account_companions row ("" when there is none). Pure.</summary>
+        public static string Encode(CompanionStance? stance, string assist, CompanionRole role)
+        {
+            var parts = new List<string>();
+            if (stance != null)
+                parts.Add($"stance={Word(stance.Value)}");
+            if (!string.IsNullOrWhiteSpace(assist))
+                parts.Add($"assist={assist.Trim()}");
+            if (role != CompanionRole.Auto)
+                parts.Add($"role={role.ToString().ToLowerInvariant()}");
+            return string.Join(";", parts);
+        }
+
+        /// <summary>Reads <see cref="Encode"/>'s text; unknown or broken parts are skipped. Pure.</summary>
+        public static (CompanionStance? Stance, string Assist, CompanionRole Role) Decode(string text)
+        {
+            CompanionStance? stance = null;
+            string assist = null;
+            CompanionRole role = CompanionRole.Auto;
+            foreach (string part in (text ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            {
+                int eq = part.IndexOf('=');
+                if (eq <= 0)
+                    continue;
+                string key = part[..eq].Trim().ToLowerInvariant(), value = part[(eq + 1)..].Trim();
+                if (key == "stance" && TryParseStance(value, out CompanionStance s))
+                    stance = s;
+                else if (key == "assist" && value.Length > 0)
+                    assist = value;
+                else if (key == "role" && TryParseRole(value, out CompanionRole r))
+                    role = r;
+            }
+            return (stance, assist, role);
+        }
+
+        /// <summary>An account companion's saved orders, put back when it is summoned.</summary>
+        public static void Restore(GamePlayer leader, GameBot bot)
+        {
+            if (bot?.CompanionRecord is not AccountCompanionRecord record || leader == null)
+                return;
+            (CompanionStance? stance, string assist, CompanionRole role) = Decode(record.Orders);
+            Update(leader, bot.Name, orders =>
+            {
+                orders.Stance = stance;
+                orders.Assist = assist;
+                orders.Role = role;
+            });
+        }
+
+        /// <summary>Saves an account companion's orders on its row; /spawn helpers have no row and keep them in memory.</summary>
+        public static void Save(GamePlayer leader, GameBot bot)
+        {
+            if (bot?.CompanionRecord is not AccountCompanionRecord record || leader == null)
+                return;
+            string text = Encode(OwnStance(leader, bot.Name), AssistName(leader, bot.Name), Role(leader, bot.Name));
+            if (text == (record.Orders ?? ""))
+                return;
+            record.Orders = text;
+            record.Dirty = true;
+            try
+            {
+                if (record.IsPersisted)
+                    GameServer.Database.SaveObject(record);
+                else
+                    GameServer.Database.AddObject(record);
+            }
+            catch (Exception)
+            {
+                // Orders still hold for this session; only the restart copy is lost.
+            }
+        }
 
         /// <summary>The stance a bot acts on: its own order, else the group-wide one. Pure.</summary>
         public static CompanionStance Effective(CompanionStance? own, bool leaderDefensive) =>
@@ -130,8 +249,10 @@ namespace DOL.GS
         }
 
         /// <summary>A short summary of one bot's orders for /bots orders. Pure.</summary>
-        public static string Summary(string botName, CompanionStance stance, bool ownStance, string assist, bool staying) =>
+        public static string Summary(string botName, CompanionStance stance, bool ownStance, string assist, bool staying,
+            CompanionRole role = CompanionRole.Auto) =>
             $"{botName}: {Word(stance)}{(ownStance ? "" : " (group setting)")}, " +
-            $"assists {(assist == null ? "you" : assist)}, {(staying ? "staying put" : "following you")}";
+            $"assists {(assist == null ? "you" : assist)}, {(staying ? "staying put" : "following you")}" +
+            (role == CompanionRole.Heal ? ", heals first" : role == CompanionRole.Fight ? ", fights first" : "");
     }
 }

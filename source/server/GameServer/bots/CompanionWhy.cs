@@ -19,7 +19,8 @@ namespace DOL.GS
             string TargetName, bool TargetMezzed, int TargetDistance,
             string LeaderTargetName, bool LeaderTargetMezzed,
             bool Resting, int HealthPercent, int ManaPercent, int EndurancePercent, string Weapon,
-            CompanionStance Stance = CompanionStance.Aggressive, bool OwnStance = false, string AssistName = null);
+            CompanionStance Stance = CompanionStance.Aggressive, bool OwnStance = false, string AssistName = null,
+            CompanionRole Role = CompanionRole.Auto);
 
         // Gate keys set in BotBrain.Think, in plain words. Gates only world bots reach still get a sentence, because a
         // world bot can be in the player's group too.
@@ -83,6 +84,8 @@ namespace DOL.GS
                 parts.Add(f.OwnStance ? CompanionOrders.Word(f.Stance) : $"{CompanionOrders.Word(f.Stance)} (group setting)");
             if (f.AssistName != null)
                 parts.Add($"assisting {f.AssistName}");
+            if (f.Role != CompanionRole.Auto)
+                parts.Add(f.Role == CompanionRole.Heal ? "heals first" : "fights first");
             return parts.Count == 0 ? "" : $", orders: {string.Join(", ", parts)}";
         }
 

@@ -55,7 +55,8 @@ namespace DOL.AI.Brain
                 Weapon: Body.ActiveWeapon?.Name,
                 Stance: CompanionEngagementMode.StanceOf(Body, out GamePlayer leader),
                 OwnStance: CompanionOrders.OwnStance(leader, Body.Name) != null,
-                AssistName: CompanionOrders.AssistName(leader, Body.Name));
+                AssistName: CompanionOrders.AssistName(leader, Body.Name),
+                Role: CompanionOrders.Role(leader, Body.Name));
         }
     }
 }
