@@ -930,7 +930,7 @@ namespace DOL.AI.Brain
             BotBody.CharacterClass?.ID == (int)eCharacterClass.Minstrel;
 
         private bool HoldsExclusiveSupportRole() =>
-            BotPartyRoles.IsSupport(BotBody) &&
+            BotPartyRoles.IsSupport(BotBody) && CompanionOrders.RoleOf(BotBody) != CompanionRole.Fight &&
             ((eCharacterClass?)BotBody?.CharacterClass?.ID != eCharacterClass.Minstrel ||
              RecentDirectAttacker() is not GameLiving attacker ||
              !Body.IsWithinRadius(attacker, Body.MeleeAttackRange + 35));
@@ -4464,7 +4464,9 @@ namespace DOL.AI.Brain
                 if (member != null && member.IsAlive && (member == Body || InSupportReach(member)))
                     lowest = Math.Min(lowest, member.HealthPercent);
             }
-            return BotPartyRoles.HealsBeforeFighting((eCharacterClass)bot.CharacterClass.ID, bot.IsPlayerLedGroup, group.MemberCount, lowest);
+            // /bots role heal|fight overrides the class's habit for a player's companion.
+            return CompanionOrders.HealsFirst(CompanionOrders.RoleOf(bot),
+                BotPartyRoles.HealsBeforeFighting((eCharacterClass)bot.CharacterClass.ID, bot.IsPlayerLedGroup, group.MemberCount, lowest), lowest);
         }
 
         public bool TryAssistAutonomousPveCombat()

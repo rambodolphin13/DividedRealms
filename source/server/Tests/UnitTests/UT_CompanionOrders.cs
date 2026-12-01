@@ -88,5 +88,52 @@ namespace DOL.UnitTests
             Assert.That(CompanionWhy.Describe(Idle() with { Stance = CompanionStance.Passive, OwnStance = true }),
                 Does.Contain("orders: passive)"));
         }
+
+        [Test]
+        public void RoleOrdersDecideHealOrFight()
+        {
+            Assert.That(CompanionOrders.HealsFirst(CompanionRole.Auto, true, 90), Is.True, "auto keeps the class's answer");
+            Assert.That(CompanionOrders.HealsFirst(CompanionRole.Auto, false, 10), Is.False);
+            Assert.That(CompanionOrders.HealsFirst(CompanionRole.Heal, false, 95), Is.True);
+            Assert.That(CompanionOrders.HealsFirst(CompanionRole.Fight, true, 60), Is.False);
+            Assert.That(CompanionOrders.HealsFirst(CompanionRole.Fight, true, 40), Is.True, "below half a fighter still heals");
+        }
+
+        [TestCase("heal", CompanionRole.Heal)]
+        [TestCase("DPS", CompanionRole.Fight)]
+        [TestCase("auto", CompanionRole.Auto)]
+        public void RoleWordsParse(string word, CompanionRole expected)
+        {
+            Assert.That(CompanionOrders.TryParseRole(word, out CompanionRole role), Is.True);
+            Assert.That(role, Is.EqualTo(expected));
+        }
+
+        [Test]
+        public void SavedOrdersRoundTrip()
+        {
+            string text = CompanionOrders.Encode(CompanionStance.Passive, "Gwarp", CompanionRole.Heal);
+            Assert.That(text, Is.EqualTo("stance=passive;assist=Gwarp;role=heal"));
+            Assert.That(CompanionOrders.Decode(text), Is.EqualTo(((CompanionStance?)CompanionStance.Passive, "Gwarp", CompanionRole.Heal)));
+            Assert.That(CompanionOrders.Encode(null, null, CompanionRole.Auto), Is.Empty);
+            Assert.That(CompanionOrders.Decode(""), Is.EqualTo(((CompanionStance?)null, (string)null, CompanionRole.Auto)));
+            Assert.That(CompanionOrders.Decode(null).Stance, Is.Null, "rows saved before the column existed");
+        }
+
+        [Test]
+        public void BrokenSavedOrdersAreSkippedNotFatal()
+        {
+            var orders = CompanionOrders.Decode("stance=berserk; junk ;assist=;role=fight;=x");
+            Assert.That(orders.Stance, Is.Null);
+            Assert.That(orders.Assist, Is.Null);
+            Assert.That(orders.Role, Is.EqualTo(CompanionRole.Fight));
+        }
+
+        [Test]
+        public void OrdersSummaryAndWhyNameTheRole()
+        {
+            Assert.That(CompanionOrders.Summary("Ailidh", CompanionStance.Aggressive, false, null, false, CompanionRole.Fight),
+                Does.EndWith("following you, fights first"));
+            Assert.That(CompanionWhy.Describe(Idle() with { Role = CompanionRole.Heal }), Does.Contain("orders: heals first"));
+        }
     }
 }

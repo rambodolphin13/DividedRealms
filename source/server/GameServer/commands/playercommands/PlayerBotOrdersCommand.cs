@@ -190,7 +190,8 @@ namespace DOL.GS.Commands
         "/bots stay [name] - hold the spot they stand on (they still defend themselves); /bots follow brings them back",
         "/bots stance aggressive|defensive|passive [name] - how readily your companions fight (all, or the named one)",
         "/bots assist <member|me> [name] - your companions (or the named one) take their target from that group member",
-        "/bots orders - each companion's stance, who it assists and whether it holds a spot",
+        "/bots role heal|fight|auto [name] - a healing companion heals first, or fights and heals only when someone drops below half",
+        "/bots orders - each companion's stance, who it assists, its role and whether it holds a spot",
         "/bots status - who is following you and what they are doing",
         "/bots why [name] - what each bot in your group is doing right now and why (or target a bot, or give its name)",
         "/bots invites on|off - whether bots invite you to groups")]
@@ -270,8 +271,11 @@ namespace DOL.GS.Commands
             }
 
             foreach (GameBot bot in bots)
+            {
+                CompanionOrders.Save(player, bot);
                 if (bot.Brain is BotBrain brain)
                     brain.EnforceCompanionEngagementRange();
+            }
 
             string who = name == null ? "Your companions are" : $"{Names(bots)} {(bots.Length == 1 ? "is" : "are")}";
             return stance switch
@@ -298,12 +302,37 @@ namespace DOL.GS.Commands
                 return $"Nobody in your group is called '{whom}'. Type /bots assist me to have them assist you again.";
 
             foreach (GameBot bot in bots)
+            {
                 CompanionOrders.SetAssist(player, bot.Name, bot == member ? null : member?.Name);
+                CompanionOrders.Save(player, bot);
+            }
             string who = name == null ? "Your companions" : Names(bots);
             return member == null
                 ? $"{who}: assisting you again."
                 : $"{who}: taking their target from {member.Name} while {member.Name} fights, and assisting you when {member.Name} is idle." +
                   (bots.Contains(member) ? $" ({member.Name} itself keeps assisting you.)" : "");
+        }
+
+        private static string RoleOrder(GamePlayer player, string word, string name)
+        {
+            if (!CompanionOrders.TryParseRole(word, out CompanionRole role))
+                return "Type /bots role heal, fight or auto, and a companion's name to order only that one.";
+            GameBot[] bots = Companions(player, name).Where(bot => bot.CharacterClass != null &&
+                BotPartyRoles.IsHealingClass((eCharacterClass)bot.CharacterClass.ID)).ToArray();
+            if (bots.Length == 0)
+                return name == null ? "None of your companions can heal." : $"None of your healing companions is called '{name}'.";
+            foreach (GameBot bot in bots)
+            {
+                CompanionOrders.SetRole(player, bot.Name, role);
+                CompanionOrders.Save(player, bot);
+            }
+            string who = Names(bots);
+            return role switch
+            {
+                CompanionRole.Heal => $"{who}: healing first, and fighting only when nobody needs a heal.",
+                CompanionRole.Fight => $"{who}: fighting first, and healing only when someone drops below {BotPartyRoles.HybridTankHealPercent}%.",
+                _ => $"{who}: back to the class's usual habit.",
+            };
         }
 
         private static IEnumerable<string> OrdersLines(GamePlayer player)
@@ -319,7 +348,7 @@ namespace DOL.GS.Commands
             {
                 CompanionStance? own = CompanionOrders.OwnStance(player, bot.Name);
                 yield return CompanionOrders.Summary(bot.Name, CompanionOrders.Effective(own, groupDefensive), own != null,
-                    CompanionOrders.AssistName(player, bot.Name), PlayerBotStay.IsHeld(bot));
+                    CompanionOrders.AssistName(player, bot.Name), PlayerBotStay.IsHeld(bot), CompanionOrders.Role(player, bot.Name));
             }
         }
 
@@ -372,6 +401,9 @@ namespace DOL.GS.Commands
                 }
                 case "stance":
                     DisplayMessage(client, StanceOrder(player, args.Length > 2 ? args[2] : null, Rest(args, 3)));
+                    break;
+                case "role":
+                    DisplayMessage(client, RoleOrder(player, args.Length > 2 ? args[2] : null, Rest(args, 3)));
                     break;
                 case "orders":
                     foreach (string line in OrdersLines(player))
