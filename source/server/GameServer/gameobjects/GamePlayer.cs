@@ -8055,6 +8055,15 @@ namespace DOL.GS
         public override bool MoveTo(ushort regionID, int x, int y, int z, ushort heading)
         {
             bool changingRegion = regionID != CurrentRegionID;
+            // DR-289: a relic carrier walks home; no port takes them, whichever path asked for it.
+            if (GameRelic.BlocksCarrierMove(GameRelic.IsPlayerCarryingRelic(this), IsAlive, changingRegion,
+                    Math.Abs(X - x) + Math.Abs(Y - y)))
+            {
+                if (log.IsInfoEnabled)
+                    log.Info($"RELIC_PORT_REFUSED player={Name} from={CurrentRegionID}:{X},{Y} to={regionID}:{x},{y}");
+                Out.SendMessage(GameRelic.CarrierPortRefusal, eChatType.CT_System, eChatLoc.CL_SystemWindow);
+                return false;
+            }
             // Where a living player left from: gamebots in the player's group standing there go along (a release is no trip).
             TemporaryGroupStableTravel.MarkTransferOrigin(this);
             // If we are jumping somewhere away from our house not using house.Exit, we need to make the server know we have left the house.
