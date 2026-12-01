@@ -191,6 +191,7 @@ namespace DOL.GS.Commands
         "/bots stance aggressive|defensive|passive [name] - how readily your companions fight (all, or the named one)",
         "/bots assist <member|me> [name] - your companions (or the named one) take their target from that group member",
         "/bots role heal|fight|auto [name] - a healing companion heals first, or fights and heals only when someone drops below half",
+        "/bots report [name|reset] - what each bot in your group did over the last fight: swings, heals, cures, spells",
         "/bots orders - each companion's stance, who it assists, its role and whether it holds a spot",
         "/bots status - who is following you and what they are doing",
         "/bots why [name] - what each bot in your group is doing right now and why (or target a bot, or give its name)",
@@ -352,6 +353,32 @@ namespace DOL.GS.Commands
             }
         }
 
+        /// <summary>/bots report: each bot's last fight record, or "reset" to start the records afresh.</summary>
+        private static IEnumerable<string> ReportLines(GamePlayer player, string name)
+        {
+            GameBot[] bots = player?.Group?.GetMembersInTheGroup().OfType<GameBot>().ToArray() ?? [];
+            if (bots.Length == 0)
+            {
+                yield return "There are no bots in your group.";
+                yield break;
+            }
+            if (string.Equals(name?.Trim(), "reset", StringComparison.OrdinalIgnoreCase))
+            {
+                foreach (GameBot bot in bots)
+                    bot.FightRecord?.Reset();
+                yield return "Fight records cleared.";
+                yield break;
+            }
+            GameBot[] chosen = CompanionOrders.Pick(bots, bot => bot.Name, name);
+            if (chosen.Length == 0)
+            {
+                yield return $"No bot in your group is called '{name}'.";
+                yield break;
+            }
+            foreach (GameBot bot in chosen)
+                yield return CompanionFightRecord.Describe(bot.Name, bot.FightRecord?.Latest, GameLoop.GameLoopTime);
+        }
+
         public void OnCommand(GameClient client, string[] args)
         {
             GamePlayer player = client.Player;
@@ -421,6 +448,10 @@ namespace DOL.GS.Commands
                 case "status":
                     GameBot[] bots = PlayerBotHunt.BotsOf(player);
                     DisplayMessage(client, bots.Length == 0 ? "No bots are following you." : BotsStatus(player, bots));
+                    break;
+                case "report":
+                    foreach (string line in ReportLines(player, Rest(args, 2)))
+                        DisplayMessage(client, line);
                     break;
                 case "why":
                     foreach (string line in WhyLines(player, args.Length > 2 ? string.Join(" ", args, 2, args.Length - 2) : null))

@@ -3395,6 +3395,7 @@ namespace DOL.GS
         /// <summary>A cast of this bot ran to the end (SpellHandler.FinishSpellCast), whatever the effect then did.</summary>
         internal void NoteSpellFinished(Spell spell, GameLiving target)
         {
+            RecordFightCast(spell);
             if (spell != null && !spell.IsHarmful)
             {
                 _lastFinishedBuff = (spell.ID, GameLoop.GameLoopTime, target?.Name ?? string.Empty);
