@@ -12,12 +12,19 @@ namespace DOL.AI.Brain
     /// </summary>
     public partial class BotBrain
     {
+        /// <summary>A companion told to assist another member (/bots assist) takes that member's target first.</summary>
         internal GameLiving LeaderFocusTarget()
         {
-            if (BotBody?.IsPlayerLedGroup != true || BotPartyRoles.IsTank(BotBody) || AssistedPlayer is not GamePlayer leader)
+            if (BotBody?.IsPlayerLedGroup != true || AssistedPlayer is not GamePlayer leader)
                 return null;
 
-            GameLiving focus = PlayerLedPullCoordinator.FindLeaderTarget(leader) ?? ActiveOrderedPullTarget;
+            // /bots assist <member>: that member's fight comes first, tanks included (the player chose it), then the
+            // leader's target as before.
+            GameLiving focus = AssistedMemberTarget(CompanionOrders.AssistedMember(BotBody, leader));
+            if (focus == null && BotPartyRoles.IsTank(BotBody))
+                return null;    // tanks otherwise keep their own choice (they hold the boss and peel adds)
+
+            focus ??= PlayerLedPullCoordinator.FindLeaderTarget(leader) ?? ActiveOrderedPullTarget;
             if (focus == null || focus == Body || !focus.IsAlive || focus.ObjectState != GameObject.eObjectState.Active ||
                 focus.CurrentRegion != Body.CurrentRegion || !Body.IsWithinRadius(focus, MAX_AGGRO_LIST_DISTANCE) ||
                 IsBreakablyControlled(focus) || !CompanionEngagementMode.Allows(Body, focus) ||
@@ -27,6 +34,15 @@ namespace DOL.AI.Brain
             if (!AggroList.ContainsKey(focus))
                 AddToAggroList(focus, System.Math.Max(100, focus.EffectiveLevel * 10));
             return focus;
+        }
+
+        /// <summary>The target of the group member this bot assists, while that member is fighting it.</summary>
+        private GameLiving AssistedMemberTarget(GameLiving member)
+        {
+            if (member?.TargetObject is not GameLiving target || target == Body || !target.IsAlive)
+                return null;
+            bool fighting = member.InCombat || member.attackComponent?.AttackState == true || member.IsCasting;
+            return fighting ? target : null;
         }
     }
 }

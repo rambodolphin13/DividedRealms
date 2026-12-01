@@ -18,7 +18,8 @@ namespace DOL.GS
             string CastingSpell, string CastingAt, bool Attacking,
             string TargetName, bool TargetMezzed, int TargetDistance,
             string LeaderTargetName, bool LeaderTargetMezzed,
-            bool Resting, int HealthPercent, int ManaPercent, int EndurancePercent, string Weapon);
+            bool Resting, int HealthPercent, int ManaPercent, int EndurancePercent, string Weapon,
+            CompanionStance Stance = CompanionStance.Aggressive, bool OwnStance = false, string AssistName = null);
 
         // Gate keys set in BotBrain.Think, in plain words. Gates only world bots reach still get a sentence, because a
         // world bot can be in the player's group too.
@@ -68,9 +69,21 @@ namespace DOL.GS
         {
             string headline = Headline(f);
             string weapon = string.IsNullOrEmpty(f.Weapon) ? "no weapon in hand" : $"holding {f.Weapon}";
+            string orders = OrdersNote(f);
             return f.Alive
-                ? $"{f.Name} {headline} (health {f.HealthPercent}%, power {f.ManaPercent}%, endurance {f.EndurancePercent}%, {weapon})."
+                ? $"{f.Name} {headline} (health {f.HealthPercent}%, power {f.ManaPercent}%, endurance {f.EndurancePercent}%, {weapon}{orders})."
                 : $"{f.Name} {headline}.";
+        }
+
+        /// <summary>", orders: defensive, assisting Gwarp" when the bot has any order beyond the default.</summary>
+        public static string OrdersNote(Facts f)
+        {
+            var parts = new List<string>();
+            if (f.Stance != CompanionStance.Aggressive)
+                parts.Add(f.OwnStance ? CompanionOrders.Word(f.Stance) : $"{CompanionOrders.Word(f.Stance)} (group setting)");
+            if (f.AssistName != null)
+                parts.Add($"assisting {f.AssistName}");
+            return parts.Count == 0 ? "" : $", orders: {string.Join(", ", parts)}";
         }
 
         public static string Headline(Facts f)
@@ -91,6 +104,13 @@ namespace DOL.GS
             // A gate other than the ordinary state machine took the last turn and is still current.
             if (f.GateAgeMs <= FreshGateMilliseconds && GateSentence(f.Gate) is string busy)
                 return busy;
+
+            // A standing order (/bots stance) is the reason it holds back.
+            if (f.Stance == CompanionStance.Passive && !f.Attacking)
+                return $"is passive by your order and won't fight; /bots stance aggressive {f.Name} sends it back in";
+            if (f.Stance == CompanionStance.Defensive && f.TargetName == null && f.LeaderTargetName != null)
+                return $"is defensive by your order: it leaves {f.LeaderTargetName} alone until it comes within " +
+                       $"{CompanionEngagementMode.DefensiveRadius} of you";
 
             if (f.TargetName != null && f.TargetMezzed)
                 return $"is leaving {f.TargetName} alone: it is mesmerized, and hitting it would break the mez";

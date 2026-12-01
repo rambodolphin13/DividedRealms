@@ -103,6 +103,20 @@ namespace DOL.GS.Commands
             }
         }
 
+        /// <summary>Only these bots drop their fight and come back; the rest (and any hunt) carry on.</summary>
+        public static void CallBackOnly(GamePlayer player, IEnumerable<GameBot> bots)
+        {
+            GameBot[] chosen = bots.ToArray();
+            PlayerBotStay.Release(chosen);
+            foreach (GameBot bot in chosen)
+            {
+                if (bot.Brain is BotBrain brain)
+                    brain.PrepareForTankPull();
+                bot.EnterPlayerLedGroup(player);
+                PlayerLedStragglers.RegroupNow(bot, player);
+            }
+        }
+
         private static void Tick(Session session)
         {
             GamePlayer player = session.Player;
@@ -141,7 +155,8 @@ namespace DOL.GS.Commands
                 GameLiving notReady = members.FirstOrDefault(member => !Ready(member));
                 if (notReady != null)
                 { session.Detail = $"Waiting for {notReady.Name} to recover"; return; }
-                GameBot[] hunters = bots.Where(bot => PlayerLedPullCoordinator.Available(bot, player) && !BotPartyRoles.IsSupport(bot)).ToArray();
+                GameBot[] hunters = bots.Where(bot => PlayerLedPullCoordinator.Available(bot, player) && !BotPartyRoles.IsSupport(bot) &&
+                    CompanionEngagementMode.StanceOf(bot, out _) != CompanionStance.Passive).ToArray();
                 GameBot puller = PlayerCompanionGrind.SelectPuller(hunters);
                 if (puller == null)
                 { session.Detail = "Waiting: no tank or attacker is near you"; return; }
@@ -171,8 +186,11 @@ namespace DOL.GS.Commands
     [CmdAttribute("&bots", ePrivLevel.Player, "Orders for the bots in your group",
         "/bots hunt - tanks and attackers find their own fights near you, healers stay with you",
         "/bots attack - they attack your target now",
-        "/bots follow - stop hunting, drop the fight and come back to you",
-        "/bots stay - hold the spot they stand on (they still defend themselves); /bots follow brings them back",
+        "/bots follow [name] - stop hunting, drop the fight and come back to you (or only the named bot)",
+        "/bots stay [name] - hold the spot they stand on (they still defend themselves); /bots follow brings them back",
+        "/bots stance aggressive|defensive|passive [name] - how readily your companions fight (all, or the named one)",
+        "/bots assist <member|me> [name] - your companions (or the named one) take their target from that group member",
+        "/bots orders - each companion's stance, who it assists and whether it holds a spot",
         "/bots status - who is following you and what they are doing",
         "/bots why [name] - what each bot in your group is doing right now and why (or target a bot, or give its name)",
         "/bots invites on|off - whether bots invite you to groups")]
@@ -216,6 +234,95 @@ namespace DOL.GS.Commands
                     : $"{bot.Name} has no bot brain right now.";
         }
 
+        private static string Rest(string[] args, int from) =>
+            args.Length > from ? string.Join(" ", args, from, args.Length - from) : null;
+
+        private static string Names(IEnumerable<GameBot> bots) => string.Join(", ", bots.Select(bot => bot.Name));
+
+        /// <summary>The bots following this player whose name starts with the given name.</summary>
+        private static GameBot[] Named(GamePlayer player, string name) =>
+            CompanionOrders.Pick(PlayerBotHunt.BotsOf(player), bot => bot.Name, name);
+
+        /// <summary>The player's companions in their group (the bots that take standing orders), optionally by name.</summary>
+        private static GameBot[] Companions(GamePlayer player, string name) =>
+            CompanionOrders.Pick(PlayerBotHunt.BotsOf(player).Where(bot =>
+                CompanionOrders.CompanionOf(bot, out GamePlayer leader) == bot && leader == player), bot => bot.Name, name);
+
+        private static string StanceOrder(GamePlayer player, string word, string name)
+        {
+            if (!CompanionOrders.TryParseStance(word, out CompanionStance stance))
+                return "Type /bots stance aggressive, defensive or passive, and a companion's name to order only that one.";
+            GameBot[] bots = Companions(player, name);
+            if (bots.Length == 0)
+                return name == null ? "You have no companions in your group." : $"None of your companions is called '{name}'.";
+
+            if (name == null)
+            {
+                // Everyone: the group-wide setting carries aggressive/defensive, and per-companion stances are dropped.
+                CompanionEngagementMode.Set(player, stance == CompanionStance.Defensive);
+                foreach (GameBot bot in bots)
+                    CompanionOrders.SetStance(player, bot.Name, stance == CompanionStance.Passive ? CompanionStance.Passive : null);
+            }
+            else
+            {
+                foreach (GameBot bot in bots)
+                    CompanionOrders.SetStance(player, bot.Name, stance);
+            }
+
+            foreach (GameBot bot in bots)
+                if (bot.Brain is BotBrain brain)
+                    brain.EnforceCompanionEngagementRange();
+
+            string who = name == null ? "Your companions are" : $"{Names(bots)} {(bots.Length == 1 ? "is" : "are")}";
+            return stance switch
+            {
+                CompanionStance.Passive => $"{who} now PASSIVE: they follow you and heal or buff, but never attack, not even what attacks them.",
+                CompanionStance.Defensive => $"{who} now DEFENSIVE: they fight only what comes within {CompanionEngagementMode.DefensiveRadius} " +
+                                             "units of you, or attacks your group.",
+                _ => $"{who} now AGGRESSIVE: they assist your attacks (the default).",
+            };
+        }
+
+        private static string AssistOrder(GamePlayer player, string whom, string name)
+        {
+            GameBot[] bots = Companions(player, name);
+            if (bots.Length == 0)
+                return name == null ? "You have no companions in your group." : $"None of your companions is called '{name}'.";
+
+            bool backToLeader = whom.Equals("me", StringComparison.OrdinalIgnoreCase) || whom.Equals("off", StringComparison.OrdinalIgnoreCase) ||
+                                whom.Equals(player.Name, StringComparison.OrdinalIgnoreCase);
+            GameLiving member = backToLeader
+                ? null
+                : player.Group.GetMembersInTheGroup().FirstOrDefault(m => m != player && m.Name.StartsWith(whom, StringComparison.OrdinalIgnoreCase));
+            if (!backToLeader && member == null)
+                return $"Nobody in your group is called '{whom}'. Type /bots assist me to have them assist you again.";
+
+            foreach (GameBot bot in bots)
+                CompanionOrders.SetAssist(player, bot.Name, bot == member ? null : member?.Name);
+            string who = name == null ? "Your companions" : Names(bots);
+            return member == null
+                ? $"{who}: assisting you again."
+                : $"{who}: taking their target from {member.Name} while {member.Name} fights, and assisting you when {member.Name} is idle." +
+                  (bots.Contains(member) ? $" ({member.Name} itself keeps assisting you.)" : "");
+        }
+
+        private static IEnumerable<string> OrdersLines(GamePlayer player)
+        {
+            GameBot[] bots = Companions(player, null);
+            if (bots.Length == 0)
+            {
+                yield return "You have no companions in your group.";
+                yield break;
+            }
+            bool groupDefensive = CompanionEngagementMode.LeaderDefensive(player);
+            foreach (GameBot bot in bots)
+            {
+                CompanionStance? own = CompanionOrders.OwnStance(player, bot.Name);
+                yield return CompanionOrders.Summary(bot.Name, CompanionOrders.Effective(own, groupDefensive), own != null,
+                    CompanionOrders.AssistName(player, bot.Name), PlayerBotStay.IsHeld(bot));
+            }
+        }
+
         public void OnCommand(GameClient client, string[] args)
         {
             GamePlayer player = client.Player;
@@ -225,6 +332,9 @@ namespace DOL.GS.Commands
                     PlayerBotHunt.TryStart(player, out string message);
                     DisplayMessage(client, message);
                     break;
+                case "assist" when args.Length > 2:
+                    DisplayMessage(client, AssistOrder(player, args[2], Rest(args, 3)));
+                    break;
                 case "attack":
                 case "assist":
                     if (player.TargetObject is not GameLiving { IsAlive: true } target)
@@ -232,10 +342,40 @@ namespace DOL.GS.Commands
                     else if (GameServer.ServerRules.IsAllowedToAttack(player, target, false))
                         DisplayMessage(client, PlayerLedPullCoordinator.Begin(player, target));
                     break;
+                case "follow" when args.Length > 2:
+                case "stop" when args.Length > 2:
+                {
+                    GameBot[] named = Named(player, Rest(args, 2));
+                    if (named.Length == 0)
+                        DisplayMessage(client, $"No bot following you is called '{Rest(args, 2)}'.");
+                    else
+                    {
+                        PlayerBotHunt.CallBackOnly(player, named);
+                        DisplayMessage(client, $"{Names(named)} {(named.Length == 1 ? "comes" : "come")} back to you.");
+                    }
+                    break;
+                }
                 case "follow":
                 case "stop":
                     PlayerBotHunt.CallBack(player);
                     DisplayMessage(client, "Your bots stop what they are doing and come back to you.");
+                    break;
+                case "stay" when args.Length > 2:
+                case "hold" when args.Length > 2:
+                {
+                    GameBot[] named = Named(player, Rest(args, 2));
+                    int count = PlayerBotStay.Hold(player, named);
+                    DisplayMessage(client, count == 0
+                        ? $"No bot following you is called '{Rest(args, 2)}'."
+                        : $"{Names(named)} {(count == 1 ? "holds its" : "hold their")} spot. /bots follow {named[0].Name} brings it back.");
+                    break;
+                }
+                case "stance":
+                    DisplayMessage(client, StanceOrder(player, args.Length > 2 ? args[2] : null, Rest(args, 3)));
+                    break;
+                case "orders":
+                    foreach (string line in OrdersLines(player))
+                        DisplayMessage(client, line);
                     break;
                 case "stay":
                 case "hold":
