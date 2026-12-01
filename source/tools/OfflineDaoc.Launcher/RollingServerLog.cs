@@ -9,8 +9,10 @@ namespace OfflineDaoc.Launcher;
 /// </summary>
 internal sealed class RollingServerLog : IDisposable
 {
-    internal const long DefaultSegmentBytes = 512L * 1024 * 1024;
-    internal const long DefaultTotalBytes = 2L * 1024 * 1024 * 1024;
+    // DR-574: 512 MB segments under a 2 GB cap meant a player's disk filled for months before anything was removed.
+    // The server's own logs (runtime\server\logs) keep the full record; this copy only needs the last few runs.
+    internal const long DefaultSegmentBytes = 32L * 1024 * 1024;
+    internal const long DefaultTotalBytes = 128L * 1024 * 1024;
     private const int MaximumArchiveFiles = 8;
 
     private readonly object _sync = new();

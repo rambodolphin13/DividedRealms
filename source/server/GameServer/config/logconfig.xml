@@ -136,8 +136,10 @@
 		</logger>
 
 		<!-- Global Loggers -->
+		<!-- DR-574: the console is copied to runtime\logs\server-console.log by the launcher; at Debug it doubled
+		     server.log on disk every start. server.log keeps the Debug lines. -->
 		<logger name="*"
-			minLevel="Debug"
+			minLevel="Info"
 			writeTo="console" />
 		<logger name="*"
 			minLevel="Debug"
