@@ -270,7 +270,8 @@ namespace DOL.AI.Brain
             }
 
             if (now < _nextPointBlankLook || Body.IsBeingInterrupted || now < _pointBlankBackoffUntil ||
-                _pointBlankFailures >= BotAoePolicy.PointBlankFailuresPerFight)
+                _pointBlankFailures >= BotAoePolicy.PointBlankFailuresPerFight ||
+                CompanionEngagementMode.StanceOf(Body, out _) == CompanionStance.Passive)  // /bots stance passive
                 return false;
             _nextPointBlankLook = now + 1_000;
             Spell best = BestPointBlankSpell();

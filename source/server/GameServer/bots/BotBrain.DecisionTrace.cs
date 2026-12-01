@@ -52,7 +52,10 @@ namespace DOL.AI.Brain
                 HealthPercent: Body.HealthPercent,
                 ManaPercent: Body.ManaPercent,
                 EndurancePercent: Body.EndurancePercent,
-                Weapon: Body.ActiveWeapon?.Name);
+                Weapon: Body.ActiveWeapon?.Name,
+                Stance: CompanionEngagementMode.StanceOf(Body, out GamePlayer leader),
+                OwnStance: CompanionOrders.OwnStance(leader, Body.Name) != null,
+                AssistName: CompanionOrders.AssistName(leader, Body.Name));
         }
     }
 }
