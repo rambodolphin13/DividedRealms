@@ -978,8 +978,15 @@ namespace DOL.GS
         /// </list>
         /// </summary>
         public static EarlyPull ChooseEarlyPull(int near, int inside, int livingRaid, bool shakesOff, bool pulledBackRecently,
-            int musterNeeded)
+            int musterNeeded) =>
+            ChooseEarlyPull(near, inside, livingRaid, shakesOff, pulledBackRecently, musterNeeded, false);
+
+        /// <param name="playerFighting">A real player of the raid's realm is fighting it (DR-608: a player who pulled Tuscaran's
+        /// King and Queen was left to them while the raid pulled back to its muster). The raid never leaves a player: it commits.</param>
+        public static EarlyPull ChooseEarlyPull(int near, int inside, int livingRaid, bool shakesOff, bool pulledBackRecently,
+            int musterNeeded, bool playerFighting)
         {
+            if (playerFighting) return EarlyPull.Commit;
             int raid = Math.Max(livingRaid, inside);
             if (near * 2 >= raid) return EarlyPull.Commit;
             if (shakesOff && !pulledBackRecently) return EarlyPull.Disengage;

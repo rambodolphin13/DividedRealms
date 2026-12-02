@@ -1153,7 +1153,7 @@ namespace DOL.GS
                     int livingRaid = participants.Count(p => p.IsAlive);
                     int musterNeeded = FinalMusterNeeded(livingRaid, now - _musterSince);
                     var choice = EpicEncounterTactics.ChooseEarlyPull(fighting.Length, inside.Length, livingRaid, shakesOff, pulledBack,
-                        musterNeeded);
+                        musterNeeded, PlayerFighting(_target, _realm));
                     if (_skirmishHeld)
                     {
                         _attemptLowestPercent = Math.Min(_attemptLowestPercent, _target.HealthPercent);
@@ -1622,6 +1622,13 @@ namespace DOL.GS
         // (Nahemah's spawn moved off her unconnected dais onto the floor in front of it on 2026-10-13.)
         public const float DarknessFallsChainReach = 8_000f;
         public const int TargetPresenceRadius = 2_000;
+
+        /// <summary>A living player of <paramref name="realm"/> is in the fight with <paramref name="target"/>: its target, or
+        /// near it, in combat and targeting it (DR-608).</summary>
+        private static bool PlayerFighting(GameNPC target, eRealm realm) =>
+            target?.TargetObject is GamePlayer { IsAlive: true } held && held.Realm == realm ||
+            target != null && target.GetPlayersInRadius(TargetPresenceRadius).Any(p =>
+                p.IsAlive && p.Realm == realm && p.InCombat && p.TargetObject == target);
         public const int MinimumRaidersAtTarget = 8;
         public const long TargetAbsencePauseLimitMilliseconds = 20 * 60_000;
         public const float TargetApproachStepUnits = 300f;
