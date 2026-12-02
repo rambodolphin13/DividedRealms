@@ -80,9 +80,15 @@ namespace DOL.GS
             if (_townPort != null && now - _townPortActiveTick > TownPortIdleDropMilliseconds)
                 ClearTownPort();
             if (_townPort != null && (_townPort.Porter.ObjectState != GameObject.eObjectState.Active ||
-                                      _townPort.Porter.CurrentRegion != bot.CurrentRegion || _townPortGoalRegion != goalRegion ||
-                                      Vector3.DistanceSquared(_townPortGoal, goal) > 2_000f * 2_000f))
+                                      _townPort.Porter.CurrentRegion != bot.CurrentRegion))
                 ClearTownPort();
+            // DR-539: one turn asks for a teleport twice with different goals (the cross-region step for the camp, then the
+            // faster-route check for the next zone connection in this region). A request for another goal used to clear the
+            // plan the other had just made, so a party stood at the porter re-planning every minute until its task expired
+            // (11-29: one party 6,600 s, 71,020 plans and no teleport in a day). Another goal's request leaves the plan alone;
+            // a plan nobody works on still drops after TownPortIdleDropMilliseconds, so a real change of goal plans again.
+            if (_townPort != null && !SameTownPortGoal(_townPortGoalRegion, _townPortGoal, goalRegion, goal))
+                return false;
             if (_townPort == null)
             {
                 if (now < _nextTownPortPlanTick) return false;
@@ -248,6 +254,10 @@ namespace DOL.GS
             ResetRouteOrderState();
             return true;
         }
+
+        /// <summary>A teleport request is for the plan in hand: same goal region, goal within 2,000. Pure.</summary>
+        public static bool SameTownPortGoal(ushort planRegion, Vector3 planGoal, ushort goalRegion, Vector3 goal) =>
+            planRegion == goalRegion && Vector3.DistanceSquared(planGoal, goal) <= 2_000f * 2_000f;
 
         /// <summary>Cross-region form: on foot means walking to the crossing and on from its far side.</summary>
         private bool TryTownTeleportAcross(GameBot bot, DOL.Database.DbZonePoint crossing, ushort goalRegion,
