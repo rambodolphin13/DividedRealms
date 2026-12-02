@@ -23,6 +23,7 @@ namespace DOL.AI.Brain
         {
             _lastGate = gate;
             _lastGateAt = GameLoop.GameLoopTime;
+            BotBody?.RecordFightTurn(gate);
         }
 
         /// <summary>The live facts <c>/bots why</c> explains.</summary>
