@@ -296,26 +296,34 @@ namespace DOL.GS
             m_name = template.Name;
             m_model = template.Model;
 
-            DbItemTemplate itemTemplate = new()
-            {
-                Name = Name,
-                Object_Type = (int) eObjectType.Magical,
-                Model = Model,
-                IsDropable = true,
-                IsPickable = false,
-                Level = 99,
-                Quality = 100,
-                Price = 0,
-                PackSize = 1,
-                AllowAdd = false,
-                Weight = 1000,
-                Id_nb = "GameRelic",
-                IsTradable = false,
-                ClassType = "DOL.GS.GameInventoryRelic"
-            };
-
-            _item = GameInventoryItem.Create(itemTemplate);
+            _item = GameInventoryItem.Create(CarriedItemTemplate(Name, Model));
         }
+
+        /// <summary>
+        /// The relic's weight in the carrier's backpack. It was 1000 (100 lb), which left a caster with ordinary strength
+        /// encumbered to a standstill the moment he picked it up (DR-629, a level 50 Healer: max speed 100% -> 0).
+        /// A carried relic now weighs nothing.
+        /// </summary>
+        public const int CarriedWeight = 0;
+
+        /// <summary>The backpack item a carrier holds while the relic is out of its pad.</summary>
+        public static DbItemTemplate CarriedItemTemplate(string name, ushort model) => new()
+        {
+            Name = name,
+            Object_Type = (int) eObjectType.Magical,
+            Model = model,
+            IsDropable = true,
+            IsPickable = false,
+            Level = 99,
+            Quality = 100,
+            Price = 0,
+            PackSize = 1,
+            AllowAdd = false,
+            Weight = CarriedWeight,
+            Id_nb = "GameRelic",
+            IsTradable = false,
+            ClassType = "DOL.GS.GameInventoryRelic"
+        };
 
         public override void SaveIntoDatabase()
         {
