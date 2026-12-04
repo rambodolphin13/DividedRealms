@@ -18,6 +18,70 @@ namespace DOL.GS.Spells
 		}
 
 		/// <summary>
+		/// DR-619: live's ground-target "storm" nukes (Wizard Earth Eddies line, Eldritch Spheres, Runemaster Marks) blow about
+		/// 1 s after the cast ends; ours hit at once. A ground-target damage spell with the custom value "ImpactDelayMs" now
+		/// hits that many milliseconds after the cast, on the spot the ground target had when the cast ended. A spell without
+		/// the value, or not a ranged ground-target spell, is unchanged.
+		/// </summary>
+		public const string ImpactDelayParam = "ImpactDelayMs";
+
+		public static int ImpactDelayMs(Spell spell) =>
+			spell is { Target: eSpellTarget.AREA, Range: > 0 } &&
+			spell.TryGetParamSingle(ImpactDelayParam, out int ms) is CustomParamsExtensions.RetrievalResult.Success
+				or CustomParamsExtensions.RetrievalResult.SuccessFromConversion && ms > 0
+				? ms
+				: 0;
+
+		/// <summary>
+		/// Whether a delayed blast still goes off. Like a bolt already in flight, it lands when the caster has died meanwhile;
+		/// it does not when the caster has left the world (logged out, linkdead and removed) or gone to another region.
+		/// Pure.
+		/// </summary>
+		public static bool ImpactLands(bool casterInWorld, ushort regionAtCast, ushort regionNow) =>
+			casterInWorld && regionAtCast == regionNow;
+
+		/// <summary>The pending blast of a delayed ground spell, or null.</summary>
+		public ECSGameTimer PendingImpact { get; private set; }
+		private ushort _impactRegion;
+		private bool _impactNow;
+
+		public override bool StartSpell(GameLiving target)
+		{
+			int delay = _impactNow ? 0 : ImpactDelayMs(Spell);
+
+			if (delay <= 0 || !Caster.GroundTarget.IsValid)
+				return base.StartSpell(target);
+
+			Target ??= target;
+			PinAreaCenter(new Point3D(Caster.GroundTarget.X, Caster.GroundTarget.Y, Caster.GroundTarget.Z));
+			_impactRegion = Caster.CurrentRegionID;
+			PendingImpact = new ECSGameTimer(Caster, Impact, delay);
+			return true;
+		}
+
+		/// <summary>The delayed blast. Public so tests can set it off without waiting for the game loop.</summary>
+		public int Impact(ECSGameTimer timer)
+		{
+			PendingImpact = null;
+
+			if (!ImpactLands(Caster.ObjectState is GameObject.eObjectState.Active, _impactRegion, Caster.CurrentRegionID))
+				return 0;
+
+			_impactNow = true;
+
+			try
+			{
+				StartSpell(Target);
+			}
+			finally
+			{
+				_impactNow = false;
+			}
+
+			return 0;
+		}
+
+		/// <summary>
 		/// Calculates the base 100% spell damage which is then modified by damage variance factors
 		/// </summary>
 		/// <returns></returns>

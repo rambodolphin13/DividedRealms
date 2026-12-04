@@ -42,6 +42,16 @@ namespace DOL.GS.Spells
 		public eCastState CastState { get; private set; }
 		public bool HasLos { get; set; } // Modified by CastingComponent during LoS checks.
 		protected double DistanceFallOff { get; private set; }
+
+		/// <summary>
+		/// The centre of a ground-target (Area) spell: the caster's ground target, unless <see cref="PinAreaCenter"/> fixed it.
+		/// DR-619: a delayed ground blast pins the spot where the cast ended, so moving the ground target during the delay
+		/// does not move the blast.
+		/// </summary>
+		public Point3D AreaCenter => _pinnedAreaCenter ?? Caster.GroundTarget;
+		private Point3D _pinnedAreaCenter;
+
+		protected void PinAreaCenter(Point3D point) => _pinnedAreaCenter = point;
 		protected double ModernConcentrationFactor { get; private set; } = 1.0;
         protected double CasterEffectiveness { get; private set; } = 1.0; // Needs to default to 1 since some spell handlers override `StartSpell`, preventing it from being set.
 		protected virtual bool IsDualComponentSpell => false; // Dual component spells have a higher chance to be resisted.
@@ -1635,7 +1645,7 @@ namespace DOL.GS.Spells
 						list.Add(Caster);
 					else if (modifiedRadius > 0)
 					{
-						foreach (GamePlayer player in WorldMgr.GetPlayersCloseToSpot(Caster.CurrentRegionID, Caster.GroundTarget, modifiedRadius))
+						foreach (GamePlayer player in WorldMgr.GetPlayersCloseToSpot(Caster.CurrentRegionID, AreaCenter, modifiedRadius))
 						{
 							if (GameServer.ServerRules.IsAllowedToAttack(Caster, player, true))
 							{
@@ -1655,7 +1665,7 @@ namespace DOL.GS.Spells
 							}
 						}
 
-						foreach (GameNPC npc in WorldMgr.GetNPCsCloseToSpot(Caster.CurrentRegionID, Caster.GroundTarget, modifiedRadius))
+						foreach (GameNPC npc in WorldMgr.GetNPCsCloseToSpot(Caster.CurrentRegionID, AreaCenter, modifiedRadius))
 						{
 							if (npc is GameStorm)
 								list.Add(npc);
@@ -2283,7 +2293,7 @@ namespace DOL.GS.Spells
 				else
 				{
 					if (Spell.Target == eSpellTarget.AREA)
-						DistanceFallOff = CalculateDistanceFallOff(targetInList.GetDistanceTo(Caster.GroundTarget), Spell.Radius);
+						DistanceFallOff = CalculateDistanceFallOff(targetInList.GetDistanceTo(AreaCenter), Spell.Radius);
 					else if (Spell.Target == eSpellTarget.CONE)
 						DistanceFallOff = CalculateDistanceFallOff(targetInList.GetDistanceTo(Caster), Spell.CalculateEffectiveRange(Caster));
 					else
