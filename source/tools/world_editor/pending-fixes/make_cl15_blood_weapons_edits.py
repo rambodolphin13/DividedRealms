@@ -40,7 +40,10 @@ def main(db):
         list_id = f"cl15_blood_weapons_{REALM_TAG[realm]}"
         edits.append({"table": "Mob", "copy": anchor, "key": f"cl15-blood-weapons-{REALM_TAG[realm]}",
                       "set": {"Name": name, "Guild": "Blood Weapon Merchant", "ItemsListTemplateID": list_id,
-                              "X": x + 120, "Y": y + 120, "PackageID": "OfflineCL15BloodWeapons"}})
+                              "X": x + 120, "Y": y + 120, "PackageID": "OfflineCL15BloodWeapons",
+                              # No NPC template: the anchor's template would put its own name, guild and item list
+                              # back at load, so the copy showed as a second Pico/Hulo/Horto (2026-12-04 sweep).
+                              "NPCTemplateID": -1}})
         items = [r[0] for r in rows if r[2] in (realm, 0)]
         for i, id_nb in enumerate(items):
             edits.append({"table": "MerchantItem", "insert": {
