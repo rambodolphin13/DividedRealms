@@ -2781,6 +2781,12 @@ namespace DOL.GS.ServerProperties
 		public static int RVR_GROUP_PET_CAP;
 
 		/// <summary>
+		/// DR-545: the share of gamebot RvR warbands that fight in New Frontiers (region 163) instead of Old Frontiers.
+		/// </summary>
+		[ServerProperty("bots", "rvr_new_frontiers_share", "Percent (0-100) of gamebot RvR warbands and solo RvR bots that take and defend New Frontiers keeps and towers instead of the Old Frontiers ones; each warband's pick is fixed from its leader for two hours, then rolled again. A keep under attack in either frontier still calls defenders from both. 0 keeps the bots in Old Frontiers only (before 2026-12-04).", 35)]
+		public static int RVR_NEW_FRONTIERS_SHARE;
+
+		/// <summary>
 		/// Autonomous gamebots speak lines from the bot-voices corpus in their own writing style.
 		/// </summary>
 		[ServerProperty("bots", "bot_voices_enabled", "Autonomous gamebots say pre-written, period lines (docs/bot-voices/DESIGN.md) chosen by personality, level, realm, class and situation, each in its own writing style, without repeating a line in a realm within 6 hours. On by default since Beta 1.1 (the talking update). False keeps the old lines.", true)]

@@ -1179,6 +1179,15 @@ namespace DOL.GS
                     _serviceNpc = null;
                 }
             }
+            // DR-044: a shopping trip alone (nothing to sell, room in the bag) with no merchant that has an affordable
+            // upgrade ends the wish rather than waiting for a service.
+            if (_serviceNpc == null && needed == eWorldServiceKind.Vendor && AutonomousBotEconomy.WantsGearShopping(bot) &&
+                AutonomousBotEconomy.FindVendorTrashCandidate(bot) == null && !AutonomousBotEconomy.IsBackpackFull(bot))
+            {
+                AutonomousBotEconomy.EndGearShopping(bot);
+                _serviceKind = null;
+                return false;
+            }
             if (_serviceNpc == null && needed == eWorldServiceKind.SealMerchant)
             {
                 // Seal gear is optional: with no reachable seal merchant the bot simply carries on.
@@ -1335,6 +1344,9 @@ namespace DOL.GS
         {
             HashSet<ushort> reachable = ReachableRegions(bot.Realm, bot.CurrentRegionID);
             bool exchange = kind == eWorldServiceKind.RealmExchange;
+            bool shoppingOnly = kind == eWorldServiceKind.Vendor && AutonomousBotEconomy.WantsGearShopping(bot) &&
+                                AutonomousBotEconomy.FindVendorTrashCandidate(bot) == null && !AutonomousBotEconomy.IsBackpackFull(bot);
+            var shoppers = new List<(GameMerchant Merchant, double Minutes)>();
             GameNPC best = null;
             double bestMinutes = double.MaxValue;
             if (kind == eWorldServiceKind.SealMerchant)
@@ -1377,6 +1389,12 @@ namespace DOL.GS
                     }
                 }
             }
+            // DR-044: a pure shopping trip goes to the nearest merchant that sells an upgrade the bot can pay for
+            // (at most 16 merchants appraised, nearest first), not just the nearest one.
+            if (kind == eWorldServiceKind.Vendor && shoppingOnly)
+                return shoppers.OrderBy(entry => entry.Minutes).Take(16)
+                    .Select(entry => entry.Merchant)
+                    .FirstOrDefault(merchant => AutonomousBotEconomy.HasAffordableVendorUpgrade(bot, merchant));
             return best;
 
             void ConsiderService(GameNPC npc)
@@ -1384,6 +1402,8 @@ namespace DOL.GS
                 if (AutonomousServiceReachability.IsSkipped(AutonomousServiceReachability.Key(npc), bot.DatabaseID, GameLoop.GameLoopTime))
                     return;
                 double minutes = EstimateTravelMinutes(bot, npc.CurrentRegionID, npc.X, npc.Y);
+                if (shoppingOnly && npc is GameMerchant shop && AutonomousBotEconomy.SellsForCoin(shop))
+                    shoppers.Add((shop, minutes));
                 if (minutes < bestMinutes)
                 {
                     bestMinutes = minutes;
@@ -2590,8 +2610,16 @@ namespace DOL.GS
             // three frontiers sent bots home and out again through the portal keeps over and over
             // (run 16: 6,500 departures an hour, one Nightshade ported 11 times in 30 minutes). Relic
             // carriers anywhere and shared siege or defense calls (handled before this) still override.
+            // DR-545: a share of warbands fights in New Frontiers, the rest in Old Frontiers (fixed per leader for two hours).
+            long theatreLeader = _groupDirective?.Leader?.DatabaseID ?? bot.DatabaseID;
+            HashSet<ushort> theatre = AutonomousNewFrontiersPolicy.Theatre(reachable,
+                AutonomousNewFrontiersPolicy.ChoosesNewFrontiers(theatreLeader, GameLoop.GameLoopTime, AutonomousNewFrontiersPolicy.SharePercent));
             HashSet<ushort> local = GameLoop.GameLoopTime < _rvrFrontierCommittedUntil && reachable.Contains(_rvrFrontierRegion)
-                ? [_rvrFrontierRegion] : reachable;
+                ? [_rvrFrontierRegion] : theatre;
+            // A siege running in the other frontier is still joined or defended from here: its keep stays an objective.
+            HashSet<string> otherTheatreSieges = AutonomousRvrEventLayer.ActiveSieges(GameLoop.GameLoopTime)
+                .Where(siege => !local.Contains(siege.RegionId) && reachable.Contains(siege.RegionId))
+                .Select(siege => siege.TargetId).ToHashSet(StringComparer.Ordinal);
             var choices = new List<CampDestination>();
             var objectives = new List<AutonomousRvrEventLayer.LiveObjective>();
             RvrPlanningView planning = GetRvrPlanningView();
@@ -2646,10 +2674,13 @@ namespace DOL.GS
 
             // Keep/relic locations are live server objectives, not synthesized
             // camps. All legal reachable frontier keeps get equal selection weight.
-            foreach (Region region in WorldMgr.GetAllRegions().Where(region => region != null && local.Contains(region.ID)))
+            foreach (Region region in WorldMgr.GetAllRegions().Where(region => region != null &&
+                         (local.Contains(region.ID) || otherTheatreSieges.Count > 0 && reachable.Contains(region.ID))))
             {
+                bool inTheatre = local.Contains(region.ID);
                 foreach (AbstractGameKeep keep in GameServer.KeepManager.GetKeepsOfRegion(region.ID)
-                             .Where(keep => AutonomousRvrKeepPolicy.IsSiegeObjective(keep) && IsFrontierRegionPoint(keep.Region, keep.X, keep.Y)))
+                             .Where(keep => AutonomousRvrKeepPolicy.IsSiegeObjective(keep) && IsFrontierRegionPoint(keep.Region, keep.X, keep.Y) &&
+                                            (inTheatre || otherTheatreSieges.Contains($"rvr-keep-{keep.KeepID}"))))
                 {
                     string id = $"rvr-keep-{keep.KeepID}";
                     string label = keep.IsRelic ? $"relic keep {keep.Name}" : $"keep {keep.Name}";
@@ -2668,6 +2699,7 @@ namespace DOL.GS
                         keep.Guards.Values.Any(guard => guard.IsAlive && guard.InCombat)));
                     // Every live frontier keep also supplies a patrol anchor;
                     // small warbands can roam there without declaring a siege.
+                    if (!inTheatre) continue;
                     string roamId = $"rvr-roam-{keep.KeepID}";
                     choices.Add(new(roamId, $"frontier near {keep.Name}", keep.Name, keep.Region, keep.X, keep.Y, keep.Z, 1, false, true));
                     objectives.Add(new(roamId, $"frontier near {keep.Name}", AutonomousRvrEventLayer.Intent.Roam,
@@ -2729,7 +2761,7 @@ namespace DOL.GS
             CampDestination chosen = choices.FirstOrDefault(destination => destination.Id == plan?.TargetId) ??
                 (plan == null ? null : new CampDestination(plan.TargetId, plan.Name, plan.Name,
                     plan.RegionId, plan.X, plan.Y, plan.Z, 1, false, true));
-            if (chosen != null && chosen.RegionId is 1 or 100 or 200 &&
+            if (chosen != null && AutonomousNewFrontiersPolicy.IsFrontierRegion(chosen.RegionId) &&
                 (chosen.RegionId != _rvrFrontierRegion || GameLoop.GameLoopTime >= _rvrFrontierCommittedUntil))
             {
                 _rvrFrontierRegion = chosen.RegionId;
@@ -6684,7 +6716,9 @@ namespace DOL.GS
             AutonomousDungeonPolicy.IsSharedFrontierDungeon(regionId) ||
             regionId == 1 && zoneId is 11 or 12 or 14 or 15 ||
             regionId == 100 && zoneId is 111 or 112 or 113 or 115 ||
-            regionId == 200 && zoneId is 210 or 211 or 212 or 214;
+            regionId == 200 && zoneId is 210 or 211 or 212 or 214 ||
+            // DR-545: all of New Frontiers is war land while bots are sent there.
+            regionId == AutonomousNewFrontiersPolicy.RegionId && AutonomousNewFrontiersPolicy.Enabled;
 
         private static bool IsInFrontier(GameLiving bot) =>
             bot?.CurrentZone != null && IsFrontierZone(bot.CurrentRegionID, bot.CurrentZone.ID);

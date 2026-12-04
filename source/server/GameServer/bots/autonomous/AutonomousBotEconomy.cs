@@ -408,6 +408,11 @@ namespace DOL.GS;
             if (IsBackpackFull(bot))
                 return eWorldServiceKind.Vendor;
 
+            // DR-044: a bot with coin and bare armor slots (the launcher's "+ Lv.25" bots start with 50 gold and no armor)
+            // goes shopping. It used to reach a merchant only to sell loot, so a new level 25 never spent its gold.
+            if (!IsBackpackFull(bot) && WantsGearShopping(bot))
+                return eWorldServiceKind.Vendor;
+
             // The vendor phase has now made room. If the bot arrived with its
             // one listing slot already occupied, it naturally skipped the first
             // branch and reaches this realm-local upgrade appraisal directly.
@@ -419,6 +424,60 @@ namespace DOL.GS;
         }
 
         public const int NearlyFullFreeSlots = 6;
+
+        /// <summary>DR-044: the least coin (1 gold) that sends a bot with bare armor slots to a merchant to shop.</summary>
+        public const long GearShoppingMinimumCopper = 10_000;
+        public const int GearShoppingMinimumLevel = 5;
+        public const int GearShoppingEmptyArmorSlots = 2;
+        /// <summary>After a shopping visit that bought nothing (or found no merchant), the bot waits this long.</summary>
+        public const long GearShoppingCooldownMilliseconds = 30 * 60_000;
+        private static readonly ConcurrentDictionary<long, long> GearShoppingCooldownUntil = new();
+
+        private static readonly eInventorySlot[] ArmorSlots =
+        [
+            eInventorySlot.HeadArmor, eInventorySlot.HandsArmor, eInventorySlot.FeetArmor,
+            eInventorySlot.TorsoArmor, eInventorySlot.LegsArmor, eInventorySlot.ArmsArmor,
+        ];
+
+        /// <summary>Whether a bot should walk to a merchant to buy gear. Pure.</summary>
+        public static bool WantsGearShopping(int level, int emptyArmorSlots, bool noWeapon, long coin, bool onCooldown) =>
+            !onCooldown && level >= GearShoppingMinimumLevel && coin >= GearShoppingMinimumCopper &&
+            (emptyArmorSlots >= GearShoppingEmptyArmorSlots || noWeapon);
+
+        public static bool WantsGearShopping(GameBot bot)
+        {
+            if (bot?.IsAutonomousWorldBot != true || bot.IsTemporaryGroupHelper || bot.Inventory == null)
+                return false;
+            bool onCooldown = GearShoppingCooldownUntil.TryGetValue(bot.DatabaseID, out long until) && GameLoop.GameLoopTime < until;
+            if (onCooldown) return false;
+            int empty = ArmorSlots.Count(slot => bot.Inventory.GetItem(slot) == null);
+            bool noWeapon = bot.Inventory.GetItem(eInventorySlot.RightHandWeapon) == null &&
+                            bot.Inventory.GetItem(eInventorySlot.TwoHandWeapon) == null &&
+                            bot.Inventory.GetItem(eInventorySlot.DistanceWeapon) == null;
+            return WantsGearShopping(bot.Level, empty, noWeapon, GetMoney(bot.DatabaseID), false);
+        }
+
+        /// <summary>Ends a shopping wish for a while: the visit bought nothing, or no merchant sells an affordable upgrade.</summary>
+        public static void EndGearShopping(GameBot bot)
+        {
+            if (bot == null) return;
+            GearShoppingCooldownUntil[bot.DatabaseID] = GameLoop.GameLoopTime + GearShoppingCooldownMilliseconds;
+            ForgetCachedDecision(bot.DatabaseID);
+        }
+
+        /// <summary>Whether this merchant sells an equipment upgrade the bot can pay for now.</summary>
+        public static bool HasAffordableVendorUpgrade(GameBot bot, GameMerchant merchant)
+        {
+            if (bot?.Inventory == null || !SellsForCoin(merchant) || merchant?.TradeItems == null) return false;
+            long coin = GetMoney(bot.DatabaseID);
+            foreach (DbItemTemplate template in merchant.TradeItems.GetAllItems().Values.OfType<DbItemTemplate>())
+            {
+                if (template.Price <= 0 || template.Price > coin) continue;
+                DbInventoryItem item = GameInventoryItem.Create(template);
+                if (item != null && TryGetEquipmentUpgrade(bot, item, out _)) return true;
+            }
+            return false;
+        }
 
         /// <summary>
         /// Used only at a natural task boundary (never mid-grind): with this few
