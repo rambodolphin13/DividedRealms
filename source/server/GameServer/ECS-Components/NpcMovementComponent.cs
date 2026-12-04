@@ -1109,7 +1109,10 @@ namespace DOL.GS
             }
 
             // Snap the destination to the mesh with a generous search distance. Use the follow target's position as a fallback.
-            if (!TrySnapToMesh(ref destination))
+            // DR-030: not for an NPC that never paths (a sea or river monster, a flyer): it swims straight to its target.
+            // The Atlantis seas are meshed as a sheet on the surface, and the snap put a sea-floor fight's chase
+            // destination up on it (a triton zenes at z3912 chasing a player at z3912 swam to z7997).
+            if (!_pathfinder.MovesOffMesh(Owner.CurrentZone) && !TrySnapToMesh(ref destination))
             {
                 destination = targetPos;
                 TrySnapToMesh(ref destination);

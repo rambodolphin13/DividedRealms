@@ -112,20 +112,32 @@ namespace DOL.GS
             zone != null && (IsBelowAtlantisSea(zone.ID, z) ||
                 zone.ZoneRegion?.ID == NEW_FRONTIERS_REGION && zone.IsUnderwater(x, y, z));
 
-        public bool ShouldPath(Zone zone, Vector3 target)
+        /// <summary>
+        /// An NPC that never uses the navmesh in this zone: flyers, swimmers, taxis, and monsters that live under the
+        /// water (they move in straight lines). Its moves must not be snapped to the mesh either (DR-030).
+        /// </summary>
+        public bool MovesOffMesh(Zone zone)
         {
-            if (zone == null || !zone.IsPathfindingEnabled)
-                return false;
-
             if ((Owner.Flags & (eFlags.FLYING | eFlags.SWIMMING)) != 0 || Owner is GameTaxi || Owner is GameTaxiBoat)
+                return true;
+
+            if (zone == null)
                 return false;
 
             // A bot in an Atlantis sea zone goes by where it is and where it is going (BotSeaSwim, DR-423), not by where
             // it was summoned: one summoned on the sea floor walked straight for good, one summoned on top could not dive.
             bool botInAtlantisSea = Owner is GameBot && IsAtlantisSeaZone(zone.ID);
 
-            if (!botInAtlantisSea && Owner.SpawnPoint != null && (IsBelowAtlantisSea(zone.ID, (int) Owner.SpawnPoint.Z) ||
-                Owner is not GameBot && IsWaterSpawn(zone, (int) Owner.SpawnPoint.X, (int) Owner.SpawnPoint.Y, (int) Owner.SpawnPoint.Z)))
+            return !botInAtlantisSea && Owner.SpawnPoint != null && (IsBelowAtlantisSea(zone.ID, (int) Owner.SpawnPoint.Z) ||
+                Owner is not GameBot && IsWaterSpawn(zone, (int) Owner.SpawnPoint.X, (int) Owner.SpawnPoint.Y, (int) Owner.SpawnPoint.Z));
+        }
+
+        public bool ShouldPath(Zone zone, Vector3 target)
+        {
+            if (zone == null || !zone.IsPathfindingEnabled)
+                return false;
+
+            if (MovesOffMesh(zone))
                 return false;
 
             // Target is in a different zone (TODO: implement this maybe? not sure if really required).
