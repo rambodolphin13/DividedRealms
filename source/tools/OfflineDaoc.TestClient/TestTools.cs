@@ -290,6 +290,8 @@ namespace OfflineDaoc.TestClient
                 endurance_pct = s.Status.GetValueOrDefault("endurance_pct"), health = s.Status.GetValueOrDefault("health"),
                 max_health = s.Status.GetValueOrDefault("max_health"),
                 dead = s.Dead, walking = s.Walking, swimming = s.Swimming, max_speed_pct = s.MaxSpeedPercent,
+                // Resist sheet as the server last sent it: crush slash thrust heat cold matter body spirit energy.
+                resists_buff = s.Resists.GetValueOrDefault("buff"),
                 target = target == null ? null : Show(s, target),
                 unknown_packets = UnknownPackets(s),
                 cursor = s.LastSeq,
