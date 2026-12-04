@@ -43,6 +43,8 @@ namespace DOL.GS
         // the fight has really moved away, and not on every target switch.
         public const long RelocationCooldownMilliseconds = 8_000;
         private const long DiagnosticIntervalMilliseconds = 60_000;
+        /// <summary>A short guard after a shroom cast is accepted, until the casting component reports it.</summary>
+        public const long PostCastGuardMilliseconds = 750;
         private const int FightScanRadius = 1200;
         private const int PlantSpacing = 700;
 
@@ -320,8 +322,10 @@ namespace DOL.GS
                 AnimistShroomAction.TurretBurst => kit.Burst.Spell,
                 _ => kit.Spore.Spell
             };
-            // The cast itself is the limit; no extra AI pause between legal casts.
-            nextDeployable = now + Math.Max(750, used.CastTime + 250);
+            // The cast itself is the limit (Maintain waits while the bot casts); no extra AI pause between legal casts.
+            // The old guard of cast time + 250 ms outlasted the cast, so the first free turn after every shroom went
+            // to a nuke instead (DR-627 probe: one damage shroom and five Cycle of Death in a 33 s fight).
+            nextDeployable = now + PostCastGuardMilliseconds;
             if (action == AnimistShroomAction.SummonMain)
                 state.NextRelocation = now + RelocationCooldownMilliseconds;
             activity = action switch
