@@ -4,7 +4,7 @@ wing instance's arrival point); the trigger is where the 1.130 client's zonejump
 
     python -I make_wing_entrances_edits.py <world.db> <reference-test.sqlite3> <wing region> ...
 """
-import json, sqlite3, sys
+import json, os, sqlite3, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -34,6 +34,6 @@ for wing in (int(a) for a in sys.argv[3:]):
         "TargetRegion": wing, "TargetX": tx, "TargetY": ty, "TargetZ": tz, "TargetHeading": th,
         "ClassType": "DOL.GS.ServerRules.AdventureWingJumpPoint"}})
     report.append(f"{wing}: point {point} from {zone} '{name}' (region {region}) -> {tx},{ty},{tz}")
-out = HERE / "dr530-wing-entrances-2026-11-23.edits.json"
+out = HERE / f"dr530-wing-entrances-{os.environ.get('DR530_DATE', '2026-11-23')}.edits.json"
 out.write_text(json.dumps(edits, indent=1) + "\n", encoding="utf-8")
 print("\n".join(report)); print(f"{len(edits)} entrances -> {out.name}")
