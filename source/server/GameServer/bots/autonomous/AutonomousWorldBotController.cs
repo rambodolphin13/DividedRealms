@@ -2112,7 +2112,11 @@ namespace DOL.GS
             if (committedPlan != null)
             {
                 if (bot.TempProperties.GetProperty<AutonomousFrontierTransport.Request>(AutonomousFrontierTransport.RequestKey) is { } oldPassage &&
-                    (oldPassage.Passage.Region!=committedPlan.RegionId || bot.CurrentRegionID==committedPlan.RegionId))
+                    (oldPassage.Passage.Region!=committedPlan.RegionId || bot.CurrentRegionID==committedPlan.RegionId) &&
+                    // DR-545: the ride home on the way to a New Frontiers siege stays until the bot is home.
+                    !(committedPlan.RegionId == AutonomousNewFrontiersPolicy.RegionId &&
+                      oldPassage.Passage.Region == AutonomousFrontierTransport.HomeFrontier(bot.Realm) &&
+                      bot.CurrentRegionID != oldPassage.Passage.Region))
                     bot.TempProperties.RemoveProperty(AutonomousFrontierTransport.RequestKey);
                 if (_rvrDestination?.Id != committedPlan.TargetId)
                     _rvrApproachDestination = null;
@@ -2512,7 +2516,8 @@ namespace DOL.GS
                 // Only a porter reaches that frontier. Outside the three frontier regions the first leg is the walk
                 // to the realm's own porter; otherwise it is not available yet (search cooling down, no ticket, no
                 // room or coin for one), and the wait is bounded.
-                return TravelToHomeFrontierForPorter(bot, destination) || WaitForFrontierTeleporter(bot, destination);
+                return TravelToHomeFrontierForPorter(bot, destination) || TryNewFrontiersViaHomeFrontier(bot, destination) ||
+                       WaitForFrontierTeleporter(bot, destination);
             }
             _frontierPorterWaitSince = 0;
             if (bot.CurrentRegionID != destination.RegionId)
@@ -2617,7 +2622,7 @@ namespace DOL.GS
             HashSet<ushort> local = GameLoop.GameLoopTime < _rvrFrontierCommittedUntil && reachable.Contains(_rvrFrontierRegion)
                 ? [_rvrFrontierRegion] : theatre;
             // A siege running in the other frontier is still joined or defended from here: its keep stays an objective.
-            HashSet<string> otherTheatreSieges = AutonomousRvrEventLayer.ActiveSieges(GameLoop.GameLoopTime)
+            HashSet<string> otherTheatreSieges = AutonomousRvrEventLayer.HeldKeepEvents()
                 .Where(siege => !local.Contains(siege.RegionId) && reachable.Contains(siege.RegionId))
                 .Select(siege => siege.TargetId).ToHashSet(StringComparer.Ordinal);
             var choices = new List<CampDestination>();

@@ -43,6 +43,13 @@ public static class AutonomousNewFrontiersPolicy
     }
 
     /// <summary>
+    /// A bot in another realm's Old Frontiers region bound for New Frontiers rides its porter home first: only its own
+    /// frontier has a zone point into New Frontiers. Pure.
+    /// </summary>
+    public static bool NeedsHomeFrontierFirst(ushort currentRegion, ushort destinationRegion, ushort homeFrontier) =>
+        destinationRegion == RegionId && homeFrontier != 0 && currentRegion != homeFrontier && currentRegion is 1 or 100 or 200;
+
+    /// <summary>
     /// The regions a warband plans its own objectives in: New Frontiers alone for a New Frontiers warband that can reach
     /// it, otherwise everything reachable but New Frontiers. Falls back to all reachable regions when the pick is not
     /// reachable from here (no zone point open to the realm). Pure.

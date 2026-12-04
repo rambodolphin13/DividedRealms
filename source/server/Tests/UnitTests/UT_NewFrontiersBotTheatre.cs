@@ -64,6 +64,13 @@ namespace DOL.UnitTests
             Assert.That(AutonomousNewFrontiersPolicy.Theatre(reachable, false), Is.EquivalentTo(new ushort[] { 163 }));
         }
 
+        [TestCase((ushort)100, (ushort)163, (ushort)1, true)]   // Albion in Midgard's frontier: porter home first
+        [TestCase((ushort)1, (ushort)163, (ushort)1, false)]     // already home: walk through the zone point
+        [TestCase((ushort)10, (ushort)163, (ushort)1, false)]    // capital: ordinary route through the home frontier
+        [TestCase((ushort)100, (ushort)200, (ushort)1, false)]   // not New Frontiers
+        public void ForeignFrontierRidesHomeForNewFrontiers(ushort current, ushort destination, ushort home, bool porter) =>
+            Assert.That(AutonomousNewFrontiersPolicy.NeedsHomeFrontierFirst(current, destination, home), Is.EqualTo(porter));
+
         [TestCase((ushort)1, 0, true)]
         [TestCase((ushort)100, 0, true)]
         [TestCase((ushort)200, 35, true)]

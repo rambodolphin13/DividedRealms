@@ -2026,6 +2026,17 @@ public static partial class AutonomousRvrEventLayer
                 .ToArray();
     }
 
+    /// <summary>
+    /// DR-545: every keep event still held (forced and defense events included, whatever their recruitment window), with
+    /// its region, so a warband planning in the other frontier keeps the keep among its objectives and can join.
+    /// </summary>
+    public static (string TargetId, ushort RegionId)[] HeldKeepEvents()
+    {
+        using (AiProfile.Lock(Sync, AiSystem.LockRvrEvents))
+            return Events.Values.Where(e => e.Target != null && !e.Target.IsRelicCarrier)
+                .Select(e => (e.TargetId, e.Target.RegionId)).ToArray();
+    }
+
     public static bool IsTargetActive(string targetId, long nowTick)
     {
         if (string.IsNullOrWhiteSpace(targetId))
