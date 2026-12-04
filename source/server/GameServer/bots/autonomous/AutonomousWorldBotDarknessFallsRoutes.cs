@@ -89,6 +89,9 @@ public sealed partial class AutonomousWorldBotController
             }
         }
 
+        // DR-626: a solo bot pulls the first monster in reach of the route from outside the room.
+        if (GuardDarknessFallsSoloApproach(bot)) return true;
+        if (_camp == null) return true;
         if (AdvanceDarknessFallsRoute(bot, $"Approaching {_camp.MonsterName}")) return true;
         return false;
     }
