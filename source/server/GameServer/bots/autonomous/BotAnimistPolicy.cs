@@ -65,9 +65,29 @@ namespace DOL.GS
                 .Any(AutonomousWorldBotController.IsIdleTownArea) == true;
         }
 
+        /// <summary>
+        /// Where an Animist bot may not plant a turret: a capital city always; a town (named town circle, bind spot,
+        /// safe area) only for a gamebot on its own (its town visits are idle breaks, known issues #4). A /spawn
+        /// companion or a gamebot in the player's group fights where its player fights, and a player plants there too
+        /// (DR-627: the companions planted nothing in fights inside the Connla and Grove of Domnann circles).
+        /// </summary>
+        public static bool TurretsBannedHere(GameBot bot) =>
+            bot != null && TurretsBanned(bot.CurrentRegion?.IsCapitalCity == true,
+                bot.IsAutonomousWorldBot && !bot.IsPlayerLedGroup, () => IsInTown(bot));
+
+        public static bool TurretsBanned(bool capitalCity, bool independentGamebot, Func<bool> inTown) =>
+            capitalCity || independentGamebot && inTown();
+
+        /// <summary>
+        /// Only turrets are planted (owner rule 2026-11-12): a main pet that walks (SummonAnimistMainPet.IsMobilePet)
+        /// is summoned like a Spiritmaster's pet, so towns never stop it.
+        /// </summary>
+        public static bool IsPlantedSummon(Spell spell) =>
+            AnimistSingleTargetPolicy.IsTurretSummon(spell) && !DOL.GS.Spells.SummonAnimistMainPet.IsMobilePet(spell);
+
         /// <summary>Whether a shroom of this kind may be planted here (the final check on every Animist bot cast).</summary>
         public static bool MayPlant(GameLiving owner, Spell spell) =>
-            !AppliesTo(owner) || !AnimistSingleTargetPolicy.IsTurretSummon(spell) || !IsInTown(owner);
+            !AppliesTo(owner) || !IsPlantedSummon(spell) || !TurretsBannedHere((GameBot)owner);
 
         public static bool ValidEncounter(GameBot bot, GameLiving target) =>
             target != null && target != bot && target.IsAlive && target.ObjectState == GameObject.eObjectState.Active &&
@@ -179,11 +199,12 @@ namespace DOL.GS
                 bot.CommandNpcRelease();
 
             if (now < nextDeployable) return Skip(bot, state, now, encounterTarget, "deploy-timer");
-            // Only for a fight, and never in a city or town (no shroom is planted between fights any more).
+            // Only for a fight (no shroom is planted between fights any more). Where turrets are banned (a capital,
+            // or a gamebot's own town visit) the main pet is still summoned, as any pet class's would be.
             if (!encounter) return Skip(bot, state, now, encounterTarget, "no-encounter");
-            if (IsInTown(bot)) return Skip(bot, state, now, encounterTarget, "town");
+            bool turretsBanned = TurretsBannedHere(bot);
             // Enumerate learned spells only when a cast can actually be attempted.
-            Kit kit = ReadKit(bot, allowed);
+            Kit kit = ReadKit(bot, turretsBanned ? spell => (allowed == null || allowed(spell)) && !IsPlantedSummon(spell) : allowed);
             // The main pet is a planted turret or, since the owner's rule of 2026-11-12 (only turrets use a ground
             // target; main pets summon like any class's pet), a normal pet that follows the Animist. Either one counts
             // as the main pet here; only a planted one is ever re-planted (the relocation above).

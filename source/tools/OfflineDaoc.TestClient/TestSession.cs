@@ -356,7 +356,7 @@ namespace OfflineDaoc.TestClient
                 swimming = Swimming;
             }
             // TARGET_IN_VIEW 0x30: left out, every update would clear the server's TargetInView (zone_viewer.gd)
-            _client.Position(x, y, z, speed, 0, zone, swimming ? StateSwimming : 0, !swimming, heading, TargetOid != 0 ? 0x30 : 0, HealthPercent, Oid);
+            _client.Position(x, y, z, speed, 0, zone, swimming ? StateSwimming : 0, !swimming, heading, ActionFlags, HealthPercent, Oid);
         }
 
         int HeadingTo(double x, double y)
@@ -791,13 +791,22 @@ namespace OfflineDaoc.TestClient
             _client.Target(oid, oid == 0 ? 0 : 0x6000);
         }
 
-        public void SetGroundTarget(Entity e) => _client.GroundTarget((int)e.X, (int)e.Y, (int)e.Z, 0x100);
+        // The real client keeps saying whether the ground target is in view in every position update (action flag 0x08,
+        // PlayerPositionUpdateHandler.ProcessActionFlags). Without it each update during a cast reset the server's
+        // GroundTargetInView, so every turret cast ran its bar and ended "Your ground target is not in view." (DR-603).
+        bool _groundTargetSet;
+        int ActionFlags => (TargetOid != 0 ? 0x30 : 0) | (_groundTargetSet ? 0x08 : 0);
+        public void SetGroundTarget(Entity e)
+        {
+            _groundTargetSet = true;
+            _client.GroundTarget((int)e.X, (int)e.Y, (int)e.Z, 0x100);
+        }
 
         public void Face(Entity e)
         {
             lock (_lock)
                 Heading = HeadingTo(e.X, e.Y);
-            _client.Heading(Heading, TargetOid, TargetOid != 0 ? 0x30 : 0, 0);
+            _client.Heading(Heading, TargetOid, ActionFlags, 0);
             _nextPosition = 0;
         }
 
