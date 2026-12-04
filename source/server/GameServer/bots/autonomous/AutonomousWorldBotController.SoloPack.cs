@@ -17,6 +17,10 @@ namespace DOL.GS
         private long _soloApproachNextScanTick;
         private bool _soloApproachHeld;
         private long _nextSoloFightingRetreatTick;
+        // Monsters this bot opened on from the room approach, and when: one that never came (no path, a ledge) is walked past
+        // instead of being pulled again on every scan.
+        private readonly System.Collections.Generic.Dictionary<GameNPC, long> _soloApproachPulls = new();
+        public const long SoloApproachRepullMilliseconds = 20_000;
 
         private bool IsSoloForPackRules(GameBot bot) =>
             _groupDirective?.IsDynamic != true && (bot.Group?.MemberCount ?? 1) <= 1 &&
@@ -82,6 +86,8 @@ namespace DOL.GS
                 if (!AutonomousDungeonPolicy.IntersectsCorridor(route, position, aggro + AutonomousSoloPackPolicy.Margin,
                         AutonomousSoloPackPolicy.ApproachLookAhead, out float along) || along >= first ||
                     npc is IGameEpicNpc || !GameServer.ServerRules.IsAllowedToAttack(bot, npc, true) ||
+                    _soloApproachPulls.TryGetValue(npc, out long pulledAt) && now - pulledAt < SoloApproachRepullMilliseconds &&
+                        npc.HealthPercent >= 100 ||
                     !nav.HasLineOfSight(zone, here, position, nav.DefaultFilters))
                     continue;
                 threat = npc;
@@ -116,6 +122,9 @@ namespace DOL.GS
                     return true;
                 default:
                     _soloApproachHeld = false;
+                    if (_soloApproachPulls.Count > 16)
+                        _soloApproachPulls.Clear();
+                    _soloApproachPulls[threat] = now;
                     EndRoadRest(bot);
                     bot.WakeRecoveryRest();
                     bot.TargetObject = threat;
