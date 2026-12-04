@@ -5775,16 +5775,11 @@ namespace DOL.GS
 
         #region Effectiveness
 
-        public override double Effectiveness
-        {
-            get => 1.0;
-            set { }
-        }
-
+        // GameNPC keeps the value: only effectiveness debuffs (Swarm of Insects, DR-636) change it on a bot.
         double IGamePlayer.Effectiveness
         {
             get => Effectiveness;
-            set { }
+            set => Effectiveness = value;
         }
 
         #endregion
