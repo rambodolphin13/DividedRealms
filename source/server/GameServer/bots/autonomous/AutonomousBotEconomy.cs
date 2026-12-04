@@ -408,16 +408,17 @@ namespace DOL.GS;
             if (IsBackpackFull(bot))
                 return eWorldServiceKind.Vendor;
 
-            // DR-044: a bot with coin and bare armor slots (the launcher's "+ Lv.25" bots start with 50 gold and no armor)
-            // goes shopping. It used to reach a merchant only to sell loot, so a new level 25 never spent its gold.
-            if (!IsBackpackFull(bot) && WantsGearShopping(bot))
-                return eWorldServiceKind.Vendor;
-
             // The vendor phase has now made room. If the bot arrived with its
             // one listing slot already occupied, it naturally skipped the first
             // branch and reaches this realm-local upgrade appraisal directly.
             if (!IsBackpackFull(bot) && FindBestUsefulExchangePurchase(bot) != null)
                 return eWorldServiceKind.RealmExchange;
+
+            // DR-044: a bot with coin and bare armor slots (the launcher's "+ Lv.25" bots start with 50 gold and no armor)
+            // goes shopping, after any Realm Exchange upgrade. It used to reach a merchant only to sell loot, so a new
+            // level 25 never spent its gold.
+            if (!IsBackpackFull(bot) && WantsGearShopping(bot))
+                return eWorldServiceKind.Vendor;
 
             // In Darkness Falls, seals the bot has looted buy its realm's seal gear, or seal items to sell (owner 2026-10-30).
             return !IsBackpackFull(bot) && HasSealPurchase(bot) ? eWorldServiceKind.SealMerchant : null;
