@@ -20,6 +20,8 @@ namespace DOL.GS
         {
             public long NextRelocation;
             public long NextDiagnostic;
+            public long NextSkipDiagnostic;
+            public readonly Dictionary<string, int> SkipCounts = new();
             public GameLiving PendingTarget;
             public GameObject PendingCastTarget;
             public bool PendingRestore;
@@ -150,12 +152,14 @@ namespace DOL.GS
         {
             activity = string.Empty;
             RestoreEncounterTarget(bot);
-            if (!bot.IsAlive || bot.IsCasting || bot.castingComponent?.HasPendingSkillRequests == true ||
-                bot.IsCrowdControlled || bot.IsRecoveryResting) return false;
-            bool encounter = ValidEncounter(bot, encounterTarget);
-            if (IsTraveling(bot, encounter)) return false;
             long now = GameLoop.GameLoopTime;
             State state = States.GetOrCreateValue(bot);
+            if (!bot.IsAlive || bot.IsCasting || bot.castingComponent?.HasPendingSkillRequests == true ||
+                bot.IsCrowdControlled || bot.IsRecoveryResting)
+                return Skip(bot, state, now, encounterTarget, bot.IsCasting ? "casting" :
+                    bot.castingComponent?.HasPendingSkillRequests == true ? "cast-queued" : "not-ready");
+            bool encounter = ValidEncounter(bot, encounterTarget);
+            if (IsTraveling(bot, encounter)) return Skip(bot, state, now, encounterTarget, "traveling");
             var main = bot.ControlledBrain?.Body as TurretPet;
             if (encounter && main?.IsAlive == true && main.ObjectState == GameObject.eObjectState.Active &&
                 bot.ControlledBrain is TurretBrain { IsMainPet: true } && now >= state.NextRelocation)
@@ -174,9 +178,10 @@ namespace DOL.GS
                 (!old.IsAlive || old.ObjectState != GameObject.eObjectState.Active))
                 bot.CommandNpcRelease();
 
-            if (now < nextDeployable) return false;
+            if (now < nextDeployable) return Skip(bot, state, now, encounterTarget, "deploy-timer");
             // Only for a fight, and never in a city or town (no shroom is planted between fights any more).
-            if (!encounter || IsInTown(bot)) return false;
+            if (!encounter) return Skip(bot, state, now, encounterTarget, "no-encounter");
+            if (IsInTown(bot)) return Skip(bot, state, now, encounterTarget, "town");
             // Enumerate learned spells only when a cast can actually be attempted.
             Kit kit = ReadKit(bot, allowed);
             // The main pet is a planted turret or, since the owner's rule of 2026-11-12 (only turrets use a ground
@@ -193,7 +198,7 @@ namespace DOL.GS
             // Animist up; a shroom planted from here would land by the enemy
             // or sit out of range.
             if (!InShroomReach(bot, encounterTarget))
-                return false;
+                return Skip(bot, state, now, encounterTarget, "out-of-shroom-reach");
 
             Fight fight = ReadFight(bot, encounterTarget);
             Vector3 damageSpot = BehindSpot(bot, encounterTarget, kit.DamageField.Spell);
@@ -282,7 +287,7 @@ namespace DOL.GS
                 _ => false
             };
             if (!cast)
-                return false;
+                return Skip(bot, state, now, encounterTarget, $"cast-refused:{action}");
 
             Spell used = action switch
             {
@@ -496,6 +501,27 @@ namespace DOL.GS
                 return true;
             GameLiving owner = (living as GameNPC)?.Brain is IControlledBrain brain ? brain.Owner : null;
             return owner != null && (owner == bot || bot.Group != null && owner.Group == bot.Group);
+        }
+
+        /// <summary>
+        /// Why a fight turn planted nothing, one line per bot per 15 s while it has a target (DR-627: /spawn Animists
+        /// planted nothing and no reason was recorded). Only with bot diagnostics on.
+        /// </summary>
+        private static bool Skip(GameBot bot, State state, long now, GameLiving target, string reason)
+        {
+            if (!BotDiagnostics.Enabled || target == null)
+                return false;
+            state.SkipCounts.TryGetValue(reason, out int count);
+            state.SkipCounts[reason] = count + 1;
+            if (now < state.NextSkipDiagnostic)
+                return false;
+            state.NextSkipDiagnostic = now + 15_000;
+            string counts = string.Join(",", state.SkipCounts.OrderByDescending(pair => pair.Value).Select(pair => $"{pair.Key}:{pair.Value}"));
+            state.SkipCounts.Clear();
+            Log.Info($"ANIMIST_SKIP bot={bot.Name} kind={(bot.IsAutonomousWorldBot ? "gamebot" : "companion")} " +
+                     $"level={bot.Level} last={reason} reasons={counts} target=\"{target.Name}\" dist={(int)bot.GetDistanceTo(target)} " +
+                     $"standoff={ShroomStandoffRange(bot)} moving={bot.IsMoving} main={bot.ControlledBrain?.Body?.Name ?? "none"}");
+            return false;
         }
 
         private static void LogPeriodically(GameBot bot, State state, long now, Kit kit,
