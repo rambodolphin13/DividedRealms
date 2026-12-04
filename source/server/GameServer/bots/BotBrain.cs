@@ -2810,6 +2810,11 @@ namespace DOL.AI.Brain
                 if (pet?.IsAlive != true || !Body.IsWithinRadius(pet, Math.Max(350, spell.Range)) || !NeedsBuff(pet, spell) ||
                     BotBuffRules.NeedFor(spell, pet) == BotBuffNeed.None)
                     return null;
+                // DR-011 (night 12-02: 119 of 250 BOT_BUFF_RECAST_LOOP lines, Druid Touch/Clutch/Embrace of Nature): cast to
+                // the end on this pet a short while ago and the pet still shows nothing, so another cast changes nothing.
+                // A resummoned pet is a new object and gets its buffs at once.
+                if (BotBody?.PetBuffFinishedWithin(spell, pet, GroupBuffRetakeMilliseconds) == true)
+                    return null;
                 tier = 3;
                 return pet;
             }
@@ -2848,7 +2853,11 @@ namespace DOL.AI.Brain
                     if (member.IsAlive && Body.IsWithinRadius(member, Math.Max(350, spell.Range)) && NeedsBuff(member, spell))
                         tier = Math.Min(tier, BotBuffRules.TargetTier(BotBuffRules.IsRealPlayer(member), false, BotBuffNeed.Required));
                 }
-                if (tier == int.MaxValue && FindMissingPartyPetBuffTarget(spell) != null)
+                // DR-011 (night 12-02: Cleric Strength From Adversity / Test of Faith, Healer Eir procs): every member holds it
+                // and only a pet in the party still shows it missing. The finished cast already reached the pets in range,
+                // so a pet alone does not call for another round within the retake window.
+                if (tier == int.MaxValue && !BotBody.GroupBuffFinishedWithin(spell, GroupBuffRetakeMilliseconds) &&
+                    FindMissingPartyPetBuffTarget(spell) != null)
                     tier = 3;
                 return tier == int.MaxValue ? null : Body;
             }
