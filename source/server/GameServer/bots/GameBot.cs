@@ -3404,18 +3404,18 @@ namespace DOL.GS
                 if (spell.Target == eSpellTarget.GROUP)
                     _groupBuffFinishedTicks[spell.ID] = GameLoop.GameLoopTime;
                 else if (spell.Target is eSpellTarget.PET or eSpellTarget.CONTROLLED && target != null)
-                    _petBuffFinished.Note(spell.ID, target, GameLoop.GameLoopTime);
+                    (_petBuffFinished ??= new()).Note(spell.ID, target, GameLoop.GameLoopTime);
             }
         }
 
-        private readonly BotPetBuffFinishes _petBuffFinished = new();
+        private BotPetBuffFinishes _petBuffFinished;
 
         /// <summary>
         /// This pet buff was cast to the end on this very pet within the last <paramref name="milliseconds"/> (DR-011: Druid
         /// pet procs were recast on the pet right after finishing). A new pet (a resummon) is another object and is not held.
         /// </summary>
         internal bool PetBuffFinishedWithin(Spell spell, GameLiving pet, long milliseconds) =>
-            spell != null && _petBuffFinished.Within(spell.ID, pet, GameLoop.GameLoopTime, milliseconds);
+            spell != null && _petBuffFinished?.Within(spell.ID, pet, GameLoop.GameLoopTime, milliseconds) == true;
 
         private readonly Dictionary<int, long> _groupBuffFinishedTicks = new();
 
