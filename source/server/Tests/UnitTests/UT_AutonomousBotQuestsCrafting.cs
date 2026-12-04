@@ -786,7 +786,7 @@ namespace DOL.UnitTests
             // same name. Players craft by name, so the bots' catalog matches by name too (items agent 2026-12-04).
             Recipe recipe = MakeRecipe(eCraftingSkill.WeaponCrafting, 15);
             AutonomousBotCrafting.SetCatalogForTests([recipe], eCraftingSkill.WeaponCrafting);
-            DbItemTemplate twin = Item(recipe.Ingredients[0].Material.Id_nb + "2");
+            DbItemTemplate twin = Item(recipe.Ingredients[0].Material.Id_nb + "2", 10, 1, 100);
             twin.Name = recipe.Ingredients[0].Material.Name;
 
             Assert.That(AutonomousBotCrafting.IsMaterialFor(Bot("Smith", "1|30"), GameInventoryItem.Create(twin)), Is.True);
