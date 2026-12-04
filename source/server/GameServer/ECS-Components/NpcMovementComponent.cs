@@ -735,10 +735,10 @@ namespace DOL.GS
             Zone zone = Owner.CurrentZone;
 
             // DR-423: the Atlantis sea is meshed as a flat sheet on the surface, so a bot there swims straight to and
-            // from anything under it; from land it first walks to the water above the place.
-            if (Owner is GameBot seaBot)
+            // from anything under it; from land it first walks to the water above the place. Pets too (DR-624).
+            if (BotSeaSwim.Applies(Owner))
             {
-                switch (BotSeaSwim.Choose(zone, seaBot, _ownerPosition, destination))
+                switch (BotSeaSwim.Choose(zone, Owner, _ownerPosition, destination))
                 {
                     case BotSeaSwim.Route.Straight:
                         ClearAutonomousPathFailure();
