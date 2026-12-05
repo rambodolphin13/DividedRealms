@@ -79,7 +79,8 @@ namespace OfflineDaoc.TestClient
                 Prepare, new[] { "class" }, ("class", "string", "The character's class"), ("level", "integer", "Default 50")));
             All.Add(Make("fight", "Target a living, close to melee and fight until it dies, you die or the time runs out.", Fight, new[] { "who" },
                 ("who", "string", "Name, object id, or @mob for the nearest hostile mob"), ("timeout_s", "number", "Default 60"),
-                ("max_level", "integer", "Only a living match of this level or lower (a boss's lower-level copies, adds that share its name)")));
+                ("max_level", "integer", "Only a living match of this level or lower (a boss's lower-level copies, adds that share its name)"),
+                ("min_level", "integer", "Only a living match of this level or higher (a boss whose name is inside a companion's, like Leo in Leofgyth)")));
             All.Add(Make("abilities", "Specs, abilities, styles and spells, with the names cast and use_ability take.", Abilities, none));
             All.Add(Make("cast", "Cast a spell by name at the target or at who, facing it first.", Cast, new[] { "spell" },
                 ("spell", "string", "Name, or part of it"), ("who", "string", "Name or object id"), ("wait_ms", "integer", "Default 3500")));
@@ -540,10 +541,10 @@ namespace OfflineDaoc.TestClient
         object Fight(JsonObject a)
         {
             TestSession s = Session(a);
-            int maxLevel = Whole(a, "max_level", int.MaxValue);
-            Entity foe = maxLevel == int.MaxValue ? Living(s, Text(a, "who")) :
-                s.Nearby(null, Text(a, "who"), double.MaxValue, 50).FirstOrDefault(e => e.Health > 0 && e.Kind != "object" && e.Level <= maxLevel)
-                ?? throw new InvalidOperationException($"Nothing called {Text(a, "who")} of level {maxLevel} or lower in sight.");
+            int maxLevel = Whole(a, "max_level", int.MaxValue), minLevel = Whole(a, "min_level", 0);
+            Entity foe = maxLevel == int.MaxValue && minLevel == 0 ? Living(s, Text(a, "who")) :
+                s.Nearby(null, Text(a, "who"), double.MaxValue, 50).FirstOrDefault(e => e.Health > 0 && e.Kind != "object" && e.Level <= maxLevel && e.Level >= minLevel)
+                ?? throw new InvalidOperationException($"Nothing called {Text(a, "who")} of level {minLevel}-{maxLevel} in sight.");
             long since = s.LastSeq;
             long end = Environment.TickCount64 + (long)(Number(a, "timeout_s", 60) * 1000);
             int oid = foe.Oid;
