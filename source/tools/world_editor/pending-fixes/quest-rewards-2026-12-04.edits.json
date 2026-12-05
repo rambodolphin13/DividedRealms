@@ -1,0 +1,21 @@
+[
+ {"table": "DataQuest", "key": "20390", "set": {"FinalRewardItemTemplates": "cq_alb_redoubled_leggings"}},
+ {"table": "DataQuest", "key": "20391", "set": {"FinalRewardItemTemplates": "cq_alb_faithbound_shield"}},
+ {"table": "ItemTemplate", "key": "cq_mid_beaded_piety", "set": {"AllowedClasses": "26"}},
+ {"table": "ItemTemplate", "key": "cq_mid_grenlock_blessed_choker", "set": {"AllowedClasses": "28"}},
+ {"table": "ItemTemplate", "copy": "cq_alb_ring_of_shielding_power", "key": "cq_alb_ring_of_the_stalwart_arm",
+  "set": {"Name": "Ring of the Stalwart Arm", "AllowedClasses": "2", "Bonus1Type": 1, "Bonus1": 16, "Bonus2Type": 2, "Bonus2": 16, "Bonus3Type": 3, "Bonus3": 16, "Bonus4Type": 17, "Bonus4": 6}},
+ {"table": "ItemTemplate", "copy": "cq_alb_ring_of_shielding_power", "key": "cq_alb_ring_of_vigilant_defense",
+  "set": {"Name": "Ring of Vigilant Defense", "AllowedClasses": "3", "Bonus1Type": 3, "Bonus1": 16, "Bonus2Type": 2, "Bonus2": 16, "Bonus3Type": 4, "Bonus3": 16, "Bonus4Type": 19, "Bonus4": 6}},
+ {"table": "ItemTemplate", "copy": "cq_alb_ring_of_shielding_power", "key": "cq_alb_ring_of_prayers",
+  "set": {"Name": "Ring of Prayers", "AllowedClasses": "10", "Bonus1Type": 48, "Bonus1": 3, "Bonus2Type": 18, "Bonus2": 6, "Bonus3Type": 6, "Bonus3": 15, "Bonus4Type": 2, "Bonus4": 18}},
+ {"table": "DataQuest", "key": "20392", "set": {"FinalRewardItemTemplates": "cq_alb_ring_of_the_stalwart_arm"}},
+ {"table": "DataQuest", "key": "20393", "set": {"FinalRewardItemTemplates": "cq_alb_ring_of_vigilant_defense"}},
+ {"table": "DataQuest", "key": "20394", "set": {"FinalRewardItemTemplates": "cq_alb_ring_of_prayers"}},
+ {"table": "ItemTemplate", "key": "cq_alb_ring_of_the_sound_diminished", "set": {"AllowedClasses": "9;3;4"}},
+ {"table": "ItemTemplate", "key": "cq_alb_ring_of_damage_consumption", "set": {"AllowedClasses": "2;1;19;11"}},
+ {"table": "ItemTemplate", "key": "cq_alb_spider_silken_robe", "set": {"AllowedClasses": "13;8;5;7;12"}},
+ {"table": "ItemTemplate", "key": "cq_mid_cursed_soothsayer_staff", "set": {"AllowedClasses": "30;29;27;59"}},
+ {"table": "ItemTemplate", "key": "cq_hib_staff_of_focus", "set": {"AllowedClasses": "40"}},
+ {"table": "ItemTemplate", "key": "cq_hib_unstoppered_wondrous_potion_hib", "set": {"Realm": 3}}
+]
