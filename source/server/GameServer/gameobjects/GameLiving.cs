@@ -1406,6 +1406,7 @@ namespace DOL.GS
 			// 1.2 diagnostics: a hit Icelord Kvasir's cold rule turns into a heal is logged with what dealt it (EPIC_KVASIR_HEALED).
 			if (this is GameNPC && ad != null && ad.DamageType == eDamageType.Cold)
 				EpicEncounterRestores.NoteKvasirHeal(this, ad);
+			BigHitLog.Note(ad); // DR-031
 			base.TakeDamage(ad);
 		}
 
