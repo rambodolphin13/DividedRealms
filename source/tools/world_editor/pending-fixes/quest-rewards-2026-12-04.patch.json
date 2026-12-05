@@ -1,6 +1,6 @@
 {
  "format": "offline-daoc-world-editor-2",
- "created": "2026-12-05T04:06:35.492825+00:00",
+ "created": "2026-12-05T04:07:59.895151+00:00",
  "clientWorld": "a4e2c57490d7f89c0c47af0ed9de1583ddcd5ca8847a814f6baa5017dc97e47d",
  "changes": [
   {
@@ -132,7 +132,7 @@
     "ClassType": null,
     "SalvageYieldID": 0,
     "LastTimeRowUpdated": "2026-10-11 14:42:51",
-    "ItemTemplate_ID": "ad08c28f-4e06-4469-9d43-9d0407811a85"
+    "ItemTemplate_ID": "adfd884d-cdf4-4a7f-b5d2-67e033a9f2fe"
    }
   },
   {
@@ -220,7 +220,7 @@
     "ClassType": null,
     "SalvageYieldID": 0,
     "LastTimeRowUpdated": "2026-10-11 14:42:51",
-    "ItemTemplate_ID": "5645f35a-4232-4caf-b718-98017da9e417"
+    "ItemTemplate_ID": "e25f1c54-7580-4379-b06e-f48a6afbc538"
    }
   },
   {
@@ -308,7 +308,7 @@
     "ClassType": null,
     "SalvageYieldID": 0,
     "LastTimeRowUpdated": "2026-10-11 14:42:51",
-    "ItemTemplate_ID": "f59874de-cba5-4d94-b327-f474b1c5ff48"
+    "ItemTemplate_ID": "bf746fe1-afb2-45c5-bb0e-2c47bf09e7d1"
    }
   },
   {
@@ -408,6 +408,435 @@
    },
    "after": {
     "Realm": 3
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "SorcerorEpicBoots",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 1,
+    "AllowedClasses": "8"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "SorcerorEpicHelm",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 1,
+    "AllowedClasses": "8"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "SorcerorEpicGloves",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 1,
+    "AllowedClasses": "8"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "SorcerorEpicVest",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 1,
+    "AllowedClasses": "8"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "SorcerorEpicLegs",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 1,
+    "AllowedClasses": "8"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "SorcerorEpicArms",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 1,
+    "AllowedClasses": "8"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "HereticEpicBoots",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 1,
+    "AllowedClasses": "33"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "HereticEpicHelm",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 1,
+    "AllowedClasses": "33"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "HereticEpicGloves",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 1,
+    "AllowedClasses": "33"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "HereticEpicVest",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 1,
+    "AllowedClasses": "33"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "HereticEpicLegs",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 1,
+    "AllowedClasses": "33"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "HereticEpicArms",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 1,
+    "AllowedClasses": "33"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "VampiirEpicBoots",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 3,
+    "AllowedClasses": "57"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "VampiirEpicHelm",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 3,
+    "AllowedClasses": "57"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "VampiirEpicGloves",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 3,
+    "AllowedClasses": "57"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "VampiirEpicVest",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 3,
+    "AllowedClasses": "57"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "VampiirEpicLegs",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 3,
+    "AllowedClasses": "57"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "VampiirEpicArms",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 3,
+    "AllowedClasses": "57"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "WarlockEpicBoots",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 2,
+    "AllowedClasses": "59"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "WarlockEpicHelm",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 2,
+    "AllowedClasses": "59"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "WarlockEpicGloves",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 2,
+    "AllowedClasses": "59"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "WarlockEpicVest",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 2,
+    "AllowedClasses": "59"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "WarlockEpicLegs",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 2,
+    "AllowedClasses": "59"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "WarlockEpicArms",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 2,
+    "AllowedClasses": "59"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "ValkyrieEpicBoots",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 2,
+    "AllowedClasses": "34"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "ValkyrieEpicHelm",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 2,
+    "AllowedClasses": "34"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "ValkyrieEpicGloves",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 2,
+    "AllowedClasses": "34"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "ValkyrieEpicVest",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 2,
+    "AllowedClasses": "34"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "ValkyrieEpicLegs",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 2,
+    "AllowedClasses": "34"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "ValkyrieEpicArms",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 2,
+    "AllowedClasses": "34"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "MercenaryEpicVest",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 1,
+    "AllowedClasses": "11"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "HunterEpicArms",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 2,
+    "AllowedClasses": "25"
+   }
+  },
+  {
+   "table": "ItemTemplate",
+   "key": "BlademasterEpicHelm",
+   "op": "update",
+   "before": {
+    "Realm": 0,
+    "AllowedClasses": "0"
+   },
+   "after": {
+    "Realm": 3,
+    "AllowedClasses": "43"
    }
   }
  ],
