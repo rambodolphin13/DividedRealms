@@ -46,6 +46,15 @@ namespace DOL.UnitTests
             Assert.That((capped.Level, capped.Experience), Is.EqualTo((10, 0L)));
         }
 
+        // DR-640: Perfecter ML4 Greatness is +20% concentration (every source), for players and bots alike.
+        [Test]
+        public void GreatnessAddsTwentyPercentConcentration()
+        {
+            Assert.That(MasterLevelRules.GreatnessConcentrationPercent, Is.EqualTo(20));
+            Assert.That(MasterLevelRules.WithGreatness(500), Is.EqualTo(600));
+            Assert.That(MasterLevelRules.CompanionHasPassive(null, "Perfecter", 4), Is.False);
+        }
+
         // DR-641: a companion's kill experience follows the player rule, zone bonus included.
         [Test]
         public void CompanionKillExperienceCountsTheZoneBonusLikeAPlayer()

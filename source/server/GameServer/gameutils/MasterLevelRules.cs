@@ -28,6 +28,31 @@ namespace DOL.GS
 
         private static readonly System.Collections.Concurrent.ConcurrentDictionary<int, string[]> _pathNames = new();
 
+        /// <summary>
+        /// DR-640: Perfecter ML4 Greatness, "Increases concentration pool by 20%" in every source found (the live spell
+        /// table row ML_Perfecter_4, the ML ability table, the Camelot Herald wiki, DOL's own comment, player write-ups).
+        /// Players had 30% here and bots 20%.
+        /// </summary>
+        public const int GreatnessConcentrationPercent = 20;
+
+        /// <summary>The concentration a pool of <paramref name="conc"/> has with Greatness. Pure.</summary>
+        public static int WithGreatness(int conc) => conc + GreatnessConcentrationPercent * conc / 100;
+
+        /// <summary>
+        /// Whether an account companion holds a Master Level passive: its character's path (MLLine indexes the class
+        /// career's Master Level paths, as for a player) at the companion's Master Level.
+        /// </summary>
+        public static bool CompanionHasPassive(GameBot bot, string path, int masterLevel)
+        {
+            if (bot is not { IsAccountCompanion: true } || bot.CompanionMLLevel < masterLevel || bot.CharacterClass == null ||
+                bot.CompanionCharacter == null)
+                return false;
+            string[] names = _pathNames.GetOrAdd(bot.CharacterClass.ID, id => SkillBase.GetSpecializationCareer(id).Keys
+                .Where(spec => spec is IMasterLevelsSpecialization).Select(spec => spec.KeyName).ToArray());
+            int line = bot.CompanionCharacter.ML;
+            return line >= 0 && line < names.Length && names[line] == path;
+        }
+
         /// <summary>The player's chosen path, or null. Cached per class because calculators ask often.</summary>
         public static string CurrentPath(GamePlayer player)
         {
