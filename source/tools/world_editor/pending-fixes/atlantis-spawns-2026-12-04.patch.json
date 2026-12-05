@@ -1,8 +1,437 @@
 {
  "format": "offline-daoc-world-editor-2",
- "created": "2026-12-04T22:29:41.179343+00:00",
+ "created": "2026-12-05T12:40:02.265465+00:00",
  "clientWorld": "a4e2c57490d7f89c0c47af0ed9de1583ddcd5ca8847a814f6baa5017dc97e47d",
  "changes": [
+  {
+   "table": "Mob",
+   "key": "alb_100012117",
+   "op": "update",
+   "before": {
+    "Z": 8668
+   },
+   "after": {
+    "Z": 8466
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100012117",
+   "op": "update",
+   "before": {
+    "Z": 8668
+   },
+   "after": {
+    "Z": 8466
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100012117",
+   "op": "update",
+   "before": {
+    "Z": 8668
+   },
+   "after": {
+    "Z": 8466
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100009250",
+   "op": "update",
+   "before": {
+    "Z": 8622
+   },
+   "after": {
+    "Z": 8385
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100009250",
+   "op": "update",
+   "before": {
+    "Z": 8622
+   },
+   "after": {
+    "Z": 8385
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100009250",
+   "op": "update",
+   "before": {
+    "Z": 8622
+   },
+   "after": {
+    "Z": 8385
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100012298",
+   "op": "update",
+   "before": {
+    "Z": 8726
+   },
+   "after": {
+    "Z": 8448
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100012298",
+   "op": "update",
+   "before": {
+    "Z": 8726
+   },
+   "after": {
+    "Z": 8448
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100012298",
+   "op": "update",
+   "before": {
+    "Z": 8726
+   },
+   "after": {
+    "Z": 8448
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100013039",
+   "op": "update",
+   "before": {
+    "Z": 9010
+   },
+   "after": {
+    "Z": 8943
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100013039",
+   "op": "update",
+   "before": {
+    "Z": 9010
+   },
+   "after": {
+    "Z": 8943
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100013039",
+   "op": "update",
+   "before": {
+    "Z": 9010
+   },
+   "after": {
+    "Z": 8943
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100005904",
+   "op": "update",
+   "before": {
+    "Z": 9424
+   },
+   "after": {
+    "Z": 9224
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100005904",
+   "op": "update",
+   "before": {
+    "Z": 9424
+   },
+   "after": {
+    "Z": 9224
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100005904",
+   "op": "update",
+   "before": {
+    "Z": 9424
+   },
+   "after": {
+    "Z": 9224
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100008035",
+   "op": "update",
+   "before": {
+    "Z": 9160
+   },
+   "after": {
+    "Z": 9028
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100008035",
+   "op": "update",
+   "before": {
+    "Z": 9160
+   },
+   "after": {
+    "Z": 9028
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100008035",
+   "op": "update",
+   "before": {
+    "Z": 9160
+   },
+   "after": {
+    "Z": 9028
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100016002",
+   "op": "update",
+   "before": {
+    "Z": 8754
+   },
+   "after": {
+    "Z": 8497
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100016002",
+   "op": "update",
+   "before": {
+    "Z": 8754
+   },
+   "after": {
+    "Z": 8497
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100016002",
+   "op": "update",
+   "before": {
+    "Z": 8754
+   },
+   "after": {
+    "Z": 8497
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100012086",
+   "op": "update",
+   "before": {
+    "Z": 8669
+   },
+   "after": {
+    "Z": 8463
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100012086",
+   "op": "update",
+   "before": {
+    "Z": 8669
+   },
+   "after": {
+    "Z": 8463
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100012086",
+   "op": "update",
+   "before": {
+    "Z": 8669
+   },
+   "after": {
+    "Z": 8463
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100007671",
+   "op": "update",
+   "before": {
+    "Z": 8598
+   },
+   "after": {
+    "Z": 8507
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100007671",
+   "op": "update",
+   "before": {
+    "Z": 8598
+   },
+   "after": {
+    "Z": 8507
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100007671",
+   "op": "update",
+   "before": {
+    "Z": 8598
+   },
+   "after": {
+    "Z": 8507
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100015629",
+   "op": "update",
+   "before": {
+    "Z": 10200
+   },
+   "after": {
+    "Z": 10077
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100015629",
+   "op": "update",
+   "before": {
+    "Z": 10200
+   },
+   "after": {
+    "Z": 10077
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100015629",
+   "op": "update",
+   "before": {
+    "Z": 10200
+   },
+   "after": {
+    "Z": 10077
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100012760",
+   "op": "update",
+   "before": {
+    "Z": 8196
+   },
+   "after": {
+    "Z": 8124
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100012760",
+   "op": "update",
+   "before": {
+    "Z": 8196
+   },
+   "after": {
+    "Z": 8124
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100012760",
+   "op": "update",
+   "before": {
+    "Z": 8196
+   },
+   "after": {
+    "Z": 8124
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100012891",
+   "op": "update",
+   "before": {
+    "Z": 8420
+   },
+   "after": {
+    "Z": 8123
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100012891",
+   "op": "update",
+   "before": {
+    "Z": 8420
+   },
+   "after": {
+    "Z": 8123
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100012891",
+   "op": "update",
+   "before": {
+    "Z": 8420
+   },
+   "after": {
+    "Z": 8123
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100015708",
+   "op": "update",
+   "before": {
+    "Z": 8396
+   },
+   "after": {
+    "Z": 8125
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100015708",
+   "op": "update",
+   "before": {
+    "Z": 8396
+   },
+   "after": {
+    "Z": 8125
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100015708",
+   "op": "update",
+   "before": {
+    "Z": 8396
+   },
+   "after": {
+    "Z": 8125
+   }
+  },
   {
    "table": "Mob",
    "key": "alb_100010577",
@@ -764,6 +1193,39 @@
   },
   {
    "table": "Mob",
+   "key": "alb_100013717",
+   "op": "update",
+   "before": {
+    "Z": 8583
+   },
+   "after": {
+    "Z": 8222
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100013717",
+   "op": "update",
+   "before": {
+    "Z": 8583
+   },
+   "after": {
+    "Z": 8222
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100013717",
+   "op": "update",
+   "before": {
+    "Z": 8583
+   },
+   "after": {
+    "Z": 8222
+   }
+  },
+  {
+   "table": "Mob",
    "key": "alb_100009819",
    "op": "update",
    "before": {
@@ -1259,6 +1721,171 @@
   },
   {
    "table": "Mob",
+   "key": "alb_100014808",
+   "op": "update",
+   "before": {
+    "Z": 8405
+   },
+   "after": {
+    "Z": 8086
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100014808",
+   "op": "update",
+   "before": {
+    "Z": 8405
+   },
+   "after": {
+    "Z": 8086
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100014808",
+   "op": "update",
+   "before": {
+    "Z": 8405
+   },
+   "after": {
+    "Z": 8086
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100010419",
+   "op": "update",
+   "before": {
+    "Z": 8459
+   },
+   "after": {
+    "Z": 8123
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100010419",
+   "op": "update",
+   "before": {
+    "Z": 8459
+   },
+   "after": {
+    "Z": 8123
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100010419",
+   "op": "update",
+   "before": {
+    "Z": 8459
+   },
+   "after": {
+    "Z": 8123
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100016242",
+   "op": "update",
+   "before": {
+    "Z": 8239
+   },
+   "after": {
+    "Z": 8137
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100016242",
+   "op": "update",
+   "before": {
+    "Z": 8239
+   },
+   "after": {
+    "Z": 8137
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100016242",
+   "op": "update",
+   "before": {
+    "Z": 8239
+   },
+   "after": {
+    "Z": 8137
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100010406",
+   "op": "update",
+   "before": {
+    "Z": 8379
+   },
+   "after": {
+    "Z": 8134
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100010406",
+   "op": "update",
+   "before": {
+    "Z": 8379
+   },
+   "after": {
+    "Z": 8134
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100010406",
+   "op": "update",
+   "before": {
+    "Z": 8379
+   },
+   "after": {
+    "Z": 8134
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100007135",
+   "op": "update",
+   "before": {
+    "Z": 8294
+   },
+   "after": {
+    "Z": 8036
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100007135",
+   "op": "update",
+   "before": {
+    "Z": 8294
+   },
+   "after": {
+    "Z": 8036
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100007135",
+   "op": "update",
+   "before": {
+    "Z": 8294
+   },
+   "after": {
+    "Z": 8036
+   }
+  },
+  {
+   "table": "Mob",
    "key": "alb_100015494",
    "op": "update",
    "before": {
@@ -1321,6 +1948,237 @@
    },
    "after": {
     "Z": 8556
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100007062",
+   "op": "update",
+   "before": {
+    "Z": 10094
+   },
+   "after": {
+    "Z": 9914
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100007062",
+   "op": "update",
+   "before": {
+    "Z": 10094
+   },
+   "after": {
+    "Z": 9914
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100007062",
+   "op": "update",
+   "before": {
+    "Z": 10094
+   },
+   "after": {
+    "Z": 9914
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100010451",
+   "op": "update",
+   "before": {
+    "Z": 10046
+   },
+   "after": {
+    "Z": 9943
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100010451",
+   "op": "update",
+   "before": {
+    "Z": 10046
+   },
+   "after": {
+    "Z": 9943
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100010451",
+   "op": "update",
+   "before": {
+    "Z": 10046
+   },
+   "after": {
+    "Z": 9943
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100015997",
+   "op": "update",
+   "before": {
+    "Z": 10442
+   },
+   "after": {
+    "Z": 10083
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100015997",
+   "op": "update",
+   "before": {
+    "Z": 10442
+   },
+   "after": {
+    "Z": 10083
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100015997",
+   "op": "update",
+   "before": {
+    "Z": 10442
+   },
+   "after": {
+    "Z": 10083
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100012864",
+   "op": "update",
+   "before": {
+    "Z": 11433
+   },
+   "after": {
+    "Z": 11268
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100012864",
+   "op": "update",
+   "before": {
+    "Z": 11433
+   },
+   "after": {
+    "Z": 11268
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100012864",
+   "op": "update",
+   "before": {
+    "Z": 11433
+   },
+   "after": {
+    "Z": 11268
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100013386",
+   "op": "update",
+   "before": {
+    "Z": 11536
+   },
+   "after": {
+    "Z": 11209
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100013386",
+   "op": "update",
+   "before": {
+    "Z": 11536
+   },
+   "after": {
+    "Z": 11209
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100013386",
+   "op": "update",
+   "before": {
+    "Z": 11536
+   },
+   "after": {
+    "Z": 11209
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100016511",
+   "op": "update",
+   "before": {
+    "Z": 8701
+   },
+   "after": {
+    "Z": 8475
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100016511",
+   "op": "update",
+   "before": {
+    "Z": 8701
+   },
+   "after": {
+    "Z": 8475
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100016511",
+   "op": "update",
+   "before": {
+    "Z": 8701
+   },
+   "after": {
+    "Z": 8475
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100006766",
+   "op": "update",
+   "before": {
+    "Z": 8908
+   },
+   "after": {
+    "Z": 8608
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100006766",
+   "op": "update",
+   "before": {
+    "Z": 8908
+   },
+   "after": {
+    "Z": 8608
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100006766",
+   "op": "update",
+   "before": {
+    "Z": 8908
+   },
+   "after": {
+    "Z": 8608
    }
   },
   {

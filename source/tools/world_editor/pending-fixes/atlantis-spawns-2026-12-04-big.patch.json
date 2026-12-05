@@ -1,8 +1,41 @@
 {
  "format": "offline-daoc-world-editor-2",
- "created": "2026-12-04T22:29:44.123098+00:00",
+ "created": "2026-12-05T12:40:04.935988+00:00",
  "clientWorld": "a4e2c57490d7f89c0c47af0ed9de1583ddcd5ca8847a814f6baa5017dc97e47d",
  "changes": [
+  {
+   "table": "Mob",
+   "key": "alb_100009510",
+   "op": "update",
+   "before": {
+    "Z": 8582
+   },
+   "after": {
+    "Z": 8123
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100009510",
+   "op": "update",
+   "before": {
+    "Z": 8582
+   },
+   "after": {
+    "Z": 8123
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100009510",
+   "op": "update",
+   "before": {
+    "Z": 8582
+   },
+   "after": {
+    "Z": 8123
+   }
+  },
   {
    "table": "Mob",
    "key": "alb_100015820",
@@ -909,6 +942,105 @@
   },
   {
    "table": "Mob",
+   "key": "alb_100008332",
+   "op": "update",
+   "before": {
+    "Z": 8541
+   },
+   "after": {
+    "Z": 8123
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100008332",
+   "op": "update",
+   "before": {
+    "Z": 8541
+   },
+   "after": {
+    "Z": 8123
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100008332",
+   "op": "update",
+   "before": {
+    "Z": 8541
+   },
+   "after": {
+    "Z": 8123
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100012922",
+   "op": "update",
+   "before": {
+    "Z": 8853
+   },
+   "after": {
+    "Z": 8123
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100012922",
+   "op": "update",
+   "before": {
+    "Z": 8853
+   },
+   "after": {
+    "Z": 8123
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100012922",
+   "op": "update",
+   "before": {
+    "Z": 8853
+   },
+   "after": {
+    "Z": 8123
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100012006",
+   "op": "update",
+   "before": {
+    "Z": 8745
+   },
+   "after": {
+    "Z": 8209
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100012006",
+   "op": "update",
+   "before": {
+    "Z": 8745
+   },
+   "after": {
+    "Z": 8209
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100012006",
+   "op": "update",
+   "before": {
+    "Z": 8745
+   },
+   "after": {
+    "Z": 8209
+   }
+  },
+  {
+   "table": "Mob",
    "key": "alb_100016501",
    "op": "update",
    "before": {
@@ -1037,6 +1169,72 @@
    },
    "after": {
     "Z": 9427
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100009832",
+   "op": "update",
+   "before": {
+    "Z": 11504
+   },
+   "after": {
+    "Z": 10991
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100009832",
+   "op": "update",
+   "before": {
+    "Z": 11504
+   },
+   "after": {
+    "Z": 10991
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100009832",
+   "op": "update",
+   "before": {
+    "Z": 11504
+   },
+   "after": {
+    "Z": 10991
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "alb_100009352",
+   "op": "update",
+   "before": {
+    "Z": 8952
+   },
+   "after": {
+    "Z": 8494
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "mid_100009352",
+   "op": "update",
+   "before": {
+    "Z": 8952
+   },
+   "after": {
+    "Z": 8494
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "100009352",
+   "op": "update",
+   "before": {
+    "Z": 8952
+   },
+   "after": {
+    "Z": 8494
    }
   },
   {

@@ -38,6 +38,10 @@ FAMILIES = (
     # the other land families with 50+ NoPathFound on 2026-11-29 (riverside crocodiles are DR-441's open river half)
     'gorgon maiden', 'windsurge janni', 'sobekite hulk', 'giant scorpion', 'blazing scarab', 'setian',
     'securas crocodile', 'icaculus', 'siam-he devotee', 'Yefeu',
+    # owner pick 2026-12-05 ("both"): every Atlantis harpy family. Harpies with a floor under them drop to it (here);
+    # the ones with no floor within reach are left, and navmesh's harpies-flying plan makes exactly those FLYING.
+    'aello harpy', 'aerdarge harpy', 'amentia harpy', 'frustrated harpy', 'guardian harpy', 'nesting harpy',
+    'odisse harpy', 'podarge harpy',
 )
 MAX_DROP = 800     # furthest a spawn is lowered (DR-441 went to 774)
 MAX_RISE = 200     # furthest a sunk spawn is raised

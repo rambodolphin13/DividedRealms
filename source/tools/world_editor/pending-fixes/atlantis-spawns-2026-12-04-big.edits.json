@@ -1,6 +1,30 @@
 [
  {
   "table": "Mob",
+  "key": "alb_100009510",
+  "set": {
+   "Z": 8123
+  },
+  "why": "amentia harpy r30 floating: (266889,565045,8582) -> (266889, 565045, 8123), floor, 0 sideways, -459 up (DR-540, Atlantis spawns off the navmesh)"
+ },
+ {
+  "table": "Mob",
+  "key": "mid_100009510",
+  "set": {
+   "Z": 8123
+  },
+  "why": "amentia harpy r73 floating: (266889,565045,8582) -> (266889, 565045, 8123), floor, 0 sideways, -459 up (DR-540, Atlantis spawns off the navmesh)"
+ },
+ {
+  "table": "Mob",
+  "key": "100009510",
+  "set": {
+   "Z": 8123
+  },
+  "why": "amentia harpy r130 floating: (266889,565045,8582) -> (266889, 565045, 8123), floor, 0 sideways, -459 up (DR-540, Atlantis spawns off the navmesh)"
+ },
+ {
+  "table": "Mob",
   "key": "alb_100015820",
   "set": {
    "Z": 7699
@@ -653,6 +677,78 @@
  },
  {
   "table": "Mob",
+  "key": "alb_100008332",
+  "set": {
+   "Z": 8123
+  },
+  "why": "odisse harpy r30 floating: (267307,564848,8541) -> (267307, 564848, 8123), floor, 0 sideways, -418 up (DR-540, Atlantis spawns off the navmesh)"
+ },
+ {
+  "table": "Mob",
+  "key": "mid_100008332",
+  "set": {
+   "Z": 8123
+  },
+  "why": "odisse harpy r73 floating: (267307,564848,8541) -> (267307, 564848, 8123), floor, 0 sideways, -418 up (DR-540, Atlantis spawns off the navmesh)"
+ },
+ {
+  "table": "Mob",
+  "key": "100008332",
+  "set": {
+   "Z": 8123
+  },
+  "why": "odisse harpy r130 floating: (267307,564848,8541) -> (267307, 564848, 8123), floor, 0 sideways, -418 up (DR-540, Atlantis spawns off the navmesh)"
+ },
+ {
+  "table": "Mob",
+  "key": "alb_100012922",
+  "set": {
+   "Z": 8123
+  },
+  "why": "odisse harpy r30 floating: (267795,557564,8853) -> (267795, 557564, 8123), floor, 0 sideways, -730 up (DR-540, Atlantis spawns off the navmesh)"
+ },
+ {
+  "table": "Mob",
+  "key": "mid_100012922",
+  "set": {
+   "Z": 8123
+  },
+  "why": "odisse harpy r73 floating: (267795,557564,8853) -> (267795, 557564, 8123), floor, 0 sideways, -730 up (DR-540, Atlantis spawns off the navmesh)"
+ },
+ {
+  "table": "Mob",
+  "key": "100012922",
+  "set": {
+   "Z": 8123
+  },
+  "why": "odisse harpy r130 floating: (267795,557564,8853) -> (267795, 557564, 8123), floor, 0 sideways, -730 up (DR-540, Atlantis spawns off the navmesh)"
+ },
+ {
+  "table": "Mob",
+  "key": "alb_100012006",
+  "set": {
+   "Z": 8209
+  },
+  "why": "odisse harpy r30 floating: (277588,566270,8745) -> (277588, 566270, 8209), floor, 0 sideways, -536 up (DR-540, Atlantis spawns off the navmesh)"
+ },
+ {
+  "table": "Mob",
+  "key": "mid_100012006",
+  "set": {
+   "Z": 8209
+  },
+  "why": "odisse harpy r73 floating: (277588,566270,8745) -> (277588, 566270, 8209), floor, 0 sideways, -536 up (DR-540, Atlantis spawns off the navmesh)"
+ },
+ {
+  "table": "Mob",
+  "key": "100012006",
+  "set": {
+   "Z": 8209
+  },
+  "why": "odisse harpy r130 floating: (277588,566270,8745) -> (277588, 566270, 8209), floor, 0 sideways, -536 up (DR-540, Atlantis spawns off the navmesh)"
+ },
+ {
+  "table": "Mob",
   "key": "alb_100016501",
   "set": {
    "Z": 7997
@@ -746,6 +842,54 @@
    "Z": 9427
   },
   "why": "okypete harpy r130 floating: (365776,618748,9836) -> (365776, 618748, 9427), floor, 0 sideways, -409 up (DR-540, Atlantis spawns off the navmesh)"
+ },
+ {
+  "table": "Mob",
+  "key": "alb_100009832",
+  "set": {
+   "Z": 10991
+  },
+  "why": "podarge harpy r30 floating: (369278,621539,11504) -> (369278, 621539, 10991), floor, 0 sideways, -513 up (DR-540, Atlantis spawns off the navmesh)"
+ },
+ {
+  "table": "Mob",
+  "key": "mid_100009832",
+  "set": {
+   "Z": 10991
+  },
+  "why": "podarge harpy r73 floating: (369278,621539,11504) -> (369278, 621539, 10991), floor, 0 sideways, -513 up (DR-540, Atlantis spawns off the navmesh)"
+ },
+ {
+  "table": "Mob",
+  "key": "100009832",
+  "set": {
+   "Z": 10991
+  },
+  "why": "podarge harpy r130 floating: (369278,621539,11504) -> (369278, 621539, 10991), floor, 0 sideways, -513 up (DR-540, Atlantis spawns off the navmesh)"
+ },
+ {
+  "table": "Mob",
+  "key": "alb_100009352",
+  "set": {
+   "Z": 8494
+  },
+  "why": "podarge harpy r30 floating: (381341,626829,8952) -> (381341, 626829, 8494), floor, 0 sideways, -458 up (DR-540, Atlantis spawns off the navmesh)"
+ },
+ {
+  "table": "Mob",
+  "key": "mid_100009352",
+  "set": {
+   "Z": 8494
+  },
+  "why": "podarge harpy r73 floating: (381341,626829,8952) -> (381341, 626829, 8494), floor, 0 sideways, -458 up (DR-540, Atlantis spawns off the navmesh)"
+ },
+ {
+  "table": "Mob",
+  "key": "100009352",
+  "set": {
+   "Z": 8494
+  },
+  "why": "podarge harpy r130 floating: (381341,626829,8952) -> (381341, 626829, 8494), floor, 0 sideways, -458 up (DR-540, Atlantis spawns off the navmesh)"
  },
  {
   "table": "Mob",
