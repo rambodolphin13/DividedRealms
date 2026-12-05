@@ -569,7 +569,7 @@ namespace OfflineDaoc.TestClient
                     outcome = "it died or left";
                     break;
                 }
-                if (swings > 0 && s.EventsSince(since, combatKind).Count(e => e.Data is Dictionary d && (int)d["attacker"] == s.Oid) >= swings)
+                if (swings > 0 && s.EventsSince(since, combatKind).Count(e => e.Data is System.Collections.Generic.IDictionary<string, object> d && d.TryGetValue("attacker", out object who) && who is int a && a == s.Oid) >= swings)
                 {
                     outcome = $"swung {swings}";
                     break;
