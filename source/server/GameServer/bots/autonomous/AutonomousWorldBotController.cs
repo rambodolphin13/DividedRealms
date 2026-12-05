@@ -497,6 +497,7 @@ namespace DOL.GS
                     return false;
                 }
 
+                RecordReplanTrail(bot);
                 AcceptSavageMeleePullHandoff(brain, bot);
                 ClearStaleCast(bot);
                 // A selected Savage pull can have aggro without a landed blow.
@@ -576,6 +577,10 @@ namespace DOL.GS
                 }
 
                 if (RetireStaleDarknessFallsGoalAndEvacuate(bot))
+                    return true;
+
+                // DR-637: a solo bot waiting for its next plan steps out of monsters' reach (or rests) instead of standing.
+                if (GuardReplanWait(bot, nowTick))
                     return true;
 
                 // Roadside combat pauses the entire formation. Once it ends,
