@@ -151,6 +151,8 @@ public static partial class AutonomousBotGroupCoordinator
         public AutonomousGroupRecoveryState Recovery { get; } = new();
         public bool RecoveryRendezvousChosen { get; set; }
         public long NextRecoveryReadinessTick { get; set; }
+        /// <summary>When the current regroup episode started (DR-618 safety net).</summary>
+        public long RegroupStartedTick { get; set; }
         public int LockedSize { get; set; }
         public ushort RendezvousRegion { get; set; }
         public AutonomousRendezvousAttendance Attendance { get; } = new();
@@ -1452,6 +1454,15 @@ public static partial class AutonomousBotGroupCoordinator
             AutonomousGroupRecoveryState.ResourcesReady(member.HealthPercent, member.ManaPercent,
                 member.EndurancePercent, member.MaxMana > 0))).ToArray();
 
+    /// <summary>DR-618: the whole party alive, in the leader's region within the cohesion radius, rested, not riding,
+    /// not walking back from a release and not in combat.</summary>
+    private static bool RegroupPartyTogetherAndRested(GameBot[] members, GameBot leader) =>
+        members.Length >= 2 && members.All(member => member.IsAlive && !member.IsReturningAfterRelease &&
+            !member.IsOnStableMasterRoute && !member.InCombat && member.CurrentRegionID == leader.CurrentRegionID &&
+            member.IsWithinRadius(leader, CohesionRadius) &&
+            AutonomousGroupRecoveryState.ResourcesReady(member.HealthPercent, member.ManaPercent, member.EndurancePercent,
+                member.MaxMana > 0));
+
     private static bool MembersFullyRecovered(GameBot[] members) => members.Length >= 2 &&
         members.All(member => AutonomousRestPolicy.IsFullyRecovered(member.HealthPercent,
             member.ManaPercent, member.EndurancePercent, member.MaxMana > 0));
@@ -2529,6 +2540,7 @@ public static partial class AutonomousBotGroupCoordinator
             session.DungeonInteriorStagingPoint = default;
             session.DungeonArrivalHoldUntilTick = 0;
             session.Phase = "Regrouping";
+            session.RegroupStartedTick = GameLoop.GameLoopTime;
             session.LeaderReadyForAssembly = false;
             session.HeldUnreachableMembers.Clear();
             session.UnreachableSince.Clear();
@@ -2600,6 +2612,21 @@ public static partial class AutonomousBotGroupCoordinator
             {
                 session.Phase = "Choosing group target";
                 Log.Info($"AUTONOMOUS_GROUP_REGROUP_READY group={session.Id} size={members.Length} " +
+                    $"remainingSeconds={session.TaskClock.RemainingMilliseconds(GameLoop.GameLoopTime) / 1000}");
+            }
+            else if (session.LeaderReadyForAssembly && leader != null &&
+                     AutonomousGroupRecoveryState.RegroupHoldTimedOut(session.RegroupStartedTick, GameLoop.GameLoopTime,
+                         RegroupPartyTogetherAndRested(members, leader)) &&
+                     session.Recovery.ForceComplete())
+            {
+                // DR-618: everyone is alive, next to the leader, rested and out of combat, but the readiness check still
+                // fails (a member off its exact slot, or still flagged attacking / with an aggro entry). Say which, and go on.
+                session.Phase = "Choosing group target";
+                Log.Warn($"AUTONOMOUS_GROUP_REGROUP_TIMEOUT group={session.Id} size={members.Length} " +
+                    $"heldSeconds={(GameLoop.GameLoopTime - session.RegroupStartedTick) / 1000} leader=\"{leader.Name}\" " +
+                    $"members=\"{string.Join(";", members.Select(member => $"{member.Name}:slot={AtRendezvous(session, member)}" +
+                        $":combat={member.InCombat}:attacking={member.IsAttacking}:aggro={(member.Brain as BotBrain)?.AggroCount ?? 0}" +
+                        $":toLeader={(int)member.GetDistanceTo(leader)}"))}\" " +
                     $"remainingSeconds={session.TaskClock.RemainingMilliseconds(GameLoop.GameLoopTime) / 1000}");
             }
         }

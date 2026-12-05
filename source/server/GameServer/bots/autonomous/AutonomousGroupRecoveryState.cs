@@ -61,6 +61,25 @@ namespace DOL.GS
             return true;
         }
 
+        /// <summary>
+        /// DR-618 safety net: a regroup that has waited this long with the whole party alive, together, rested and out of
+        /// combat ends even if a member still counts as busy or off its slot. Night run 2026-12-02: 26 parties sat in
+        /// Regrouping 15-50 minutes, everyone at full health and 'Formed up at rendezvous', until their task expired.
+        /// </summary>
+        public const long RegroupHoldLimitMilliseconds = 10 * 60_000L;
+
+        public static bool RegroupHoldTimedOut(long regroupStartedTick, long now, bool partyTogetherAndRested) =>
+            partyTogetherAndRested && regroupStartedTick > 0 && now - regroupStartedTick >= RegroupHoldLimitMilliseconds;
+
+        /// <summary>Ends the regroup episode without the readiness check (the DR-618 safety net).</summary>
+        public bool ForceComplete()
+        {
+            if (!IsRegrouping) return false;
+            IsRegrouping = false;
+            _readySince = null;
+            return true;
+        }
+
         public static bool ResourcesReady(int health, int power, int endurance, bool usesPower) =>
             health >= 90 && (!usesPower || power >= 80) && endurance >= 80;
     }

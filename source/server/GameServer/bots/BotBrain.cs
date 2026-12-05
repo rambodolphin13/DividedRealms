@@ -169,6 +169,9 @@ namespace DOL.AI.Brain
 
         public virtual bool HasAggro => !AggroList.IsEmpty;
 
+        /// <summary>Entries in the aggro list (diagnostics only, DR-618).</summary>
+        public int AggroCount => AggroList.Count;
+
         /// <summary>True when the bot is already casting this very spell on this very target, which must be left to finish.
         /// The same spell picked for someone else (an emergency heal on another member) still replaces it.</summary>
         public static bool IsAlreadyCastingSpell(bool isCasting, int? currentSpellId, int spellId, object currentTarget, object target) =>

@@ -27,6 +27,29 @@ public sealed class UT_AutonomousGroupRecoveryState
     }
 
     [Test]
+    public void RegroupHeldTenMinutesByABusyMemberEndsByTheSafetyNet()
+    {
+        // DR-618: everyone alive, together and rested, but one member still counts as busy: TryComplete never succeeds.
+        var recovery = new AutonomousGroupRecoveryState();
+        Member[] members = Ready();
+        recovery.Observe(members, false);
+        members[0] = members[0] with { Deaths = 1 };
+        Assert.That(recovery.Observe(members, true), Is.True);
+        members[2] = members[2] with { Busy = true };
+        Assert.That(recovery.TryComplete(members, 60_000), Is.False);
+        Assert.That(recovery.TryComplete(members, 70_000), Is.False);
+        long started = 1_000;
+        Assert.That(AutonomousGroupRecoveryState.RegroupHoldTimedOut(started, started + 9 * 60_000, true), Is.False);
+        Assert.That(AutonomousGroupRecoveryState.RegroupHoldTimedOut(started, started + 10 * 60_000, false), Is.False,
+            "a party that is not together and rested keeps waiting");
+        Assert.That(AutonomousGroupRecoveryState.RegroupHoldTimedOut(0, 99 * 60_000, true), Is.False, "no regroup started");
+        Assert.That(AutonomousGroupRecoveryState.RegroupHoldTimedOut(started, started + 10 * 60_000, true), Is.True);
+        Assert.That(recovery.ForceComplete(), Is.True);
+        Assert.That(recovery.IsRegrouping, Is.False);
+        Assert.That(recovery.ForceComplete(), Is.False, "only one episode to end");
+    }
+
+    [Test]
     public void DeathFollowedByResurrectionBetweenPulsesStillTriggersRecovery()
     {
         var recovery = new AutonomousGroupRecoveryState();
