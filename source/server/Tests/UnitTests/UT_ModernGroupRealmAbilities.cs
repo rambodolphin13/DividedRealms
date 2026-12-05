@@ -80,7 +80,7 @@ namespace DOL.UnitTests
             var effect = caster.effectListComponent.GetEffects(eEffect.ModernRealmMelodies).OfType<ModernRealmMelodiesEffect>().Single();
             Assert.That(effect.PulseFreq, Is.EqualTo(3000));
             for (int tick = 0; tick < 20; tick++) effect.OnEffectPulse();
-            Assert.That(ally.Healed, Is.EqualTo(4000)); Assert.That(caster.Healed, Is.Zero);
+            Assert.That(ally.Healed, Is.EqualTo(3990), "daoc.gg rank 5: 399 x 10"); Assert.That(caster.Healed, Is.Zero);
             Assert.That(caster.Disabled, Is.EqualTo(900000));
         }
         [Test]

@@ -1,6 +1,6 @@
 {
  "format": "offline-daoc-world-editor-2",
- "created": "2026-12-05T04:20:18.678114+00:00",
+ "created": "2026-12-05T12:34:56.162380+00:00",
  "clientWorld": "a4e2c57490d7f89c0c47af0ed9de1583ddcd5ca8847a814f6baa5017dc97e47d",
  "changes": [
   {
@@ -66,7 +66,7 @@
     "Description": "Ground-targetted radius cloud spell that lasts 30 seconds. Every 7 seconds anyone near the object representing the center of the cloud is stunned for 3 seconds."
    },
    "after": {
-    "Description": "Targeted storm, 360 radius, lasting 15/20/25/30/35 seconds. Every 5 seconds enemies inside are stunned for 2 seconds (unresistable)."
+    "Description": "Targeted storm, 360 radius, lasting 14/19/24/29/34 seconds. Every 5 seconds enemies inside are stunned for 2 seconds (unresistable)."
    }
   },
   {
@@ -122,6 +122,39 @@
    },
    "after": {
     "Description": "Instantly heals all group members (except the user) within 2000 range for 500/875/1250/1750/2250."
+   }
+  },
+  {
+   "table": "Ability",
+   "key": 321,
+   "op": "update",
+   "before": {
+    "Description": "Your character receives a 30 second boost to all magical resistances."
+   },
+   "after": {
+    "Description": "Gives your group 10/15/20/30/40% extra resistance to magic damage for 20 seconds. Does not stack with Barrier of Fortitude or Soldier's Barricade."
+   }
+  },
+  {
+   "table": "Ability",
+   "key": 104,
+   "op": "update",
+   "before": {
+    "Description": "30-second group minimum evade chance: 5/7/10/15/20 percent, without adding to a higher existing chance."
+   },
+   "after": {
+    "Description": "30-second group minimum evade chance: 5/10/15/20/25 percent, without adding to a higher existing chance."
+   }
+  },
+  {
+   "table": "Ability",
+   "key": 312,
+   "op": "update",
+   "before": {
+    "Description": "Your group will receive a massive health regeneration boost for 30 seconds."
+   },
+   "after": {
+    "Description": "Heals other group members within 1500 ten times over 30 seconds: 99/174/249/324/399 per tick."
    }
   }
  ],

@@ -127,6 +127,7 @@ namespace DOL.GS.RealmAbilities
         // Berserker, Savage) train it again since 1.128 at the standard 5/5/5/7/8. The cost call has no player, so the
         // cheaper classes use their own keys.
         public const string ReducedKey = "Modern_ReducedCharge", ValkyrieKey = "Valkyrie_Charge";
+        public const int DurationMs = 10000;
         public bool Reduced => KeyName is ReducedKey or ValkyrieKey;
         public override int CostForUpgrade(int currentLevel) => !Reduced ? ModernRealmRanks.ActiveCost(currentLevel) :
             currentLevel < 0 || currentLevel >= 5 ? 1000 : new[] { 3, 3, 3, 5, 6 }[currentLevel];
@@ -138,12 +139,13 @@ namespace DOL.GS.RealmAbilities
                 living.effectListComponent.ContainsEffectForEffectType(eEffect.MovementSpeedDebuff) ||
                 living.effectListComponent.ContainsEffectForEffectType(eEffect.Charge))
                 return;
-            ECSGameEffectFactory.Create(new(living, 15000, 1, null), static (in i) => new ModernChargeEffect(i));
+            // daoc.gg: 10 seconds (1.108 said 15; no later note).
+            ECSGameEffectFactory.Create(new(living, DurationMs, 1, null), static (in i) => new ModernChargeEffect(i));
             DisableSkill(living);
         }
         public override void AddEffectsInfo(IList<string> list)
         {
-            list.Add("15 seconds of movement speed and crowd-control immunity. Target: Self.");
+            list.Add("10 seconds of movement speed and crowd-control immunity. Target: Self.");
             list.Add("Does not remove existing roots or snares.");
         }
     }

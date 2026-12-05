@@ -69,6 +69,7 @@ namespace DOL.GS.RealmAbilities
     public class ModernJuggernaut : ModernGroupRealmAbility
     {
         public ModernJuggernaut(DbAbility ability, int level) : base(ability, level) { }
+        public override bool LevelGated => true;
         public override int GetReUseDelay(int rank) => 900;
         // Live 1.113: 5/10/15/20/25 levels.
         public static int Amount(int rank) => ModernRealmRanks.Value(rank, 5, 10, 15, 20, 25);
@@ -110,7 +111,8 @@ namespace DOL.GS.RealmAbilities
     public class ModernStrikePrediction : ModernGroupRealmAbility
     {
         public ModernStrikePrediction(DbAbility ability, int level) : base(ability, level) { }
-        public static int Amount(int rank) => ModernRealmRanks.Value(rank, 5, 7, 10, 15, 20);
+        // daoc.gg: 5/10/15/20/25% (1.108 said 5/7/10/15/20; no later note).
+        public static int Amount(int rank) => ModernRealmRanks.Value(rank, 5, 10, 15, 20, 25);
         public static int MinimumChance(GameLiving living, int normal) => living.effectListComponent == null ? normal : Math.Max(normal,
             (int)(living.effectListComponent.GetAbilityEffects(eEffect.ModernStrikePrediction)
                 .OfType<ModernStrikePredictionEffect>().FirstOrDefault(e => e.IsActive && !e.IsEnding)?.Effectiveness ?? 0) * 10);
@@ -125,7 +127,7 @@ namespace DOL.GS.RealmAbilities
             }
             if (used) DisableSkill(living);
         }
-        public override void AddEffectsInfo(IList<string> list) => list.Add("30-second group minimum evade chance: 5/7/10/15/20%. Does not add to a higher existing evade chance.");
+        public override void AddEffectsInfo(IList<string> list) => list.Add("30-second group minimum evade chance: 5/10/15/20/25%. Does not add to a higher existing evade chance.");
     }
     public class ModernStrikePredictionEffect : ECSGameAbilityEffect
     {

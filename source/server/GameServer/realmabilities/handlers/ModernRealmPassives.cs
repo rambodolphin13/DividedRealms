@@ -23,6 +23,11 @@ namespace DOL.GS.RealmAbilities
         public static int Veil(int rank) => Value(rank, 10, 15, 20, 30, 40, 50, 60, 70, 80);
         public static int Health(int rank) => Value(rank, 25, 50, 75, 100, 150, 200, 250, 325, 400);
         public static int Power(int rank) => Value(rank, 15, 25, 40, 55, 75, 100, 130, 165, 200);
+        // daoc.gg marks 13 realm abilities "minimum_level 40" and no later patch note removes it (owner rule 2026-12-05:
+        // daoc.gg is the base). Stormforged and the Sovereign classes are exempt: they never lose anything.
+        public const int MinimumLevel = 40;
+        public static bool MeetsMinimumLevel(GamePlayer player) => player == null || player.Level >= MinimumLevel ||
+            player.CharacterClass != null && PendragonRules.IsSovereign(player.CharacterClass.ID);
     }
 
     public class ModernAugStr : AtlasOF_RAStrengthEnhancer, IModernRealmAbility
@@ -202,6 +207,7 @@ namespace DOL.GS.RealmAbilities
         public override int CostForUpgrade(int currentLevel) => ModernRealmRanks.PassiveCost(currentLevel);
         public override int GetAmountForLevel(int level) => ModernRealmRanks.Health(level);
         protected override void SendUpdates(GameLiving target) => target.effectListComponent.RequestPlayerUpdate(EffectHelper.PlayerUpdate.Stats | EffectHelper.PlayerUpdate.Status);
+        public override bool CheckRequirement(GamePlayer player) => ModernRealmRanks.MeetsMinimumLevel(player);
     }
 
     public class ModernEtherealBond : RAPropertyEnhancer, IModernRealmAbility
@@ -250,6 +256,7 @@ namespace DOL.GS.RealmAbilities
         public override int MaxLevel => 9;
         public override int CostForUpgrade(int currentLevel) => ModernRealmRanks.PassiveCost(currentLevel);
         public override int GetAmountForLevel(int rank) => ModernRealmRanks.Crit(rank);
+        public override bool CheckRequirement(GamePlayer player) => ModernRealmRanks.MeetsMinimumLevel(player);
     }
     public class ModernPhysicalDefense : PhysicalDefenceAbility, IModernRealmAbility
     {

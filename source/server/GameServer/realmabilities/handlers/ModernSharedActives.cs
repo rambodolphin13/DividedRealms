@@ -146,6 +146,7 @@ namespace DOL.GS.RealmAbilities
         // Live 1.119: 5-minute reuse at every rank, 5-second cast, and the trap only reacts to enemy realm players.
         public const int Lifetime = 600000, CastMs = 5000;
         public ModernDecimationTrap(DbAbility ability, int level) : base(ability, level) { }
+        public override bool LevelGated => true;
         public override int GetReUseDelay(int rank) => 300;
         public static int Damage(int rank) => ModernRealmRanks.Value(rank, 300, 450, 600, 750, 900);
         public Spell BuildSpell(int rank) => new(new DbSpell { Name = "Decimation Trap", Type = eSpellType.DirectDamage.ToString(),
@@ -327,6 +328,7 @@ namespace DOL.GS.RealmAbilities
     {
         public const int Range = 2000, BuffDuration = 1200000;
         public ModernDivineIntervention(DbAbility ability, int level) : base(ability, level) { }
+        public override bool LevelGated => true;
         public static int Pool(int rank) => ModernRealmRanks.Value(rank, 1000, 1500, 2000, 2500, 3000);
         public override void Execute(GameLiving living)
         {

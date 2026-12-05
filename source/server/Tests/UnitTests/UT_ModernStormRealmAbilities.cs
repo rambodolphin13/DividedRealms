@@ -100,7 +100,7 @@ namespace DOL.UnitTests
             var st = new Storm(caster, ModernStormKind.Tempest, 5);
             Assert.That((nm.Radius, nm.LifetimeSeconds, nm.PulseMilliseconds), Is.EqualTo((350, 30, 5000)));
             Assert.That((twf.Radius, twf.LifetimeSeconds, twf.PulseMilliseconds), Is.EqualTo((500, 10, 3000)));
-            Assert.That((st.Radius, st.LifetimeSeconds, st.PulseMilliseconds), Is.EqualTo((360, 35, 5000)));
+            Assert.That((st.Radius, st.LifetimeSeconds, st.PulseMilliseconds), Is.EqualTo((360, 34, 5000)), "daoc.gg 14/19/24/29/34");
             Assert.That(nm.ShouldExpire(GameLoop.GameLoopTime), Is.False);
             Assert.That(nm.ShouldExpire(GameLoop.GameLoopTime + 30001), Is.True);
             caster.Leave(); Assert.That(nm.ShouldExpire(GameLoop.GameLoopTime), Is.True);

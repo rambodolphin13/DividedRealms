@@ -1,6 +1,6 @@
 {
  "format": "offline-daoc-world-editor-2",
- "created": "2026-12-05T04:46:06.661264+00:00",
+ "created": "2026-12-05T12:34:59.309475+00:00",
  "clientWorld": "a4e2c57490d7f89c0c47af0ed9de1583ddcd5ca8847a814f6baa5017dc97e47d",
  "changes": [
   {
@@ -13,7 +13,7 @@
     "KeyName": "Modern_ReducedCharge",
     "Name": "Charge",
     "InternalID": 3054,
-    "Description": "15 seconds of unbreakable speed 3 with immunity to stun, mesmerize, snare and root. Training cost 3/3/3/5/6 (live 1.128c, Reaver and Vampiir).",
+    "Description": "10 seconds of unbreakable speed 3 with immunity to stun, mesmerize, snare and root. Training cost 3/3/3/5/6 (live 1.128c, Reaver and Vampiir).",
     "IconID": 3034,
     "Implementation": "DOL.GS.RealmAbilities.ModernCharge",
     "LastTimeRowUpdated": "2000-01-01 00:00:00"
@@ -27,7 +27,7 @@
     "Description": "Target does not consume endurance while sprinting for the duration."
    },
    "after": {
-    "Description": "15 seconds of unbreakable speed 3 with immunity to stun, mesmerize, snare and root. Damage still lands."
+    "Description": "10 seconds of unbreakable speed 3 with immunity to stun, mesmerize, snare and root. Damage still lands."
    }
   },
   {
@@ -50,6 +50,17 @@
    },
    "after": {
     "AbilityKey": "Modern_ReducedCharge"
+   }
+  },
+  {
+   "table": "Ability",
+   "key": 380,
+   "op": "update",
+   "before": {
+    "Description": "15 seconds of Charge, usable without selecting an enemy player."
+   },
+   "after": {
+    "Description": "10 seconds of Charge, usable without selecting an enemy player."
    }
   }
  ],

@@ -92,8 +92,8 @@ namespace DOL.UnitTests
         public void StrikePredictionProvidesAMinimumInsteadOfStackingEvade()
         {
             var actor = New(); new ModernStrikePrediction(Def("strike"), 5).Execute(actor); actor.effectListComponent.BeginTick();
-            Assert.That(ModernStrikePrediction.MinimumChance(actor, 0), Is.EqualTo(200));
-            Assert.That(ModernStrikePrediction.MinimumChance(actor, 100), Is.EqualTo(200));
+            Assert.That(ModernStrikePrediction.MinimumChance(actor, 0), Is.EqualTo(250), "daoc.gg rank 5: 25%");
+            Assert.That(ModernStrikePrediction.MinimumChance(actor, 100), Is.EqualTo(250));
             Assert.That(ModernStrikePrediction.MinimumChance(actor, 300), Is.EqualTo(300));
             Assert.That(actor.AbilityBonus[eProperty.EvadeChance], Is.Zero);
         }
