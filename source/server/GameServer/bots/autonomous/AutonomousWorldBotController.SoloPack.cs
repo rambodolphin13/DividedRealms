@@ -127,7 +127,6 @@ namespace DOL.GS
                              $"class=\"{bot.ClassName}\" realm={GlobalConstants.RealmToName(bot.Realm)} target=\"{threat.Name}\" " +
                              $"targetLevel={threat.Level} con={con} adds={adds} allowed={allowed} camp=\"{_camp?.Id}\" " +
                              $"region={bot.CurrentRegionID} at={threat.X},{threat.Y},{threat.Z}");
-                    if (TrySwitchDarknessFallsRoom(bot)) return true;
                     RejectDungeonRoute(bot, $"{threat.Name} (level {threat.Level}) guards the room with {adds} more in reach; too many to pull alone");
                     return true;
                 default:
@@ -153,23 +152,6 @@ namespace DOL.GS
                     AutonomousStuckWatchdog.MarkProgress(bot, eAutonomousProgressKind.Objective);
                     return true;
             }
-        }
-
-        /// <summary>A Darkness Falls room given up as too dense: stay in Darkness Falls and walk to another live room of the
-        /// same monster in this realm's wing when there is one (a solo bot sent home walked the exit route, where most of
-        /// the remaining deaths were), and keep the dense room off its list for half an hour.</summary>
-        private bool TrySwitchDarknessFallsRoom(GameBot bot)
-        {
-            if (_camp?.RegionId != AutonomousDarknessFallsPolicy.RegionId)
-                return false;
-            string dense = _camp.Id;
-            _darknessFallsNextNearbyCampProbeTick = 0;
-            if (!TryContinueNearbyDarknessFallsGrind(bot))
-                return false;
-            _rejectedDungeonCamps[dense] = GameLoop.GameLoopTime + AutonomousSoloPackPolicy.DenseCampRejectMilliseconds;
-            Log.Info($"AUTONOMOUS_SOLO_PACK_SKIP stage=switch bot={bot.Name} id={bot.DatabaseID} level={bot.Level} " +
-                     $"from=\"{dense}\" to=\"{_camp?.Id}\" region={bot.CurrentRegionID}");
-            return true;
         }
 
         /// <summary>
@@ -201,7 +183,6 @@ namespace DOL.GS
                      $"dense={_soloPackDenseTargets} allowed={SoloAllowedAdds(bot)} camp=\"{_camp.Id}\" region={bot.CurrentRegionID} " +
                      $"at={bot.X},{bot.Y},{bot.Z}");
             _soloPackDenseSince = 0;
-            if (TrySwitchDarknessFallsRoom(bot)) return true;
             RejectDungeonRoute(bot, $"Every {_camp.MonsterName} here stands in a pack too dense to pull alone");
             return true;
         }
