@@ -1022,6 +1022,26 @@ namespace DOL.UnitTests
         }
 
         [Test]
+        public void MovingEndsThePulsingTrackButNotOtherPulses()
+        {
+            // DR-558: live Track pulses every 2 s (daoc.gg); moving must end the pulse, not only the current effect.
+            Bot bot = NewBot(typeof(ClassWarden));
+            Spell track = new(new DbSpell { SpellID = 99975, Name = "Track", Type = "TrackStealth", Target = "Self",
+                Pulse = 1, Frequency = 20, Duration = 2, Value = 45, CastTime = 2 }, 1);
+            Spell other = Song("EnduranceRegenBuff", id: 99976);
+            var trackPulse = new ECSPulseEffect(new(bot, 0, 1, new SpellHandler(bot, track, Line)), track.Frequency);
+            var otherPulse = new ECSPulseEffect(new(bot, 0, 1, new SpellHandler(bot, other, Line)), other.Frequency);
+            trackPulse.Start();
+            otherPulse.Start();
+            bot.effectListComponent.BeginTick();
+
+            TrackStealthSpellHandler.OnMove(bot);
+
+            Assert.That(trackPulse.IsEnding || !trackPulse.IsActive, Is.True, "moving ends the Track pulse");
+            Assert.That(otherPulse.IsEnding, Is.False, "other pulses keep running");
+        }
+
+        [Test]
         public void UnderLiveChantRulesWardenAddsItsDamageChantBesideActiveBladeturn()
         {
             bool previous = DOL.GS.ServerProperties.Properties.ALLOW_MULTIPLE_CHANTS;
