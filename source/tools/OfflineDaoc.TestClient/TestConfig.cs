@@ -23,7 +23,7 @@ namespace OfflineDaoc.TestClient
         static readonly string[] GrantedCommands =
         {
             "GMinfo", "artifact", "blink", "cast", "clearinventory", "crafting", "debug", "fly", "gmstealth", "harm", "heal",
-            "item", "jump", "mob", "morph", "npc", "object", "offlinejump", "player", "speed", "spammob", "stop",
+            "item", "jump", "mltrial", "mob", "morph", "npc", "object", "offlinejump", "player", "speed", "spammob", "stop",
             "taxitest", "teleport", "walk", "weather", "zone",
         };
 
