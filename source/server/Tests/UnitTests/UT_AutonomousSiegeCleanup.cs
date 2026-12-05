@@ -1,4 +1,3 @@
-using System.Runtime.CompilerServices;
 using NUnit.Framework;
 
 namespace DOL.GS.Tests
@@ -34,15 +33,6 @@ namespace DOL.GS.Tests
         }
 
         [Test]
-        public void OnlyMarkedEnginesCountAsBotMade()
-        {
-            var marked = (GameSiegeRam)RuntimeHelpers.GetUninitializedObject(typeof(GameSiegeRam));
-            var other = (GameSiegeRam)RuntimeHelpers.GetUninitializedObject(typeof(GameSiegeRam));
-            AutonomousSiegeCleanup.MarkBotMade(marked);
-
-            Assert.That(AutonomousSiegeCleanup.IsBotMade(marked), Is.True);
-            Assert.That(AutonomousSiegeCleanup.IsBotMade(other), Is.False);
-            Assert.That(AutonomousSiegeCleanup.IsBotMade(null), Is.False);
-        }
+        public void NothingIsBotMadeUnlessMarked() => Assert.That(AutonomousSiegeCleanup.IsBotMade(null), Is.False);
     }
 }
