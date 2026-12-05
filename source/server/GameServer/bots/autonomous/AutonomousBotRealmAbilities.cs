@@ -28,13 +28,23 @@ public static class AutonomousBotRealmAbilities
         IgnorePain = "AtlasOF_IgnorePain", IgnorePainTank = "AtlasOF_IgnorePainTank", SecondWind = "AtlasOF_SecondWind",
         Purge = "AtlasOF_Purge", PurgeReduced = "AtlasOF_PurgeReduced";
 
+    // Stormforged trains its own uncut copies of some RAs (owner rule: never nerfed); a build step naming the shared
+    // key buys the class's copy at the same point. Static Tempest has no build step (bots never buy that active).
+    public const string SovereignMasteryOfMagery = "Modern_SovereignMasteryOfMagery";
+    private static readonly Dictionary<string, string> StepAliases = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["AtlasOF_MasteryOfMagery"] = SovereignMasteryOfMagery,
+    };
+    public static string StepKey(string key, IReadOnlyDictionary<string, int> available) =>
+        !available.ContainsKey(key) && StepAliases.TryGetValue(key, out string alias) && available.ContainsKey(alias) ? alias : key;
+
     /// <summary>Prerequisites, as the Atlas handlers' CheckRequirement (written for GamePlayer only).</summary>
     public static (string Key, int Level)? Requirement(string key, int classId) => key switch
     {
         "AtlasOF_MasteryOfPain" or "AtlasOF_MasteryOfParrying" or "AtlasOF_MasteryOfBlocking" or
             "AtlasOF_DualistsReflexes" or "AtlasOF_FalconsEye" => (AugDex, 2),
         "AtlasOF_MasteryOfArchery" or "AtlasOF_HailOfBlows" or "AtlasOF_Bladedance" or "AtlasOF_WhirlingDervish" => (AugDex, 3),
-        "AtlasOF_MasteryOfHealing" or "AtlasOF_MasteryOfMagery" or "AtlasOF_MasteryOfTheArcane" or
+        "AtlasOF_MasteryOfHealing" or "AtlasOF_MasteryOfMagery" or SovereignMasteryOfMagery or "AtlasOF_MasteryOfTheArcane" or
             "AtlasOF_WildPower" or "AtlasOF_WildHealing" or "AtlasOF_WildArcana" or "AtlasOF_WildMinion" => (AugAcuity, 2),
         "AtlasOF_MasteryOfTheArt" or "AtlasOF_MasteryOfConcentration" => (AugAcuity, 3),
         "AtlasOF_MasteryOfArms" => classId == (int)eCharacterClass.Friar ? (AugDex, 3) : (AugStr, 3),
@@ -149,8 +159,9 @@ public static class AutonomousBotRealmAbilities
         };
         foreach (Step step in build)
         {
-            if (!available.TryGetValue(step.Key, out int max) || Redundant(step.Key) || !Meets(step.Key)) continue;
-            if (!Raise(step.Key, Math.Min(step.Level, max))) return owned;
+            string key = StepKey(step.Key, available);
+            if (!available.TryGetValue(key, out int max) || Redundant(key) || !Meets(key)) continue;
+            if (!Raise(key, Math.Min(step.Level, max))) return owned;
         }
         // The rest, cheapest next level first (ties by name), low-value passives last.
         while (true)
