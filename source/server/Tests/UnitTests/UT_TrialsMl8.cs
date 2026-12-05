@@ -169,6 +169,19 @@ namespace DOL.UnitTests
         }
 
         [Test]
+        public void Gorgons_NoSisterPullsAPartyStandingAtTheStarter()
+        {
+            TrialDefinition gorgons = Steps()[7];
+            foreach (TrialMobSpec sister in gorgons.Phases.SelectMany(phase => phase.Mobs).Where(mob => mob.Tag == "sister"))
+            {
+                TrialPoint at = sister.At.Value;
+                double distance = System.Math.Sqrt(System.Math.Pow(at.X - gorgons.Anchor.X, 2) + System.Math.Pow(at.Y - gorgons.Anchor.Y, 2));
+                // A party stands in formation up to about 200 around its leader at the starter.
+                Assert.That(distance, Is.GreaterThan(sister.AggroRange + 200), $"{sister.Name} is {distance:0} from the starter with aggro {sister.AggroRange}");
+            }
+        }
+
+        [Test]
         public void CentaursHunt_NeedsOneLieutenantOnly()
         {
             TrialDefinition hunt = Steps()[3];

@@ -888,6 +888,19 @@ namespace DOL.GS.Trials
             };
         }
 
+        /// <summary>
+        /// How close a gorgon sister notices a party. Giathna's lair is 469 from the Servant: at the default 1,500 she pulled the
+        /// party the moment it stood at the starter, and all four of her neighbours sent their cobras at second 4, which is the
+        /// "rush the middle" the intro warns against (bot group run 2026-12-05). The edges must be choosable.
+        /// </summary>
+        public const int SisterAggroRange = 250;
+
+        private static TrialMobSpec Sister(TrialMobSpec spec)
+        {
+            spec.AggroRange = SisterAggroRange;
+            return spec;
+        }
+
         private static TrialDefinition GorgonsSecret()
         {
             TrialPoint kynthiaAt = new(485110, 715254, 15208);
@@ -950,7 +963,7 @@ namespace DOL.GS.Trials
                     new TrialPhase
                     {
                         Announce = "The gorgons stir in their lairs. Kynthia waits at the far end.",
-                        Mobs = sisters.Select(sister => Foe(sister.Name, Gorgon, 66, 65, 18000, 1.3, sister.At, "sister", eDamageType.Thrust, false))
+                        Mobs = sisters.Select(sister => Sister(Foe(sister.Name, Gorgon, 66, 65, 18000, 1.3, sister.At, "sister", eDamageType.Thrust, false)))
                             .Append(Foe("Kynthia's Guide", Gorgon, 66, 63, 12000, 1.1, new TrialPoint(485177, 715236, 15208), "guide", eDamageType.Thrust, false))
                             .Append(new TrialMobSpec
                             {
