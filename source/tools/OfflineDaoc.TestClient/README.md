@@ -15,7 +15,7 @@ OfflineDaoc.TestClient --runtime <install>\runtime --check                # no s
 ```
 
 Build with `dotnet build -c Release -o ..\..\..\artifacts\test-client` from this folder (from `Source`, adjust the
-there (`.mcp.json` for Claude, `~/.codex/config.toml` for Codex). Scenarios are JSON lists of tool calls with `expect` and `forbid` text, and exit non-zero on a failure.
+there (`.mcp.json` for Claude, `~/.codex/config.toml` for Codex). Scenarios are JSON lists of tool calls with `expect` and `forbid` text, and exit non-zero on a failure. A step with `"optional": true` that fails prints SKIP and does not count (spare repeated fights on adds that may already be dead).
 
 ## Accounts
 

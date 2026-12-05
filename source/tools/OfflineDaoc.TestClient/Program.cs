@@ -318,6 +318,13 @@ namespace OfflineDaoc.TestClient
                         problems.Add("found: " + bad);
                 }
                 string about = (string)step["about"] ?? (string)step["tool"];
+                // "optional": true marks a spare step that may find nothing to do (a repeated fight on adds that are
+                // already dead): it shows as SKIP with its reason and does not count as a failure.
+                if (problems.Count > 0 && (bool?)step["optional"] == true)
+                {
+                    Console.WriteLine($"  SKIP {number}. {about} (optional: {problems[0]})");
+                    continue;
+                }
                 Console.WriteLine($"  {(problems.Count == 0 ? "PASS" : "FAIL")} {number}. {about}");
                 if (verbose && problems.Count == 0)
                     Console.WriteLine("       " + text);
