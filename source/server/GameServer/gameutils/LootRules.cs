@@ -8,7 +8,8 @@ namespace DOL.GS
 {
     /// <summary>
     /// Loot tuning read from runtime/server/loot-rules.json, beside bot-goals.json (loot redesign phase 2, owner
-    /// 2026-11-05). Since 2026-11-15 the defaults are the owner's tuning (the values in docs/loot-rules.example.json), so a
+    /// 2026-11-05). Since 2026-11-15 the defaults are the owner's tuning (the values in docs/loot-rules.example.json; 2026-12-05
+    /// random items 0.35 with the XP link capped at 1.5, DR-535), so a
     /// missing file, or a setting left out of it, gets the tuned game; <see cref="Legacy"/> holds the drop rates from before.
     /// </summary>
     public sealed record LootRules
@@ -87,7 +88,7 @@ namespace DOL.GS
     public sealed record RandomItemLootRules
     {
         /// <summary>Every final chance is multiplied by this. 0.5 halves every random item drop.</summary>
-        public double ChanceMultiplier { get; init; } = 0.5; // owner 2026-11-05: about 1 in 8 solo before the XP link
+        public double ChanceMultiplier { get; init; } = 0.35; // owner 2026-12-05, DR-535 option B (was 0.5 from 2026-11-05)
 
         /// <summary>Extra multiplier for named mobs (capitalized names) and epic NPCs.</summary>
         public double NamedChanceMultiplier { get; init; } = 2.0; // owner 2026-11-15
@@ -144,7 +145,24 @@ namespace DOL.GS
         /// Drop chance follows the roller's experience rate (owner 2026-11-15): the higher the XP multiplier, the more
         /// random items. On by default.
         /// </summary>
-        public RandomItemXpRateRules XpRate { get; init; } = new();
+        public RandomItemXpRateRules XpRate { get; init; } = new(); // DR-535 option B: capped at 1.5x (was 3.0)
+
+        /// <summary>
+        /// Most bonus lines a random item may have (DR-575, owner 2026-12-05). 5 is the standard game: 4 lines, a 5th only
+        /// on items above level 75. Above 5, an item that rolled its full 4 lines rolls for more, one at a time, the first at
+        /// ExtraLineChance percent and each next at ExtraLineFalloff times the one before, stopping at the first miss.
+        /// </summary>
+        public int MaxBonusLines { get; init; } = 5;
+
+        public double ExtraLineChance { get; init; } = 50;
+
+        public double ExtraLineFalloff { get; init; } = 0.75;
+
+        /// <summary>
+        /// Each extra line adds this share of a normal line (a quarter of the item's budget) to the item's budget, so extra
+        /// lines are not just the same strength spread thinner. Budget.Max still caps the total.
+        /// </summary>
+        public double ExtraLineBudget { get; init; } = 0.5;
 
         /// <summary>
         /// Named mobs and epic NPCs roll item quality as if they conned this many steps higher (owner 2026-11-15), so
@@ -209,6 +227,10 @@ namespace DOL.GS
             if (XpRate == null)
                 throw new InvalidDataException("RandomItems.XpRate must be present when it is written.");
             XpRate.Validate("RandomItems.XpRate");
+            LootRules.Range(MaxBonusLines, 5, 10, "RandomItems.MaxBonusLines");
+            LootRules.Range(ExtraLineChance, 0, 100, "RandomItems.ExtraLineChance");
+            LootRules.Range(ExtraLineFalloff, 0, 1, "RandomItems.ExtraLineFalloff");
+            LootRules.Range(ExtraLineBudget, 0, 2, "RandomItems.ExtraLineBudget");
             LootRules.Range(NamedQualityConBonus, 0, 5, "RandomItems.NamedQualityConBonus");
             LootRules.Range(ToaChancePerQuality, 0, 25, "RandomItems.ToaChancePerQuality");
         }
@@ -218,7 +240,7 @@ namespace DOL.GS
     /// Random item chance scaled by the roller's experience rate: factor = rate ^ Exponent, kept from MinMultiplier to
     /// MaxMultiplier. The rate is the one the roller's kills use (xp_rate or xp_rate_by_level for players, bot_xp_rate or
     /// bot_xp_rate_by_level for autonomous gamebots, times rvr_zones_xp_rate in RvR zones). A rate of 1 changes nothing.
-    /// Exponent 1 follows the rate exactly; 0.4 turns 10x XP into about 2.5x drops.
+    /// Exponent 1 follows the rate exactly; 0.4 turns 10x XP into about 2.5x drops, which the 1.5 cap (DR-535) holds to 1.5x.
     /// </summary>
     public sealed record RandomItemXpRateRules
     {
@@ -232,7 +254,8 @@ namespace DOL.GS
 
         public double MinMultiplier { get; init; } = 0.5;
 
-        public double MaxMultiplier { get; init; } = 3.0;
+        /// <summary>1.5 since DR-535 (owner 2026-12-05, was 3.0); coin keeps 3.0.</summary>
+        public double MaxMultiplier { get; init; } = 1.5;
 
         public double Factor(double xpRate)
         {
@@ -327,8 +350,9 @@ namespace DOL.GS
 
         public double NamedMultiplier { get; init; } = 1.0;
 
-        /// <summary>Coin follows the killer's experience rate, the same curve as RandomItems.XpRate (owner 2026-11-15). On by default.</summary>
-        public RandomItemXpRateRules XpRate { get; init; } = new();
+        /// <summary>Coin follows the killer's experience rate, the same curve as RandomItems.XpRate (owner 2026-11-15). On by default,
+        /// capped at 3x (DR-535 lowered only the random item cap).</summary>
+        public RandomItemXpRateRules XpRate { get; init; } = new() { MaxMultiplier = 3.0 };
 
         internal void Validate()
         {

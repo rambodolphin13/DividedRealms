@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using DOL.Database;
 using DOL.Events;
 using DOL.GS.ServerProperties;
@@ -239,6 +240,7 @@ namespace DOL.GS
 
             bool hasProc = ProcSpellID != 0 || ProcSpellID1 != 0;
             double target = budget.Target(m_budgetLevel, Quality, hasProc, m_utilityMinimum);
+            target = ExtraLineTarget(target, m_extraLines, LootRulesFile.Current.RandomItems.ExtraLineBudget, budget.Max);
             int[] split = SplitBudget(types, values, target, type => LineCap(type, m_budgetLevel, budget.LineCapFactor));
             WriteBonusArrays(types, split);
 
@@ -880,6 +882,14 @@ namespace DOL.GS
             if (this.Object_Type == (int)eObjectType.Magical && number < 1)
                 number = 1;
 
+            // DR-575 (owner 2026-12-05): a host may allow more lines (loot-rules MaxBonusLines, 5 = the standard game).
+            // An item that rolled its full set rolls for more at a falling chance; extra lines also raise its budget.
+            RandomItemLootRules lineRules = LootRulesFile.Current.RandomItems;
+            int maxLines = Math.Clamp(lineRules.MaxBonusLines, 5, 10);
+            int normalLines = Math.Min(number, 5);
+            int extraLines = ExtraBonusLines(number, lineRules.MaxBonusLines, lineRules.ExtraLineChance, lineRules.ExtraLineFalloff,
+                percent => Util.Chance(percent / 100.0));
+
 
             bool fMagicScaled = false;
             bool fAddedBonus = false;
@@ -893,17 +903,24 @@ namespace DOL.GS
                 multiplier += 0.15;
             }
 
-            for (int i = 0; i < number; i++)
+            for (int i = 0; i < number + extraLines; i++)
             {
                 eBonusType type = this.GetPropertyType(toa);
                 eProperty property = this.GetProperty(type);
+                // an extra line tries a few rolls for a property the item doesn't have yet (normal lines keep the old single roll)
+                for (int retry = 0; i >= number && retry < 5 && this.BonusExists(property); retry++)
+                {
+                    type = this.GetPropertyType(toa);
+                    property = this.GetProperty(type);
+                }
                 double tmpMulti = multiplier;
                 if (type == eBonusType.Stat)
                     tmpMulti = 1;
                 if (!this.BonusExists(property))
                 {
                     int amount = (int)Math.Ceiling((double)GetBonusAmount(type, property));
-                    this.WriteBonus(property, amount);
+                    if (!this.WriteBonus(property, amount, maxLines))
+                        continue;
                     fAddedBonus = true;
                     if (!fMagicScaled)
                     {
@@ -913,10 +930,44 @@ namespace DOL.GS
                 }
             }
 
+            m_extraLines = Math.Max(0, CountBonusLines() - normalLines);
+
             // non magical items get lowercase names
             if (number == 0 || !fAddedBonus)
                 this.Name = this.Name.ToLower();
         }
+
+        /// <summary>Lines written beyond the normal roll (DR-575); ApplyBudget adds their share to the item's budget.</summary>
+        private int m_extraLines;
+
+        /// <summary>
+        /// DR-575: how many lines past the normal roll an item gets. Only an item that rolled its full set (4 or more lines)
+        /// and only when maxLines is above 5; the first extra line rolls at chance percent, each next one at falloff times
+        /// the chance before, stopping at the first miss, never past maxLines in all.
+        /// </summary>
+        public static int ExtraBonusLines(int normalLines, int maxLines, double chance, double falloff, Func<double, bool> roll)
+        {
+            int extra = 0;
+            if (normalLines < 4 || maxLines <= 5)
+                return 0;
+            int room = Math.Min(10, maxLines) - Math.Min(normalLines, 5);
+            while (extra < room && chance > 0 && roll(chance))
+            {
+                extra++;
+                chance *= falloff;
+            }
+            return extra;
+        }
+
+        /// <summary>DR-575: the budget an item with extraLines extra lines aims at; each adds share x a quarter of it, up to max.</summary>
+        public static double ExtraLineTarget(double target, int extraLines, double share, double max)
+        {
+            if (extraLines <= 0 || share <= 0)
+                return target;
+            return Math.Min(Math.Max(max, target), target * (1 + share * extraLines / 4.0));
+        }
+
+        private int CountBonusLines() => BonusTypeArray().Take(10).Zip(BonusValueArray()).Count(line => line.First != 0 && line.Second != 0);
 
         private eProperty GetPropertyFromBonusLine(int BonusLine)
         {
@@ -5009,53 +5060,35 @@ namespace DOL.GS
             return true;
         }
 
-        private void WriteBonus(eProperty property, int amount)
+        /// <summary>Writes the bonus into the first empty line of the first maxLines (5 in the standard game). False when they are full.</summary>
+        private bool WriteBonus(eProperty property, int amount, int maxLines = 5)
         {
             if (property == eProperty.AllFocusLevels)
             {
                 amount = Math.Min(50, amount);
             }
 
-            if (this.Bonus1 == 0)
+            int[] types = BonusTypeArray();
+            int[] values = BonusValueArray();
+            for (int i = 0; i < Math.Min(10, maxLines); i++)
             {
-                this.Bonus1 = amount;
-                this.Bonus1Type = (int)property;
-
-                if (property == eProperty.AllFocusLevels)
+                if (values[i] != 0)
+                    continue;
+                types[i] = (int)property;
+                values[i] = amount;
+                WriteBonusArrays(types, values);
+                if (i == 0 && property == eProperty.AllFocusLevels)
                     this.Name = "Focus " + this.Name;
+                return true;
             }
-            else if (this.Bonus2 == 0)
-            {
-                this.Bonus2 = amount;
-                this.Bonus2Type = (int)property;
-            }
-            else if (this.Bonus3 == 0)
-            {
-                this.Bonus3 = amount;
-                this.Bonus3Type = (int)property;
-            }
-            else if (this.Bonus4 == 0)
-            {
-                this.Bonus4 = amount;
-                this.Bonus4Type = (int)property;
-            }
-            else if (this.Bonus5 == 0)
-            {
-                this.Bonus5 = amount;
-                this.Bonus5Type = (int)property;
-            }
+
+            return false;
         }
 
         private bool BonusExists(eProperty property)
         {
-            if (this.Bonus1Type == (int)property ||
-                this.Bonus2Type == (int)property ||
-                this.Bonus3Type == (int)property ||
-                this.Bonus4Type == (int)property ||
-                this.Bonus5Type == (int)property)
-                return true;
-
-            return false;
+            // lines 6-10 only hold bonuses when a host allows more lines (DR-575); the extra bonus slot is not a rolled line
+            return Array.IndexOf(BonusTypeArray(), (int)property, 0, 10) >= 0;
         }
 
         private int GetBonusAmount(eBonusType type, eProperty property)

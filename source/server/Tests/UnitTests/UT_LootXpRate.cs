@@ -160,7 +160,10 @@ namespace DOL.UnitTests
             Assert.That(rules.Factor(0), Is.EqualTo(1.0), "a zero or bad rate changes nothing");
             Assert.That(rules.Factor(double.NaN), Is.EqualTo(1.0));
             Assert.That(RandomItemXpRateRules.Off.Factor(10), Is.EqualTo(1.0), "switched off");
-            Assert.That(new RandomItemXpRateRules().Factor(10), Is.EqualTo(Math.Pow(10, 0.4)).Within(1e-9), "on by default (owner 2026-11-15)");
+            Assert.That(new RandomItemXpRateRules().Factor(2), Is.EqualTo(Math.Pow(2, 0.4)).Within(1e-9), "on by default (owner 2026-11-15)");
+            Assert.That(new RandomItemXpRateRules().Factor(10), Is.EqualTo(1.5), "capped at 1.5x by default since DR-535 (was 2.5x at 10x XP)");
+            Assert.That(LootRules.Defaults.RandomItems.XpRate.Factor(10), Is.EqualTo(1.5));
+            Assert.That(LootRules.Defaults.Coin.XpRate.Factor(10), Is.EqualTo(Math.Pow(10, 0.4)).Within(1e-9), "coin keeps 2.5x at 10x XP");
             Assert.That(new RandomItemXpRateRules { Enabled = true, Exponent = 1, MaxMultiplier = 20 }.Factor(10), Is.EqualTo(10).Within(1e-9), "exponent 1 follows the rate exactly");
         }
 
@@ -327,7 +330,7 @@ namespace DOL.UnitTests
                 for (int i = 0; i < 20; i++)
                     Assert.That(Coin(), Is.InRange(minLoot, minLoot + (minLoot >> 1)), "off: as before");
 
-                LootRulesFile.TestOverride = LootRules.Legacy with { Coin = LootRules.Legacy.Coin with { XpRate = new RandomItemXpRateRules { Enabled = true } } };
+                LootRulesFile.TestOverride = LootRules.Legacy with { Coin = LootRules.Legacy.Coin with { XpRate = new RandomItemXpRateRules { Enabled = true, MaxMultiplier = 3.0 } } };
                 double factor = Math.Pow(10, 0.4);
                 for (int i = 0; i < 20; i++)
                     Assert.That(Coin(), Is.InRange((long)(minLoot * factor) - 1, (long)((minLoot + (minLoot >> 1)) * factor) + 1), "10x XP: about 2.5x coin");

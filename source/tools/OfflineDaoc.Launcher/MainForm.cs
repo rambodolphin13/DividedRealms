@@ -466,6 +466,7 @@ internal sealed partial class MainForm : Form
         sidebar.AddSection("Settings");
         sidebar.AddPage("Game", Page("Options"));
         sidebar.AddPage("Living Server", Page("Living Server"));
+        sidebar.AddPage("Server rules", Page("Server Settings"));
         sidebar.AddPage("Bot goals", Page("Bot Goals Setting"));
         sidebar.AddPage("Overlay", Page("Overlay"));
         sidebar.AddSection("Tools");
@@ -828,9 +829,13 @@ internal sealed partial class MainForm : Form
         var xpSettings = new TabPage("Options") { BackColor = DaocTheme.Panel, ForeColor = DaocTheme.Text };
         xpSettings.AutoScroll = true;
         xpSettings.Controls.Add(BuildXpSettingsPanel());
+        // DR-535 / DR-575: loot drop rate and random item bonus lines (loot-rules.json), under the XP rates. LootSettingsControl.cs.
+        var loot = new LootSettingsControl(Path.Combine(_serverDirectory, LootSettings.FileName), BotGoalsServerStopped);
+        xpSettings.Controls.Add(loot);
         var updateRepair = BuildUpdateRepairPanel();
         xpSettings.Controls.Add(updateRepair);
-        updateRepair.BringToFront();  // docked last, so it sits under the options
+        loot.BringToFront();          // docked after the options
+        updateRepair.BringToFront();  // docked last, so it sits under the options and the loot card
         tabs.TabPages.Add(population);
         // Living Server fork (chris4aker/OfflineDAoC-SocialExpansion): its settings tab, second in the list (owner
         // 2026-10-28: it was second to last, after the Bot Goals tab). SocialExpansionSettingsControl.cs.
@@ -838,6 +843,11 @@ internal sealed partial class MainForm : Form
         _socialExpansionSettings = new SocialExpansionSettingsControl(_database, BotGoalsServerStopped);
         socialExpansion.Controls.Add(_socialExpansionSettings);
         tabs.TabPages.Add(socialExpansion);
+        // DR-212: player-facing server properties (logout wait, style chains, realm points, rates). ServerSettingsControl.cs.
+        var serverSettings = new TabPage("Server Settings") { BackColor = DaocTheme.Panel, ForeColor = DaocTheme.Text };
+        _serverSettings = new ServerSettingsControl(_database, BotGoalsServerStopped);
+        serverSettings.Controls.Add(_serverSettings);
+        tabs.TabPages.Add(serverSettings);
         tabs.TabPages.Add(groups);
         tabs.TabPages.Add(rvr);
         var battlegrounds = new TabPage("Battlegrounds") { BackColor = DaocTheme.Panel, ForeColor = DaocTheme.Text };
@@ -3362,6 +3372,7 @@ internal sealed partial class MainForm : Form
 
     private BotGoalsSettingsControl? _botGoalsSettings;
     private SocialExpansionSettingsControl? _socialExpansionSettings;
+    private ServerSettingsControl? _serverSettings;
 
     private bool BotGoalsServerStopped()
     {
@@ -3401,6 +3412,11 @@ internal sealed partial class MainForm : Form
         if (_socialExpansionSettings?.HasUnsavedChanges == true)
         {
             MessageBox.Show(this, "Save or undo your edits in Living Server before starting the server.", "Unsaved Living Server settings");
+            return;
+        }
+        if (_serverSettings?.HasUnsavedChanges == true)
+        {
+            MessageBox.Show(this, "Save or undo your edits in Server rules before starting the server.", "Unsaved server rules");
             return;
         }
         try { OfflineDaoc.Configuration.BotGoalSettings.Load(Path.Combine(_serverDirectory, OfflineDaoc.Configuration.BotGoalSettings.FileName)); }
