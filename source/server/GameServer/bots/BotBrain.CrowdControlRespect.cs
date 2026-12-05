@@ -1,3 +1,4 @@
+using System;
 using DOL.GS;
 
 namespace DOL.AI.Brain
@@ -57,6 +58,33 @@ namespace DOL.AI.Brain
         /// <summary>Pure rule: a group member's target counts when they fight it, the bot may attack it and it is not held.</summary>
         public static bool UncontrolledFightRule(bool memberFighting, bool attackableLiveEnemy, bool controlled) =>
             memberFighting && attackableLiveEnemy && !controlled;
+
+        /// <summary>
+        /// A cone or area taunt (Taunting Shout, area taunt spells) would reach a mesmerized or breakably rooted monster
+        /// other than the bot's target and wake it (DR-454 sandbox 2026-12-04: an Armsman companion's Taunting Shout freed
+        /// the Sorcerer's mezzed add the moment the group engaged the other one). Area damage already has this veto.
+        /// </summary>
+        private bool TauntWouldBreakControl(Spell spell, GameLiving target)
+        {
+            if (spell == null)
+                return false;
+            bool cone = spell.Target == eSpellTarget.CONE;
+            if (!cone && spell.Radius <= 0)
+                return false;
+            GameObject center = cone || spell.IsPBAoE ? Body : target;
+            if (center == null)
+                return false;
+            int reach = cone ? Math.Max(spell.Range, 1) : spell.Radius + BotAoePolicy.SafetyMargin;
+            foreach (GameNPC npc in center.GetNPCsInRadius((ushort)Math.Min(ushort.MaxValue, reach)))
+            {
+                if (npc == null || npc == target || !npc.IsAlive || !IsBreakablyControlled(npc) ||
+                    !GameServer.ServerRules.IsAllowedToAttack(Body, npc, true))
+                    continue;
+                if (!cone || Body.IsObjectInFront(npc, spell.Radius))
+                    return true;
+            }
+            return false;
+        }
 
         /// <summary>The pet leaves a controlled monster for the bot's own (uncontrolled) target.</summary>
         private void RedirectPetFromControlledTarget(GameLiving botTarget)

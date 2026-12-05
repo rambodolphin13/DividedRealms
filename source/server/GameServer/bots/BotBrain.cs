@@ -4599,7 +4599,8 @@ namespace DOL.AI.Brain
                     .Where(spell => spell.SpellType == eSpellType.Taunt &&
                                     Body.GetSkillDisabledDuration(spell) <= 0 &&
                                     Body.Mana >= BotBody.PowerCost(spell) &&
-                                    Body.IsWithinRadius(target, Math.Max(500, spell.Range)))
+                                    Body.IsWithinRadius(target, Math.Max(500, spell.Range)) &&
+                                    !TauntWouldBreakControl(spell, target))
                     .OrderByDescending(spell => spell.Level)
                     .FirstOrDefault();
                 if (taunt != null)
@@ -4706,7 +4707,8 @@ namespace DOL.AI.Brain
             bool use = ab.KeyName switch
             {
                 Abilities.TauntingShout => BotPartyRoles.For((eCharacterClass)BotBody.CharacterClass.ID) == BotPartyRole.Tank &&
-                                           Body.IsWithinRadius(target, spell.Range) && Body.IsObjectInFront(target, spell.Radius),
+                                           Body.IsWithinRadius(target, spell.Range) && Body.IsObjectInFront(target, spell.Radius) &&
+                                           !TauntWouldBreakControl(spell, target),
                 Abilities.MetalGuard => group != null && TankShoutTargets.GroupAround(Body, spell)
                     .Any(member => EffectListService.GetEffectOnTarget(member, eEffect.PhysicalAbsorptionBuff) == null),
                 Abilities.BolsteringRoar => group != null && TankShoutTargets.GroupAround(Body, spell)

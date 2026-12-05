@@ -78,7 +78,9 @@ namespace OfflineDaoc.TestClient
                 + "Without this a level 50 test character dies in seconds. Every class works: see the login tool.",
                 Prepare, new[] { "class" }, ("class", "string", "The character's class"), ("level", "integer", "Default 50")));
             All.Add(Make("fight", "Target a living, close to melee and fight until it dies, you die or the time runs out.", Fight, new[] { "who" },
-                ("who", "string", "Name, object id, or @mob for the nearest hostile mob"), ("timeout_s", "number", "Default 60")));
+                ("who", "string", "Name, object id, or @mob for the nearest hostile mob"), ("timeout_s", "number", "Default 60"),
+                ("side", "string", "behind, side or front: stand there by where the foe faces (positional styles). Default: anywhere in reach"),
+                ("swings", "integer", "Stop after this many of your own swings (one styled swing, then queue the next style). Default: no limit")));
             All.Add(Make("abilities", "Specs, abilities, styles and spells, with the names cast and use_ability take.", Abilities, none));
             All.Add(Make("cast", "Cast a spell by name at the target or at who, facing it first.", Cast, new[] { "spell" },
                 ("spell", "string", "Name, or part of it"), ("who", "string", "Name or object id"), ("wait_ms", "integer", "Default 3500")));
@@ -86,7 +88,9 @@ namespace OfflineDaoc.TestClient
                 ("wait_ms", "integer", "Default 1000")));
             All.Add(Make("inventory", "Carried and worn items by slot.", Inventory, none));
             All.Add(Make("use_item", "Use the item in a slot.", UseItem, new[] { "slot" }, ("slot", "integer", ""), ("type", "integer", "1 use (default), 0 click")));
-            All.Add(Make("move_item", "Move, swap or equip an item.", MoveItem, new[] { "from", "to" }, ("from", "integer", ""), ("to", "integer", ""),
+            All.Add(Make("move_item", "Move, swap or equip an item.", MoveItem, new[] { "to" }, ("from", "integer", "Slot, or give from_name"),
+                ("from_name", "string", "Instead of from: the first backpack item (slots 40-79) whose name has this text, e.g. one just made with /item create"),
+                ("to", "integer", ""),
                 ("count", "integer", "Default 1")));
             All.Add(Make("interact", "Right-click a living or object.", Interact, new[] { "who" }, ("who", "string", ""), ("wait_ms", "integer", "Default 800")));
             All.Add(Make("pick_up", "Pick up an object on the ground.", PickUp, new[] { "who" }, ("who", "string", "")));
@@ -542,8 +546,12 @@ namespace OfflineDaoc.TestClient
         {
             TestSession s = Session(a);
             Entity foe = Living(s, Text(a, "who"));
+            string side = Text(a, "side");
+            int swings = Whole(a, "swings", 0);
+            var combatKind = new HashSet<string> { "combat" };
             long since = s.LastSeq;
             long end = Environment.TickCount64 + (long)(Number(a, "timeout_s", 60) * 1000);
+            long placeUntil = Environment.TickCount64 + 4000;
             int oid = foe.Oid;
             s.SetTarget(oid);
             bool swinging = false;
@@ -561,9 +569,18 @@ namespace OfflineDaoc.TestClient
                     outcome = "it died or left";
                     break;
                 }
-                if (s.Distance(foe) > TestSession.Reach)
+                if (swings > 0 && s.EventsSince(since, combatKind).Count(e => e.Data is System.Collections.Generic.IDictionary<string, object> d && d.TryGetValue("attacker", out object who) && who is int a && a == s.Oid) >= swings)
                 {
-                    s.Walk(foe.Position);
+                    outcome = $"swung {swings}";
+                    break;
+                }
+                // A spot the navmesh can't reach (a slope, a rock) gives up after 4 s and fights from wherever it stands.
+                bool placing = side != null && Environment.TickCount64 < placeUntil;
+                Vector3 spot = placing ? TestSession.SpotBy(foe, side, 45f) : foe.Position;
+                double off = placing ? Vector2.Distance(new Vector2(spot.X, spot.Y), new Vector2((float)s.X, (float)s.Y)) : s.Distance(foe);
+                if (off > (placing ? 20f : TestSession.Reach))
+                {
+                    s.Walk(spot);
                 }
                 else
                 {
@@ -575,7 +592,7 @@ namespace OfflineDaoc.TestClient
                         swinging = true;
                     }
                 }
-                Thread.Sleep(400);
+                Thread.Sleep(200);
             }
             s.Halt();
             s.Attack(false);
@@ -664,7 +681,16 @@ namespace OfflineDaoc.TestClient
         {
             TestSession s = Session(a);
             long since = s.LastSeq;
-            s.MoveItem(Whole(a, "from", 0), Whole(a, "to", 0), Whole(a, "count", 1));
+            int from = Whole(a, "from", 0);
+            string fromName = Text(a, "from_name");
+            if (!string.IsNullOrEmpty(fromName))
+            {
+                Dictionary item = s.Inventory().FirstOrDefault(i => (int)i["slot"] >= 40 && (int)i["slot"] <= 79
+                    && ((string)i["name"]).Contains(fromName, StringComparison.OrdinalIgnoreCase))
+                    ?? throw new InvalidOperationException($"No backpack item named like '{fromName}'.");
+                from = (int)item["slot"];
+            }
+            s.MoveItem(from, Whole(a, "to", 0), Whole(a, "count", 1));
             return Collect(s, since, 500);
         }
 
