@@ -35,6 +35,7 @@ namespace DOL.GS
         internal readonly List<GameSiegeWeapon> Engines = new();
         internal readonly Dictionary<GameBot, (Vector3 Point, long Tick)> LastMove = new();
         internal readonly HashSet<string> Names = new(StringComparer.OrdinalIgnoreCase);
+        internal long NextStatusLog;
         public int Spawned { get; internal set; }
         public int Killed { get; internal set; }
         public bool Ended { get; private set; }
@@ -137,6 +138,11 @@ namespace DOL.GS
             lock (RegistrySync) return Events.OfType<T>().FirstOrDefault(e => !e.Ended);
         }
 
+        public static void Info(string line)
+        {
+            if (Log.IsInfoEnabled) Log.Info(line);
+        }
+
         public static void Add(PlayerBattleEvent ev)
         {
             lock (RegistrySync) Events.Add(ev);
@@ -167,6 +173,11 @@ namespace DOL.GS
                     {
                         Reap(ev, now);
                         ev.Pulse(now);
+                        if (now >= ev.NextStatusLog)
+                        {
+                            ev.NextStatusLog = now + 30_000;
+                            Info($"PLAYER_EVENT_STATUS kind={ev.Kind} player=\"{ev.Starter?.Name}\" {ev.Status()}");
+                        }
                     }
                     if (!ev.Ended) SpawnSome(ev);
                     if (ev.Ended)

@@ -247,6 +247,7 @@ namespace DOL.GS
                     if (spot == null)
                     {
                         crew.NextTry = now + 20_000;
+                        PlayerEventArmy.Info($"PLAYER_EVENT_SIEGE_BLOCKED keep=\"{Keep.Name}\" bot={bot.Name} kind={crew.Kind} target=\"{target.Name}\" {blocked}");
                         return false;
                     }
                     lock (Sync) crew.Spot = spot;
@@ -271,9 +272,12 @@ namespace DOL.GS
                 if (!placed)
                 {
                     lock (Sync) { crew.Spot = null; crew.NextTry = now + 20_000; }
+                    PlayerEventArmy.Info($"PLAYER_EVENT_SIEGE_FAILED keep=\"{Keep.Name}\" bot={bot.Name} kind={crew.Kind} target=\"{target.Name}\"");
                     return false;
                 }
                 lock (Sync) { Engines.Add(weapon); crew.Engine = weapon; }
+                PlayerEventArmy.Info($"PLAYER_EVENT_SIEGE_PLACED keep=\"{Keep.Name}\" bot={bot.Name} kind={crew.Kind} target=\"{target.Name}\" " +
+                    $"range={(int)weapon.GetDistanceTo(target)}");
                 owned = weapon;
             }
             if (owned.Owner == null && !owned.TryTakeControl(bot)) { lock (Sync) crew.Engine = null; return false; }
@@ -303,6 +307,7 @@ namespace DOL.GS
 
         public override string Status() =>
             $"keep=\"{Keep?.Name}\" attacker={GlobalConstants.RealmToName(Attacker)} waves={WavesSent} left={Left} alive={Alive} " +
-            $"queued={Queued} killed={Killed} engines={Engines.Count} crews={string.Join(",", _crews.Select(c => $"{c.Kind}:{c.Leader?.Name ?? "-"}:{(c.Engine?.IsAlive == true ? "up" : "none")}"))}";
+            $"queued={Queued} killed={Killed} keepRealm={GlobalConstants.RealmToName(Keep?.Realm ?? eRealm.None)} " +
+            $"door={(Keep == null ? "-" : MainDoor(Keep) is { } d ? $"{d.Name}:{d.HealthPercent}%" : "down")} engines={Engines.Count} crews={string.Join(",", _crews.Select(c => $"{c.Kind}:{c.Leader?.Name ?? "-"}:{(c.Engine?.IsAlive == true ? "up" : "none")}"))}";
     }
 }
