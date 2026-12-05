@@ -829,9 +829,13 @@ internal sealed partial class MainForm : Form
         var xpSettings = new TabPage("Options") { BackColor = DaocTheme.Panel, ForeColor = DaocTheme.Text };
         xpSettings.AutoScroll = true;
         xpSettings.Controls.Add(BuildXpSettingsPanel());
+        // DR-535 / DR-575: loot drop rate and random item bonus lines (loot-rules.json), under the XP rates. LootSettingsControl.cs.
+        var loot = new LootSettingsControl(Path.Combine(_serverDirectory, LootSettings.FileName), BotGoalsServerStopped);
+        xpSettings.Controls.Add(loot);
         var updateRepair = BuildUpdateRepairPanel();
         xpSettings.Controls.Add(updateRepair);
-        updateRepair.BringToFront();  // docked last, so it sits under the options
+        loot.BringToFront();          // docked after the options
+        updateRepair.BringToFront();  // docked last, so it sits under the options and the loot card
         tabs.TabPages.Add(population);
         // Living Server fork (chris4aker/OfflineDAoC-SocialExpansion): its settings tab, second in the list (owner
         // 2026-10-28: it was second to last, after the Bot Goals tab). SocialExpansionSettingsControl.cs.

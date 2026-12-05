@@ -15,7 +15,8 @@ using NUnit.Framework;
 namespace DOL.UnitTests
 {
     // Loot redesign phase 2 (owner 2026-11-05): loot tuning in loot-rules.json. Its defaults are the old constants, so
-    // a missing file changes nothing; the owner's chosen 1 in 8 solo rate is RandomItems.ChanceMultiplier 0.5.
+    // a missing file changes nothing; the owner's chosen 1 in 8 solo rate was RandomItems.ChanceMultiplier 0.5, 0.35 since
+    // DR-535 (2026-12-05).
     [TestFixture, NonParallelizable]
     public class UT_LootPhase2
     {
@@ -67,12 +68,15 @@ namespace DOL.UnitTests
 
             LootRules rules = LootRules.Parse(File.ReadAllText(Path.Combine(folder.FullName, "docs", "loot-rules.example.json")));
             RandomItemLootRules items = rules.RandomItems;
-            Assert.That(items.ChanceMultiplier, Is.EqualTo(0.5));
+            Assert.That(items.ChanceMultiplier, Is.EqualTo(0.35), "DR-535 option B (owner 2026-12-05)");
             // owner tuning 2026-11-15: named x2, bad luck 1, stronger budget bonuses, drops follow the XP rate
             Assert.That(items.NamedChanceMultiplier, Is.EqualTo(2.0));
             Assert.That(items.BadLuckStep, Is.EqualTo(1));
             Assert.That(items.Budget, Is.EqualTo(new RandomItemBudgetRules { Enabled = true, PerLevel = 0.95, LowQualityFactor = 0.90, HighQualityFactor = 1.15 }));
-            Assert.That(items.XpRate, Is.EqualTo(new RandomItemXpRateRules { Enabled = true }));
+            Assert.That(items.XpRate, Is.EqualTo(new RandomItemXpRateRules { Enabled = true, Exponent = 0.4, MinMultiplier = 0.5, MaxMultiplier = 1.5 }),
+                "DR-535: the XP link is capped at 1.5x");
+            // DR-575: more bonus lines is a host setting, off (the standard 5) by default
+            Assert.That(items.MaxBonusLines, Is.EqualTo(5));
             // second pass 2026-11-15: no group level penalty, one drop per 2 members up to 4, named quality +2 con,
             // ToA +3% a quality point, bad luck saved, coin follows the XP rate
             Assert.That(items.GroupLevelPenalties, Is.Empty);
@@ -81,7 +85,7 @@ namespace DOL.UnitTests
             Assert.That(items.NamedQualityConBonus, Is.EqualTo(2));
             Assert.That(items.ToaChancePerQuality, Is.EqualTo(3));
             Assert.That(items.SaveBadLuck, Is.True);
-            Assert.That(rules.Coin.XpRate, Is.EqualTo(new RandomItemXpRateRules { Enabled = true }));
+            Assert.That(rules.Coin.XpRate, Is.EqualTo(new RandomItemXpRateRules { Enabled = true, MaxMultiplier = 3.0 }), "coin keeps its 3x cap");
             // since 2026-11-15 the owner's tuning is the code default, so the example and the defaults are the same game
             Assert.That(rules.ToJson(), Is.EqualTo(LootRules.Defaults.ToJson()), "the example file is exactly the defaults");
             Assert.That(LootRules.Legacy.ToJson(), Is.Not.EqualTo(LootRules.Defaults.ToJson()));
@@ -181,7 +185,7 @@ namespace DOL.UnitTests
             File.WriteAllText(RulesPath, """{ "RandomItems": { "ChanceMultiplier": 0.8 } }""");
             Assert.That(LootRulesFile.Refresh(true).RandomItems.ChanceMultiplier, Is.EqualTo(0.8));
             File.Delete(RulesPath);
-            Assert.That(LootRulesFile.Refresh(false).RandomItems.ChanceMultiplier, Is.EqualTo(0.5));
+            Assert.That(LootRulesFile.Refresh(false).RandomItems.ChanceMultiplier, Is.EqualTo(0.35));
         }
 
         #endregion
@@ -285,8 +289,10 @@ namespace DOL.UnitTests
             generator.GenerateLoot(NewMob(10), NewBot(10));
             LootRulesFile.TestOverride = LootRules.Legacy;
             generator.GenerateLoot(NewMob(10), NewBot(10));
-            // (14 base + 10 solo) x 0.5 by default (the XP link is x1 at the test's bot_xp_rate of 1); the old 24 with Legacy
-            Assert.That(generator.Chances, Is.EqualTo(new[] { 12.0, 24.0 }));
+            // (14 base + 10 solo) x 0.35 by default since DR-535 (the XP link is x1 at the test's bot_xp_rate of 1); the old 24 with Legacy
+            Assert.That(generator.Chances, Has.Count.EqualTo(2));
+            Assert.That(generator.Chances[0], Is.EqualTo(8.4).Within(1e-9));
+            Assert.That(generator.Chances[1], Is.EqualTo(24.0));
         }
 
         [Test]
