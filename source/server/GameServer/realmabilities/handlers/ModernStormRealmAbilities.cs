@@ -103,9 +103,11 @@ namespace DOL.GS.RealmAbilities
         public int PulseMilliseconds => _kind == ModernStormKind.Thornweed ? 3000 : 5000;
         public int LifetimeSeconds => _kind == ModernStormKind.Maelstrom ? 30 :
             _kind == ModernStormKind.Thornweed ? ModernThornweedField.Duration(_rank) : ModernStaticTempest.Duration(_rank);
-        public ModernRealmStorm(GameLiving caster, Point3D point, ModernStormKind kind, int rank)
+        private readonly int _stunSeconds;
+        public int StunSeconds => _stunSeconds;
+        public ModernRealmStorm(GameLiving caster, Point3D point, ModernStormKind kind, int rank, int stunSeconds = ModernStaticTempest.StunSeconds)
         {
-            _caster = caster; _kind = kind; _rank = rank;
+            _caster = caster; _kind = kind; _rank = rank; _stunSeconds = stunSeconds;
             Name = kind == ModernStormKind.Maelstrom ? "Negative Maelstrom" : kind == ModernStormKind.Thornweed ? "Thornweed Field" : "Static Tempest";
             Model = (ushort)(kind == ModernStormKind.Maelstrom ? 3738 : kind == ModernStormKind.Thornweed ? 2653 : 2654);
             X = point.X; Y = point.Y; Z = point.Z; CurrentRegionID = caster.CurrentRegionID; Realm = caster.Realm; Level = caster.Level;
@@ -139,7 +141,7 @@ namespace DOL.GS.RealmAbilities
             if (_kind == ModernStormKind.Tempest)
             {
                 var stun = new Spell(new DbSpell { Name = Name, Type = "UnresistableStun", Target = "Enemy",
-                    Duration = ModernStaticTempest.StunSeconds, ClientEffect = 7032, Icon = 7032 }, 50);
+                    Duration = _stunSeconds, ClientEffect = 7032, Icon = 7032 }, 50);
                 new ModernTempestStun(_caster, stun).StartSpell(target);
                 return;
             }
@@ -165,6 +167,7 @@ namespace DOL.GS.RealmAbilities
     {
         protected ModernStormAbility(DbAbility ability, int level) : base(ability, level) { }
         protected abstract ModernStormKind Kind { get; }
+        public virtual int TempestStunSeconds => ModernStaticTempest.StunSeconds;
         public override void Execute(GameLiving living)
         {
             if (CannotUse(living) || living.CurrentRegion == null) return;
@@ -185,7 +188,7 @@ namespace DOL.GS.RealmAbilities
             void Spawn()
             {
                 if (!living.IsWithinRadius(point, 1500)) return;
-                var storm = new ModernRealmStorm(living, point, Kind, rank);
+                var storm = new ModernRealmStorm(living, point, Kind, rank, TempestStunSeconds);
                 if (storm.AddToWorld()) living.DisableSkill(this, GetReUseDelay(rank) * 1000);
             }
             // Live 1.125: Thornweed Field lost its 2-second cast but still needs the user to stand still.
@@ -220,6 +223,15 @@ namespace DOL.GS.RealmAbilities
         // Live 1.125: each pulse stuns for 2 seconds (was 3); still one pulse every 5 seconds.
         public const int StunSeconds = 2;
         public override void AddEffectsInfo(IList<string> list) => list.Add("Instant targeted stationary storm, 360 radius. A 2-second unresistible stun every 5 seconds (live 1.125) for 15/20/25/30/35 seconds.");
+    }
+    // Stormforged / Sovereign copy (key Modern_SovereignStaticTempest): keeps the pre-1.125 3-second stun (owner rule: never nerfed).
+    public class ModernSovereignStaticTempest : ModernStaticTempest
+    {
+        public const string Key = "Modern_SovereignStaticTempest";
+        public const int UncutStunSeconds = 3;
+        public ModernSovereignStaticTempest(DbAbility ability, int level) : base(ability, level) { }
+        public override int TempestStunSeconds => UncutStunSeconds;
+        public override void AddEffectsInfo(IList<string> list) => list.Add("Instant targeted stationary storm, 360 radius. A 3-second unresistible stun every 5 seconds for 15/20/25/30/35 seconds.");
     }
     public class ModernIchorDamage : ModernRealmDamage
     {

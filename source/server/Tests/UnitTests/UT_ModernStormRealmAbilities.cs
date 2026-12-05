@@ -106,6 +106,23 @@ namespace DOL.UnitTests
             caster.Leave(); Assert.That(nm.ShouldExpire(GameLoop.GameLoopTime), Is.True);
         }
         [Test]
+        public void StormforgedAndSovereignCopiesKeepTheUncutValues()
+        {
+            // Owner rule: class 64 and the Sovereign classes are never nerfed by a live cut.
+            var mom = new ModernSovereignMasteryOfMagery(Definition, 9);
+            Assert.That(Enumerable.Range(1, 9).Select(mom.GetAmountForLevel), Is.EqualTo(new[] { 2, 3, 4, 6, 8, 10, 12, 14, 16 }));
+            foreach (int rank in Enumerable.Range(1, 9))
+                Assert.That(mom.GetAmountForLevel(rank), Is.GreaterThanOrEqualTo(ModernRealmRanks.Magery(rank)));
+            Assert.That(mom.MaxLevel, Is.EqualTo(9));
+            Assert.That(Enumerable.Range(0, 9).Select(mom.CostForUpgrade), Is.EqualTo(Enumerable.Range(0, 9).Select(ModernRealmRanks.PassiveCost)));
+            Assert.That(new ModernSovereignStaticTempest(Definition, 5).TempestStunSeconds, Is.EqualTo(3));
+            Assert.That(new ModernStaticTempest(Definition, 5).TempestStunSeconds, Is.EqualTo(2));
+            Assert.That(new ModernSovereignStaticTempest(Definition, 5).GetReUseDelay(5), Is.EqualTo(new ModernStaticTempest(Definition, 5).GetReUseDelay(5)));
+            var caster = New();
+            Assert.That(new ModernRealmStorm(caster, new Point3D(0, 0, 0), ModernStormKind.Tempest, 5).StunSeconds, Is.EqualTo(2));
+            Assert.That(new ModernRealmStorm(caster, new Point3D(0, 0, 0), ModernStormKind.Tempest, 5, 3).StunSeconds, Is.EqualTo(3));
+        }
+        [Test]
         public void DamageTablesAndMaelstromRampUseLiveValues()
         {
             Assert.That(ModernNegativeMaelstrom.PulseDamage(5, 1), Is.EqualTo(775.0 / 6));

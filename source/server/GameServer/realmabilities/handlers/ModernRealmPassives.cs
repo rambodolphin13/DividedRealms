@@ -16,6 +16,8 @@ namespace DOL.GS.RealmAbilities
         public static int Healing(int rank) => Value(rank, 2, 4, 6, 9, 12, 16, 20, 25, 30);
         // Live 1.114b cut every rank by one point.
         public static int Magery(int rank) => Value(rank, 1, 2, 3, 5, 7, 9, 11, 13, 15);
+        // Owner rule: Stormforged and the Sovereign classes are never nerfed, so they keep the 1.108 values.
+        public static int MageryUncut(int rank) => Value(rank, 2, 3, 4, 6, 8, 10, 12, 14, 16);
         public static int Magic(int rank) => Value(rank, 2, 3, 5, 7, 10, 12, 15, 17, 20);
         public static int Determination(int rank) => Value(rank, 4, 8, 12, 17, 23, 30, 38, 46, 55);
         public static int Veil(int rank) => Value(rank, 10, 15, 20, 30, 40, 50, 60, 70, 80);
@@ -120,6 +122,14 @@ namespace DOL.GS.RealmAbilities
         public override int CostForUpgrade(int currentLevel) => ModernRealmRanks.PassiveCost(currentLevel);
         public override int GetAmountForLevel(int level) => ModernRealmRanks.Magery(level);
         public override bool CheckRequirement(GamePlayer player) => true;
+    }
+
+    // Stormforged / Sovereign copy (key Modern_SovereignMasteryOfMagery): keeps the pre-1.114b values.
+    public class ModernSovereignMasteryOfMagery : ModernMasteryOfMagery
+    {
+        public const string Key = "Modern_SovereignMasteryOfMagery";
+        public ModernSovereignMasteryOfMagery(DbAbility ability, int level) : base(ability, level) { }
+        public override int GetAmountForLevel(int level) => ModernRealmRanks.MageryUncut(level);
     }
 
     public class ModernWildPower : AtlasOF_WildPowerAbility, IModernRealmAbility
