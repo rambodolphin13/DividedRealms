@@ -2928,8 +2928,20 @@ namespace DOL.GS
 
 		public override double GetWeaponSkill(DbInventoryItem weapon)
 		{
-			double weaponSkill = Math.Max(1, (int) Level) * 2.5 * (1 + 0.01 * (GetWeaponStat(weapon) + 30) / 2);
+			double weaponSkill = Math.Max(1, (int) Level) * 2.5 * (1 + 0.01 * (GetWeaponStat(weapon) + 30) / 2) * Effectiveness;
 			return Math.Max(1, weaponSkill * GetModified(eProperty.WeaponSkill) * 0.01);
+		}
+
+		private double _effectiveness = 1.0;
+
+		/// <summary>
+		/// Melee (through weapon skill) and spell damage multiplier, like a player's. Only effectiveness debuffs such as
+		/// Swarm of Insects (VampiirEffectivenessDeBuff) change it on NPCs; it was fixed at 1 before, so they did nothing (DR-636).
+		/// </summary>
+		public override double Effectiveness
+		{
+			get => _effectiveness;
+			set => _effectiveness = value;
 		}
 
 		/// <summary>

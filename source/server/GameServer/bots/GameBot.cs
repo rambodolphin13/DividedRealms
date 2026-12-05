@@ -3383,7 +3383,9 @@ namespace DOL.GS
         /// </summary>
         private string BuffRecastFacts(Spell spell, GameLiving target)
         {
-            GameLiving holder = target ?? this;
+            // A pet buff is cast with the caster as the target object: show what the pet holds (DR-011).
+            GameLiving holder = spell.Target is eSpellTarget.PET or eSpellTarget.CONTROLLED
+                ? ControlledBrain?.Body ?? target ?? this : target ?? this;
             eEffect kind = EffectHelper.GetEffectFromSpell(spell);
             string held = string.Join(",", holder.effectListComponent?.GetSpellEffects(kind)
                 .Select(effect => $"{effect.SpellHandler?.Spell?.ID}:{effect.SpellHandler?.Spell?.Value}:{(effect.IsActive ? "on" : "off")}") ?? []);
@@ -3417,8 +3419,19 @@ namespace DOL.GS
                 _lastFinishedBuff = (spell.ID, GameLoop.GameLoopTime, target?.Name ?? string.Empty);
                 if (spell.Target == eSpellTarget.GROUP)
                     _groupBuffFinishedTicks[spell.ID] = GameLoop.GameLoopTime;
+                else if (spell.Target is eSpellTarget.PET or eSpellTarget.CONTROLLED && target != null)
+                    (_petBuffFinished ??= new()).Note(spell.ID, target, GameLoop.GameLoopTime);
             }
         }
+
+        private BotPetBuffFinishes _petBuffFinished;
+
+        /// <summary>
+        /// This pet buff was cast to the end on this very pet within the last <paramref name="milliseconds"/> (DR-011: Druid
+        /// pet procs were recast on the pet right after finishing). A new pet (a resummon) is another object and is not held.
+        /// </summary>
+        internal bool PetBuffFinishedWithin(Spell spell, GameLiving pet, long milliseconds) =>
+            spell != null && _petBuffFinished?.Within(spell.ID, pet, GameLoop.GameLoopTime, milliseconds) == true;
 
         private readonly Dictionary<int, long> _groupBuffFinishedTicks = new();
 
@@ -5795,16 +5808,11 @@ namespace DOL.GS
 
         #region Effectiveness
 
-        public override double Effectiveness
-        {
-            get => 1.0;
-            set { }
-        }
-
+        // GameNPC keeps the value: only effectiveness debuffs (Swarm of Insects, DR-636) change it on a bot.
         double IGamePlayer.Effectiveness
         {
             get => Effectiveness;
-            set { }
+            set => Effectiveness = value;
         }
 
         #endregion

@@ -35,16 +35,24 @@ namespace DOL.GS
             return fromInWater ? Route.Straight : Route.SurfaceAbove;
         }
 
-        public static Route Choose(Zone zone, GameBot bot, Vector3 from, Vector3 to)
+        /// <summary>
+        /// Bots, and every pet (player, bot and companion pets of all realms, Bonedancer sub-pets too): they follow
+        /// someone who dives. A pet summoned on the surface used to stay on the surface sheet while its owner fought on
+        /// the sea floor (DR-624). Monsters keep their own rule (Pathfinder.ShouldPath / MovesOffMesh).
+        /// </summary>
+        public static bool Applies(GameNPC npc) => npc is GameBot || npc?.Brain is DOL.AI.Brain.IControlledBrain;
+
+        public static Route Choose(Zone zone, GameNPC npc, Vector3 from, Vector3 to)
         {
             if (zone == null || !Pathfinder.IsAtlantisSeaZone(zone.ID) || !zone.IsPathfindingEnabled ||
-                (bot.Flags & (GameNPC.eFlags.FLYING | GameNPC.eFlags.SWIMMING)) != 0)
+                (npc.Flags & (GameNPC.eFlags.FLYING | GameNPC.eFlags.SWIMMING)) != 0)
                 return Route.Mesh;
             bool fromUnderSea = IsUnderSea(zone, from);
             bool toUnderSea = IsUnderSea(zone, to);
             if (!fromUnderSea && !toUnderSea)
                 return Route.Mesh;
-            return Choose(fromUnderSea, fromUnderSea || BotPlayerPresentation.Swimming(bot) || IsUnderSea(zone, FeetProbe(from)), toUnderSea);
+            bool swimming = npc is GameBot bot && BotPlayerPresentation.Swimming(bot);
+            return Choose(fromUnderSea, fromUnderSea || swimming || IsUnderSea(zone, FeetProbe(from)), toUnderSea);
         }
 
         /// <summary>

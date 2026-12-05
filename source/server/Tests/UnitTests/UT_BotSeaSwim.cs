@@ -91,5 +91,30 @@ namespace DOL.UnitTests
         {
             Assert.That(Pathfinder.IsAtlantisSeaZone(zone), Is.EqualTo(expected));
         }
+
+        private sealed class Npc : GameNPC
+        {
+            public Npc() { }
+            public override int MaxHealth => 1000;
+            public override int GetModified(eProperty property) => 50;
+        }
+
+        /// <summary>DR-624: a pet summoned on the surface stayed on the surface sheet while its owner fought on the floor.</summary>
+        [Test, NonParallelizable]
+        public void PetsSwimLikeBotsButMonstersKeepTheirOwnRule()
+        {
+            using var scope = new ModernRaTestScope();
+            var owner = new Npc();
+            var pet = new Npc();
+            pet.SetOwnBrain(new DOL.AI.Brain.ControlledMobBrain(owner));
+            var monster = new Npc();
+            monster.SetOwnBrain(new DOL.AI.Brain.StandardMobBrain());
+            Assert.Multiple(() =>
+            {
+                Assert.That(BotSeaSwim.Applies(pet), Is.True, "a pet follows its owner down");
+                Assert.That(BotSeaSwim.Applies(monster), Is.False, "monsters keep Pathfinder's spawn-point rule");
+                Assert.That(BotSeaSwim.Applies(null), Is.False);
+            });
+        }
     }
 }
