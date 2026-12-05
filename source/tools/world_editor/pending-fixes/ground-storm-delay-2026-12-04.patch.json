@@ -1,6 +1,6 @@
 {
  "format": "offline-daoc-world-editor-2",
- "created": "2026-12-04T22:51:21.559756+00:00",
+ "created": "2026-12-05T12:33:15.954396+00:00",
  "clientWorld": "a4e2c57490d7f89c0c47af0ed9de1583ddcd5ca8847a814f6baa5017dc97e47d",
  "changes": [
   {
@@ -11,7 +11,7 @@
    "after": {
     "SpellID": 81,
     "KeyName": "ImpactDelayMs",
-    "Value": "1000",
+    "Value": "550",
     "CustomParamID": 619001,
     "LastTimeRowUpdated": "2000-01-01 00:00:00"
    }
@@ -24,7 +24,7 @@
    "after": {
     "SpellID": 82,
     "KeyName": "ImpactDelayMs",
-    "Value": "1000",
+    "Value": "550",
     "CustomParamID": 619002,
     "LastTimeRowUpdated": "2000-01-01 00:00:00"
    }
@@ -37,7 +37,7 @@
    "after": {
     "SpellID": 83,
     "KeyName": "ImpactDelayMs",
-    "Value": "1000",
+    "Value": "550",
     "CustomParamID": 619003,
     "LastTimeRowUpdated": "2000-01-01 00:00:00"
    }
@@ -50,7 +50,7 @@
    "after": {
     "SpellID": 84,
     "KeyName": "ImpactDelayMs",
-    "Value": "1000",
+    "Value": "550",
     "CustomParamID": 619004,
     "LastTimeRowUpdated": "2000-01-01 00:00:00"
    }
@@ -63,7 +63,7 @@
    "after": {
     "SpellID": 4591,
     "KeyName": "ImpactDelayMs",
-    "Value": "1000",
+    "Value": "550",
     "CustomParamID": 619005,
     "LastTimeRowUpdated": "2000-01-01 00:00:00"
    }
@@ -76,7 +76,7 @@
    "after": {
     "SpellID": 4592,
     "KeyName": "ImpactDelayMs",
-    "Value": "1000",
+    "Value": "550",
     "CustomParamID": 619006,
     "LastTimeRowUpdated": "2000-01-01 00:00:00"
    }
@@ -89,7 +89,7 @@
    "after": {
     "SpellID": 4593,
     "KeyName": "ImpactDelayMs",
-    "Value": "1000",
+    "Value": "550",
     "CustomParamID": 619007,
     "LastTimeRowUpdated": "2000-01-01 00:00:00"
    }
@@ -102,7 +102,7 @@
    "after": {
     "SpellID": 4594,
     "KeyName": "ImpactDelayMs",
-    "Value": "1000",
+    "Value": "550",
     "CustomParamID": 619008,
     "LastTimeRowUpdated": "2000-01-01 00:00:00"
    }
@@ -115,7 +115,7 @@
    "after": {
     "SpellID": 2991,
     "KeyName": "ImpactDelayMs",
-    "Value": "1000",
+    "Value": "550",
     "CustomParamID": 619009,
     "LastTimeRowUpdated": "2000-01-01 00:00:00"
    }
@@ -128,7 +128,7 @@
    "after": {
     "SpellID": 2992,
     "KeyName": "ImpactDelayMs",
-    "Value": "1000",
+    "Value": "550",
     "CustomParamID": 619010,
     "LastTimeRowUpdated": "2000-01-01 00:00:00"
    }
@@ -141,7 +141,7 @@
    "after": {
     "SpellID": 2993,
     "KeyName": "ImpactDelayMs",
-    "Value": "1000",
+    "Value": "550",
     "CustomParamID": 619011,
     "LastTimeRowUpdated": "2000-01-01 00:00:00"
    }
@@ -154,7 +154,7 @@
    "after": {
     "SpellID": 2994,
     "KeyName": "ImpactDelayMs",
-    "Value": "1000",
+    "Value": "550",
     "CustomParamID": 619012,
     "LastTimeRowUpdated": "2000-01-01 00:00:00"
    }

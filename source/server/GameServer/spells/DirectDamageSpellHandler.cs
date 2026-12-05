@@ -18,10 +18,11 @@ namespace DOL.GS.Spells
 		}
 
 		/// <summary>
-		/// DR-619: live's ground-target "storm" nukes (Wizard Earth Eddies line, Eldritch Spheres, Runemaster Marks) blow about
-		/// 1 s after the cast ends; ours hit at once. A ground-target damage spell with the custom value "ImpactDelayMs" now
-		/// hits that many milliseconds after the cast, on the spot the ground target had when the cast ended. A spell without
-		/// the value, or not a ranged ground-target spell, is unchanged.
+		/// DR-619: live's ground-target "storm" nukes (Wizard Earth Eddies line, Eldritch Spheres, Runemaster Marks) blow
+		/// shortly after the cast ends (550 ms, the daoc.gg storm pulse; owner pick 2026-12-05); ours hit at once. A
+		/// ground-target damage spell with the custom value "ImpactDelayMs" now hits that many milliseconds after the cast,
+		/// on the spot the ground target had when the cast ended. A spell without the value, or not a ranged ground-target
+		/// spell, is unchanged.
 		/// </summary>
 		public const string ImpactDelayParam = "ImpactDelayMs";
 
@@ -33,12 +34,12 @@ namespace DOL.GS.Spells
 				: 0;
 
 		/// <summary>
-		/// Whether a delayed blast still goes off. Like a bolt already in flight, it lands when the caster has died meanwhile;
-		/// it does not when the caster has left the world (logged out, linkdead and removed) or gone to another region.
+		/// Whether a delayed blast still goes off. It does not when the caster has died meanwhile (owner rule 2026-12-05),
+		/// has left the world (logged out, linkdead and removed) or has gone to another region.
 		/// Pure.
 		/// </summary>
-		public static bool ImpactLands(bool casterInWorld, ushort regionAtCast, ushort regionNow) =>
-			casterInWorld && regionAtCast == regionNow;
+		public static bool ImpactLands(bool casterInWorld, bool casterAlive, ushort regionAtCast, ushort regionNow) =>
+			casterInWorld && casterAlive && regionAtCast == regionNow;
 
 		/// <summary>The pending blast of a delayed ground spell, or null.</summary>
 		public ECSGameTimer PendingImpact { get; private set; }
@@ -64,7 +65,7 @@ namespace DOL.GS.Spells
 		{
 			PendingImpact = null;
 
-			if (!ImpactLands(Caster.ObjectState is GameObject.eObjectState.Active, _impactRegion, Caster.CurrentRegionID))
+			if (!ImpactLands(Caster.ObjectState is GameObject.eObjectState.Active, Caster.IsAlive, _impactRegion, Caster.CurrentRegionID))
 				return 0;
 
 			_impactNow = true;

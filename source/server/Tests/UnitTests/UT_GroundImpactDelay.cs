@@ -8,9 +8,10 @@ using NUnit.Framework;
 namespace DOL.GS.Tests;
 
 /// <summary>
-/// DR-619: live's ground-target "storm" nukes (Wizard Earth Eddies line, Eldritch Spheres, Runemaster Marks) blow about 1 s
-/// after the cast ends; ours hit at once. A ground-target damage spell with the custom value "ImpactDelayMs" now hits that
-/// long after the cast, on the spot the ground target had when the cast ended.
+/// DR-619: live's ground-target "storm" nukes (Wizard Earth Eddies line, Eldritch Spheres, Runemaster Marks) blow shortly
+/// after the cast ends (owner pick 2026-12-05: 550 ms); ours hit at once. A ground-target damage spell with the custom value
+/// "ImpactDelayMs" now hits that long after the cast, on the spot the ground target had when the cast ended. The blast is
+/// cancelled if the caster dies, leaves the world or changes region during the delay.
 /// </summary>
 [TestFixture, NonParallelizable]
 public sealed class UT_GroundImpactDelay
@@ -60,7 +61,7 @@ public sealed class UT_GroundImpactDelay
         _scope.Dispose();
     }
 
-    private static Spell Storm(string delay = "1000", string target = "Area", int range = 1500) => new(new DbSpell
+    private static Spell Storm(string delay = "550", string target = "Area", int range = 1500) => new(new DbSpell
     {
         SpellID = 2991, Name = "Mark of Ruin", Type = eSpellType.DirectDamage.ToString(), Target = target, Range = range,
         Radius = 350, Damage = 73, CastTime = 3, DamageType = 12,
@@ -78,7 +79,7 @@ public sealed class UT_GroundImpactDelay
 
     [Test]
     public void TheValueGivesTheDelayInMilliseconds() =>
-        Assert.That(DirectDamageSpellHandler.ImpactDelayMs(Storm()), Is.EqualTo(1000));
+        Assert.That(DirectDamageSpellHandler.ImpactDelayMs(Storm()), Is.EqualTo(550));
 
     [Test]
     public void OnlyRangedGroundSpellsWithTheValueAreDelayed()
@@ -91,7 +92,7 @@ public sealed class UT_GroundImpactDelay
     }
 
     [Test]
-    public void TheCastEndsWithNothingHitAndTheBlastDueOneSecondLater()
+    public void TheCastEndsWithNothingHitAndTheBlastDue550MsLater()
     {
         var caster = new Caster();
         var victim = new Caster();
@@ -101,7 +102,7 @@ public sealed class UT_GroundImpactDelay
         Assert.That(blast.Hits, Is.Empty);
         Assert.That(blast.PendingImpact, Is.Not.Null);
         Assert.That(blast.PendingImpact.IsAlive, Is.True);
-        Assert.That(blast.PendingImpact.TimeUntilElapsed, Is.InRange(990, 1000));
+        Assert.That(blast.PendingImpact.TimeUntilElapsed, Is.InRange(540, 550));
     }
 
     [Test]
@@ -122,7 +123,7 @@ public sealed class UT_GroundImpactDelay
     }
 
     [Test]
-    public void ACasterWhoDiedMeanwhileStillBlowsItLikeABoltInFlight()
+    public void ACasterWhoDiedMeanwhileHasTheBlastCancelled()
     {
         var caster = new Caster();
         Blast blast = Cast(caster, Storm(), new Caster());
@@ -130,7 +131,21 @@ public sealed class UT_GroundImpactDelay
 
         blast.Impact(blast.PendingImpact);
 
-        Assert.That(blast.Hits, Has.Count.EqualTo(1));
+        Assert.That(blast.Selections, Is.Zero, "owner rule 2026-12-05: the caster's death cancels the blast");
+        Assert.That(blast.Hits, Is.Empty);
+        Assert.That(blast.PendingImpact, Is.Null);
+    }
+
+    [Test]
+    public void ACasterWhoDiedAfterTheBlastLandedKeepsTheHits()
+    {
+        var caster = new Caster();
+        Blast blast = Cast(caster, Storm(), new Caster());
+
+        blast.Impact(blast.PendingImpact);
+        caster.Alive = false;
+
+        Assert.That(blast.Hits, Has.Count.EqualTo(1), "only a death before the blast cancels it");
     }
 
     [Test]
@@ -169,11 +184,13 @@ public sealed class UT_GroundImpactDelay
         Assert.That(blast.Hits, Has.Count.EqualTo(1));
     }
 
-    [TestCase(true, (ushort)1, (ushort)1, true)]
-    [TestCase(true, (ushort)1, (ushort)2, false)]
-    [TestCase(false, (ushort)1, (ushort)1, false)]
-    public void LandingRule(bool inWorld, ushort atCast, ushort now, bool lands) =>
-        Assert.That(DirectDamageSpellHandler.ImpactLands(inWorld, atCast, now), Is.EqualTo(lands));
+    [TestCase(true, true, (ushort)1, (ushort)1, true)]
+    [TestCase(true, false, (ushort)1, (ushort)1, false)]
+    [TestCase(true, true, (ushort)1, (ushort)2, false)]
+    [TestCase(false, true, (ushort)1, (ushort)1, false)]
+    [TestCase(false, false, (ushort)1, (ushort)1, false)]
+    public void LandingRule(bool inWorld, bool alive, ushort atCast, ushort now, bool lands) =>
+        Assert.That(DirectDamageSpellHandler.ImpactLands(inWorld, alive, atCast, now), Is.EqualTo(lands));
 
     [Test]
     public void BotsStillCountItAsAnAreaDamageSpell()

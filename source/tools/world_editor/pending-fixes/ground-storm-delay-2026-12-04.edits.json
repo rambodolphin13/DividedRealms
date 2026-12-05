@@ -5,7 +5,7 @@
   "insert": {
    "SpellID": 81,
    "KeyName": "ImpactDelayMs",
-   "Value": "1000",
+   "Value": "550",
    "CustomParamID": 619001
   }
  },
@@ -15,7 +15,7 @@
   "insert": {
    "SpellID": 82,
    "KeyName": "ImpactDelayMs",
-   "Value": "1000",
+   "Value": "550",
    "CustomParamID": 619002
   }
  },
@@ -25,7 +25,7 @@
   "insert": {
    "SpellID": 83,
    "KeyName": "ImpactDelayMs",
-   "Value": "1000",
+   "Value": "550",
    "CustomParamID": 619003
   }
  },
@@ -35,7 +35,7 @@
   "insert": {
    "SpellID": 84,
    "KeyName": "ImpactDelayMs",
-   "Value": "1000",
+   "Value": "550",
    "CustomParamID": 619004
   }
  },
@@ -45,7 +45,7 @@
   "insert": {
    "SpellID": 4591,
    "KeyName": "ImpactDelayMs",
-   "Value": "1000",
+   "Value": "550",
    "CustomParamID": 619005
   }
  },
@@ -55,7 +55,7 @@
   "insert": {
    "SpellID": 4592,
    "KeyName": "ImpactDelayMs",
-   "Value": "1000",
+   "Value": "550",
    "CustomParamID": 619006
   }
  },
@@ -65,7 +65,7 @@
   "insert": {
    "SpellID": 4593,
    "KeyName": "ImpactDelayMs",
-   "Value": "1000",
+   "Value": "550",
    "CustomParamID": 619007
   }
  },
@@ -75,7 +75,7 @@
   "insert": {
    "SpellID": 4594,
    "KeyName": "ImpactDelayMs",
-   "Value": "1000",
+   "Value": "550",
    "CustomParamID": 619008
   }
  },
@@ -85,7 +85,7 @@
   "insert": {
    "SpellID": 2991,
    "KeyName": "ImpactDelayMs",
-   "Value": "1000",
+   "Value": "550",
    "CustomParamID": 619009
   }
  },
@@ -95,7 +95,7 @@
   "insert": {
    "SpellID": 2992,
    "KeyName": "ImpactDelayMs",
-   "Value": "1000",
+   "Value": "550",
    "CustomParamID": 619010
   }
  },
@@ -105,7 +105,7 @@
   "insert": {
    "SpellID": 2993,
    "KeyName": "ImpactDelayMs",
-   "Value": "1000",
+   "Value": "550",
    "CustomParamID": 619011
   }
  },
@@ -115,7 +115,7 @@
   "insert": {
    "SpellID": 2994,
    "KeyName": "ImpactDelayMs",
-   "Value": "1000",
+   "Value": "550",
    "CustomParamID": 619012
   }
  }
