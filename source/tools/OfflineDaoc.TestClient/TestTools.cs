@@ -78,7 +78,7 @@ namespace OfflineDaoc.TestClient
                 + "Without this a level 50 test character dies in seconds. Every class works: see the login tool.",
                 Prepare, new[] { "class" }, ("class", "string", "The character's class"), ("level", "integer", "Default 50")));
             All.Add(Make("fight", "Target a living, close to melee and fight until it dies, you die or the time runs out.", Fight, new[] { "who" },
-                ("who", "string", "Name, object id, or @mob for the nearest hostile mob"), ("timeout_s", "number", "Default 60"),
+                ("who", "string", "Name, object id, @mob for the nearest hostile mob, or @enemy for the nearest enemy-realm player. An enemy test character is found by its own name too"), ("timeout_s", "number", "Default 60"),
                 ("side", "string", "behind, side or front: stand there by where the foe faces (positional styles). Default: anywhere in reach"),
                 ("swings", "integer", "Stop after this many of your own swings (one styled swing, then queue the next style). Default: no limit")));
             All.Add(Make("abilities", "Specs, abilities, styles and spells, with the names cast and use_ability take.", Abilities, none));
@@ -311,8 +311,8 @@ namespace OfflineDaoc.TestClient
 
         static object Show(TestSession s, Entity e)
         {
-            return new { oid = e.Oid, kind = e.Kind, name = e.Name, level = e.Level, realm = e.Realm, health_pct = e.Health, model = e.Model,
-                x = (int)e.X, y = (int)e.Y, z = (int)e.Z, distance = (int)s.Distance(e), guild = e.Guild };
+            return new { oid = e.Oid, kind = e.Kind, name = e.Name, known_as = TestSession.OwnCharacterName(e.Oid), level = e.Level, realm = e.Realm,
+                health_pct = e.Health, model = e.Model, x = (int)e.X, y = (int)e.Y, z = (int)e.Z, distance = (int)s.Distance(e), guild = e.Guild };
         }
 
         object Nearby(JsonObject a)
