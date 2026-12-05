@@ -79,7 +79,8 @@ namespace OfflineDaoc.TestClient
                 Prepare, new[] { "class" }, ("class", "string", "The character's class"), ("level", "integer", "Default 50")));
             All.Add(Make("fight", "Target a living, close to melee and fight until it dies, you die or the time runs out.", Fight, new[] { "who" },
                 ("who", "string", "Name, object id, or @mob for the nearest hostile mob"), ("timeout_s", "number", "Default 60"),
-                ("side", "string", "behind, side or front: stand there by where the foe faces (positional styles). Default: anywhere in reach")));
+                ("side", "string", "behind, side or front: stand there by where the foe faces (positional styles). Default: anywhere in reach"),
+                ("swings", "integer", "Stop after this many of your own swings (one styled swing, then queue the next style). Default: no limit")));
             All.Add(Make("abilities", "Specs, abilities, styles and spells, with the names cast and use_ability take.", Abilities, none));
             All.Add(Make("cast", "Cast a spell by name at the target or at who, facing it first.", Cast, new[] { "spell" },
                 ("spell", "string", "Name, or part of it"), ("who", "string", "Name or object id"), ("wait_ms", "integer", "Default 3500")));
@@ -546,8 +547,11 @@ namespace OfflineDaoc.TestClient
             TestSession s = Session(a);
             Entity foe = Living(s, Text(a, "who"));
             string side = Text(a, "side");
+            int swings = Whole(a, "swings", 0);
+            var combatKind = new HashSet<string> { "combat" };
             long since = s.LastSeq;
             long end = Environment.TickCount64 + (long)(Number(a, "timeout_s", 60) * 1000);
+            long placeUntil = Environment.TickCount64 + 4000;
             int oid = foe.Oid;
             s.SetTarget(oid);
             bool swinging = false;
@@ -565,9 +569,16 @@ namespace OfflineDaoc.TestClient
                     outcome = "it died or left";
                     break;
                 }
-                Vector3 spot = side == null ? foe.Position : TestSession.SpotBy(foe, side, 60f);
-                double off = side == null ? s.Distance(foe) : Vector2.Distance(new Vector2(spot.X, spot.Y), new Vector2((float)s.X, (float)s.Y));
-                if (off > (side == null ? TestSession.Reach : 25f))
+                if (swings > 0 && s.EventsSince(since, combatKind).Count(e => e.Data is Dictionary d && (int)d["attacker"] == s.Oid) >= swings)
+                {
+                    outcome = $"swung {swings}";
+                    break;
+                }
+                // A spot the navmesh can't reach (a slope, a rock) gives up after 4 s and fights from wherever it stands.
+                bool placing = side != null && Environment.TickCount64 < placeUntil;
+                Vector3 spot = placing ? TestSession.SpotBy(foe, side, 45f) : foe.Position;
+                double off = placing ? Vector2.Distance(new Vector2(spot.X, spot.Y), new Vector2((float)s.X, (float)s.Y)) : s.Distance(foe);
+                if (off > (placing ? 20f : TestSession.Reach))
                 {
                     s.Walk(spot);
                 }
@@ -581,7 +592,7 @@ namespace OfflineDaoc.TestClient
                         swinging = true;
                     }
                 }
-                Thread.Sleep(400);
+                Thread.Sleep(200);
             }
             s.Halt();
             s.Attack(false);
