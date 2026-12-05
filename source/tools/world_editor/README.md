@@ -245,7 +245,7 @@ python Source/source/tools/modern_world_overlay.py rollback "TARGET CLIENT/app" 
 
 ## Command line
 
-`cli.py` runs the same checks without the browser, for scripted fixes (and for an AI assistant fixing things):
+`cli.py` runs the same checks without the browser, for scripted fixes (and for an AI assistant fixing things). Edits files (version 2: names for numbers, where operators, set expressions, references, `each`, and recipes for drops, merchants, spawns, items, paths, spell lines, crafting and settings) are described in [EDITS-GUIDE.md](EDITS-GUIDE.md):
 
 ```
 python source/tools/world_editor/cli.py --profile classic find Mob --where "Name=Master Elementalist" --columns Mob_ID,Region,Level
