@@ -80,7 +80,9 @@ namespace OfflineDaoc.TestClient
             All.Add(Make("fight", "Target a living, close to melee and fight until it dies, you die or the time runs out.", Fight, new[] { "who" },
                 ("who", "string", "Name, object id, @mob for the nearest hostile mob, @enemy for the nearest enemy-realm player, @enemynpc for the nearest enemy-realm NPC (bots, pets). An enemy test character is found by its own name too"), ("timeout_s", "number", "Default 60"),
                 ("side", "string", "behind, side or front: stand there by where the foe faces (positional styles). Default: anywhere in reach"),
-                ("swings", "integer", "Stop after this many of your own swings (one styled swing, then queue the next style). Default: no limit")));
+                ("swings", "integer", "Stop after this many of your own swings (one styled swing, then queue the next style). Default: no limit"),
+                ("max_level", "integer", "Only a living match of this level or lower (a boss's lower-level copies, adds that share its name)"),
+                ("min_level", "integer", "Only a living match of this level or higher (a boss whose name is inside a companion's, like Leo in Leofgyth)")));
             All.Add(Make("abilities", "Specs, abilities, styles and spells, with the names cast and use_ability take.", Abilities, none));
             All.Add(Make("cast", "Cast a spell by name at the target or at who, facing it first.", Cast, new[] { "spell" },
                 ("spell", "string", "Name, or part of it"), ("who", "string", "Name or object id"), ("wait_ms", "integer", "Default 3500")));
@@ -545,7 +547,10 @@ namespace OfflineDaoc.TestClient
         object Fight(JsonObject a)
         {
             TestSession s = Session(a);
-            Entity foe = Living(s, Text(a, "who"));
+            int maxLevel = Whole(a, "max_level", int.MaxValue), minLevel = Whole(a, "min_level", 0);
+            Entity foe = maxLevel == int.MaxValue && minLevel == 0 ? Living(s, Text(a, "who")) :
+                s.Nearby(null, Text(a, "who"), double.MaxValue, 50).FirstOrDefault(e => e.Health > 0 && e.Kind != "object" && e.Level <= maxLevel && e.Level >= minLevel)
+                ?? throw new InvalidOperationException($"Nothing called {Text(a, "who")} of level {minLevel}-{maxLevel} in sight.");
             string side = Text(a, "side");
             int swings = Whole(a, "swings", 0);
             var combatKind = new HashSet<string> { "combat" };
