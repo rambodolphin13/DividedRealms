@@ -105,7 +105,9 @@ namespace DOL.GS
                     else Complete(request, false, "Unknown action or missing confirmation.");
                     return;
                 }
-                var keep = new ushort[] { 1, 100, 200 }
+                // DR-545: New Frontiers keeps can be sent to as well while bots fight there.
+                var keep = new ushort[] { 1, 100, 200, AutonomousNewFrontiersPolicy.RegionId }
+                    .Where(region => AutonomousNewFrontiersPolicy.IsFrontierRegion(region))
                     .SelectMany(region => GameServer.KeepManager.GetKeepsOfRegion(region))
                     .FirstOrDefault(k => $"rvr-keep-{k.KeepID}" == request.TargetId && AutonomousRvrKeepPolicy.IsSiegeObjective(k));
                 if (keep == null) { Complete(request, false, "This is not an available keep event."); return; }

@@ -137,12 +137,17 @@ public static class AutonomousFrontierTransport
     public static bool PassageMatchesSiege(GameBot bot, Passage passage)
     {
         var plan=ActiveSiegePlan(bot);
-        return plan==null || plan.RegionId==passage?.Region;
+        return plan==null || SiegeUsesPassage(bot.Realm, plan.RegionId, passage);
     }
+
+    /// <summary>DR-545: a New Frontiers siege is reached through the realm's own frontier, so the ride home serves it.</summary>
+    private static bool SiegeUsesPassage(eRealm realm, ushort siegeRegion, Passage passage) =>
+        passage != null && (siegeRegion == passage.Region ||
+                            siegeRegion == AutonomousNewFrontiersPolicy.RegionId && passage.Region == HomeFrontier(realm));
     public static bool HasCommittedSiegePassage(GameBot bot, Passage passage) =>
-        ActiveSiegePlan(bot) is { } plan && plan.RegionId==passage?.Region;
+        ActiveSiegePlan(bot) is { } plan && SiegeUsesPassage(bot.Realm, plan.RegionId, passage);
     public static bool HasDefenderPriority(GameBot bot, Passage passage) =>
-        ActiveSiegePlan(bot) is { Intent: AutonomousRvrEventLayer.Intent.DefendEvent } plan && plan.RegionId==passage?.Region;
+        ActiveSiegePlan(bot) is { Intent: AutonomousRvrEventLayer.Intent.DefendEvent } plan && SiegeUsesPassage(bot.Realm, plan.RegionId, passage);
 
     // These are the existing OFTeleporter destinations, shared with its player
     // callback. The two invading realms arrive at different native portal keeps.

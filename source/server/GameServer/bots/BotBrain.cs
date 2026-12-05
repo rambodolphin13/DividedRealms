@@ -2165,16 +2165,24 @@ namespace DOL.AI.Brain
                 return true;
             }
 
-            if (_lastBetweenTaskPurchaseAssignment != bot.PersistentRecord.ObjectiveAssignmentId &&
+            // DR-044: a shopping trip buys piece after piece while coin and bare slots last; otherwise one per task.
+            bool shopping = AutonomousBotEconomy.WantsGearShopping(bot);
+            if ((shopping || _lastBetweenTaskPurchaseAssignment != bot.PersistentRecord.ObjectiveAssignmentId) &&
                 AutonomousBotEconomy.TryBuyUsefulVendorUpgrade(bot, merchant, out DbInventoryItem purchased, out long spent))
             {
                 _lastBetweenTaskPurchaseAssignment = bot.PersistentRecord.ObjectiveAssignmentId;
                 SetMerchantStatus(bot, $"Bought {purchased.Name} from {merchant.Name}", $"Spent {spent} saved copper on a legal equipment upgrade");
                 AutonomousStuckWatchdog.MarkProgress(bot, eAutonomousProgressKind.Money);
                 AutonomousObjectiveAssignments.TryCompleteBetweenTaskServicesIfSatisfied(bot);
-                _nextMerchantServiceTick = now + 30_000 + Random.Shared.Next(30_001);
+                _nextMerchantServiceTick = now + (shopping ? 3_000 : 30_000 + Random.Shared.Next(30_001));
+                if (shopping && log.IsInfoEnabled)
+                    log.Info($"AUTONOMOUS_GEAR_SHOPPING bot=\"{bot.Name}\" id={bot.DatabaseID} level={bot.Level} realm={bot.Realm} " +
+                             $"class=\"{bot.ClassName}\" merchant=\"{merchant.Name}\" item=\"{purchased.Name}\" price={spent} " +
+                             $"coinLeft={AutonomousBotEconomy.GetMoney(bot.DatabaseID)}");
                 return true;
             }
+            // DR-044: nothing here to buy: the shopping wish rests for a while instead of sending the bot back.
+            if (shopping) AutonomousBotEconomy.EndGearShopping(bot);
 
             // Bot cosmetics (owner 2026-11-12): with the selling and the upgrades done, coin above the reserve buys its looks.
             if (AutonomousBotCosmetics.TryRestyle(bot, merchant, out string restyled, out long styleCopper))
