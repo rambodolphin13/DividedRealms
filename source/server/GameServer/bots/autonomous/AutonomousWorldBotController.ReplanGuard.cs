@@ -97,6 +97,8 @@ namespace DOL.GS
                     return StartedStepBack(bot, nearest, threats.Length, "trail", margin, waiting, walk);
                 }
             }
+            // No way out: stay and defend; look again in a few seconds (each BackAwayFrom failure is logged).
+            _nextReplanGuardScanTick = now + 5_000;
             if (now >= _nextReplanNoWayLogTick && BotDiagnostics.Enabled)
             {
                 _nextReplanNoWayLogTick = now + 30_000;
