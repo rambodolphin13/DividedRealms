@@ -106,6 +106,14 @@ namespace OfflineDaoc.TestClient
         public string SessionName { get; }
         public string Account { get; }
         public int Oid { get; private set; }
+        public int MyRealm { get; private set; }
+        public string MyName { get; private set; }
+
+        // Every character this test client process has in the world, by object id. An enemy player shows only by race name
+        // ("Briton") and a rank title, so the tools find an enemy test character by its real name through this list.
+        static readonly System.Collections.Concurrent.ConcurrentDictionary<int, string> s_ownCharacters = new();
+
+        public static string OwnCharacterName(int oid) => s_ownCharacters.TryGetValue(oid, out string n) ? n : null;
         public int Region { get; private set; }
         public double X { get; private set; }
         public double Y { get; private set; }
@@ -192,6 +200,8 @@ namespace OfflineDaoc.TestClient
             }
 
             AskCharacters(choice.Realm);                // (the server enters from the realm last asked)
+            MyRealm = choice.Realm;
+            MyName = choice.Name;
             _client.EnterWorld(choice.Realm, choice.Slot, choice.Name);
             Require(() => _inWorld, 60000, "the character never reached the world");
         }
@@ -505,7 +515,11 @@ namespace OfflineDaoc.TestClient
             switch (kind)
             {
                 case "you":
+                    if (Oid != 0 && s_ownCharacters.TryGetValue(Oid, out string was) && was == MyName)
+                        s_ownCharacters.TryRemove(Oid, out _);
                     Oid = (int)d["oid"];
+                    if (!string.IsNullOrEmpty(MyName))
+                        s_ownCharacters[Oid] = MyName;
                     Region = (int)d["region"];
                     SetPosition((float)d["x"], (float)d["y"], (float)d["z"], (int)d["heading"]);
                     _entities.Clear();
@@ -630,8 +644,10 @@ namespace OfflineDaoc.TestClient
             e.Name = d.TryGetValue("name", out object name) ? (string)name : "";
             e.Guild = d.TryGetValue("guild", out object guild) ? (string)guild : "";
             e.Level = d.TryGetValue("level", out object level) ? (int)level : 0;
-            e.Realm = kind == "npc" ? ((int)d["flags"] >> 6) & 3 : 0;
+            e.Realm = kind == "npc" ? ((int)d["flags"] >> 6) & 3 : ((int)d["flags"] >> 2) & 3;   // player: PlayerCreate172 flags bits 2-3
             e.Model = (int)d["model"];
+            if (kind == "player")                   // PlayerCreate172 flags bit 0: dead
+                e.Health = ((int)d["flags"] & 1) != 0 ? 0 : (e.Health == 0 ? 100 : e.Health);
             if (d.TryGetValue("heading", out object heading))
                 e.Heading = (int)heading & 0xFFF;
             e.X = x;
@@ -740,7 +756,8 @@ namespace OfflineDaoc.TestClient
             lock (_lock)
                 return _entities.Values
                     .Where(e => (kind == null || e.Kind == kind)
-                        && (name == null || e.Name.Contains(name, StringComparison.OrdinalIgnoreCase))
+                        && (name == null || e.Name.Contains(name, StringComparison.OrdinalIgnoreCase)
+                            || (e.Kind == "player" && OwnCharacterName(e.Oid) is string own && own.Equals(name, StringComparison.OrdinalIgnoreCase)))
                         && Distance(e) <= radius)
                     .OrderBy(Distance).Take(limit).ToList();
         }
@@ -754,6 +771,10 @@ namespace OfflineDaoc.TestClient
         {
             if (who == "@mob")
                 return Nearby("npc", null, double.MaxValue, 200).FirstOrDefault(e => e.Health > 0 && e.Realm == 0 && e.Level > 0 && e.Guild.Length == 0 && e.Name.Length > 0);
+            if (who == "@enemy")                        // nearest living player or player-like bot of another realm
+                return Nearby("player", null, double.MaxValue, 200).FirstOrDefault(e => e.Health > 0 && e.Realm != 0 && e.Realm != MyRealm);
+            if (who == "@enemynpc")                     // nearest living realm NPC of another realm (a bot shown as an NPC, a pet, a guard)
+                return Nearby("npc", null, double.MaxValue, 200).FirstOrDefault(e => e.Health > 0 && e.Realm != 0 && e.Realm != MyRealm);
             if (int.TryParse(who, out int oid))
             {
                 lock (_lock)

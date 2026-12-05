@@ -96,6 +96,19 @@ namespace DOL.AI.Brain
 
 		protected override int ThinkOffsetOnStart => 0;
 
+		/// <summary>
+		/// A pet under a pet fear (Warlock Fear Slave, Bainshee shriek, Malefic Horror, Nature's Madness) runs from the
+		/// caster once a second; its own brain would walk it straight back to its owner between those pulses, so it rests
+		/// until the fear ends (2026-12-05 pvpcheck: a feared jade simulacrum moved 50 units in 6 s).
+		/// </summary>
+		public override void Think()
+		{
+			if (WarlockPetFearEffect.IsFleeing(Body))
+				return;
+
+			base.Think();
+		}
+
 		#region Control
 
 		/// <summary>

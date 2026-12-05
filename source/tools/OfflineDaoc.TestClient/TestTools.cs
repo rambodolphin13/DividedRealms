@@ -78,7 +78,7 @@ namespace OfflineDaoc.TestClient
                 + "Without this a level 50 test character dies in seconds. Every class works: see the login tool.",
                 Prepare, new[] { "class" }, ("class", "string", "The character's class"), ("level", "integer", "Default 50")));
             All.Add(Make("fight", "Target a living, close to melee and fight until it dies, you die or the time runs out.", Fight, new[] { "who" },
-                ("who", "string", "Name, object id, or @mob for the nearest hostile mob"), ("timeout_s", "number", "Default 60"),
+                ("who", "string", "Name, object id, @mob for the nearest hostile mob, @enemy for the nearest enemy-realm player, @enemynpc for the nearest enemy-realm NPC (bots, pets). An enemy test character is found by its own name too"), ("timeout_s", "number", "Default 60"),
                 ("side", "string", "behind, side or front: stand there by where the foe faces (positional styles). Default: anywhere in reach"),
                 ("swings", "integer", "Stop after this many of your own swings (one styled swing, then queue the next style). Default: no limit")));
             All.Add(Make("abilities", "Specs, abilities, styles and spells, with the names cast and use_ability take.", Abilities, none));
@@ -311,8 +311,8 @@ namespace OfflineDaoc.TestClient
 
         static object Show(TestSession s, Entity e)
         {
-            return new { oid = e.Oid, kind = e.Kind, name = e.Name, level = e.Level, realm = e.Realm, health_pct = e.Health, model = e.Model,
-                x = (int)e.X, y = (int)e.Y, z = (int)e.Z, distance = (int)s.Distance(e), guild = e.Guild };
+            return new { oid = e.Oid, kind = e.Kind, name = e.Name, known_as = TestSession.OwnCharacterName(e.Oid), level = e.Level, realm = e.Realm,
+                health_pct = e.Health, model = e.Model, x = (int)e.X, y = (int)e.Y, z = (int)e.Z, distance = (int)s.Distance(e), guild = e.Guild };
         }
 
         object Nearby(JsonObject a)
@@ -555,6 +555,7 @@ namespace OfflineDaoc.TestClient
             int oid = foe.Oid;
             s.SetTarget(oid);
             bool swinging = false;
+            long attackAsked = 0, sinceAsked = since;
             string outcome = "timed out";
             while (Environment.TickCount64 < end)
             {
@@ -586,10 +587,15 @@ namespace OfflineDaoc.TestClient
                 {
                     s.Halt();
                     s.Face(foe);
-                    if (!swinging)
+                    // A refused start (PvP immunity after a jump, still turning) is not retried by the server: ask again
+                    // when none of our swings has landed for 3 s.
+                    if (!swinging || (Environment.TickCount64 - attackAsked > 3000
+                        && !s.EventsSince(sinceAsked, combatKind).Any(e => e.Data is System.Collections.Generic.IDictionary<string, object> d && d.TryGetValue("attacker", out object who) && who is int a && a == s.Oid)))
                     {
                         s.Attack(true);
                         swinging = true;
+                        attackAsked = Environment.TickCount64;
+                        sinceAsked = s.LastSeq;
                     }
                 }
                 Thread.Sleep(200);
