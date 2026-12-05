@@ -75,8 +75,16 @@ namespace DOL.GS
             bot != null && item?.Template != null &&
             IsConfiguredMeleeWeapon(bot, item.Template) &&
             HasFunctionalMeleeStats(item) &&
-            item.LevelRequirement <= bot.Level &&
+            MeetsLevelRequirement(bot, item) &&
             HasConfiguredWeaponProficiency(bot, item.Template);
+
+        /// <summary>
+        /// DR-580: a player swings a weapon whose "level required" is above its level (the requirement only gates the
+        /// weapon's procs, charges and bonuses), so an account companion does too. A level 40 Blademaster handed level
+        /// 45-50 drops held them and stood idle in every fight. World bots keep the gate: it drives their gear picks.
+        /// </summary>
+        public static bool MeetsLevelRequirement(GameBot bot, DbInventoryItem item) =>
+            bot != null && item != null && (bot.IsAccountCompanion || item.LevelRequirement <= bot.Level);
 
         /// <summary>
         /// Reavers can have a real Flexible specialization while their
@@ -114,7 +122,10 @@ namespace DOL.GS
             if (!CanUseMelee(bot, item)) return false;
             if (slot is eInventorySlot.RightHandWeapon or eInventorySlot.LeftHandWeapon &&
                 (item.Item_Type == Slot.TWOHAND || item.Hand == 1)) return false;
-            if (slot == eInventorySlot.TwoHandWeapon && item.Item_Type != Slot.TWOHAND) return false;
+            // DR-580: a player may keep a one-hander in the two-hand slot and swing it from there; an account companion
+            // whose player did so used to hold it and never swing.
+            if (slot == eInventorySlot.TwoHandWeapon && item.Item_Type != Slot.TWOHAND &&
+                !(bot.IsAccountCompanion && item.Item_Type is Slot.RIGHTHAND or Slot.LEFTHAND)) return false;
             // Only dual-wield classes swing an offhand weapon. Bards, Druids and Champions put
             // left-hand-capable loot there and lost their shield slot to a weapon they never used.
             if (slot == eInventorySlot.LeftHandWeapon && !CanWieldOffhandWeapon(bot)) return false;

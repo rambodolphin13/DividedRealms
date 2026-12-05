@@ -3148,7 +3148,7 @@ namespace DOL.AI.Brain
             return cast;
         }
 
-        internal static bool IsMaintainableClassBuff(Spell spell) => spell?.SpellType switch
+        public static bool IsMaintainableClassBuff(Spell spell) => spell?.SpellType switch
         {
             eSpellType.SpeedEnhancement or
             eSpellType.BodySpiritEnergyBuff or eSpellType.HeatColdMatterBuff or
@@ -3168,8 +3168,21 @@ namespace DOL.AI.Brain
             eSpellType.ToHitBuff or eSpellType.WeaponSkillBuff or eSpellType.DamageAdd or
             eSpellType.OffensiveProc or eSpellType.DefensiveProc or eSpellType.DamageShield or
             eSpellType.Bladeturn => true,
+            eSpellType.CombatSpeedBuff => IsKeptHaste(spell),
             _ => false
         };
+
+        /// <summary>
+        /// DR-478: the attack-speed buffs a buffer keeps up like its other buffs: the concentration realm hastes (Healer
+        /// Purity of Attack/Offense/Aggression, Druid Hunter's Attack..Assault, Friar Imbue Haste/Alacrity) and long timed
+        /// ones. CombatSpeedBuff was missing from this list, so no upkeep or defensive selector ever gave those a target and
+        /// no bot ever cast them. The 15-20 s group hastes (Celerity, Minstrel Fervor) stay fight-only (TryGroupCelerity)
+        /// and pet hastes stay with the pet logic.
+        /// </summary>
+        public static bool IsKeptHaste(Spell spell) =>
+            spell?.SpellType == eSpellType.CombatSpeedBuff &&
+            spell.Target is not (eSpellTarget.PET or eSpellTarget.CONTROLLED) &&
+            (spell.IsConcentration || spell.Duration >= BotBuffRules.LongBuffMinDurationMs);
 
         /// <summary>
         /// Another living groupmate provides a faster speed: a bot that knows one

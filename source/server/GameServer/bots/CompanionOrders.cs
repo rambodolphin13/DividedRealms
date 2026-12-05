@@ -23,6 +23,17 @@ namespace DOL.GS
     }
 
     /// <summary>
+    /// The "clear adds" habit (/bots adds): a damage companion kills monsters attacking the group, and copies or adds of the
+    /// boss, before it helps on the leader's target. Auto (the default) does it in Master Level trials only.
+    /// </summary>
+    public enum CompanionClearAdds
+    {
+        Auto,
+        On,
+        Off,
+    }
+
+    /// <summary>
     /// Standing orders a player gives each companion by name (/bots stance, /bots assist, /bots role). Orders are kept per player
     /// character and companion name, not per spawned object, so they survive zoning, dismiss and re-summon, and logging
     /// out. An account companion's orders are also saved on its row (account_companions.Orders) and come back when it
@@ -37,6 +48,7 @@ namespace DOL.GS
             public CompanionStance? Stance;
             public string Assist;
             public CompanionRole Role;
+            public CompanionClearAdds ClearAdds;
         }
 
         private static readonly ConcurrentDictionary<string, Orders> Store = new(StringComparer.OrdinalIgnoreCase);
@@ -55,7 +67,7 @@ namespace DOL.GS
             lock (orders)
             {
                 change(orders);
-                if (orders.Stance == null && orders.Assist == null && orders.Role == CompanionRole.Auto)
+                if (orders.Stance == null && orders.Assist == null && orders.Role == CompanionRole.Auto && orders.ClearAdds == CompanionClearAdds.Auto)
                     Store.TryRemove(key, out _);
             }
         }
@@ -94,6 +106,50 @@ namespace DOL.GS
             _ => usualAnswer,
         };
 
+        /// <summary>The bot's clear-adds habit (Auto when none).</summary>
+        public static CompanionClearAdds ClearAdds(GamePlayer leader, string botName) => Find(leader, botName)?.ClearAdds ?? CompanionClearAdds.Auto;
+
+        public static void SetClearAdds(GamePlayer leader, string botName, CompanionClearAdds habit) =>
+            Update(leader, botName, orders => orders.ClearAdds = habit);
+
+        /// <summary>The clear-adds habit of a companion (Off for anything that is not a player's companion).</summary>
+        public static CompanionClearAdds ClearAddsOf(GameBot bot) =>
+            CompanionOf(bot, out GamePlayer leader) is GameBot companion ? ClearAdds(leader, companion.Name) : CompanionClearAdds.Off;
+
+        /// <summary>
+        /// Whether the habit picks up this monster: On takes any add, Auto only trial monsters (Master Level trials, where
+        /// copies and adds must die first: 4.6 Ghillan, 5.3 Hapy), Off none. Pure.
+        /// </summary>
+        public static bool ClearsAdd(CompanionClearAdds habit, bool trialMonster) => habit switch
+        {
+            CompanionClearAdds.On => true,
+            CompanionClearAdds.Auto => trialMonster,
+            _ => false,
+        };
+
+        public static bool TryParseClearAdds(string word, out CompanionClearAdds habit)
+        {
+            switch (word?.Trim().ToLowerInvariant())
+            {
+                case "on": case "yes": case "always": case "clear":
+                    habit = CompanionClearAdds.On; return true;
+                case "off": case "no": case "never":
+                    habit = CompanionClearAdds.Off; return true;
+                case "auto": case "default": case "trials": case "trial":
+                    habit = CompanionClearAdds.Auto; return true;
+                default:
+                    habit = CompanionClearAdds.Auto; return false;
+            }
+        }
+
+        /// <summary>The habit in words, for /bots orders and /companion list. Pure.</summary>
+        public static string ClearAddsWords(CompanionClearAdds habit) => habit switch
+        {
+            CompanionClearAdds.On => "clears adds first",
+            CompanionClearAdds.Off => "never clears adds",
+            _ => "clears adds in ML trials",
+        };
+
         public static bool TryParseRole(string word, out CompanionRole role)
         {
             switch (word?.Trim().ToLowerInvariant())
@@ -110,7 +166,11 @@ namespace DOL.GS
         }
 
         /// <summary>"stance=passive;assist=Gwarp;role=heal" for the account_companions row ("" when there is none). Pure.</summary>
-        public static string Encode(CompanionStance? stance, string assist, CompanionRole role)
+        public static string Encode(CompanionStance? stance, string assist, CompanionRole role) =>
+            Encode(stance, assist, role, CompanionClearAdds.Auto);
+
+        /// <summary>As above, with the clear-adds habit ("adds=on|off"; Auto is not written). Pure.</summary>
+        public static string Encode(CompanionStance? stance, string assist, CompanionRole role, CompanionClearAdds clearAdds)
         {
             var parts = new List<string>();
             if (stance != null)
@@ -119,7 +179,22 @@ namespace DOL.GS
                 parts.Add($"assist={assist.Trim()}");
             if (role != CompanionRole.Auto)
                 parts.Add($"role={role.ToString().ToLowerInvariant()}");
+            if (clearAdds != CompanionClearAdds.Auto)
+                parts.Add($"adds={clearAdds.ToString().ToLowerInvariant()}");
             return string.Join(";", parts);
+        }
+
+        /// <summary>The clear-adds habit in <see cref="Encode(CompanionStance?, string, CompanionRole, CompanionClearAdds)"/>'s text. Pure.</summary>
+        public static CompanionClearAdds DecodeClearAdds(string text)
+        {
+            foreach (string part in (text ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            {
+                int eq = part.IndexOf('=');
+                if (eq > 0 && part[..eq].Trim().Equals("adds", StringComparison.OrdinalIgnoreCase) &&
+                    TryParseClearAdds(part[(eq + 1)..], out CompanionClearAdds habit))
+                    return habit;
+            }
+            return CompanionClearAdds.Auto;
         }
 
         /// <summary>Reads <see cref="Encode"/>'s text; unknown or broken parts are skipped. Pure.</summary>
@@ -150,11 +225,13 @@ namespace DOL.GS
             if (bot?.CompanionRecord is not AccountCompanionRecord record || leader == null)
                 return;
             (CompanionStance? stance, string assist, CompanionRole role) = Decode(record.Orders);
+            CompanionClearAdds clearAdds = DecodeClearAdds(record.Orders);
             Update(leader, bot.Name, orders =>
             {
                 orders.Stance = stance;
                 orders.Assist = assist;
                 orders.Role = role;
+                orders.ClearAdds = clearAdds;
             });
         }
 
@@ -163,7 +240,7 @@ namespace DOL.GS
         {
             if (bot?.CompanionRecord is not AccountCompanionRecord record || leader == null)
                 return;
-            string text = Encode(OwnStance(leader, bot.Name), AssistName(leader, bot.Name), Role(leader, bot.Name));
+            string text = Encode(OwnStance(leader, bot.Name), AssistName(leader, bot.Name), Role(leader, bot.Name), ClearAdds(leader, bot.Name));
             if (text == (record.Orders ?? ""))
                 return;
             record.Orders = text;
@@ -250,9 +327,10 @@ namespace DOL.GS
 
         /// <summary>A short summary of one bot's orders for /bots orders. Pure.</summary>
         public static string Summary(string botName, CompanionStance stance, bool ownStance, string assist, bool staying,
-            CompanionRole role = CompanionRole.Auto) =>
+            CompanionRole role = CompanionRole.Auto, CompanionClearAdds clearAdds = CompanionClearAdds.Auto) =>
             $"{botName}: {Word(stance)}{(ownStance ? "" : " (group setting)")}, " +
             $"assists {(assist == null ? "you" : assist)}, {(staying ? "staying put" : "following you")}" +
-            (role == CompanionRole.Heal ? ", heals first" : role == CompanionRole.Fight ? ", fights first" : "");
+            (role == CompanionRole.Heal ? ", heals first" : role == CompanionRole.Fight ? ", fights first" : "") +
+            (clearAdds == CompanionClearAdds.Auto ? "" : $", {ClearAddsWords(clearAdds)}");
     }
 }

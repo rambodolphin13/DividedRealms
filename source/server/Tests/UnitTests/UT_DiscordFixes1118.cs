@@ -46,6 +46,40 @@ namespace DOL.UnitTests
             Assert.That((capped.Level, capped.Experience), Is.EqualTo((10, 0L)));
         }
 
+        // DR-640: Perfecter ML4 Greatness is +20% concentration (every source), for players and bots alike.
+        [Test]
+        public void GreatnessAddsTwentyPercentConcentration()
+        {
+            Assert.That(MasterLevelRules.GreatnessConcentrationPercent, Is.EqualTo(20));
+            Assert.That(MasterLevelRules.WithGreatness(500), Is.EqualTo(600));
+            Assert.That(MasterLevelRules.CompanionHasPassive(null, "Perfecter", 4), Is.False);
+        }
+
+        // DR-641: a companion's kill experience follows the player rule, zone bonus included.
+        [Test]
+        public void CompanionKillExperienceCountsTheZoneBonusLikeAPlayer()
+        {
+            // total 1500 = base 1000 + 500 camp/group; xp_rate 10, no RvR, no item bonus
+            Assert.That(GameBot.CompanionKillExperience(1500, 1000, 10, 1, 0, 0), Is.EqualTo(500 + 10_000));
+            // a 20% zone bonus adds 200 at the level rate (2,000), not times the RvR rate
+            Assert.That(GameBot.CompanionKillExperience(1500, 1000, 10, 0.5, 20, 0), Is.EqualTo(500 + 2_000 + 5_000));
+            // item XP bonus scales the rated base only
+            Assert.That(GameBot.CompanionKillExperience(1000, 1000, 1, 1, 0, 10), Is.EqualTo(1_100));
+            // realm points: rate 2, 10% zone bonus (paid at the rate again, as GamePlayer does), 5% item bonus
+            Assert.That(GameBot.CompanionRealmPointAmount(100, 2, 10, 5), Is.EqualTo(210 + 40));
+            Assert.That(GameBot.CompanionRealmPointAmount(100, 2, 0, 0), Is.EqualTo(200));
+        }
+
+        // DR-512: the Master Level bar a companion fills is shown on /companion list.
+        [Test]
+        public void CompanionListShowsTheMasterLevelBar()
+        {
+            Assert.That(AccountCompanionEndgame.MasterLevelNote(49, 0, 0), Is.Empty);
+            Assert.That(AccountCompanionEndgame.MasterLevelNote(50, 2, 12000), Is.EqualTo(", Master Level 2 (37% to 3)"));
+            Assert.That(AccountCompanionEndgame.MasterLevelNote(50, 0, 70), Is.EqualTo(", Master Level 0 (0% to 1)"));
+            Assert.That(AccountCompanionEndgame.MasterLevelNote(50, 10, 0), Is.EqualTo(", Master Level 10"));
+        }
+
         [Test]
         public void CompanionChampionExperienceComesFromRealmPointsOnlyForChampions()
         {
