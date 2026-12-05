@@ -46,6 +46,16 @@ namespace DOL.UnitTests
             Assert.That((capped.Level, capped.Experience), Is.EqualTo((10, 0L)));
         }
 
+        // DR-512: the Master Level bar a companion fills is shown on /companion list.
+        [Test]
+        public void CompanionListShowsTheMasterLevelBar()
+        {
+            Assert.That(AccountCompanionEndgame.MasterLevelNote(49, 0, 0), Is.Empty);
+            Assert.That(AccountCompanionEndgame.MasterLevelNote(50, 2, 12000), Is.EqualTo(", Master Level 2 (37% to 3)"));
+            Assert.That(AccountCompanionEndgame.MasterLevelNote(50, 0, 70), Is.EqualTo(", Master Level 0 (0% to 1)"));
+            Assert.That(AccountCompanionEndgame.MasterLevelNote(50, 10, 0), Is.EqualTo(", Master Level 10"));
+        }
+
         [Test]
         public void CompanionChampionExperienceComesFromRealmPointsOnlyForChampions()
         {

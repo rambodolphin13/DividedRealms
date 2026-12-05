@@ -15,6 +15,21 @@ namespace DOL.GS
 
         public readonly record struct Progress(int Level, long Experience, int LevelsGained);
 
+        /// <summary>
+        /// DR-512 (Discord 2026-11-22: "companions got no Master Level XP in DF"): a companion's Master Level bar fills by
+        /// about 1/460 of a level per kill and was shown nowhere until a level came, so it looked like nothing. The
+        /// /companion list line now carries it, for example ", Master Level 2 (37% to 3)". Empty below level 50. Pure.
+        /// </summary>
+        public static string MasterLevelNote(int level, int mlLevel, long mlExperience)
+        {
+            if (level < GamePlayer.MAX_LEVEL)
+                return string.Empty;
+            if (mlLevel >= GamePlayer.ML_MAX_LEVEL)
+                return $", Master Level {GamePlayer.ML_MAX_LEVEL}";
+            long percent = Math.Clamp(mlExperience * 100 / MasterLevelExperience, 0, 99);
+            return $", Master Level {mlLevel} ({percent}% to {mlLevel + 1})";
+        }
+
         public static Progress AddMasterExperience(int mlLevel, long mlExperience, long killExperience, long levelSpan, double rate)
         {
             if (mlLevel >= GamePlayer.ML_MAX_LEVEL)
