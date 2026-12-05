@@ -3043,7 +3043,7 @@ namespace DOL.GS
             SortSpells();
 
             if (IsEpicSpecialForce)
-                EquipBot(50); // the endgame kit, in an inventory that is never saved
+                EquipBot(Level); // the endgame kit (level 50; a player event bot at its own level), in an inventory that is never saved
             else
             {
                 Inventory = new BotInventory(InternalID);
