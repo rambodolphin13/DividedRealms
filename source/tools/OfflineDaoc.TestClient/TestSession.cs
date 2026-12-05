@@ -773,6 +773,8 @@ namespace OfflineDaoc.TestClient
                 return Nearby("npc", null, double.MaxValue, 200).FirstOrDefault(e => e.Health > 0 && e.Realm == 0 && e.Level > 0 && e.Guild.Length == 0 && e.Name.Length > 0);
             if (who == "@enemy")                        // nearest living player or player-like bot of another realm
                 return Nearby("player", null, double.MaxValue, 200).FirstOrDefault(e => e.Health > 0 && e.Realm != 0 && e.Realm != MyRealm);
+            if (who == "@enemynpc")                     // nearest living realm NPC of another realm (a bot shown as an NPC, a pet, a guard)
+                return Nearby("npc", null, double.MaxValue, 200).FirstOrDefault(e => e.Health > 0 && e.Realm != 0 && e.Realm != MyRealm);
             if (int.TryParse(who, out int oid))
             {
                 lock (_lock)
