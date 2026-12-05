@@ -280,12 +280,14 @@ namespace DOL.GS
                     $"range={(int)weapon.GetDistanceTo(target)}");
                 owned = weapon;
             }
-            if (owned.Owner == null && !owned.TryTakeControl(bot)) { lock (Sync) crew.Engine = null; return false; }
+            // A new crew leader (the last one fell) walks to the crew's engine before taking it over, instead of placing
+            // another one (sandbox 2026-12-05: a third ram went up beside the first after its leader died).
             if (!bot.IsWithinRadius(owned, Math.Max(32, owned.SIEGE_WEAPON_CONTROLE_DISTANCE - 20)))
             {
                 PlayerEventArmy.MoveTo(this, bot, new(owned.X, owned.Y, owned.Z), 20, now);
                 return true;
             }
+            if (owned.Owner == null && !owned.TryTakeControl(bot)) { lock (Sync) crew.Engine = null; return false; }
             bot.StopMovingOnPath(); bot.StopMoving(); bot.TargetObject = target;
             if (owned.TargetObject != target && !owned.SiegeWeaponTimer.IsAlive)
             { owned.TargetObject = target; owned.CurrentState &= ~GameSiegeWeapon.eState.Aimed; }
