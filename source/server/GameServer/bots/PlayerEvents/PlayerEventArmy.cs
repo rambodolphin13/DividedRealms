@@ -110,8 +110,9 @@ namespace DOL.GS
             Classes.TryGetValue(realm, out var list) ? list[Math.Abs(index) % list.Length] : eCharacterClass.Armsman;
 
         /// <summary>The two realms at war with <paramref name="realm"/> (Midgard and Hibernia for a realmless GM).</summary>
-        public static eRealm[] EnemiesOf(eRealm realm) => new[] { eRealm.Albion, eRealm.Midgard, eRealm.Hibernia }
-            .Where(r => r != realm).Take(2).ToArray() is { Length: 2 } two ? two : [eRealm.Midgard, eRealm.Hibernia];
+        public static eRealm[] EnemiesOf(eRealm realm) => realm is eRealm.Albion or eRealm.Midgard or eRealm.Hibernia
+            ? new[] { eRealm.Albion, eRealm.Midgard, eRealm.Hibernia }.Where(r => r != realm).ToArray()
+            : [eRealm.Midgard, eRealm.Hibernia];
 
         /// <summary>A realm named on the command line (alb, albion, mid, hib...), or None.</summary>
         public static eRealm ParseRealm(string text) => (text ?? string.Empty).Trim().ToLowerInvariant() switch
