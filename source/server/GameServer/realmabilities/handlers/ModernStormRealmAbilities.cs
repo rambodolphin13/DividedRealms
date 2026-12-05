@@ -139,7 +139,7 @@ namespace DOL.GS.RealmAbilities
             if (_kind == ModernStormKind.Tempest)
             {
                 var stun = new Spell(new DbSpell { Name = Name, Type = "UnresistableStun", Target = "Enemy",
-                    Duration = 3, ClientEffect = 7032, Icon = 7032 }, 50);
+                    Duration = ModernStaticTempest.StunSeconds, ClientEffect = 7032, Icon = 7032 }, 50);
                 new ModernTempestStun(_caster, stun).StartSpell(target);
                 return;
             }
@@ -188,7 +188,9 @@ namespace DOL.GS.RealmAbilities
                 var storm = new ModernRealmStorm(living, point, Kind, rank);
                 if (storm.AddToWorld()) living.DisableSkill(this, GetReUseDelay(rank) * 1000);
             }
+            // Live 1.125: Thornweed Field lost its 2-second cast but still needs the user to stand still.
             if (Kind == ModernStormKind.Tempest) { living.Stealth(false); Spawn(); }
+            else if (Kind == ModernStormKind.Thornweed) { if (!living.IsMoving) { living.Stealth(false); Spawn(); } }
             else ModernRealmCast.Begin(living, 2000, (ushort)(Kind == ModernStormKind.Maelstrom ? 7027 : 7028),
                 () => living.IsWithinRadius(point, 1500), Spawn);
         }
@@ -208,14 +210,16 @@ namespace DOL.GS.RealmAbilities
         protected override ModernStormKind Kind => ModernStormKind.Thornweed;
         public static int Damage(int rank) => ModernRealmRanks.Value(rank, 30, 60, 120, 210, 300);
         public static int Duration(int rank) => ModernRealmRanks.Value(rank, 10, 15, 20, 25, 30);
-        public override void AddEffectsInfo(IList<string> list) => list.Add("2-second cast. 500-radius ground field pulses damage and a 50% snare every 3 seconds. Damage: 30/60/120/210/300; duration: 10/15/20/25/30 seconds.");
+        public override void AddEffectsInfo(IList<string> list) => list.Add("Instant, must stand still. 500-radius ground field pulses damage and a 50% snare every 3 seconds. Damage: 30/60/120/210/300; duration: 10/15/20/25/30 seconds.");
     }
     public class ModernStaticTempest : ModernStormAbility
     {
         public ModernStaticTempest(DbAbility ability, int level) : base(ability, level) { }
         protected override ModernStormKind Kind => ModernStormKind.Tempest;
         public static int Duration(int rank) => ModernRealmRanks.Value(rank, 15, 20, 25, 30, 35);
-        public override void AddEffectsInfo(IList<string> list) => list.Add("Instant targeted stationary storm, 360 radius. A 3-second unresistible stun every 5 seconds for 15/20/25/30/35 seconds.");
+        // Live 1.125: each pulse stuns for 2 seconds (was 3); still one pulse every 5 seconds.
+        public const int StunSeconds = 2;
+        public override void AddEffectsInfo(IList<string> list) => list.Add("Instant targeted stationary storm, 360 radius. A 2-second unresistible stun every 5 seconds (live 1.125) for 15/20/25/30/35 seconds.");
     }
     public class ModernIchorDamage : ModernRealmDamage
     {

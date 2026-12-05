@@ -113,6 +113,8 @@ namespace DOL.UnitTests
             Assert.That(ModernNegativeMaelstrom.PulseDamage(5, 8), Is.EqualTo(775));
             Assert.That(new ModernNegativeMaelstrom(Definition, 5).GetReUseDelay(5), Is.EqualTo(450));
             Assert.That(ModernThornweedField.Damage(5), Is.EqualTo(300));
+            Assert.That(ModernStaticTempest.StunSeconds, Is.EqualTo(2), "1.125");
+            Assert.That(ModernRealmRanks.Magery(1), Is.EqualTo(1)); Assert.That(ModernRealmRanks.Magery(9), Is.EqualTo(15), "1.114b");
             Assert.That(ModernIchor.Damage(2), Is.EqualTo(343.8));
             Assert.That(new ModernIchor(Definition, 5).MaxLevel, Is.EqualTo(5));
         }

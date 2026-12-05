@@ -147,7 +147,8 @@ namespace DOL.GS.RealmAbilities
     public class ModernVehementRenewal : ModernGroupRealmAbility
     {
         public ModernVehementRenewal(DbAbility ability, int level) : base(ability, level) { }
-        public int Amount(int rank) => ModernRealmRanks.Value(rank, 375, 525, 750, 1125, 1500);
+        // Live 1.113: 500/875/1250/1750/2250.
+        public int Amount(int rank) => ModernRealmRanks.Value(rank, 500, 875, 1250, 1750, 2250);
         public override void Execute(GameLiving living)
         {
             if (CannotUse(living)) return;
@@ -156,7 +157,7 @@ namespace DOL.GS.RealmAbilities
                 used |= target.ChangeHealth(living, eHealthChangeType.Spell, Amount(Level)) > 0;
             if (used) { SendCasterSpellEffectAndCastMessage(living, 7017, true); DisableSkill(living); }
         }
-        public override void AddEffectsInfo(IList<string> list) => list.Add("Heals other living group members within 2000 units for 375/525/750/1125/1500 health.");
+        public override void AddEffectsInfo(IList<string> list) => list.Add("Heals other living group members within 2000 units for 500/875/1250/1750/2250 health.");
     }
     public class ModernAmelioratingMelodies : ModernGroupRealmAbility
     {

@@ -68,7 +68,7 @@ namespace DOL.UnitTests
             var caster = New(); var ally = New(100); var dead = New(200); var far = New(3000); dead.Alive = false;
             Together(caster, ally, dead, far);
             new ModernVehementRenewal(Definition, 5).Execute(caster);
-            Assert.That(ally.Healed, Is.EqualTo(1500));
+            Assert.That(ally.Healed, Is.EqualTo(2250), "1.113 rank 5");
             Assert.That(caster.Healed, Is.Zero); Assert.That(dead.Healed, Is.Zero); Assert.That(far.Healed, Is.Zero);
             Assert.That(caster.Disabled, Is.EqualTo(600000));
         }
