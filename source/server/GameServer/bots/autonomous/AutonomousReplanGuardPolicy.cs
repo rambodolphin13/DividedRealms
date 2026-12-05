@@ -27,8 +27,12 @@ namespace DOL.GS
         /// <summary>A new trail point every this many units walked, the newest kept.</summary>
         public const float TrailSpacing = 200f;
         public const int TrailLength = 24;
-        /// <summary>A jump longer than this between two samples (a teleport, a port, a release) starts a new trail.</summary>
-        public const float TrailBreak = 1_500f;
+        /// <summary>
+        /// A jump longer than this between two samples (a teleport, a port, a release) starts a new trail. A bot far from
+        /// players thinks only every few seconds (up to ~10 s, AutonomousFidelityPolicy), so a walking or riding bot moves
+        /// a few thousand units between samples: the first sandbox run with 1,500 here kept 1-2 points per trail.
+        /// </summary>
+        public const float TrailBreak = 8_000f;
         /// <summary>Trail points closer than this to the bot are not worth walking to.</summary>
         public const float TrailMinimumStep = 150f;
 

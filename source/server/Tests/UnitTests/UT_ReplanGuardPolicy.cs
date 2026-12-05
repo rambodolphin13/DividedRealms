@@ -42,6 +42,9 @@ public sealed class UT_ReplanGuardPolicy
         ushort region = 0;
         AutonomousReplanGuardPolicy.Record(trail, ref region, 249, new Vector3(0, 0, 0));
         AutonomousReplanGuardPolicy.Record(trail, ref region, 249, new Vector3(300, 0, 0));
+        // A slow-thinking bot covers a few thousand units between samples: still one trail.
+        AutonomousReplanGuardPolicy.Record(trail, ref region, 249, new Vector3(3_300, 0, 0));
+        Assert.That(trail.Count, Is.EqualTo(3));
         AutonomousReplanGuardPolicy.Record(trail, ref region, 249, new Vector3(30_000, 0, 0));
         Assert.That(trail, Is.EqualTo(new[] { new Vector3(30_000, 0, 0) }));
         AutonomousReplanGuardPolicy.Record(trail, ref region, 1, new Vector3(30_000, 0, 0));
