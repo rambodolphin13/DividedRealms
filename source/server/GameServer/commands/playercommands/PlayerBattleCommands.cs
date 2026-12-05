@@ -11,7 +11,7 @@ namespace DOL.GS.Commands
         public void OnCommand(GameClient client, string[] args)
         {
             GamePlayer player = client?.Player;
-            if (player == null || IsSpammingCommand(player, "wavestart")) return;
+            if (player == null) return; // no spam guard: a quick "status" or a repeat must still get its answer
             WaveSurvivalEvent running = PlayerEventArmy.Find<WaveSurvivalEvent>(player);
             if (args.Length > 1 && args[1].Equals("status", StringComparison.OrdinalIgnoreCase))
             {
@@ -64,7 +64,7 @@ namespace DOL.GS.Commands
         public void OnCommand(GameClient client, string[] args)
         {
             GamePlayer player = client?.Player;
-            if (player == null || IsSpammingCommand(player, "defstart")) return;
+            if (player == null) return; // no spam guard: a quick "status" or a repeat must still get its answer
             KeepDefenseEvent running = PlayerEventArmy.Any<KeepDefenseEvent>();
             if (args.Length > 1 && args[1].Equals("status", StringComparison.OrdinalIgnoreCase))
             {
