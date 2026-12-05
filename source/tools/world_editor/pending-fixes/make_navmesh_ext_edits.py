@@ -8,8 +8,9 @@ rebuild can reach them; the fix is the spawn/landing data. Every move lands on a
 writes navmesh-ext-aerus-2026-12-04.edits.json (DR-623 + zone point 143),
        navmesh-ext-atlantis-2026-12-04.edits.json (DR-622: sobekite khu rager nudge, 5 siam-he devotee spots dropped
        1,160-1,260 to the ground), navmesh-ext-labyrinth-flying-2026-12-04.edits.json (DR-431: drakoran guardians
-       FLYING, their client model is a flying drakoran) and two optional FLYING files (Labyrinth ledge demons,
-       Oceanus Notos harpies left off the mesh). Needs the atlantis-1204 worktree for the DR-540 keys.
+       FLYING, their client model is a flying drakoran) and two optional FLYING files (Labyrinth ledge demons;
+       Atlantis harpies with no floor under them, the exact complement of atlantis-1204's DR-540 drop plans, which the
+       owner picked on 2026-12-05). Needs the atlantis-1204 worktree for the DR-540 keys.
 """
 import json, math, sqlite3, sys
 from pathlib import Path
@@ -106,21 +107,36 @@ def main(out):
               "client model 2274 is 'Labyrinth - Flying Undead Drakoran'; spawns hang 600-4,400 over the shaft floor (DR-431)")
     lab_opt = fly(q("SELECT * FROM Mob WHERE Region=245 AND (Name='ambient chaosian' OR Name='ambient succubus' OR (Name='succubus' AND Model=644 AND Z>24300 AND X>65000))"),
                   "hovers ~1,000 over the floor at the chaosian ledge (no surface at its height); models 605 Winged Demon / 2151 Red Demon / 644 Succubus (DR-431, optional)")
-    m = mesh(INSTALLED / 'zone076.nav')
-    harp = [r for r in q("SELECT * FROM Mob WHERE Region IN (30,73,130) AND Name LIKE '%harpy' AND X BETWEEN 327680 AND 393215 AND Y BETWEEN 589824 AND 655359")
-            if m.locate(r['X'], r['Y'], r['Z'], tolerance=64) is None and not (r['Flags'] or 0) & 0x120]
+    # DR-622 Atlantis harpies, owner pick 2026-12-05 ("both"): the atlantis-1204 DR-540 plans drop every harpy that has
+    # a walkable floor under it (make_atlantis_spawn_edits.py covers every harpy family). Every harpy still off the
+    # mesh after them hangs beside/over a spire or crag with no floor within reach: FLYING. Built as the exact
+    # complement of those two plans, so no row is in both.
+    sys.path.insert(0, str(SRC / 'source/tools/world_editor'))
+    import audit
+    world = audit.World(con, INSTALLED)
     keys = set()
     atl_dir = SRC.parent / 'atlantis-1204/source/tools/world_editor/pending-fixes'
     for f in ('atlantis-spawns-2026-12-04.edits.json', 'atlantis-spawns-2026-12-04-big.edits.json'):
-        if (atl_dir / f).is_file():
-            keys |= {str(e['key']) for e in json.loads((atl_dir / f).read_text())}
-    harp = [r for r in harp if str(r['Mob_ID']) not in keys]
-    harp_opt = fly(harp, "Oceanus Notos harpy off the mesh, not moved by the DR-540 patches: hovers beside/over a harpy spire with no surface at its height (DR-622, optional)")
+        assert (atl_dir / f).is_file(), f'needs the atlantis-1204 worktree for the DR-540 keys: {atl_dir / f}'
+        keys |= {str(e['key']) for e in json.loads((atl_dir / f).read_text())}
+    harp = []
+    for r in q("SELECT * FROM Mob WHERE Region IN (30,73,130) AND Name LIKE '%harpy' ORDER BY Name, X, Y, Region"):
+        if (r['Flags'] or 0) & (audit.FLYING | audit.SWIMMING | audit.STATUE) or str(r['Mob_ID']) in keys:
+            continue
+        zone = world.zone(r['Region'], r['X'], r['Y'])
+        if audit.water_spawn(r['Region'], zone, r['X'], r['Y'], r['Z']):
+            continue
+        status, _ = world.classify(r['Region'], r['X'], r['Y'], r['Z'])
+        if status in ('floating', 'no floor'):
+            harp.append(r)
+        elif status != 'ok':
+            print('HARPY LEFT', status, r['Name'], r['Region'], r['X'], r['Y'], r['Z'])
+    harp_opt = fly(harp, "Atlantis harpy off the mesh with no floor within reach (the DR-540 plans drop the harpies that have one): hangs beside/over a harpy spire or crag; FLYING (DR-622, owner pick 2026-12-05)")
     out = Path(out)
     (out / 'navmesh-ext-labyrinth-flying-2026-12-04.edits.json').write_text(json.dumps(lab, indent=1))
     (out / 'navmesh-ext-labyrinth-flying-optional-2026-12-04.edits.json').write_text(json.dumps(lab_opt, indent=1))
     (out / 'navmesh-ext-harpies-flying-optional-2026-12-04.edits.json').write_text(json.dumps(harp_opt, indent=1))
-    print(len(lab), 'labyrinth flyers;', len(lab_opt), 'optional labyrinth flyers;', len(harp_opt), 'optional Notos harpy flyers')
+    print(len(lab), 'labyrinth flyers;', len(lab_opt), 'optional labyrinth flyers;', len(harp_opt), 'Atlantis harpy flyers (no floor)')
     (out / 'navmesh-ext-aerus-2026-12-04.edits.json').write_text(json.dumps(aerus, indent=1))
     (out / 'navmesh-ext-atlantis-2026-12-04.edits.json').write_text(json.dumps(atl, indent=1))
     print(len(aerus), 'aerus edits;', len(atl), 'atlantis edits')
