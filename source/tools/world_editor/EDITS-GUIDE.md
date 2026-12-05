@@ -4,20 +4,17 @@ Every world change (mobs, items, loot, merchants, spells, crafting, settings, pa
 is written as an **edits file** in `pending-fixes/<topic>-<yyyy-mm-dd>.edits.json`, then planned, checked, applied
 and (if needed) undone. You never write SQL and never need a generator script for the usual jobs.
 
-The short way, with DevKit:
-
 ```
-dr edit new storm-gear --issue DR-612        # makes pending-fixes/storm-gear-2026-12-05.edits.json
-dr edit check storm-gear                     # what it would do; writes nothing
-dr edit plan storm-gear                      # the patch file (still applies nothing)
-dr edit try storm-gear                       # applies it on a throwaway sandbox world, boots it, reports
-dr edit apply storm-gear --yes               # the test world (owner OK); undo id goes on the issue
-dr edit undo <undo id> --yes
-dr edit list                                 # every edits file: never planned / planned / applied (undo id)
-dr edit help [recipe]  /  dr edit schema <Table>
+python cli.py --profile modern help [recipe]                 # this format, or one recipe's rules
+python cli.py --profile modern schema ItemTemplate --samples # a table's columns, defaults, which take names
+python cli.py --profile modern check  pending-fixes/storm-gear-2026-12-05.edits.json   # what it would do; writes nothing
+python cli.py --profile modern plan   pending-fixes/storm-gear-2026-12-05.edits.json   # the patch file; applies nothing
+python cli.py --profile modern apply  pending-fixes/storm-gear-2026-12-05.patch.json   # game and server closed
+python cli.py --profile modern undo   <undo id>
 ```
 
-The same without DevKit: `cli.py --profile modern check|plan|apply|undo|help|schema ...`.
+Use `--game <install folder>` or `--db` + `--client` for another world (a scratch copy first when it matters).
+The browser editor's **Import patch** loads a planned patch for review in the 3D view and Game data.
 
 Version 1 files (a plain list of set / copy / insert / delete) still work and mean what they always meant.
 
@@ -54,7 +51,7 @@ patch, so a patch always says where it came from.
 | a crafting recipe | `{"recipe": "craft", "item": "storm_cloak", "skill": "Tailoring", "level": 1000, "ingredients": {"heavy_leather_square": 20}}` |
 | a server setting | `{"recipe": "setting", "key": "xp_rate", "value": 2}` |
 
-`dr edit help <recipe>` prints each one's rules. What they take care of:
+`cli.py help <recipe>` prints each one's rules. What they take care of:
 
 - **drop** follows the server's loot rules: a mob with MobXLootTemplate rows only reads the tables those rows name,
   so the recipe adds the row it needs; a mob whose spawns use an NPC template with its own loot rows is refused
@@ -91,7 +88,7 @@ patch, so a patch always says where it came from.
 Type_Damage / MeleeDamageType / Spell DamageType (`Slash`, `Heat` ...), Bonus1Type..Bonus10Type / ExtraBonusType
 (`Strength`, `Body Resist`, `Skill Sword` ...), CraftingSkillType (`Tailoring`, `Weaponcraft`), PathType (`Loop`),
 class columns (`Warden`), AllowedClasses (`["Hero", "Champion"]`). They come from the server's own enums;
-`dr edit schema <Table>` marks every column that takes names. Plans show the name next to each number.
+`cli.py schema <Table>` marks every column that takes names. Plans show the name next to each number.
 
 **References**: `"as": "name"` on an insert / copy / upsert, then `"@name"` (its key) or `"@name.Column"` later
 in the file, also in recipe fields and as keys of item maps (`{"@cloak": 10}`). `"@@text"` is the literal `@text`.
@@ -102,8 +99,8 @@ order of sets does not matter; one column set to two values stops the plan. Unkn
 plan as notes (`why`, `comment`, `reason`, `note` are quiet comment fields).
 
 **New keys** (GUIDs, next free numbers, numeric text keys such as CraftedItemID) are worked out from the file name
-and the edit's place, so planning the file again gives the same patch. That is how `dr pending` / `dr edit list`
-know a planned file was applied.
+and the edit's place, so planning the file again gives the same patch. That is how tools can tell a planned file was
+applied.
 
 **Big files** over 20,000 row edits are planned into `<name>.part1.patch.json`, `.part2` ..., applied in order.
 

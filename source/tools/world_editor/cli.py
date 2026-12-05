@@ -180,7 +180,10 @@ def cmd_check(ed, args):
         print(f'... {len(lines) - args.show} more')
     for n in notes:
         print(f'note: {n}')
-    print(f'\n{len(changes)} row edits ({edits_v2.summary(changes)}); nothing written')
+    if not changes:
+        print('Nothing would change: every row already has those values (already applied?).')
+    else:
+        print(f'\n{len(changes)} row edits ({edits_v2.summary(changes)}); nothing written')
 
 
 def cmd_plan(ed, args):

@@ -42,7 +42,7 @@ Checks
     "expect": N or {"min": a, "max": b}: how many rows "where" must match (default: at least one, unless
     "allow_none": true). Two edits that set one column of one row to different values stop the plan.
     New keys are worked out from the file name and the edit's place, so planning the same file again gives the
-    same patch (which is how dr pending tells whether a planned fix was applied).
+    same patch (so a planned patch can be matched to the applied one).
 """
 from __future__ import annotations
 
