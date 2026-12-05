@@ -25,6 +25,10 @@ namespace DOL.AI.Brain
                 return null;    // tanks otherwise keep their own choice (they hold the boss and peel adds)
 
             focus ??= PlayerLedPullCoordinator.FindLeaderTarget(leader) ?? ActiveOrderedPullTarget;
+
+            // The clear-adds habit (/bots adds): monsters attacking the group and the boss's copies or adds first.
+            if (ClearAddsTarget(leader, focus) is GameLiving add)
+                return add;
             if (focus == null || focus == Body || !focus.IsAlive || focus.ObjectState != GameObject.eObjectState.Active ||
                 focus.CurrentRegion != Body.CurrentRegion || !Body.IsWithinRadius(focus, MAX_AGGRO_LIST_DISTANCE) ||
                 IsBreakablyControlled(focus) || !CompanionEngagementMode.Allows(Body, focus) ||

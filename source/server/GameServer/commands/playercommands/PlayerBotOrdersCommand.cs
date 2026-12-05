@@ -191,8 +191,9 @@ namespace DOL.GS.Commands
         "/bots stance aggressive|defensive|passive [name] - how readily your companions fight (all, or the named one)",
         "/bots assist <member|me> [name] - your companions (or the named one) take their target from that group member",
         "/bots role heal|fight|auto [name] - a healing companion heals first, or fights and heals only when someone drops below half",
+        "/bots adds on|off|auto [name] - clear adds: damage companions kill monsters attacking the group and the boss's copies or adds before your target (auto, the default: in ML trials only)",
         "/bots report [name|reset] - what each bot in your group did over the last fight: swings, heals, cures, spells",
-        "/bots orders - each companion's stance, who it assists, its role and whether it holds a spot",
+        "/bots orders - each companion's stance, who it assists, its role, its adds habit and whether it holds a spot",
         "/bots status - who is following you and what they are doing",
         "/bots why [name] - what each bot in your group is doing right now and why (or target a bot, or give its name)",
         "/bots invites on|off - whether bots invite you to groups")]
@@ -336,6 +337,30 @@ namespace DOL.GS.Commands
             };
         }
 
+        private static string ClearAddsOrder(GamePlayer player, string word, string name)
+        {
+            if (!CompanionOrders.TryParseClearAdds(word, out CompanionClearAdds habit))
+                return "Type /bots adds on, off or auto, and a companion's name to order only that one. " +
+                       "On: your damage companions kill monsters attacking the group and the boss's copies or adds before your target. " +
+                       "Auto (the default): only in Master Level trials. Tanks keep your target and healers keep healing either way.";
+            GameBot[] bots = Companions(player, name);
+            if (bots.Length == 0)
+                return name == null ? "You have no companions in your group." : $"None of your companions is called '{name}'.";
+            foreach (GameBot bot in bots)
+            {
+                CompanionOrders.SetClearAdds(player, bot.Name, habit);
+                CompanionOrders.Save(player, bot);
+            }
+            string who = Names(bots);
+            string jobs = " Tanks keep your target, healers keep healing, and nobody wakes a mezzed or rooted monster.";
+            return habit switch
+            {
+                CompanionClearAdds.On => $"{who}: clearing adds first - monsters attacking the group and the boss's copies or adds, then your target." + jobs,
+                CompanionClearAdds.Off => $"{who}: always on your target; they leave adds to you.",
+                _ => $"{who}: clearing adds in Master Level trials only (the default)." + jobs,
+            };
+        }
+
         private static IEnumerable<string> OrdersLines(GamePlayer player)
         {
             GameBot[] bots = Companions(player, null);
@@ -349,8 +374,10 @@ namespace DOL.GS.Commands
             {
                 CompanionStance? own = CompanionOrders.OwnStance(player, bot.Name);
                 yield return CompanionOrders.Summary(bot.Name, CompanionOrders.Effective(own, groupDefensive), own != null,
-                    CompanionOrders.AssistName(player, bot.Name), PlayerBotStay.IsHeld(bot), CompanionOrders.Role(player, bot.Name));
+                    CompanionOrders.AssistName(player, bot.Name), PlayerBotStay.IsHeld(bot), CompanionOrders.Role(player, bot.Name),
+                    CompanionOrders.ClearAdds(player, bot.Name));
             }
+            yield return "Companions with no adds habit of their own clear adds in Master Level trials only (/bots adds on|off|auto).";
         }
 
         /// <summary>/bots report: each bot's last fight record, or "reset" to start the records afresh.</summary>
@@ -428,6 +455,13 @@ namespace DOL.GS.Commands
                 }
                 case "stance":
                     DisplayMessage(client, StanceOrder(player, args.Length > 2 ? args[2] : null, Rest(args, 3)));
+                    break;
+                case "adds":
+                case "clearadds":
+                    DisplayMessage(client, ClearAddsOrder(player, args.Length > 2 ? args[2] : null, Rest(args, 3)));
+                    break;
+                case "clear" when args.Length > 2 && args[2].Equals("adds", StringComparison.OrdinalIgnoreCase):
+                    DisplayMessage(client, ClearAddsOrder(player, args.Length > 3 ? args[3] : null, Rest(args, 4)));
                     break;
                 case "role":
                     DisplayMessage(client, RoleOrder(player, args.Length > 2 ? args[2] : null, Rest(args, 3)));
