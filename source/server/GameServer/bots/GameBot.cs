@@ -5351,7 +5351,11 @@ namespace DOL.GS
         /// <summary>The weapon set a character had in hand when it was last played (the low bits of its saved slot). Pure.</summary>
         public static eActiveWeaponSlot SavedWeaponSet(byte savedActiveWeaponSlot) => (eActiveWeaponSlot)(savedActiveWeaponSlot & 0x0F);
 
-        internal bool CompanionPrefersTwoHand() => CompanionPrefersTwoHand(
+        // DR-580: a one-hander kept in the two-hand slot is a spare; with both sets usable the one-hand set (and its
+        // left hand) wins.
+        internal bool CompanionPrefersTwoHand() =>
+            Inventory?.GetItem(eInventorySlot.TwoHandWeapon) is { } twoHandItem && twoHandItem.Item_Type == Slot.TWOHAND &&
+            CompanionPrefersTwoHand(
             WeaponLineLevel(Inventory?.GetItem(eInventorySlot.RightHandWeapon)),
             WeaponLineLevel(Inventory?.GetItem(eInventorySlot.TwoHandWeapon)),
             BotSpec?.Is2H == true,
