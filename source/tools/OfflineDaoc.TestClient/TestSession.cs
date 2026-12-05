@@ -114,6 +114,7 @@ namespace OfflineDaoc.TestClient
         public bool Dead { get; private set; }
         public int MaxSpeedPercent { get; private set; } = 100;
         public Dictionary Status { get; private set; } = new();
+        public Dictionary Resists { get; private set; } = new();
         public Dictionary Character { get; private set; } = new();
         public Dictionary Points { get; private set; } = new();
         public Dictionary Money { get; private set; } = new();
@@ -547,6 +548,9 @@ namespace OfflineDaoc.TestClient
                     break;
                 case "character":
                     Character = d;
+                    break;
+                case "resists":                             // quiet: kept as state for the status tool (DR-573)
+                    Resists = d;
                     break;
                 case "points":
                     Points = d;
