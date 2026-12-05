@@ -2103,7 +2103,9 @@ namespace DOL.GS
                 // DR-287: a companion is a real character, so the realm point rate applies as for its player
                 // (GamePlayer.GainRealmPoints). Gamebots keep the plain amount.
                 if (modify)
-                    amount = CompanionRealmPointAmount(amount, ServerProperties.Properties.RP_RATE);
+                    amount = CompanionRealmPointAmount(amount, ServerProperties.Properties.RP_RATE,
+                        ServerProperties.Properties.ENABLE_ZONE_BONUSES ? CurrentZone?.BonusRealmpoints ?? 0 : 0,
+                        GetModified(eProperty.RealmPoints));
                 if (amount > 0)
                     GainAccountCompanionRealmPoints(amount);
                 return;
@@ -2126,6 +2128,20 @@ namespace DOL.GS
         /// <summary>Realm points at the server's rp_rate; -1 means no rate, as for a player.</summary>
         public static long CompanionRealmPointAmount(long amount, double rate) =>
             rate == -1 ? amount : (long)(amount * rate);
+
+        /// <summary>
+        /// DR-641: the rest of the player rule (GamePlayer.GainRealmPoints): the zone's realm point bonus on the rated
+        /// amount, itself paid at the realm point rate, and the item realm point bonus. Pure.
+        /// </summary>
+        public static long CompanionRealmPointAmount(long amount, double rate, int zoneBonusPercent, long itemBonusPercent)
+        {
+            long rated = CompanionRealmPointAmount(amount, rate);
+            long zone = rated * zoneBonusPercent / 100;
+            long zoneGain = zone > 0 ? (long)(zone * rate) : 0;
+            if (itemBonusPercent > 0)
+                rated += rated * itemBonusPercent / 100;
+            return rated + zoneGain;
+        }
 
         public override void GainRealmPoints(long amount) => GainRealmPoints(amount, true);
 

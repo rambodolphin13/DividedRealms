@@ -46,6 +46,21 @@ namespace DOL.UnitTests
             Assert.That((capped.Level, capped.Experience), Is.EqualTo((10, 0L)));
         }
 
+        // DR-641: a companion's kill experience follows the player rule, zone bonus included.
+        [Test]
+        public void CompanionKillExperienceCountsTheZoneBonusLikeAPlayer()
+        {
+            // total 1500 = base 1000 + 500 camp/group; xp_rate 10, no RvR, no item bonus
+            Assert.That(GameBot.CompanionKillExperience(1500, 1000, 10, 1, 0, 0), Is.EqualTo(500 + 10_000));
+            // a 20% zone bonus adds 200 at the level rate (2,000), not times the RvR rate
+            Assert.That(GameBot.CompanionKillExperience(1500, 1000, 10, 0.5, 20, 0), Is.EqualTo(500 + 2_000 + 5_000));
+            // item XP bonus scales the rated base only
+            Assert.That(GameBot.CompanionKillExperience(1000, 1000, 1, 1, 0, 10), Is.EqualTo(1_100));
+            // realm points: rate 2, 10% zone bonus (paid at the rate again, as GamePlayer does), 5% item bonus
+            Assert.That(GameBot.CompanionRealmPointAmount(100, 2, 10, 5), Is.EqualTo(210 + 40));
+            Assert.That(GameBot.CompanionRealmPointAmount(100, 2, 0, 0), Is.EqualTo(200));
+        }
+
         // DR-512: the Master Level bar a companion fills is shown on /companion list.
         [Test]
         public void CompanionListShowsTheMasterLevelBar()

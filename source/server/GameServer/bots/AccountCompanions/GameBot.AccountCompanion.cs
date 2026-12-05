@@ -410,23 +410,34 @@ namespace DOL.GS
                     eChatType.CT_System, eChatLoc.CL_SystemWindow);
         }
 
+        /// <summary>
+        /// A kill's experience for an account companion, by the player rules (GamePlayer.GainExperience): the zone bonus
+        /// is the base times the zone's bonus percent at the level rate, without the RvR rate (DR-641: companions had no
+        /// zone bonus); the base is times the level rate (xp_rate, or xp_rate_by_level), the RvR rate, then the item XP
+        /// bonus. Camp, group and other bonuses in the total are kept as they are. Pure.
+        /// </summary>
+        public static long CompanionKillExperience(long total, long baseExperience, double levelRate, double rvrRate,
+            int zoneBonusPercent, long itemBonusPercent)
+        {
+            long gained = total - baseExperience;
+            long zoneBonus = baseExperience * zoneBonusPercent / 100;
+            if (zoneBonus > 0)
+                gained += (long)(zoneBonus * levelRate);
+            long scaled = (long)(baseExperience * (levelRate * rvrRate));
+            if (itemBonusPercent != 0)
+                scaled += scaled * itemBonusPercent / 100;
+            return gained + scaled;
+        }
+
         private void GainAccountCompanionExperience(GainedExperienceEventArgs arguments)
         {
-            long gained = arguments.ExpTotal;
-            if (arguments.AllowMultiply)
-            {
-                // The same multipliers a player character gets for the same kill.
-                long baseExperience = arguments.ExpBase;
-                gained -= baseExperience;
-                double rate = ServerProperties.Properties.XP_RATE;
-                if (CurrentRegion?.IsRvR == true || CurrentZone?.IsRvR == true)
-                    rate *= ServerProperties.Properties.RvR_XP_RATE;
-                baseExperience = (long)(baseExperience * rate);
-                long itemBonus = GetModified(eProperty.XpPoints);
-                if (itemBonus != 0)
-                    baseExperience += baseExperience * itemBonus / 100;
-                gained += baseExperience;
-            }
+            long gained = arguments.AllowMultiply
+                ? CompanionKillExperience(arguments.ExpTotal, arguments.ExpBase,
+                    LevelRangeXpRates.PlayerRate(Level),
+                    CurrentRegion?.IsRvR == true || CurrentZone?.IsRvR == true ? ServerProperties.Properties.RvR_XP_RATE : 1.0,
+                    ServerProperties.Properties.ENABLE_ZONE_BONUSES ? CurrentZone?.BonusExperience ?? 0 : 0,
+                    GetModified(eProperty.XpPoints))
+                : arguments.ExpTotal;
             if (gained <= 0)
                 return;
 
