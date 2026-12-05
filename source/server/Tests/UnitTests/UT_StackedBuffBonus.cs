@@ -553,6 +553,41 @@ namespace DOL.UnitTests
 
         private static void Field(Type type, object target, string name, object value) => type.GetField(name, Hidden).SetValue(target, value);
 
+        // DR-518: an Augmentation 50 Shaman companion, spec read per line.
+        private sealed class AugmentationBot : GameBot
+        {
+            private AugmentationBot() : base((OfflineWorldBotRecord)null) { }
+            public override ICharacterClass CharacterClass => new ClassShaman();
+            public override byte Level => 50;
+            public override int GetModified(eProperty p) => 0;
+            public override int GetModifiedSpecLevel(string keyName) => keyName == Specs.Augmentation ? 50 : 0;
+        }
+
+        /// <summary>
+        /// DR-518 (Discord 2026-11-24, still 118/138 after adebc55ca): bots cast through the shared "Mob Spells" line,
+        /// whose spec no bot trains, so every bot stat buff came out at the 0.75 floor. The spec is now the line the bot
+        /// learned the spell from: an Augmentation 50 caster gets x1.24 on a level 50 buff, as a player does; a spell the
+        /// bot never learned keeps the NPC x1.0.
+        /// </summary>
+        [Test]
+        public void BotStatBuffUsesTheSpecOfTheLineItLearnedTheSpellFrom()
+        {
+            AugmentationBot bot = Actor<AugmentationBot>();
+            var buff = new Spell(new DbSpell { SpellID = 3011, Name = "Might", Type = "StrengthBuff", Target = "Realm", Value = 50, Duration = 1200 }, 50);
+            var augmentation = new SpellLine(Specs.Augmentation, Specs.Augmentation, Specs.Augmentation, true);
+            var mobLine = new SpellLine(GlobalSpellsLines.Mob_Spells, GlobalSpellsLines.Mob_Spells, "", false);
+
+            double viaOwnLine = BuffEffectiveness(new StrengthBuff(bot, buff, augmentation));
+            Field(typeof(GameBot), bot, "_powerSpellLines", new Dictionary<int, SpellLine>());
+            double unlearned = BuffEffectiveness(new StrengthBuff(bot, buff, mobLine));
+            Field(typeof(GameBot), bot, "_powerSpellLines", new Dictionary<int, SpellLine> { [3011] = augmentation });
+            double learned = BuffEffectiveness(new StrengthBuff(bot, buff, mobLine));
+
+            Assert.That(viaOwnLine, Is.EqualTo(0.75 + 49 * 0.5 / 50).Within(1e-9));
+            Assert.That(learned, Is.EqualTo(viaOwnLine).Within(1e-9), "the dispatch line must not drop a trained bot to x0.75");
+            Assert.That(unlearned, Is.EqualTo(1.0).Within(1e-9));
+        }
+
         private Companion NewCompanion(string name, string casterClass)
         {
             Companion companion = Actor<Companion>();

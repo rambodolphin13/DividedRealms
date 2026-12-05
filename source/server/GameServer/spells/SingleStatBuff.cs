@@ -35,7 +35,9 @@ namespace DOL.GS.Spells
                 if (playerCaster != null)
                     effectiveness = CalculateEffectivenessFromSpec(playerCaster.GetModifiedSpecLevel(m_spellLine.Spec), Spell.Level);
                 else if (specCaster != null)
-                    effectiveness = CalculateEffectivenessFromSpec(specCaster.GetModifiedSpecLevel(m_spellLine.Spec), Spell.Level);
+                    effectiveness = BotSpecLine(Caster, Spell, m_spellLine) is SpellLine learned
+                        ? CalculateEffectivenessFromSpec(specCaster.GetModifiedSpecLevel(learned.Spec), Spell.Level)
+                        : 1.0; // a bot spell it never learned (a helper's NPC spell list): NPC rule.
                 else
                     effectiveness = 1.0; // NPC (necromancer pet excluded).
             }
@@ -46,6 +48,15 @@ namespace DOL.GS.Spells
                 playerCaster.Out.SendMessage($"Effectiveness (spec): {effectiveness:0.##}", eChatType.CT_DamageAdd, eChatLoc.CL_SystemWindow);
 
             return base.CalculateBuffDebuffEffectiveness() * effectiveness;
+
+            // DR-518 (still 118/138 after adebc55ca): bots cast through the shared "Mob Spells" dispatch line, whose spec
+            // no bot trains, so every bot buff came out at the 0.75 floor whatever its Augmentation or Mending. The spec
+            // is the line the bot learned the spell from, as for a player.
+            static SpellLine BotSpecLine(GameLiving caster, Spell spell, SpellLine line)
+            {
+                SpellLine learned = caster is GameBot bot ? bot.ResolvePowerSpellLine(spell, line) : line;
+                return learned == null || learned.KeyName == GlobalSpellsLines.Mob_Spells ? null : learned;
+            }
 
             static double CalculateEffectivenessFromSpec(int spec, int spellLevel)
             {
