@@ -37,6 +37,7 @@ namespace DOL.GS
             ["retreat"] = "is running: its party called a retreat, or it is saving itself to raise you",
             ["stable-route"] = "is travelling a stable master route",
             ["raid-siege-job"] = "is working its siege job (rams, engines) for the raid",
+            ["player-event-army"] = "is following its /wavestart or /defstart event's orders",
             ["frontier-threat"] = "is engaging an enemy in the frontier",
             ["resurrect-player"] = "is resurrecting someone",
             ["defensive-pull-hold"] = "is holding still for a defensive pull",
