@@ -1517,6 +1517,9 @@ namespace DOL.AI.Brain
             // Goal 11: a /raid 40 or /raid 80 on a keep siege works its squad job (rams, engines) on its own.
             if (CompanionRaidSiege.Think(this))
                 return;
+            // DR-609 / DR-576: a /wavestart or /defstart attacker follows only its event's orders.
+            if (PlayerEventArmy.Think(this))
+                return;
 
             // Frontier enemies take priority over rally/follow/rest and optional
             // buffs, even on a PvE task. Horse travel above stays authoritative.

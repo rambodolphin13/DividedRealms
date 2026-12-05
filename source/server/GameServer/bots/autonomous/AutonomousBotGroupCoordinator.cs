@@ -240,6 +240,10 @@ public static partial class AutonomousBotGroupCoordinator
                 AutonomousEpicSpecialForces.Pulse(now);
             AiTurnStallMonitor.EndSerial("EpicSpecialForces.Pulse", step);
             step = AiTurnStallMonitor.SerialStart();
+            using (AiProfile.Scope(AiSystem.PulsePlayerEvents))
+                PlayerEventArmy.Pulse(now);
+            AiTurnStallMonitor.EndSerial("PlayerEventArmy.Pulse", step);
+            step = AiTurnStallMonitor.SerialStart();
             using (AiProfile.Scope(AiSystem.PulseRvrDefense))
                 AutonomousRvrEventLayer.PulseDefense(now);
             AiTurnStallMonitor.EndSerial("RvrEventLayer.PulseDefense", step);
