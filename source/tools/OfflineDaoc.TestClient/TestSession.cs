@@ -17,6 +17,7 @@ namespace OfflineDaoc.TestClient
         public int Model;
         public double X, Y, Z;
         public int Health = 100;
+        public int Heading;                 // 0-4095, GameObject.Heading: where it faces (the fight tool's side option)
         public long SeenAt;
 
         public Vector3 Position => new((float)X, (float)Y, (float)Z);
@@ -631,6 +632,8 @@ namespace OfflineDaoc.TestClient
             e.Level = d.TryGetValue("level", out object level) ? (int)level : 0;
             e.Realm = kind == "npc" ? ((int)d["flags"] >> 6) & 3 : 0;
             e.Model = (int)d["model"];
+            if (d.TryGetValue("heading", out object heading))
+                e.Heading = (int)heading & 0xFFF;
             e.X = x;
             e.Y = y;
             e.Z = z;
@@ -657,6 +660,7 @@ namespace OfflineDaoc.TestClient
                 e.Y = zone.Y * 8192 + (int)d["y"];
                 e.Z = (int)d["z"];
             }
+            e.Heading = (int)d["heading"] & 0xFFF;
             e.Health = (int)d["health"];
             e.SeenAt = Environment.TickCount64;
         }
@@ -939,5 +943,21 @@ namespace OfflineDaoc.TestClient
         }
 
         public static float Reach => MeleeReach;
+
+        /// <summary>A spot near a living, by where it faces: behind, side (its right) or front, for positional styles.
+        /// GameObject.GetHeading: a heading h faces (-sin a, cos a), a = h * 2pi / 4096.</summary>
+        public static Vector3 SpotBy(Entity e, string side, float distance)
+        {
+            double a = e.Heading * Math.PI * 2 / 4096;
+            double fx = -Math.Sin(a), fy = Math.Cos(a);
+            (double dx, double dy) = side switch
+            {
+                "behind" => (-fx, -fy),
+                "front" => (fx, fy),
+                "side" => (fy, -fx),
+                _ => throw new ArgumentException("side is behind, side or front"),
+            };
+            return new Vector3((float)(e.X + dx * distance), (float)(e.Y + dy * distance), (float)e.Z);
+        }
     }
 }
