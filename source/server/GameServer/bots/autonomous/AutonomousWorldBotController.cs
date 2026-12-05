@@ -3644,6 +3644,7 @@ namespace DOL.GS
             int allowedAdds = AutonomousSoloPackPolicy.AllowedAdds(bot.Level, AutonomousRvrPetCap.IsPetClass(bot),
                 BotPartyRoles.IsHealingClass(searchClass));
             int pullDistance = canPullFromRange ? AutonomousSoloPackPolicy.RangedPullDistance : 0;
+            bool questCamp = IsQuestCamp(_camp);
             _soloPackDenseTargets = 0;
             _soloPackPullableTargets = 0;
             GameNPC FindWithin(ushort radius)
@@ -3673,9 +3674,12 @@ namespace DOL.GS
                                 AutonomousSoloPackPolicy.EngagePoint(here, at, pullDistance), others.ToArray());
                         }
                     }
-                    _soloPackDenseTargets += adds.Count(pair => pair.Value > allowedAdds);
+                    if (!questCamp)
+                        _soloPackDenseTargets += adds.Count(pair => pair.Value > allowedAdds);
                     _soloPackPullableTargets += adds.Count(pair => pair.Value <= allowedAdds);
-                    pool = candidates.Where(npc => adds[npc] <= allowedAdds);
+                    // A quest camp is the quest's own target: ordered by adds, never skipped or given up for them.
+                    if (!questCamp)
+                        pool = candidates.Where(npc => adds[npc] <= allowedAdds);
                 }
                 return pool
                 // a party pulls the monster standing apart first, then the highest level (AutonomousGroupPullOrder)

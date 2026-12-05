@@ -239,6 +239,8 @@ public sealed partial class AutonomousWorldBotController
             }
         }
 
+        // DR-626: a solo bot pulls a monster in reach of its way out on its own terms (rested) instead of walking into it.
+        if (GuardDarknessFallsSoloApproach(bot, leaving: true)) return true;
         return AdvanceDarknessFallsRoute(bot, "Returning to own Darkness Falls exit");
     }
 

@@ -54,7 +54,7 @@ namespace DOL.GS
         /// margin) covers the next stretch of the route is pulled from where the bot stands, before the bot walks into the
         /// room. True consumes the turn (pulling, resting first, or the camp was given up).
         /// </summary>
-        private bool GuardDarknessFallsSoloApproach(GameBot bot)
+        private bool GuardDarknessFallsSoloApproach(GameBot bot, bool leaving = false)
         {
             if (!IsSoloForPackRules(bot) || bot.Brain is not BotBrain brain || brain.HasAggro || bot.InCombat ||
                 bot.IsAttacking || _darknessFallsWaypoints == null ||
@@ -107,9 +107,18 @@ namespace DOL.GS
             ConColor con = ConLevels.GetConColor(bot.GetConLevel(threat));
             bool ready = AutonomousSoloFightReadiness.ReadyForRoutePull(bot.HealthPercent, bot.ManaPercent,
                 bot.EndurancePercent, bot.MaxMana > 0);
-            SoloApproachAction action = AutonomousSoloPackPolicy.DecideApproach(con, MaximumTargetCon(1), adds, allowed, ready);
+            SoloApproachAction action = leaving
+                ? AutonomousSoloPackPolicy.DecideExit(con, adds, allowed, ready)
+                : AutonomousSoloPackPolicy.DecideApproach(con, MaximumTargetCon(1), adds, allowed, ready);
             switch (action)
             {
+                case SoloApproachAction.WalkOn:
+                    _soloApproachHeld = false;
+                    if (_soloApproachPulls.Count > 16)
+                        _soloApproachPulls.Clear();
+                    // Not looked at again for a while: walking on is the old behaviour.
+                    _soloApproachPulls[threat] = now;
+                    return false;
                 case SoloApproachAction.Rest:
                     BeginRoadRest(bot, now, $"Resting before pulling {threat.Name}");
                     return true;
@@ -118,6 +127,7 @@ namespace DOL.GS
                              $"class=\"{bot.ClassName}\" realm={GlobalConstants.RealmToName(bot.Realm)} target=\"{threat.Name}\" " +
                              $"targetLevel={threat.Level} con={con} adds={adds} allowed={allowed} camp=\"{_camp?.Id}\" " +
                              $"region={bot.CurrentRegionID} at={threat.X},{threat.Y},{threat.Z}");
+                    if (TrySwitchDarknessFallsRoom(bot)) return true;
                     RejectDungeonRoute(bot, $"{threat.Name} (level {threat.Level}) guards the room with {adds} more in reach; too many to pull alone");
                     return true;
                 default:
@@ -133,7 +143,7 @@ namespace DOL.GS
                     brain.CommitDungeonPull(threat);
                     brain.FSM.SetCurrentState(eFSMStateType.AGGRO);
                     if (BotDiagnostics.Enabled)
-                        Log.Info($"AUTONOMOUS_SOLO_ROOM_PULL bot={bot.Name} id={bot.DatabaseID} level={bot.Level} " +
+                        Log.Info($"AUTONOMOUS_SOLO_ROOM_PULL leaving={leaving} bot={bot.Name} id={bot.DatabaseID} level={bot.Level} " +
                                  $"class=\"{bot.ClassName}\" realm={GlobalConstants.RealmToName(bot.Realm)} target=\"{threat.Name}\" " +
                                  $"targetLevel={threat.Level} con={con} adds={adds} ranged={pullDistance > 0} " +
                                  $"distance={bot.GetDistanceTo(threat)} camp=\"{_camp?.Id}\" region={bot.CurrentRegionID}");
@@ -143,6 +153,23 @@ namespace DOL.GS
                     AutonomousStuckWatchdog.MarkProgress(bot, eAutonomousProgressKind.Objective);
                     return true;
             }
+        }
+
+        /// <summary>A Darkness Falls room given up as too dense: stay in Darkness Falls and walk to another live room of the
+        /// same monster in this realm's wing when there is one (a solo bot sent home walked the exit route, where most of
+        /// the remaining deaths were), and keep the dense room off its list for half an hour.</summary>
+        private bool TrySwitchDarknessFallsRoom(GameBot bot)
+        {
+            if (_camp?.RegionId != AutonomousDarknessFallsPolicy.RegionId)
+                return false;
+            string dense = _camp.Id;
+            _darknessFallsNextNearbyCampProbeTick = 0;
+            if (!TryContinueNearbyDarknessFallsGrind(bot))
+                return false;
+            _rejectedDungeonCamps[dense] = GameLoop.GameLoopTime + AutonomousSoloPackPolicy.DenseCampRejectMilliseconds;
+            Log.Info($"AUTONOMOUS_SOLO_PACK_SKIP stage=switch bot={bot.Name} id={bot.DatabaseID} level={bot.Level} " +
+                     $"from=\"{dense}\" to=\"{_camp?.Id}\" region={bot.CurrentRegionID}");
+            return true;
         }
 
         /// <summary>
@@ -174,6 +201,7 @@ namespace DOL.GS
                      $"dense={_soloPackDenseTargets} allowed={SoloAllowedAdds(bot)} camp=\"{_camp.Id}\" region={bot.CurrentRegionID} " +
                      $"at={bot.X},{bot.Y},{bot.Z}");
             _soloPackDenseSince = 0;
+            if (TrySwitchDarknessFallsRoom(bot)) return true;
             RejectDungeonRoute(bot, $"Every {_camp.MonsterName} here stands in a pack too dense to pull alone");
             return true;
         }
@@ -201,7 +229,7 @@ namespace DOL.GS
             Vector3 here = new(bot.X, bot.Y, bot.Z);
             GameNPC[] nearby = SoloAggressors(bot, (ushort)AutonomousRouteThreatPolicy.ScanRadius, 24);
             GameNPC[] idle = nearby.Where(npc => !foes.Contains(npc) && npc.Brain is StandardMobBrain { HasAggro: false } mob &&
-                    bot.IsWithinRadius(npc, mob.AggroRange + AutonomousSoloPackPolicy.Margin) &&
+                    bot.IsWithinRadius(npc, mob.AggroRange + AutonomousSoloPackPolicy.CountMargin) &&
                     nav.HasLineOfSight(zone, here, new(npc.X, npc.Y, npc.Z), nav.DefaultFilters))
                 .ToArray();
             if (!AutonomousSoloPackPolicy.ShouldFightingRetreat(foes.Length, idle.Length, bot.HealthPercent))

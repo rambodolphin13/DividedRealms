@@ -16,8 +16,12 @@ namespace DOL.GS
     /// </summary>
     public static class AutonomousSoloPackPolicy
     {
-        /// <summary>Extra reach added to each monster's aggro range, as the route threat scan's ranged margin.</summary>
+        /// <summary>How far outside a monster's aggro range the room approach stops (the route threat scan's ranged margin).</summary>
         public const int Margin = AutonomousRouteThreatPolicy.RangedMargin;
+        /// <summary>Extra reach added to each other monster's aggro range when adds are counted (the melee margin): with the
+        /// wider stop margin nearly every target in a busy dungeon counted an add (sandbox dfsolo, 2026-12-04: gemclicker
+        /// camps 31-35 dense targets, thrawn ogre ceorls 68).</summary>
+        public const int CountMargin = AutonomousRouteThreatPolicy.MeleeMargin;
         /// <summary>How far a ranged class opens from (well inside nuke and bow range; line of sight is checked separately).</summary>
         public const int RangedPullDistance = 1_000;
         /// <summary>Route look-ahead in the DF room approach scan.</summary>
@@ -46,7 +50,7 @@ namespace DOL.GS
         }
 
         /// <summary>How many of <paramref name="others"/> (aggressive monsters, not the target) reach the walk from
-        /// <paramref name="bot"/> to <paramref name="engage"/> with their aggro range plus <see cref="Margin"/>.</summary>
+        /// <paramref name="bot"/> to <paramref name="engage"/> with their aggro range plus <see cref="CountMargin"/>.</summary>
         public static int AddsOnApproach(Vector3 bot, Vector3 engage, ReadOnlySpan<Monster> others)
         {
             int adds = 0;
@@ -58,7 +62,7 @@ namespace DOL.GS
                 Vector3 nearest = NearestOnSegment(bot, engage, other.Position);
                 if (Math.Abs(nearest.Z - other.Position.Z) > 160)
                     continue;
-                float reach = other.AggroRange + Margin;
+                float reach = other.AggroRange + CountMargin;
                 if (Vector3.DistanceSquared(nearest, other.Position) <= reach * reach)
                     adds++;
             }
@@ -107,7 +111,20 @@ namespace DOL.GS
                 return SoloApproachAction.SkipCamp;
             return readyToFight ? SoloApproachAction.Pull : SoloApproachAction.Rest;
         }
+
+        /// <summary>
+        /// On the way out of Darkness Falls the bot cannot give a camp up: a monster in reach of the exit route that it can
+        /// take (orange or easier, at most one more add than it accepts at a camp) is pulled on its own terms, after a rest
+        /// when hurt; anything worse is walked on past as before. Sandbox dfsolo 2026-12-04: 8 of 12 solo DF deaths were
+        /// level 47-50 bots on "Returning to own Darkness Falls exit", walking into cambions and naburite drinkers hurt.
+        /// </summary>
+        public static SoloApproachAction DecideExit(ConColor threatCon, int adds, int allowedAdds, bool readyToFight)
+        {
+            if (threatCon > ConColor.ORANGE || adds > allowedAdds + 1)
+                return SoloApproachAction.WalkOn;
+            return readyToFight ? SoloApproachAction.Pull : SoloApproachAction.Rest;
+        }
     }
 
-    public enum SoloApproachAction { Pull, Rest, SkipCamp }
+    public enum SoloApproachAction { Pull, Rest, SkipCamp, WalkOn }
 }

@@ -92,6 +92,28 @@ public sealed class UT_SoloPackPolicy
     }
 
     [Test]
+    public void OnTheWayOutABotPullsWhatItCanTakeRestedAndWalksPastTheRest()
+    {
+        // Sandbox dfsolo run 1: level 47-50 bots died to cambions (orange) walking out hurt.
+        Assert.That(AutonomousSoloPackPolicy.DecideExit(ConColor.ORANGE, 0, 0, true), Is.EqualTo(SoloApproachAction.Pull));
+        Assert.That(AutonomousSoloPackPolicy.DecideExit(ConColor.ORANGE, 1, 0, false), Is.EqualTo(SoloApproachAction.Rest));
+        Assert.That(AutonomousSoloPackPolicy.DecideExit(ConColor.RED, 0, 0, true), Is.EqualTo(SoloApproachAction.WalkOn));
+        Assert.That(AutonomousSoloPackPolicy.DecideExit(ConColor.YELLOW, 3, 1, true), Is.EqualTo(SoloApproachAction.WalkOn));
+        // Never a camp to give up on the way out.
+        Assert.That(AutonomousSoloPackPolicy.DecideExit(ConColor.PURPLE, 9, 0, true), Is.Not.EqualTo(SoloApproachAction.SkipCamp));
+    }
+
+    [Test]
+    public void AddsAreCountedWithTheNarrowMarginNotTheStopMargin()
+    {
+        // A neighbour 550 from the target with aggro 400: outside 400+80, inside 400+220.
+        Vector3 bot = new(0, 0, 0), target = new(1_000, 0, 0);
+        Assert.That(AutonomousSoloPackPolicy.CountMargin, Is.LessThan(AutonomousSoloPackPolicy.Margin));
+        Assert.That(AutonomousSoloPackPolicy.AddsOnApproach(bot, target, [At(1_550, 0)]), Is.EqualTo(0));
+        Assert.That(AutonomousSoloPackPolicy.AddsOnApproach(bot, target, [At(1_450, 0)]), Is.EqualTo(1));
+    }
+
+    [Test]
     public void ACampIsTooDenseOnlyAfterAWhileWithNothingPullable()
     {
         long now = 100_000;
