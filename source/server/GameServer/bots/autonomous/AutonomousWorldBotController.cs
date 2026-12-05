@@ -542,7 +542,7 @@ namespace DOL.GS
                 if (brain.HasAggro || (bot.InCombat && !postCombatRecovery) || bot.IsAttacking)
                 {
                     if (DropStaleFight(brain, bot, nowTick) || TryGroupBreakOff(brain, bot, nowTick) ||
-                        TrySoloDisengage(brain, bot, nowTick))
+                        TrySoloDisengage(brain, bot, nowTick) || TrySoloFightingRetreat(bot, nowTick))
                         return true;
                     EndRoadRest(bot);
                     // Defense owns movement; do not resume an old dragon-ring
@@ -3244,6 +3244,10 @@ namespace DOL.GS
 
             GameNPC target = FindCampTarget(bot);
             RunTelemetry.PullTarget(bot, target, _camp.Id, _camp.MonsterName, _groupDirective?.IsDynamic == true);
+            if (target == null && LeaveDenseSoloCamp(bot))
+                return true;
+            if (target != null)
+                _soloPackDenseSince = 0;
             // A level-up can turn a whole low-level camp grey. Those kills give no
             // experience, so a solo bot fought on in place until the stuck watchdog
             // rescued it fifteen minutes later. Targets are sorted by con, so a grey
@@ -3579,6 +3583,10 @@ namespace DOL.GS
         public const long UnreachableCampTargetRetryMilliseconds = 20_000;
         private readonly Dictionary<ushort, long> _unreachableCampTargets = new();
         private long _nextUnreachableCampTargetPruneTick;
+        // DR-626: the last camp search's solo pack count (AutonomousSoloPackPolicy) and since when only dense targets were seen.
+        private int _soloPackDenseTargets;
+        private int _soloPackPullableTargets;
+        private long _soloPackDenseSince;
 
         public static bool MayProveCampTarget(bool knownUnreachable, long retryTick, long nowTick, int proofsThisSearch) =>
             (!knownUnreachable || nowTick >= retryTick) && proofsThisSearch < CampTargetRouteProofsPerSearch;
@@ -3628,7 +3636,59 @@ namespace DOL.GS
             eCharacterClass searchClass = (eCharacterClass)(bot.CharacterClass?.ID ?? 0);
             bool canPullFromRange = BotSpellPower.IsOffensiveCaster(bot) ||
                 searchClass is eCharacterClass.Scout or eCharacterClass.Hunter or eCharacterClass.Ranger;
-            GameNPC FindWithin(ushort radius) => bot.GetNPCsInRadius(radius)
+            // DR-626: a solo bot in a dungeon takes the target that brings the fewest adds on its way in, never one with
+            // more than it can handle (AutonomousSoloPackPolicy). Parties keep AutonomousGroupPullOrder.
+            bool soloPack = AutonomousSoloPackPolicy.Applies(
+                _groupDirective?.IsDynamic != true && (bot.Group?.MemberCount ?? 1) <= 1,
+                bot.CurrentZone?.IsDungeon == true || _camp.IsDungeon);
+            int allowedAdds = AutonomousSoloPackPolicy.AllowedAdds(bot.Level, AutonomousRvrPetCap.IsPetClass(bot),
+                BotPartyRoles.IsHealingClass(searchClass));
+            int pullDistance = canPullFromRange ? AutonomousSoloPackPolicy.RangedPullDistance : 0;
+            bool questCamp = IsQuestCamp(_camp);
+            _soloPackDenseTargets = 0;
+            _soloPackPullableTargets = 0;
+            GameNPC FindWithin(ushort radius)
+            {
+                IEnumerable<GameNPC> pool = FindCandidatesWithin(radius);
+                Dictionary<GameNPC, int> adds = null;
+                if (soloPack)
+                {
+                    GameNPC[] candidates = pool.ToArray();
+                    adds = new Dictionary<GameNPC, int>(candidates.Length);
+                    if (candidates.Length > 0)
+                    {
+                        GameNPC[] aggressors = bot.GetNPCsInRadius((ushort)Math.Min(ushort.MaxValue, radius + 1_200))
+                            .Where(npc => npc.IsAlive && IsExperienceMonster(npc) &&
+                                npc.Brain is StandardMobBrain { AggroRange: > 0 } mob && mob.CanAggroTarget(bot))
+                            .OrderBy(npc => bot.GetDistanceTo(npc)).Take(64).ToArray();
+                        Vector3 here = new(bot.X, bot.Y, bot.Z);
+                        var others = new List<AutonomousSoloPackPolicy.Monster>(aggressors.Length);
+                        foreach (GameNPC npc in candidates)
+                        {
+                            others.Clear();
+                            foreach (GameNPC other in aggressors)
+                                if (other != npc)
+                                    others.Add(new(new(other.X, other.Y, other.Z), ((StandardMobBrain)other.Brain).AggroRange));
+                            Vector3 at = new(npc.X, npc.Y, npc.Z);
+                            adds[npc] = AutonomousSoloPackPolicy.AddsOnApproach(here,
+                                AutonomousSoloPackPolicy.EngagePoint(here, at, pullDistance), others.ToArray());
+                        }
+                    }
+                    if (!questCamp)
+                        _soloPackDenseTargets += adds.Count(pair => pair.Value > allowedAdds);
+                    _soloPackPullableTargets += adds.Count(pair => pair.Value <= allowedAdds);
+                    // A quest camp is the quest's own target: ordered by adds, never skipped or given up for them.
+                    if (!questCamp)
+                        pool = candidates.Where(npc => adds[npc] <= allowedAdds);
+                }
+                return pool
+                // a party pulls the monster standing apart first, then the highest level (AutonomousGroupPullOrder)
+                .OrderForPull(_groupDirective?.IsDynamic == true)
+                .ThenBy(npc => adds == null ? 0 : adds[npc])
+                .ThenBy(npc => bot.GetDistanceTo(npc) + Math.Abs((int)ConLevels.GetConColor(bot.GetConLevel(npc))) * 220)
+                .FirstOrDefault(ProveCandidate);
+            }
+            IEnumerable<GameNPC> FindCandidatesWithin(ushort radius) => bot.GetNPCsInRadius(radius)
                 .Where(npc => IsExperienceMonster(npc) && npc.IsAlive && npc.CurrentRegionID == _camp.RegionId &&
                     !AutonomousAuditedCampPolicy.IsBotExcludedNpc(npc, bot) &&
                     !AutonomousPveTargetPolicy.IsUnreachableFlyer(npc.Flags, npc.Z, bot.Z) &&
@@ -3652,14 +3712,11 @@ namespace DOL.GS
                 // Ordinary outdoor Savages use the same live-target search as
                 // other melee classes. Only dungeons and audited risky camps
                 // require the extra reversible approach proof below.
-                .Where(npc => GameServer.ServerRules.IsAllowedToAttack(bot, npc, true))
-                // a party pulls the monster standing apart first, then the highest level (AutonomousGroupPullOrder)
-                .OrderForPull(_groupDirective?.IsDynamic == true)
-                .ThenBy(npc => bot.GetDistanceTo(npc) + Math.Abs((int)ConLevels.GetConColor(bot.GetConLevel(npc))) * 220)
-                // Run native checks only after cheap filters and sorting, and
-                // stop at the first reachable target. Self-defense is handled
-                // separately and must never be suppressed by this pull gate.
-                .FirstOrDefault(npc =>
+                .Where(npc => GameServer.ServerRules.IsAllowedToAttack(bot, npc, true));
+            // Run native checks only after cheap filters and sorting, and
+            // stop at the first reachable target. Self-defense is handled
+            // separately and must never be suppressed by this pull gate.
+            bool ProveCandidate(GameNPC npc)
                 {
                     // Dungeon line of sight is a pure navmesh raycast; testing
                     // it here (in sorted order) picks the same first target as
@@ -3719,7 +3776,7 @@ namespace DOL.GS
                                 originZoneId, targetZoneId, origin, target);
                     }
                     return reachable;
-                });
+                }
 
             // Preserve the old cheap local lookup for ordinary pulls. Only an
             // empty local ring pays for the requested 5,000-unit expansion.
