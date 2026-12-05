@@ -14,7 +14,7 @@ Read-only on the world and reference DB; writes dr530-wing-<region>-2026-11-23.e
 
     python -I make_wing_spawns_edits.py <world.db> <reference.sqlite3> <zone.nav> <region> "<zone name>" x,y,z [per_monster]
 """
-import json, math, random, sqlite3, sys, uuid
+import json, math, os, random, re, sqlite3, sys, uuid
 from pathlib import Path
 
 sys.argv_saved = list(sys.argv)
@@ -35,8 +35,38 @@ random.seed(region)
 world = sqlite3.connect(f'file:{db}?mode=ro', uri=True)
 world.row_factory = sqlite3.Row
 reference = sqlite3.connect(f'file:{ref}?mode=ro', uri=True)
-listed = reference.execute("SELECT name, level_min, level_max, type FROM src_zam_zone_mobs WHERE zone=? ORDER BY level_min, name",
-                           (zone_name,)).fetchall()
+TAG = os.environ.get('DR530_DATE', '2026-11-23')  # output file date; 2026-12-04 run: the 7 wings with no zone list
+# Quest characters Allakhazam lists as Humanoid (Felena's Sorrow quest: talk to the toad, then Felena): not monsters.
+QUEST_NPCS = {'felena', 'cursed toad', 'bowyn', "marik's forge"}  # Marik's Forge: the forge object
+
+
+def zone_list(name):
+    """Allakhazam's monsters for a wing. The zone page list (src_zam_zone_mobs) first; Allakhazam names some wings without
+    their leading 'The' (Ritual Hall, Shaman's Inner Sanctum). Failing that, the monster pages' own zone lists
+    (src_zam_mob_zones) with each monster's level range from its page (2026-12-04: the 7 wings the 11-23 run left out)."""
+    names = [name] + ([name[4:]] if name.lower().startswith('the ') else [])
+    for n in names:
+        rows = reference.execute("SELECT name, level_min, level_max, type FROM src_zam_zone_mobs WHERE lower(zone)=lower(?) "
+                                 "ORDER BY level_min, name", (n,)).fetchall()
+        if rows:
+            return rows
+    for n in names:
+        rows = reference.execute("SELECT z.mob, m.level_min, m.level_max, m.type FROM src_zam_mob_zones z "
+                                 "JOIN src_zam_mobs m ON m.mob_id = z.mob_id WHERE lower(z.zone)=lower(?) AND m.level_min > 0 "
+                                 "ORDER BY m.level_min, z.mob", (n,)).fetchall()
+        if rows:
+            return rows
+    return []
+
+
+listed = zone_list(zone_name)
+# Allakhazam marks the realm copies of Labyrinth/Forge monsters 'Name (Mid)'; in game they are plain 'Name'.
+_seen, _clean = set(), []
+for _n, _lo, _hi, _k in listed:
+    _n = re.sub(r'\s*\((?:Alb|Mid|Hib)\)$', '', _n)
+    if _n.lower() not in _seen:
+        _seen.add(_n.lower()); _clean.append((_n, _lo, _hi, _k))
+listed = _clean
 assert listed, f"Allakhazam lists no monsters for {zone_name}"
 assert not world.execute("SELECT count(*) FROM Mob WHERE Region=?", (region,)).fetchone()[0], "region already has spawns"
 
@@ -97,6 +127,8 @@ def related_row(name):
 
 regular, unsourced, missing = [], [], []
 for name, lo, hi, kind in listed:
+    if kind == 'NPC' or (TAG != '2026-11-23' and name.lower() in QUEST_NPCS):
+        continue  # quest or reward characters (Bowyn in Felena's Sorrow), not monsters
     row = source_row(name)
     if row:
         regular.append((name, lo, hi, row))
@@ -110,7 +142,7 @@ for name, lo, hi, kind in listed:
 # Bosses (at most two): unsourced names that read as a named character first (one word, "X the Y", a title, a
 # possessive), then the higher listed level. The rest stay unplaced and are reported.
 TITLES = {'overseer', 'advisor', 'beastmaster', 'gladiator', 'tesserarius', 'high', 'lord', 'lady', 'king', 'queen',
-          'captain', 'warden', 'chief', 'chieftain'}
+          'captain', 'warden', 'chief', 'chieftain', 'master', 'forgemaster', 'hammerer', 'arch'}
 
 
 def named(n):
@@ -119,10 +151,17 @@ def named(n):
 
 
 ranked = sorted(unsourced, key=lambda u: (not named(u[0]), -u[1]))
-bosses = [u for u in ranked[:2] if named(u[0])] or ranked[:1]
+bosses = [u for u in ranked[:2] if named(u[0])] or (ranked[:1] if TAG == '2026-11-23' else
+     # 12-04: a plain unsourced monster is the boss only if it outlevels every listed monster (Matlal Grymherre)
+     [u for u in ranked[:1] if u[1] > max((r[2] for r in regular), default=0)])
 missing = [u[0] for u in unsourced if u not in bosses]
+# 12-04: a named character that has a world row of its own (High Shaman Arteg, Master Summoner Jhall) stands once, at the
+# far end with the bosses, as its own row, instead of four times in the level bands.
+named_rows = [r for r in regular if named(r[0]) and len(r[0].split()) > 1] if TAG != '2026-11-23' else []
+regular = [r for r in regular if r not in named_rows]
 need = len(regular) * per_monster
-boss_spots = spots[-len(bosses):] if bosses else []
+n_end = len(bosses) + len(named_rows)
+boss_spots = spots[-n_end:] if n_end else []
 field = spots[:len(spots) - len(boss_spots)]
 if len(field) > need:  # spread evenly over the wing
     field = [field[int(i * len(field) / need)] for i in range(need)]
@@ -147,16 +186,20 @@ for i, (d, f) in enumerate(field):
     level = 0 if (row.get('NPCTemplateID') or 0) > 0 and row.get('Level', 0) == 0 else random.randint(lo, max(lo, hi))
     edits.append({"table": "Mob", "insert": mob(row, name, level, *f)})
     report.append({"name": name, "at": [int(v) for v in f], "walk": int(d)})
-strongest = max(regular, key=lambda r: r[2])[3] if regular else None
+strongest = max(regular + named_rows, key=lambda r: r[2])[3] if regular or named_rows else None
+for (name, lo, hi, row), (d, f) in zip(named_rows, boss_spots[len(bosses):]):
+    level = 0 if (row.get('NPCTemplateID') or 0) > 0 and row.get('Level', 0) == 0 else hi
+    edits.append({"table": "Mob", "insert": mob(row, name, level, *f)})
+    report.append({"name": name, "named": True, "at": [int(v) for v in f], "walk": int(d)})
 for (name, lo, hi), (d, f) in zip(bosses, boss_spots):
     size = int(min(255, (strongest.get('Size') or 50) * 1.25))
     edits.append({"table": "Mob", "insert": mob(strongest, name, lo, *f, size=size, template=0)})
     report.append({"name": name, "boss": True, "level": lo, "at": [int(v) for v in f], "walk": int(d)})
 
-out = HERE / f"dr530-wing-{region}-2026-11-23.edits.json"
+out = HERE / f"dr530-wing-{region}-{TAG}.edits.json"
 out.write_text(json.dumps(edits, indent=1) + "\n", encoding="utf-8")
-(HERE / f"dr530-wing-{region}-2026-11-23.report.json").write_text(json.dumps(
-    {"zone": zone_name, "floor_points": len(points), "spots": len(spots), "spawns": len(edits), "bosses": [b[0] for b in bosses],
+(HERE / f"dr530-wing-{region}-{TAG}.report.json").write_text(json.dumps(
+    {"zone": zone_name, "floor_points": len(points), "spots": len(spots), "spawns": len(edits), "bosses": [b[0] for b in bosses] + [r[0] for r in named_rows],
      "unplaced": missing, "deepest_walk": int(spots[-1][0]) if spots else 0, "spawn_list": report}, indent=1) + "\n", encoding="utf-8")
 print(f"{zone_name}: {len(points)} reachable floor points, {len(spots)} spaced spots, {len(edits)} spawns "
-      f"({len(regular)} monsters x up to {per_monster}, bosses {[b[0] for b in bosses]}, unplaced {missing}) -> {out.name}")
+      f"({len(regular)} monsters x up to {per_monster}, bosses {[b[0] for b in bosses] + [r[0] for r in named_rows]}, unplaced {missing}) -> {out.name}")
