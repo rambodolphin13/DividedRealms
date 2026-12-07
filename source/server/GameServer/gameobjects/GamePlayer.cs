@@ -3740,7 +3740,9 @@ namespace DOL.GS
             RealmPoints = Math.Min(MAX_REALM_POINTS, RealmPoints + amount);
             m_statistics.AddToTotalRealmPointsEarned((uint) amount);
 
-            if (m_guild != null && Client.Account.PrivLevel == 1)
+            // DR-662: every account counts. The launcher's Make Me GM puts the player's own account at GM, and the old
+            // player-only check left that player's guild at 0 realm points (account companions already add theirs, DR-493).
+            if (m_guild != null)
                 m_guild.RealmPoints += amount;
 
             if (sendMessage == true && amount > 0)
