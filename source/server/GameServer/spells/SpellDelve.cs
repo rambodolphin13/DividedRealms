@@ -4,11 +4,14 @@ using System.Linq;
 using System.Text;
 using DOL.GS.PacketHandler;
 using DOL.GS.Styles;
+using DOL.Logging;
 
 namespace DOL.GS.Spells
 {
     public abstract class SpellDelve
     {
+        private static readonly Logger log = LoggerManager.Create(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+
         private static FrozenDictionary<eDamageType, int> _damageTypeToIdMap =
             new Dictionary<eDamageType, int>()
         {
@@ -151,8 +154,18 @@ namespace DOL.GS.Spells
             StringBuilder builder = new();
             builder.Append($"{spellHandler.ShortDescription}\n\n");
 
-            foreach (string line in subSpellHandler.DelveInfo)
-                builder.Append($"{line}\n");
+            // An effect's icon update builds this text; a sub-spell whose delve throws (DR-661: an ablative cast by an NPC)
+            // must not kick the player to the character screen.
+            try
+            {
+                foreach (string line in subSpellHandler.DelveInfo)
+                    builder.Append($"{line}\n");
+            }
+            catch (System.Exception e)
+            {
+                log.Warn($"Delve of sub-spell {subSpell.ID} ({subSpell.Name}) of spell {spell.ID} failed", e);
+                return spellHandler.ShortDescription;
+            }
 
             return builder.ToString();
         }
