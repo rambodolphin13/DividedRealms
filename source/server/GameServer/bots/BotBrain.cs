@@ -5189,6 +5189,7 @@ namespace DOL.AI.Brain
         /// <summary>The first check that stops an instant attack spell, or null when it may be considered.</summary>
         private string InstantOffenseBlock(Spell spell)
         {
+            if (SkipUnplannedMez(spell)) return "instant: party controls the opener";
             if (IsOutclassedDamageSpell(spell))
                 return "instant: outclassed by a higher damage spell";
             if (Body.Mana < BotBody.PowerCost(spell))
@@ -5218,6 +5219,7 @@ namespace DOL.AI.Brain
         private string OffensiveSpellBlock(Spell spell)
         {
             if (spell == null) return "no spell";
+            if (SkipUnplannedMez(spell)) return "cast: party controls the opener";
             if (spell.Level > Body.Level) return "cast: above the bot's level";
             if (IsOutclassedDamageSpell(spell)) return "cast: outclassed by a higher damage spell";
             if (Body.TargetObject is not GameLiving target || !target.IsAlive) return "cast: no living target";

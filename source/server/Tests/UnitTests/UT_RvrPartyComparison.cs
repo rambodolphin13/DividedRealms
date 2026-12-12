@@ -9,6 +9,8 @@ using DOL.GS;
 using DOL.GS.PlayerClass;
 using NUnit.Framework;
 using static DOL.GS.RvrPartyComparison;
+using Properties = DOL.GS.ServerProperties.Properties;
+using Tactics = DOL.GS.RvrPartyTactics;
 
 namespace DOL.UnitTests;
 
@@ -23,6 +25,14 @@ public sealed class UT_RvrPartyComparison : RvrBotFixture
     private const long Now = 100_000;
     private static long _nextId = 7_360_000_000;
     private readonly List<GameLiving> _actors = new();
+    private bool _previousTactics;
+
+    [SetUp]
+    public void EnableTactics()
+    {
+        _previousTactics = Properties.RVR_BOT_PARTY_TACTICS;
+        Properties.RVR_BOT_PARTY_TACTICS = true;
+    }
 
     private sealed class Bot : GameBot
     {
@@ -30,6 +40,8 @@ public sealed class UT_RvrPartyComparison : RvrBotFixture
         public ICharacterClass TestClass;
         public int PositionX;
         public int Cooldown;
+        public bool Attacking;
+        public override bool IsAttacking => Attacking;
         public override ICharacterClass CharacterClass => TestClass;
         public override int X => PositionX;
         public override int Y => 0;
@@ -63,6 +75,7 @@ public sealed class UT_RvrPartyComparison : RvrBotFixture
     [TearDown]
     public void RemoveComponents()
     {
+        Properties.RVR_BOT_PARTY_TACTICS = _previousTactics;
         foreach (GameLiving actor in _actors)
         {
             ServiceObjectStore.Remove(actor.castingComponent);
@@ -204,16 +217,158 @@ public sealed class UT_RvrPartyComparison : RvrBotFixture
         Assert.That(result.Withdraw, Is.False);
     }
 
-    [Test]
-    public void OpenerRequiresAReadyInRangeMezAndDoesNotReserveOrCastIt()
+    private static void GiveMez(Bot caster)
     {
-        var (observer, caster) = Party();
-        Bot focus = Fighter(eRealm.Midgard, 300), other = Fighter(eRealm.Midgard, 900);
         caster.TestClass = new ClassSorcerer();
         caster.CrowdControlSpells = [new Spell(new DbSpell
         {
             Type = "Mesmerize", Target = "Enemy", Range = 1_500, CastTime = 2.0, Duration = 30, Power = 10,
         }, 10)];
+    }
+
+    private static GameLiving Pick(Bot observer, GameLiving[] eligible, GameLiving actual, long now = Now)
+    {
+        Result result = Compare(observer, eligible, actual, now);
+        return Tactics.Choose(observer, eligible, actual, result, now);
+    }
+
+    [Test]
+    public void FreshFocusSurvivesANewRecommendationOnASecondObserversOwnShortlist()
+    {
+        var (leader, mate) = Party();
+        Bot first = Fighter(eRealm.Midgard, 300), second = Fighter(eRealm.Midgard, 600);
+        Assert.That(Pick(leader, [second, first], second), Is.SameAs(first));
+        second.Health = 60;
+        GameLiving[] seen = [second, first];
+        Result changed = Compare(mate, seen, second, Now + 500);
+        Assert.That(changed.Focus, Is.SameAs(second), "The health change gives a different recommendation.");
+        Assert.That(Tactics.Choose(mate, seen, second, changed, Now + 500), Is.SameAs(first));
+        Assert.That(Tactics.TryPlan(mate, Now + 501, out GameLiving focus, out _), Is.True);
+        Assert.That(focus, Is.SameAs(first));
+        Assert.That(seen, Is.EqualTo(new GameLiving[] { second, first }));
+    }
+
+    [Test]
+    public void ASharedPlanDoesNotRevealAContactOnlyTheScoutCouldSee()
+    {
+        var (scout, mate) = Party();
+        Bot hidden = Fighter(eRealm.Midgard, 300), visible = Fighter(eRealm.Midgard, 700);
+        Assert.That(Pick(scout, [hidden], hidden), Is.SameAs(hidden));
+        Assert.That(Tactics.HasSeen(scout, hidden, Now + 100), Is.True);
+        Assert.That(Tactics.HasSeen(mate, hidden, Now + 100), Is.False);
+        Assert.That(Tactics.TryPlan(mate, Now + 100, out _, out _), Is.False);
+        Assert.That(Pick(mate, [visible], visible, Now + 200), Is.SameAs(visible));
+        Assert.That(Tactics.HasSeen(mate, hidden, Now + 200), Is.False);
+    }
+
+    [Test]
+    public void AControllerNeedsItsOwnConfirmedSightingOfTheOpeningTarget()
+    {
+        var (scout, caster) = Party();
+        GiveMez(caster);
+        Bot focus = Fighter(eRealm.Midgard, 300), other = Fighter(eRealm.Midgard, 900);
+        Assert.That(Pick(scout, [focus, other], focus), Is.SameAs(focus));
+        Compare(caster, [focus], focus, Now + 100);
+        Assert.That(Tactics.TryPlan(caster, Now + 100, out GameLiving seen, out GameLiving opener), Is.True);
+        Assert.That(seen, Is.SameAs(focus));
+        Assert.That(opener, Is.Null);
+        Compare(caster, [focus, other], focus, Now + 200);
+        Assert.That(Tactics.TryPlan(caster, Now + 200, out seen, out opener), Is.True);
+        Assert.That(seen, Is.SameAs(focus));
+        Assert.That(opener, Is.SameAs(other));
+    }
+
+    [Test]
+    public void APlanExpiresEvenWhenTheSameEnemyIsStillKnown()
+    {
+        var (observer, _) = Party();
+        Bot enemy = Fighter(eRealm.Midgard, 300);
+        Pick(observer, [enemy], enemy);
+        long end = Now + RvrPartyChoice.OpenerWindowMilliseconds;
+        Compare(observer, [enemy], enemy, end - 1);
+        Assert.That(Tactics.TryPlan(observer, end - 1, out _, out _), Is.True);
+        Assert.That(Tactics.TryPlan(observer, end, out _, out _), Is.False);
+    }
+
+    [Test]
+    public void JoiningAPlayerGroupInvalidatesAnExistingPlan()
+    {
+        var (observer, _) = Party();
+        Bot enemy = Fighter(eRealm.Midgard, 300);
+        Pick(observer, [enemy], enemy);
+        Assert.That(Tactics.TryPlan(observer, Now + 1, out _, out _), Is.True);
+        Join(observer.Group, Actor<Human>(eRealm.Albion));
+        Assert.That(Tactics.TryPlan(observer, Now + 2, out _, out _), Is.False);
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public void ARaidAssignmentOverridesAnExistingPlan(bool assignedToMate)
+    {
+        var (observer, mate) = Party();
+        Bot assigned = assignedToMate ? mate : observer;
+        Bot enemy = Fighter(eRealm.Midgard, 300);
+        Pick(observer, [enemy], enemy);
+        Assert.That(Tactics.TryPlan(observer, Now + 1, out _, out _), Is.True);
+        const string owner = "tactics-raid";
+        try
+        {
+            BotDutyLeases.Claim(assigned, eDutyLeaseKind.RealmRaid, owner, DutyLeaseReason.RaidReserved);
+            Assert.That(Tactics.TryPlan(observer, Now + 2, out _, out _), Is.False);
+            Assert.That(BotDutyLeases.Holds(assigned, eDutyLeaseKind.RealmRaid, owner), Is.True);
+        }
+        finally
+        {
+            BotDutyLeases.Release(assigned, eDutyLeaseKind.RealmRaid, owner);
+        }
+    }
+
+    [Test]
+    public void DisablingPartyTacticsRestoresTheDistributedPickAndHidesThePlan()
+    {
+        var (observer, _) = Party();
+        Bot near = Fighter(eRealm.Midgard, 300), actual = Fighter(eRealm.Midgard, 800);
+        GameLiving[] visible = [near, actual];
+        Result result = Compare(observer, visible, actual);
+        Assert.That(Tactics.Choose(observer, visible, actual, result, Now), Is.SameAs(near));
+        Properties.RVR_BOT_PARTY_TACTICS = false;
+        Assert.That(Tactics.HasSeen(observer, near, Now + 100), Is.False);
+        Assert.That(Tactics.TryPlan(observer, Now + 100, out _, out _), Is.False);
+        Assert.That(Tactics.Choose(observer, visible, actual, result, Now + 100), Is.SameAs(actual));
+    }
+
+    [Test]
+    public void PersonalDefenseCanOverrideAGroupCallWithoutChangingTheOtherBotsFocus()
+    {
+        var (leader, mate) = Party();
+        Bot focus = Fighter(eRealm.Midgard, 300), threat = Fighter(eRealm.Midgard, 600);
+        Assert.That(Pick(leader, [focus, threat], focus), Is.SameAs(focus));
+        threat.TargetObject = mate;
+        threat.Attacking = true;
+        Assert.That(Pick(mate, [focus, threat], focus, Now + 100), Is.SameAs(threat));
+        Assert.That(Tactics.TryPlan(leader, Now + 100, out GameLiving current, out _), Is.True);
+        Assert.That(current, Is.SameAs(focus));
+    }
+
+    [Test]
+    public void ANewlyHeldFocusIsDroppedAndAFreeContactCanReplaceIt()
+    {
+        var (observer, _) = Party();
+        Bot focus = Fighter(eRealm.Midgard, 300), other = Fighter(eRealm.Midgard, 600);
+        Assert.That(Pick(observer, [focus, other], other), Is.SameAs(focus));
+        focus.IsMezzed = true;
+        Assert.That(Tactics.TryPlan(observer, Now + 100, out _, out _), Is.False);
+        Assert.That(Pick(observer, [focus, other], other, Now + 200), Is.SameAs(other));
+        Assert.That(Tactics.TryPlan(observer, Now + 200, out GameLiving replacement, out _), Is.True);
+        Assert.That(replacement, Is.SameAs(other));
+    }
+
+    [Test]
+    public void OpenerRequiresAReadyInRangeMezAndDoesNotReserveOrCastIt()
+    {
+        var (observer, caster) = Party();
+        Bot focus = Fighter(eRealm.Midgard, 300), other = Fighter(eRealm.Midgard, 900);
+        GiveMez(caster);
         GameLiving[] visible = [focus, other];
         Result result = Compare(observer, visible, focus);
         Assert.That(result.Focus, Is.SameAs(focus));

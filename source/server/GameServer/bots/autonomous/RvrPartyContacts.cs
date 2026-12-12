@@ -129,6 +129,20 @@ public static class RvrPartyContacts
         return true;
     }
 
+    // A party report never grants a caster personal awareness.
+    public static bool HasSeen(GameBot bot, GameLiving target, long now)
+    {
+        if (bot?.Group is not Group group || !Parties.TryGetValue(group, out Party party) ||
+            !Autonomous(bot) || !Active(bot) || !Enemy(target, bot.Realm, bot.CurrentRegionID)) return false;
+        lock (party)
+        {
+            return bot.Group == group && party.Targets.TryGetValue((target.CurrentRegionID, target.ObjectID), out Entry entry) &&
+                entry.Matches(target, bot.Realm) && entry.Reports.TryGetValue(bot.DatabaseID, out Report report) &&
+                report.ObjectId == bot.ObjectID && report.Observer.TryGetTarget(out GameBot observer) && observer == bot &&
+                now >= report.LastSeen && now - report.LastSeen < RvrPartyChoice.OpenerWindowMilliseconds;
+        }
+    }
+
     private static bool EvictOldest(Party party, long now)
     {
         long oldest = long.MaxValue;

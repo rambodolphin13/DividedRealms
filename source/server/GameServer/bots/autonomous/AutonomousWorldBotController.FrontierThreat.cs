@@ -262,9 +262,14 @@ public sealed partial class AutonomousWorldBotController
         if (enemy == null || !Eligible(enemy)) return false;
         if (previousEngine != null && enemy is GameSiegeWeapon) return false;
 
-        // The same shortlist, after perception, rally holds and operator priority. Never redirect the live choice.
-        if (BotDiagnostics.Enabled && Log.IsInfoEnabled && !defending && !siegeFighter && bot.Group?.MemberCount > 1)
-            CompareRvrPartyChoice(bot, choices, enemy);
+        // Keep the original shortlist, including notice delays, rally holds and operator priority.
+        if (!defending && !siegeFighter && bot.Group?.MemberCount > 1 &&
+            (RvrPartyTactics.Enabled || BotDiagnostics.Enabled && Log.IsInfoEnabled))
+        {
+            GameLiving pick = CompareRvrPartyChoice(bot, choices, enemy);
+            if (pick != enemy && pick != null && Array.IndexOf(choices, pick) >= 0 && Eligible(pick))
+                enemy = pick;
+        }
 
         if (defending)
         {

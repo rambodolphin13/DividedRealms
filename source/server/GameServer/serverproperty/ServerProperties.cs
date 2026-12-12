@@ -2780,6 +2780,9 @@ namespace DOL.GS.ServerProperties
 		[ServerProperty("bots", "rvr_bot_spotters", "When rvr_bot_perception is on: the gamebot that notices an enemy player tells its group mates within 2,500 units, who engage after their own reaction delay; each other group of its warband hears it relayed half the time, 4 s later. A bot on a realm raid, in a battleground assault or in a player's group doesn't leave it to answer. With bot voices on it calls it in /group (\"inc 3 north\") when you are in that group. False: every bot has to notice for itself.", true)]
 		public static bool RVR_BOT_SPOTTERS;
 
+        [ServerProperty("bots", "rvr_bot_party_tactics", "Autonomous roaming parties coordinate their opening focus and mesmerize, and regroup when badly outnumbered and hurt. Off keeps the original combat choices and allows comparisons with Bot AI diagnostics.", true)]
+        public static bool RVR_BOT_PARTY_TACTICS = true;
+
 		/// <summary>
 		/// Pet caps (North Star audit 2026-11-03): how many pet classes may join one RvR group that gamebots form.
 		/// </summary>

@@ -79,6 +79,9 @@ namespace DOL.AI.Brain
             BotGroupRetreat.Order order = bot.IsAutonomousWorldBot && !bot.IsPlayerLedGroup && !bot.IsTemporaryGroupHelper
                 ? BotGroupRetreat.Active(bot.Group, now)
                 : null;
+            // RvR orders have their own scope, so a new player or a duty change ends them immediately.
+            if (order == null && bot.Group != null && bot.IsAutonomousWorldBot)
+                order = RvrPartyTactics.Withdrawal(bot, now);
             if (order != null && order.Region == bot.CurrentRegionID)
             {
                 id = order.Id;

@@ -17,6 +17,10 @@ namespace DOL.AI.Brain
             if (BotBody?.CanCastCrowdControlSpells != true || Body.IsCasting || Body.IsIncapacitated ||
                 Body.castingComponent?.HasPendingSkillRequests == true || GameLoop.GameLoopTime < _nextPvpControl) return false;
             _nextPvpControl = GameLoop.GameLoopTime + 2000;
+            // A live party plan owns the opening turn even when only another caster has a target.
+            // Falling through to the independent scan here could mez the party's focus.
+            if (RvrPartyTactics.TryPlan(BotBody, GameLoop.GameLoopTime, out GameLiving focus, out GameLiving opener))
+                return TryPartyOpeningMez(focus, opener, GameLoop.GameLoopTime);
             if (!AggroList.Keys.Any(BotPvpCrowdControl.PlayerLike) && !BotPvpCrowdControl.PlayerLike(Body.TargetObject as GameLiving) &&
                 Body.Group?.GetMembersInTheGroup().Any(m=>m.IsAttacking && BotPvpCrowdControl.PlayerLike(m.TargetObject as GameLiving))!=true) return false;
             // PvE never enters this policy; native levels, specs, mana, immunity,
@@ -89,9 +93,10 @@ namespace DOL.AI.Brain
                 spell.Range > 0 && (spell.CastTime <= 0 || spell.Uninterruptible || !bot.IsBeingInterrupted) &&
                 bot.IsWithinRadius(target, spell.CalculateEffectiveRange(bot)));
 
+        // Retargeting does not redirect a harmful cast already accepted by the spell handler.
         internal static bool Hitting(GameLiving attacker, GameLiving enemy) =>
-            attacker.TargetObject == enemy && (attacker.IsAttacking ||
-                attacker.IsCasting && attacker.castingComponent?.SpellHandler?.Spell?.IsHarmful == true &&
-                attacker.castingComponent.SpellHandler.Spell.SpellType != eSpellType.Mesmerize);
+            attacker.TargetObject == enemy && attacker.IsAttacking ||
+            attacker.castingComponent?.SpellHandler is { Spell.IsHarmful: true } cast && !IsMezSpell(cast.Spell) &&
+            (cast.Target ?? attacker.TargetObject) == enemy;
     }
 }
