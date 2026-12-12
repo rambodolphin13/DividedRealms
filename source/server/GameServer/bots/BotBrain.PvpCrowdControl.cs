@@ -79,7 +79,17 @@ namespace DOL.AI.Brain
             return false;
         }
 
-        private static bool Hitting(GameLiving attacker, GameLiving enemy) =>
+        // Advisory only. Look for a ready single-target mesmerize without taking a claim, changing
+        // the caster's timer, or casting another visibility ray. Area spells need a separate cluster check.
+        internal static bool CanSuggestOpeningMez(GameBot bot, GameLiving target, long now) =>
+            bot.CanCastCrowdControlSpells && bot.Brain is BotBrain brain && now >= brain._nextPvpControl &&
+            !bot.IsIncapacitated && !bot.IsSilenced && !bot.IsCasting && bot.castingComponent?.HasPendingSkillRequests != true &&
+            SpellReady(bot, bot.CrowdControlSpells, null, spell =>
+                spell.Target == eSpellTarget.ENEMY && spell.SpellType == eSpellType.Mesmerize && spell.Radius == 0 &&
+                spell.Range > 0 && (spell.CastTime <= 0 || spell.Uninterruptible || !bot.IsBeingInterrupted) &&
+                bot.IsWithinRadius(target, spell.CalculateEffectiveRange(bot)));
+
+        internal static bool Hitting(GameLiving attacker, GameLiving enemy) =>
             attacker.TargetObject == enemy && (attacker.IsAttacking ||
                 attacker.IsCasting && attacker.castingComponent?.SpellHandler?.Spell?.IsHarmful == true &&
                 attacker.castingComponent.SpellHandler.Spell.SpellType != eSpellType.Mesmerize);
