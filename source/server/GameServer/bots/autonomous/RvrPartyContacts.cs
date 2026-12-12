@@ -182,9 +182,17 @@ public static class RvrPartyContacts
                     continue;
                 }
                 if (key.Region != asker.CurrentRegionID) continue;
+                // A scout outside calling distance can still remember this target for itself.
                 long first = long.MaxValue;
-                foreach (Report report in entry.Reports.Values) first = Math.Min(first, report.FirstSeen);
-                (results ??= new()).Add(new Contact(target, entry.Reports.Count, first));
+                int reports = 0;
+                foreach (Report report in entry.Reports.Values)
+                {
+                    if (!report.Observer.TryGetTarget(out GameBot mate) ||
+                        !asker.IsWithinRadius(mate, RvrPartyChoice.CallRadius)) continue;
+                    first = Math.Min(first, report.FirstSeen);
+                    reports++;
+                }
+                if (reports > 0) (results ??= new()).Add(new Contact(target, reports, first));
             }
         }
         return results?.ToArray() ?? [];

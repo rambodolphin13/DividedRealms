@@ -385,6 +385,38 @@ a bot is busy with is read from its own state instead (see **Duty**).
 - **Checked (this fork):** automated tests only (`UT_RvrPerception`, `UT_RvrPerceptionCalibration`, `UT_RvrPerceptionDuty`,
   `UT_RvrPetCap`). It has not been played yet.
 
+### Comparing RvR party decisions
+
+With **Bot AI diagnostics** enabled, a roaming group of autonomous bots compares its opening target with a
+coordinated choice. The live target, spells and movement stay under the usual DR rules. Switching diagnostics
+off skips this comparison. It adds no area searches or visibility rays. No population setting changes.
+
+The frontier scan contributes at most eight eligible opponents after visibility, notice, reaction delay,
+battleground holds and operator protection. Nearby party members can corroborate a sighting for 15 seconds.
+Repeated reports from one bot count once. A bot can only propose a target on its own current list. The party
+keeps at most 64 contacts. Groups with players or companions, raid reservations and siege duties are excluded.
+
+Look for `RVR_BOT_PARTY_COMPARE` in the server log. Counts start with the server process and accumulate by realm.
+The first observation of each outcome is logged, then a sample at most once a minute while fights occur.
+
+| Fields | How to read them |
+|---|---|
+| `total`, `same`, `different`, `noFocus` | The three outcomes sum to the number of comparisons. Use the latest totals per realm. |
+| `shared`, `openers`, `withdrawals` | Counts with independent reports for the proposed focus, a separate mez target or a withdrawal recommendation. These can overlap. |
+| `region`, `bot`, `actual`, `proposed`, `reports` | One sample with the bot database ID, current and suggested target object IDs and distinct observers of the suggestion. Zero means no proposal. |
+| `opener`, `withdraw`, `allies`, `enemies` | Suggested mez target ID, withdrawal flag and nearby headcounts. Enemies are limited to free players and bots in the shortlist. |
+
+For the first eight seconds of contact, a second target may be suggested for a ready single-target mez.
+The estimate uses spell level, power, cooldown, range, control and immunity checks. The caster's separate
+line of sight and area spell geometry remain untested. Withdrawal is an estimate from nearby numbers,
+mean party health and an available support class. These samples cover initial engagement only.
+`RVR_BOT_PARTY_COMPARE_ERROR` indicates a comparison failed and the ordinary decision continued.
+
+Tests cover contact identity and expiry, the ranking rules and isolated parties for all three realms
+(`UT_RvrPartyContacts`, `UT_RvrPartyChoice`, `UT_RvrPartyComparison`). Live matches still need review.
+Adapted from [Living Server 1.2.3](https://github.com/chris4aker/OfflineDAoC-LivingServer/tree/v1.2.3),
+including 8a604af39a, ea01dace82, 9312133112, 2886b49685 and 8f192c8bd9.
+
 ### Playing with friends: bots and companions (`companion_budget_total`, `companion_budget_per_player`)
 
 Added for 1.2 (owner Chris, 2026-11-08: 1-4 friends in your bot world). How bots behave with more than one real player

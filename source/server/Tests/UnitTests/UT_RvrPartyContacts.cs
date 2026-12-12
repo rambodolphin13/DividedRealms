@@ -100,6 +100,17 @@ public sealed class UT_RvrPartyContacts : RvrBotFixture
     }
 
     [Test]
+    public void ARemoteScoutKeepsItsOwnSightingButCannotCallItAcrossTheZone()
+    {
+        _one.TestX = RvrPartyChoice.CallRadius + 1;
+        Assert.That(Note(_one, _enemy, 10), Is.True);
+        Assert.That(Candidates(_two, 11), Is.Empty);
+        Assert.That(Candidates(_one, 11).Single().Reports, Is.EqualTo(1));
+        _one.TestX--;
+        Assert.That(Candidates(_two, 12).Single().FirstSeen, Is.EqualTo(10));
+    }
+
+    [Test]
     public void AReporterChangingRegionOrIdentityLosesItsVote()
     {
         Note(_one, _enemy, 10);
