@@ -433,6 +433,25 @@ public static class RealmRaidRecruitmentPolicy
         int lowestBefore, int healthPercent) =>
         named > namedBefore || wipes > wipesBefore || target != null && target == targetBefore && healthPercent < lowestBefore;
 
+    // Living Server #411. A reset after a counted wipe gives the next attempt its own low.
+    public readonly record struct ProgressWatch(int Named, int Wipes, int Retries, string Target, int Lowest, bool LowRearmed)
+    {
+        public static ProgressWatch Start => new(0, 0, 0, null, 101, false);
+    }
+
+    public const int ResetLowPercent = 95;
+
+    public static (ProgressWatch Next, bool Progress, bool LowReset) WatchStep(ProgressWatch before, int named, int wipes,
+        int retries, string target, int healthPercent)
+    {
+        bool progress = MadeProgress(before.Named, named, before.Wipes, wipes, before.Target, target, before.Lowest, healthPercent)
+            || retries > before.Retries;
+        bool rearmed = target != null && target == before.Target && (before.LowRearmed || wipes > before.Wipes);
+        bool reset = rearmed && healthPercent >= ResetLowPercent && healthPercent > before.Lowest;
+        int lowest = target != before.Target || reset ? healthPercent : Math.Min(before.Lowest, healthPercent);
+        return (new ProgressWatch(named, wipes, retries, target, lowest, rearmed && !reset), progress, reset);
+    }
+
     /// <summary>A raid party that lost members (but still exists) takes replacements up to its size when it joined.</summary>
     public static bool NeedsReplacement(int target, int members) => members > 0 && members < target;
 

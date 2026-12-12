@@ -203,6 +203,7 @@ namespace DOL.GS
         private int _quietEarlyPulls;
         // Per encounter, kept while the raid turns to another one and back (Krondon's Beran and Scurceol, 2026-11-05).
         private readonly Dictionary<GameNPC, MusterProgress> _musterProgress = new();
+        private readonly ShortMuster _shortMuster = new();
         // The log line of the reason a muster set its encounter aside (pull unreached, stalled); null for an empty muster.
         private string _setAsideLine;
         /// <summary>This raid has a Leeroy (AutonomousRaidLeeroy): he charges the first final encounter early, once.</summary>
@@ -256,12 +257,40 @@ namespace DOL.GS
         {
             public int Best { get; private set; } = -1;
             public long BestSince { get; private set; }
+            public long LastSeen { get; private set; }
+            public bool StaleAt(long now) => Best >= 0 && now - LastSeen >= MusterStalledMilliseconds;
             /// <summary>The muster now has <paramref name="mustered"/> of <paramref name="needed"/>; true when it has stalled
             /// (short of what it needs, and no better than its best for <see cref="MusterStalledMilliseconds"/>).</summary>
             public bool Observe(int mustered, int needed, long now)
             {
+                LastSeen = now;
                 if (mustered > Best) { Best = mustered; BestSince = now; }
                 return mustered < needed && now - BestSince >= MusterStalledMilliseconds;
+            }
+        }
+
+        // Living Server #843. The last few missing raiders no longer strand a nearly full first muster.
+        public const long ShortMusterMilliseconds = 10 * 60_000;
+        public static int ShortMusterFloor(int needed) => needed <= 0 ? 0 : (needed * 90 + 99) / 100;
+
+        public sealed class ShortMuster
+        {
+            public long? Since { get; private set; }
+            public void Reset() => Since = null;
+
+            // Keep the encounter's stall history across brief interruptions. Only continuous time in
+            // the current muster counts towards starting short. A regroup keeps its full quorum and rest.
+            public (bool StartShort, bool SetAside) Observe(MusterProgress progress, int present, int needed,
+                long now, bool regrouping)
+            {
+                bool stalled = progress.Observe(present, needed, now);
+                if (regrouping || needed <= 0 || present >= needed || present < ShortMusterFloor(needed))
+                {
+                    Reset();
+                    return (false, stalled);
+                }
+                Since ??= now;
+                return (now - Since.Value >= ShortMusterMilliseconds, false);
             }
         }
 
@@ -454,9 +483,19 @@ namespace DOL.GS
             _targetProgressTick = now;
         }
 
+        // A counted wipe grants exactly one retry. A free reset or a lost skirmish grants none.
+        private bool _retryArmed;
+        public int RetriesBegun { get; private set; }
+
         private void BeginAttempt(GameLiving[] raiders, long now)
         {
             _skirmishHeld = false;
+            if (_retryArmed)
+            {
+                _retryArmed = false;
+                RetriesBegun++;
+            }
+            _shortMuster.Reset();
             _musterEngaged = true;
             _musterEngagedTick = now;
             _engaged.Clear();
@@ -526,6 +565,7 @@ namespace DOL.GS
                 return true;
             }
             _regrouping = true;
+            _retryArmed = true;
             _regroupSince = _musterSince = now;
             _targetProgressTick = now;
             return true;
@@ -1109,6 +1149,7 @@ namespace DOL.GS
                 _musterUnreachable = false;
                 _setAsideLine = null;
                 _pulls.Reset();
+                _shortMuster.Reset();
                 // Away from its home (out chasing raiders), the raid musters for it at home: the front is the approach there.
                 Vector3 reference = MusterReference(_target);
                 if (Vector3.Distance(reference, new Vector3(_target.X, _target.Y, _target.Z)) > 1 &&
@@ -1268,9 +1309,13 @@ namespace DOL.GS
                 _musterUnreachable = true;
                 return true;
             }
-            if (!_musterProgress.TryGetValue(_target, out MusterProgress progress))
+            if (!_musterProgress.TryGetValue(_target, out MusterProgress progress) || progress.StaleAt(now))
+            {
                 _musterProgress[_target] = progress = new();
-            if (progress.Observe(mustered, needed, now))
+                _shortMuster.Reset();
+            }
+            var (shortStart, setAside) = _shortMuster.Observe(progress, mustered, needed, now, _regrouping);
+            if (setAside)
             {
                 _setAsideLine = $"REALM_EXPEDITION_MUSTER_STALLED region={_region} target=\"{_target.Name}\" mustered={mustered} needed={needed} " +
                     $"best={progress.Best} minutes={(now - progress.BestSince) / 60_000} living={living} " +
@@ -1329,8 +1374,12 @@ namespace DOL.GS
                     return false;
                 }
             }
-            if (mustered >= needed && rested)
+            if ((mustered >= needed || shortStart) && rested)
             {
+                if (shortStart)
+                    log.Info($"REALM_EXPEDITION_SHORT_MUSTER_START region={_region} target=\"{_target.Name}\" present={mustered} " +
+                             $"required={needed} floor={ShortMusterFloor(needed)} living={living} " +
+                             $"shortMinutes={(now - _shortMuster.Since.Value) / 60_000} attempt={FailedAttempts(_target.Name) + 1}");
                 bool retry = _regrouping;
                 BeginAttempt(musteredRaiders, now);
                 Destination = Front;
@@ -1471,6 +1520,58 @@ namespace DOL.GS
 
         /// <summary>A living boss's aggro sphere (<see cref="UntargetedBossMargin"/> included) a muster must stay out of.</summary>
         public readonly record struct BossDanger(string Name, Vector3 At, float Radius);
+
+        // Living Server #852. Check the final floor point as well as the muster centre. The 64-unit
+        // tolerance accommodates the floor snap just as it does for a regroup at the edge of aggro.
+        public sealed class PostGuard(IReadOnlyList<BossDanger> dangers, IReadOnlyList<BossDanger> bounds)
+        {
+            public bool Refuses(Vector3 point)
+            {
+                for (int i = 0; i < dangers.Count; i++)
+                {
+                    BossDanger danger = dangers[i];
+                    float radius = danger.Radius - 64;
+                    if (radius > 0 && Vector3.DistanceSquared(point, danger.At) < radius * radius) return true;
+                }
+                for (int i = 0; i < bounds.Count; i++)
+                {
+                    BossDanger bound = bounds[i];
+                    if (Vector3.DistanceSquared(point, bound.At) > bound.Radius * bound.Radius) return true;
+                }
+                return false;
+            }
+        }
+
+        private PostGuard _postGuard;
+
+        // The same route snapshot serves every party. Do not rescan the region for each formation slot.
+        public PostGuard GuardForPosts()
+        {
+            if (!Hold || _target == null) return null;
+            if (_postGuard != null) return _postGuard;
+            List<BossDanger> dangers = UntargetedBossDangers();
+            List<BossDanger> bounds = new();
+            if (_regrouping)
+            {
+                string own = _target.GetType().Name, first = EpicEncounterTactics.For(_target)?.After;
+                var partners = _live.Where(n => n != _target && n.IsAlive && n.ObjectState == GameObject.eObjectState.Active &&
+                    (EpicEncounterTactics.For(n)?.After == own || first != null && n.GetType().Name == first));
+                foreach (GameNPC npc in partners.Prepend(_target).Concat(EpicEncounterTactics.LiveRequiredAdds(_target, _live)))
+                {
+                    Vector3 home = new(npc.SpawnPoint.X, npc.SpawnPoint.Y, npc.SpawnPoint.Z);
+                    float fromHome = Vector3.Distance(Destination, home);
+                    if (npc.Brain is StandardMobBrain { AggroRange: > 0 } brain)
+                        dangers.Add(new(npc.Name, home, Math.Min(fromHome, brain.AggroRange + UntargetedBossMargin)));
+
+                    // Preserve DR's per-encounter switches and its existing muster point. Where the
+                    // centre is already inside a spawn-bound fight, keep the party posts inside too.
+                    var rule = EpicEncounterTactics.AttackRules.FirstOrDefault(r => r.FromSpawn && r.Boss == npc.GetType().Name);
+                    if (rule != null && (string.IsNullOrEmpty(rule.Switch) || EpicEncounterMechanics.On(rule.Switch, rule.Boss)))
+                        bounds.Add(new(npc.Name, home, Math.Max(fromHome, rule.Radius - UntargetedBossMargin)));
+                }
+            }
+            return _postGuard = new PostGuard(dangers, bounds);
+        }
 
         public static bool InBossDanger(Vector3 point, IEnumerable<BossDanger> dangers) =>
             dangers.Any(d => Vector3.DistanceSquared(point, d.At) <= d.Radius * d.Radius);
@@ -1881,6 +1982,7 @@ namespace DOL.GS
                 return;
             }
             _regrouping = true;
+            _retryArmed = true;
             _regroupSince = _musterSince = now;
             _targetProgressTick = now;
         }
@@ -2113,6 +2215,7 @@ namespace DOL.GS
 
         private void AdvanceCore(GameLiving[] participants, long now)
         {
+            _postGuard = null;
             if (Complete || Defeated) return;
             if (_routeStartTick == 0) _routeStartTick = now;
             GameNPC[] live = WorldMgr.GetRegion(_region)?.Objects.OfType<GameNPC>().ToArray() ?? [];
