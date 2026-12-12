@@ -1059,14 +1059,7 @@ namespace DOL.GS
 			Scheduler = null;
 			m_serverRules = null;
 
-			// Stop the save timer and save manually.
-			if (m_timer != null)
-			{
-				m_timer.Change(Timeout.Infinite, Timeout.Infinite);
-				m_timer.Dispose();
-				m_timer = null;
-				SaveTimerProc(null);
-			}
+			FinishDatabaseSaves(() => SaveTimerProc(null));
 
 			// Living Server 1.1.2: the last saves go from the WAL into the database file.
 			WorldDatabaseSafety.CheckpointAtStop();
@@ -1079,6 +1072,26 @@ namespace DOL.GS
 			// Stop the logger manager last, so that all logs are flushed.
 			LoggerManager.Stop();
 			Environment.Exit(0);
+		}
+
+		// DR-681: the world save queues bot snapshots. Drain them after that last
+		// sweep and before the SQLite checkpoint, including any pending inventory.
+		protected void FinishDatabaseSaves(Action saveWorld)
+		{
+			Timer timer = Interlocked.Exchange(ref m_timer, null);
+			try
+			{
+				if (timer != null)
+				{
+					// A callback already running must finish before the manual save.
+					timer.DisposeAsync().AsTask().GetAwaiter().GetResult();
+					saveWorld();
+				}
+			}
+			finally
+			{
+				AutonomousBotStatusPersistence.FlushAll();
+			}
 		}
 
 		#endregion
@@ -1340,8 +1353,15 @@ namespace DOL.GS
 			}
 			finally
 			{
-				m_timer?.Change(SaveInterval * MINUTE_CONV, Timeout.Infinite);
 				Thread.CurrentThread.Priority = oldPriority;
+				try
+				{
+					m_timer?.Change(SaveInterval * MINUTE_CONV, Timeout.Infinite);
+				}
+				catch (ObjectDisposedException) when (m_timer == null)
+				{
+					// Shutdown detached the timer while the callback was rearming it.
+				}
 			}
 
 			static void Save(Func<int> save, ref (int count, long elapsed) result)
