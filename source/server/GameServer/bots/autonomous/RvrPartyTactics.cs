@@ -168,6 +168,12 @@ public static class RvrPartyTactics
         }
     }
 
+    internal static bool Running(GameBot bot, long id, long now)
+    {
+        if (bot?.Group is not Group group || !Parties.TryGetValue(group, out Party party)) return false;
+        lock (party) return party.Run is { } run && run.Id == id && now < run.Until;
+    }
+
     public static bool ShouldWithdraw(int allies, int enemies, int health, bool healer) =>
         allies >= 2 && health <= 50 && RvrPartyChoice.Disengage(allies, enemies, health, healer);
 

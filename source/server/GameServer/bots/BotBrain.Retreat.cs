@@ -231,6 +231,10 @@ namespace DOL.AI.Brain
             EndRetreat();
             _activeRetreatId = id;
             _activeRetreatKind = kind;
+            if (kind == "party" && BotDiagnostics.Enabled && log.IsInfoEnabled &&
+                RvrPartyTactics.Running(bot, id, GameLoop.GameLoopTime))
+                log.Info($"RVR_BOT_PARTY_RUN realm={GlobalConstants.RealmToName(bot.Realm)} bot={bot.DatabaseID} " +
+                    $"region={bot.CurrentRegionID} order={id} hp={bot.HealthPercent} to={(int)point.X},{(int)point.Y},{(int)point.Z}");
             if (bot.IsRecoveryResting)
                 bot.WakeRecoveryRest();
             DropTheFight(bot);

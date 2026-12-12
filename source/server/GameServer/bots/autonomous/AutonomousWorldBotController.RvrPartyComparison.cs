@@ -35,7 +35,7 @@ public sealed partial class AutonomousWorldBotController
                 if (result.Reports > 1) first |= ++samples.Shared == 1;
                 if (!first && now < samples.NextLog) return picked;
                 samples.NextLog = now + 60_000;
-                line = $"RVR_BOT_PARTY_COMPARE realm={bot.Realm} total={samples.Total} same={samples.Same} " +
+                line = $"RVR_BOT_PARTY_COMPARE realm={GlobalConstants.RealmToName(bot.Realm)} total={samples.Total} same={samples.Same} " +
                     $"different={samples.Different} noFocus={samples.NoFocus} shared={samples.Shared} " +
                     $"openers={samples.Openers} withdrawals={samples.Withdrawals} region={bot.CurrentRegionID} " +
                     $"bot={bot.DatabaseID} actual={actual.ObjectID} proposed={result.Focus?.ObjectID ?? 0} " +
@@ -53,7 +53,7 @@ public sealed partial class AutonomousWorldBotController
                 if (now < samples.NextError) return actual;
                 samples.NextError = now + 60_000;
             }
-            Log.Warn($"RVR_BOT_PARTY_COMPARE_ERROR realm={bot.Realm} id={bot.DatabaseID}", ex);
+            Log.Warn($"RVR_BOT_PARTY_COMPARE_ERROR realm={GlobalConstants.RealmToName(bot.Realm)} id={bot.DatabaseID}", ex);
             return actual;
         }
     }

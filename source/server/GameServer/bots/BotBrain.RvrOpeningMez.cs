@@ -103,6 +103,9 @@ public partial class BotBrain
                 _pvpControlSpellId = spell.ID;
                 _pvpControlCastUntil = now + spell.CastTime + 2_000;
                 if (spell.Radius > 0) _lastPvpAreaMez = now;
+                if (BotDiagnostics.Enabled && log.IsInfoEnabled)
+                    log.Info($"RVR_BOT_PARTY_MEZ realm={GlobalConstants.RealmToName(bot.Realm)} bot={bot.DatabaseID} " +
+                        $"region={bot.CurrentRegionID} focus={focus.ObjectID} centre={centre.ObjectID} spell={spell.ID} reserved={claimed}");
                 return true;
             }
             finally

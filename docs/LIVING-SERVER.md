@@ -385,11 +385,24 @@ a bot is busy with is read from its own state instead (see **Duty**).
 - **Checked (this fork):** automated tests only (`UT_RvrPerception`, `UT_RvrPerceptionCalibration`, `UT_RvrPerceptionDuty`,
   `UT_RvrPetCap`). It has not been played yet.
 
-### Comparing RvR party decisions
+### RvR party tactics (`rvr_bot_party_tactics`)
 
-With **Bot AI diagnostics** enabled, a roaming group of autonomous bots compares its opening target with a
-coordinated choice. The live target, spells and movement stay under the usual DR rules. Switching diagnostics
-off skips this comparison. It adds no area searches or visibility rays. No population setting changes.
+The setting defaults to on. Roaming autonomous groups call an opening target for up to eight seconds.
+A party member follows it only after spotting it and passing its own combat checks. Immediate personal
+defense and designated relic hunters can take priority. A free caster can open with a separate mesmerize.
+Turning the setting off restores the distributed pick and independent control turn. With **Bot AI diagnostics**
+on, the server also records comparisons in either mode. Population shares are separate.
+
+The caster checks spell readiness, range, visibility, immunity and damage in progress. A targeted area mez
+can replace a single-target nomination when at least two confirmed enemies are in its area and the party
+focus stays clear. An unknown target or a party attack there prevents the area cast. A successful claim
+spares the target during casting. The party respects the matching mez while its other focus remains free.
+The area check happens at cast start and targets can move before it lands.
+
+With `bot_veteran_retreat` also enabled, an outnumbered party at half health or below can withdraw if
+the odds of staying are poor. The bots must be together in the same outdoor zone and have a complete
+walkable route away from their opponents. They run toward one regroup point for up to twelve seconds
+and cannot order a second withdrawal for a minute. Player groups and committed duties take precedence.
 
 The frontier scan contributes at most eight eligible opponents after visibility, notice, reaction delay,
 battleground holds and operator protection. Nearby party members can corroborate a sighting for 15 seconds.
@@ -403,19 +416,31 @@ The first observation of each outcome is logged, then a sample at most once a mi
 |---|---|
 | `total`, `same`, `different`, `noFocus` | The three outcomes sum to the number of comparisons. Use the latest totals per realm. |
 | `shared`, `openers`, `withdrawals` | Counts with independent reports for the proposed focus, a separate mez target or a withdrawal recommendation. These can overlap. |
-| `region`, `bot`, `actual`, `proposed`, `reports` | One sample with the bot database ID, current and suggested target object IDs and distinct observers of the suggestion. Zero means no proposal. |
+| `region`, `bot`, `actual`, `proposed`, `reports` | Bot database ID, original and suggested target object IDs, and distinct observers. Zero means no proposal. |
+| `active`, `picked` | Whether tactics are enabled and the selected object ID before the last legality check. A previous call may still be in effect. |
 | `opener`, `withdraw`, `allies`, `enemies` | Suggested mez target ID, withdrawal flag and nearby headcounts. Enemies are limited to free players and bots in the shortlist. |
 
-For the first eight seconds of contact, a second target may be suggested for a ready single-target mez.
-The estimate uses spell level, power, cooldown, range, control and immunity checks. The caster's separate
-line of sight and area spell geometry remain untested. Withdrawal is an estimate from nearby numbers,
-mean party health and an available support class. These samples cover initial engagement only.
+These samples describe initial engagement. An opener or withdrawal suggestion does not establish that a
+spell landed or a party ran. The actual caster validates its attempt, and the group checks health, odds
+and navigation again during combat.
 `RVR_BOT_PARTY_COMPARE_ERROR` indicates a comparison failed and the ordinary decision continued.
 
 Tests cover contact identity and expiry, the ranking rules and isolated parties for all three realms
 (`UT_RvrPartyContacts`, `UT_RvrPartyChoice`, `UT_RvrPartyComparison`). Live matches still need review.
 Adapted from [Living Server 1.2.3](https://github.com/chris4aker/OfflineDAoC-LivingServer/tree/v1.2.3),
-including 8a604af39a, ea01dace82, 9312133112, 2886b49685 and 8f192c8bd9.
+including 8a604af39a, ea01dace82, 9312133112, 5331ac8d70, 2886b49685 and 8f192c8bd9.
+
+### Battlegrounds, reinforcements and raid coordination
+
+Battleground groups use average level and guard strength to judge a closed keep assault. A weaker
+force can fight in the field while it builds up. The rally ignores guards that cannot be fought.
+A lightly defended siege may receive a spare group from another defense when that group fits and
+the original defense can keep its reserve. Relic holders and reactions to player attacks are protected.
+
+Realm raids account for parties still assembling and avoid unsafe positions near waiting encounters.
+A retry advances the stall timer once, including when the raid leaves a transit encounter. After a wipe
+and boss reset a new attempt can establish a fresh health low. `REALM_RAID_STALL_CLOCK` records these
+changes. The existing raid size and scheduling settings still apply.
 
 ### Playing with friends: bots and companions (`companion_budget_total`, `companion_budget_per_player`)
 
