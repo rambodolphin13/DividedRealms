@@ -153,6 +153,27 @@ namespace DOL.GS
             return Array.Empty<Zone>();
         }
 
+        private static int GoalCell(float coordinate) => (int)coordinate >> 11;
+
+        // A leader's predicted formation slot can change every think. Finish the crossing
+        // already in progress while it still belongs to the same zone-step cache cell.
+        // Corridor proofs themselves always use exact coordinates.
+        public static bool? PlanTravelStep(ref AutonomousTravelSearch pending, Region region, Zone from, Zone to,
+            Vector3 start, Vector3 goal, IPathfindingMgr nav, out AutonomousZoneBoundaryRouting.Step step,
+            out Vector3 plannedGoal, Func<Zone, bool> allowed = null,
+            [CallerMemberName] string caller = "", [CallerFilePath] string callerFile = "")
+        {
+            if (pending != null && pending.MatchesOrigin(nav, from, start) && to != null && Contains(to, pending.Goal) &&
+                GoalCell(goal.X) == GoalCell(pending.Goal.X) && GoalCell(goal.Y) == GoalCell(pending.Goal.Y))
+                goal = pending.Goal;
+            plannedGoal = goal;
+            AutonomousZoneBoundaryRouting.Step resolved = default;
+            bool? found = AutonomousTravelSearch.Run(ref pending, nav, from, start, goal,
+                () => TryNextStep(region, from, to, start, goal, nav, out resolved, allowed, caller, callerFile));
+            step = resolved;
+            return found;
+        }
+
         public static bool TryNextStep(Region region, Zone from, Zone to, Vector3 start, Vector3 goal,
             IPathfindingMgr nav, out AutonomousZoneBoundaryRouting.Step step, Func<Zone, bool> allowed = null,
             [System.Runtime.CompilerServices.CallerMemberName] string caller = "",
@@ -172,7 +193,7 @@ namespace DOL.GS
                 if (allowed != null)
                     foreach (Zone zone in region.Zones) allowedMask = allowedMask * 31 + (allowed(zone) ? zone.ID : 0);
                 var key = (region.ID, from.ID, to.ID, (int)start.X >> 9, (int)start.Y >> 9, (int)start.Z >> 8,
-                    (int)goal.X >> 11, (int)goal.Y >> 11, allowedMask);
+                    GoalCell(goal.X), GoalCell(goal.Y), allowedMask);
                 long now = GameLoop.GameLoopTime;
                 if (FailedSteps.TryGetValue(key, out long until) && now < until) return false;
                 if (SolvedSteps.TryGetValue(key, out var solved) && now < solved.Until &&
@@ -709,7 +730,7 @@ namespace DOL.GS
             if (nav is RvrPlanningNavigation work)
                 return work.CompleteCorridor(zone, start, end, () => CalculateCompleteCorridor(nav, zone, start, end));
             if (nav is not LocalPathfindingMgr || zone == null)
-                return CalculateCompleteCorridor(nav, zone, start, end);
+                return HasDirectCorridor(nav, zone, start, end);
             // Detour's search can stop at a dead end on a long walk that first leads away from the
             // goal; the zone road graph (proven short legs) then still finds the real route, and the
             // bot mover follows the same roads (Pathfinder).
@@ -721,22 +742,27 @@ namespace DOL.GS
         {
             // Only the installed provider supplies door/mesh revision tracking.
             // No quantization: even a one-unit position change gets a real query.
-            if (nav is not LocalPathfindingMgr || zone == null)
+            var work = AutonomousTravelSearch.For(nav);
+            var cache = nav is LocalPathfindingMgr && zone != null ? AutonomousCorridorCache.For(zone) : null;
+            if (cache == null && work == null)
                 return CalculateCompleteCorridor(nav, zone, start, end);
-            long revision = NavigationGeometryRevision.Read(zone);
-            var key = new AutonomousCorridorCache.Key(start, end, revision);
-            var cache = AutonomousCorridorCache.For(zone);
-            if (cache.TryGet(key, out bool answer)) return answer;
-            answer = CalculateCompleteCorridor(nav, zone, start, end);
-            if (NavigationGeometryRevision.Read(zone) == revision) cache.Store(key, answer);
+            var key = new AutonomousCorridorCache.Key(start, end, NavigationGeometryRevision.Read(zone));
+            if (work != null && work.TryGet(zone, key, false, out bool answer)) return answer;
+            if (cache == null || !cache.TryGet(key, out answer))
+            {
+                answer = CalculateCompleteCorridor(nav, zone, start, end, work, key);
+                if (cache != null && NavigationGeometryRevision.Read(zone) == key.Revision) cache.Store(key, answer);
+            }
+            work?.Remember(zone, key, false, answer);
             return answer;
         }
 
-        private static bool CalculateCompleteCorridor(IPathfindingMgr nav, Zone zone, Vector3 start, Vector3 end)
+        private static bool CalculateCompleteCorridor(IPathfindingMgr nav, Zone zone, Vector3 start, Vector3 end,
+            AutonomousTravelSearch work = null, AutonomousCorridorCache.Key key = default)
         {
             long profiled = NavQueryProfile.Start();
             using var aiProfile = AiProfile.Scope(AiSystem.RouteCorridor); // AI_PROFILE: measures only
-            try { return CalculateCompleteCorridorCore(nav, zone, start, end, out _); }
+            try { return CalculateCompleteCorridorCore(nav, zone, start, end, out _, work, key); }
             finally { NavQueryProfile.Stop(NavQueryProfile.Kind.Corridor, profiled); }
         }
 
@@ -747,7 +773,8 @@ namespace DOL.GS
         public static float CorridorLength(IPathfindingMgr nav, Zone zone, Vector3 start, Vector3 end) =>
             CalculateCompleteCorridorCore(nav, zone, start, end, out float length) ? length : float.NaN;
 
-        private static bool CalculateCompleteCorridorCore(IPathfindingMgr nav, Zone zone, Vector3 start, Vector3 end, out float length)
+        private static bool CalculateCompleteCorridorCore(IPathfindingMgr nav, Zone zone, Vector3 start, Vector3 end, out float length,
+            AutonomousTravelSearch work = null, AutonomousCorridorCache.Key key = default)
         {
             length = 0;
             WrappedPathfindingNode[] nodes = ArrayPool<WrappedPathfindingNode>.Shared.Rent(512);
@@ -755,9 +782,11 @@ namespace DOL.GS
             {
                 Span<Vector3> visited = stackalloc Vector3[17];
                 visited[0] = start;
-                int visitedCount = 1;
-                for (int segment = 0; segment < 16; segment++)
+                int visitedCount = work?.Resume(zone, key, visited) ?? 1;
+                start = visited[visitedCount - 1];
+                for (int segment = visitedCount - 1; segment < 16; segment++)
                 {
+                    work?.BeforeQuery(zone, key, visited[..visitedCount]);
                     PathfindingResult result = nav.GetPathStraight(zone, start, end, nav.DefaultFilters, nodes);
                     if (result.NodeCount < 1 || result.NodeCount > nodes.Length) return false;
                     Vector3 last = nodes[result.NodeCount - 1].Position;

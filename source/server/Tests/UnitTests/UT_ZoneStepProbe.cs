@@ -40,10 +40,21 @@ namespace DOL.UnitTests
             {
                 foreach (Zone zone in zones) LocalPathfindingMgr.LoadNavMesh(zone);
                 Zone At(Vector3 p) => zones.FirstOrDefault(z => p.X >= z.XOffset && p.X < z.XOffset + z.Width && p.Y >= z.YOffset && p.Y < z.YOffset + z.Height);
+                string mode = Environment.GetEnvironmentVariable("OFFLINE_DAOC_TRAVEL_PROBE");
+                if (mode is "single" or "sliced")
+                {
+                    _ = AutonomousZoneRoads.ZoneCount;
+                    _ = AutonomousZoneSeams.Covers(region);
+                }
                 foreach (string item in stepSpec.Split(';', StringSplitOptions.RemoveEmptyEntries))
                 {
                     Vector3[] ends = item.Split('>').Select(p => p.Split(',').Select(float.Parse).ToArray())
                         .Select(v => new Vector3(v[0], v[1], v[2])).ToArray();
+                    if (mode is "single" or "sliced")
+                    {
+                        lines.Add(MeasureTravel(zones, region, nav, At(ends[0]), At(ends[1]), ends[0], ends[1], mode == "sliced"));
+                        continue;
+                    }
                     var trace = new List<string>();
                     var watch = System.Diagnostics.Stopwatch.StartNew();
                     NavQueryProfile.Reset();
@@ -59,6 +70,35 @@ namespace DOL.UnitTests
             }
             File.WriteAllLines(output, lines);
             TestContext.Progress.WriteLine(lines.FirstOrDefault() ?? "no steps");
+        }
+
+        // DR-680. Run OFFLINE_DAOC_TRAVEL_PROBE=single and sliced in separate processes
+        // so they start with equally cold corridor caches. Same-zone pairs use the vendor radius.
+        private static string MeasureTravel(List<Zone> zones, ushort region, IPathfindingMgr nav,
+            Zone from, Zone to, Vector3 start, Vector3 goal, bool sliced)
+        {
+            Assert.That(from, Is.Not.Null);
+            Assert.That(to, Is.Not.Null);
+            AutonomousTravelSearch pending = null;
+            AutonomousZoneBoundaryRouting.Step step = default;
+            Vector3 approach = default;
+            bool Plan() => from == to
+                ? AutonomousZonePointApproach.TryResolve(nav, from, start, goal, 240, out approach)
+                : AutonomousZoneItinerary.ProbeNextStep(zones, region, from, to, start, goal, nav, out step, null);
+            NavQueryProfile.Reset();
+            double total = 0, peak = 0;
+            for (int turn = 1; turn <= 1000; turn++)
+            {
+                var watch = System.Diagnostics.Stopwatch.StartNew();
+                bool? ok = sliced ? AutonomousTravelSearch.Run(ref pending, nav, from, start, goal, Plan) : Plan();
+                double ms = watch.Elapsed.TotalMilliseconds;
+                peak = Math.Max(peak, ms);
+                total += ms;
+                if (!ok.HasValue) continue;
+                string result = !ok.Value ? "FAILED" : from == to ? $"OK {approach}" : $"OK {step.Inside} > {step.Outside}";
+                return $"{start} > {goal} => {result} turns={turn} peak={peak:F2}ms active={total:F2}ms{NavQueryProfile.Summary()}";
+            }
+            throw new TimeoutException("Travel search still pending after 1000 turns");
         }
 
         /// <summary>

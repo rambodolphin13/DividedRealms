@@ -172,6 +172,8 @@ namespace DOL.GS
                 foreach (Vector3 target in AutonomousTownTeleporters.StandOffs(port.Porter, bot).Take(TownPortStandOffTries))
                     if (IssuePath(bot, target, retargetWhileMoving: true))
                     {
+                        // A paused crossing has not proven this approach for other bots.
+                        if (_boundarySearch != null) return true;
                         _townPortLastTarget = target;
                         AutonomousTownTeleporters.RememberStandOff(port.Porter, target);
                         walking = true;
