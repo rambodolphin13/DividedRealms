@@ -45,11 +45,16 @@ namespace DOL.UnitTests
             IPropertyCalculator previousHealth = calculators[(int)eProperty.MaxHealth];
             IPropertyCalculator previousSpeed = calculators[(int)eProperty.MaxSpeed];
             short previousCon = Properties.MOB_AUTOSET_CON_BASE;
+            // An earlier catalog test may have created TrialManager.Log before logging was initialized.
+            FieldInfo logQueue = typeof(Logger).GetField("_queueProcessor", BindingFlags.Instance | BindingFlags.NonPublic);
+            object previousQueue = logQueue.GetValue(TrialManager.Log);
             var region = new Region(new RegionData { Id = id, Name = "Twilight", Description = "Twilight", Mobs = [] });
             var created = new List<GameNPC>();
             try
             {
                 GameServer.LoadTestDouble(server);
+                if (previousQueue == null)
+                    logQueue.SetValue(TrialManager.Log, logQueue.GetValue(LoggerManager.Create(typeof(TrialManager))));
                 server.SetUpNpcs();
                 calculators[(int)eProperty.MaxHealth] = new MaxHealthCalculator();
                 calculators[(int)eProperty.MaxSpeed] = new MaxSpeedCalculator();
@@ -108,6 +113,7 @@ namespace DOL.UnitTests
                     calculators[(int)eProperty.MaxHealth] = previousHealth;
                     calculators[(int)eProperty.MaxSpeed] = previousSpeed;
                     Properties.MOB_AUTOSET_CON_BASE = previousCon;
+                    logQueue.SetValue(TrialManager.Log, previousQueue);
                     GameServer.LoadTestDouble(previous);
                 }
             }
