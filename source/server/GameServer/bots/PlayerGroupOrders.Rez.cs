@@ -66,6 +66,7 @@ namespace DOL.GS
             if (player == null || RezLeader(rezzer) != player || !CanRez(rezzer) || !States.TryGetValue(player, out State state))
                 return null;
             List<GameLiving> dead = DeadOf(player);
+            dead.RemoveAll(corpse => BotGroupSupport.AnotherHealerIsRaising(rezzer, corpse));
             lock (state)
             {
                 if (state.Order != GroupOrder.Rez || state.Group != player.Group) return null;
@@ -73,7 +74,8 @@ namespace DOL.GS
                 foreach (GameLiving corpse in new List<GameLiving>(state.RezClaims.Keys))
                 {
                     GameBot assigned = state.RezClaims[corpse];
-                    if (!dead.Contains(corpse) || !Obeys(assigned, player) || !CanRez(assigned))
+                    if (corpse.IsAlive || corpse.Group != state.Group || !Obeys(assigned, player) || !CanRez(assigned) ||
+                        assigned == rezzer && !dead.Contains(corpse))
                         state.RezClaims.Remove(corpse);
                 }
                 foreach (var claim in state.RezClaims)

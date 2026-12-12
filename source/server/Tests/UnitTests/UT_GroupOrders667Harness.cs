@@ -296,6 +296,37 @@ namespace DOL.UnitTests
         }
 
         [Test]
+        public void TwoOwnersShareOneResurrectionReservationAndARefusedCastFreesIt()
+        {
+            Player friend = Human("Friend");
+            Add(_owner.Group, friend);
+            Bot first = Companion(_owner, "First", new ClassCleric());
+            Bot second = Companion(friend, "Second", new ClassCleric());
+            first.LearnResurrection();
+            second.LearnResurrection();
+            _fighter.Alive = false;
+            Give(GroupOrder.Rez);
+            PlayerGroupOrders.Give(friend, GroupOrder.Rez, "command", out bool accepted);
+            Assert.That(accepted, Is.True);
+            Assert.That(PlayerGroupOrders.RezClaim(_owner, first), Is.SameAs(_fighter));
+            Assert.That(PlayerGroupOrders.RezClaim(friend, second), Is.SameAs(_fighter));
+
+            bool a = false, b = false;
+            Parallel.Invoke(
+                () => a = BotGroupSupport.TryReserveOrderedResurrection(first, _fighter),
+                () => b = BotGroupSupport.TryReserveOrderedResurrection(second, _fighter));
+            Assert.That(a ^ b, Is.True, "Only one cast can start, even across owners.");
+            Bot winner = a ? first : second, waiting = a ? second : first;
+            Player other = a ? friend : _owner;
+            Assert.That(PlayerGroupOrders.RezClaim(other, waiting), Is.Null);
+            BotGroupSupport.CancelResurrection(winner);
+            Assert.That(PlayerGroupOrders.RezClaim(other, waiting), Is.SameAs(_fighter));
+            Assert.That(BotGroupSupport.TryReserveOrderedResurrection(waiting, _fighter), Is.True);
+            Assert.That(After(2_001), Is.EqualTo(GroupOrder.Rez));
+            Assert.That(BotGroupSupport.TryReserveOrderedResurrection(winner, _fighter), Is.True);
+        }
+
+        [Test]
         public void InvalidAttackCannotReplaceHold()
         {
             Give(GroupOrder.Hold);

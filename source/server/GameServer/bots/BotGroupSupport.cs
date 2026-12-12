@@ -88,6 +88,28 @@ namespace DOL.GS
             return false;
         }
 
+        public static bool AnotherHealerIsRaising(GameBot bot, GameLiving corpse) =>
+            AutonomousRealmRaid.SupportScope(bot) is { } scope && States.TryGetValue(scope, out State state) &&
+            state.Resurrection.HeldByOther(bot, corpse, GameLoop.GameLoopTime);
+
+        // An explicit order can override the usual healer budget, but the group still needs a single caster
+        // per casualty. Reserve only when ready to cast so travel cannot consume the spell's reservation.
+        public static bool TryReserveOrderedResurrection(GameBot bot, GameLiving corpse)
+        {
+            if (bot?.Group is not Group group || bot.ResurrectionSpell is not Spell spell ||
+                !bot.IsAlive || corpse == null || corpse.IsAlive || corpse.Group != group ||
+                corpse.ObjectState != GameObject.eObjectState.Active || corpse.CurrentRegionID != bot.CurrentRegionID ||
+                corpse.TempProperties.GetProperty<GameLiving>("RESURRECT_CASTER") != null ||
+                RecentlyDeclined(corpse.TempProperties.GetProperty<long>(
+                    DOL.GS.Spells.ResurrectSpellHandler.RESURRECT_DECLINED_AT_PROPERTY), GameLoop.GameLoopTime) ||
+                AutonomousRealmRaid.SupportScope(bot) is not { } scope)
+                return false;
+
+            return States.GetOrCreateValue(scope).Resurrection.TryReserve(bot, corpse, GameLoop.GameLoopTime, spell.CastTime,
+                eligible: true, battleOngoing: false, availableHealers: int.MaxValue, urgentHealingNeeded: false,
+                usesHealer: bot.CanCastHealSpells);
+        }
+
         public static void CancelResurrection(GameBot bot)
         {
             // The scope is null when the group was disbanded since the check above (the brain runs on a worker thread).

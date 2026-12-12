@@ -53,7 +53,8 @@ namespace DOL.AI.Brain
             }
             var handler = ScriptMgr.CreateSpellHandler(bot, resurrection, m_mobSpellLine);
             int power = handler == null ? bot.PowerCost(resurrection) : Math.Max(bot.PowerCost(resurrection), handler.PowerCost(corpse));
-            if (bot.Mana < power || bot.GetSkillDisabledDuration(resurrection) > 0)
+            if (bot.Mana < power || bot.GetSkillDisabledDuration(resurrection) > 0 ||
+                PlayerGroupOrders.RezLeader(bot) != leader || !BotGroupSupport.TryReserveOrderedResurrection(bot, corpse))
             {
                 PlayerGroupOrders.RezRelease(leader, bot);
                 return false;
@@ -65,6 +66,7 @@ namespace DOL.AI.Brain
             bot.TargetObject = corpse;
             if (bot.CastSpell(resurrection, m_mobSpellLine, false))
                 return true;
+            BotGroupSupport.CancelResurrection(bot);
             bot.TargetObject = previous;
             PlayerGroupOrders.RezRelease(leader, bot);
             return false;
