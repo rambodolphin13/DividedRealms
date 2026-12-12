@@ -2879,8 +2879,6 @@ public static partial class AutonomousBotGroupCoordinator
         foreach (GameBot member in members)
         {
             int deathCount = member.PersistentRecord?.DeathCount ?? 0;
-            // Read before ReachedDeathLimit moves the member's deadline to now: read after, it was always the full
-            // 15-minute wait (in game 2026-10-18 both events said waitedSeconds=900, 5 and 7 minutes into the meetup).
             long waitedMs = session.Attendance.WaitedMilliseconds(member.DatabaseID, now);
             if (session.Attendance.ReachedDeathLimit(member.DatabaseID, deathCount, now))
                 Log.Warn($"AUTONOMOUS_GROUP_MEETUP_DEATHS group={session.Id} bot={member.Name} id={member.DatabaseID} " +
@@ -3697,6 +3695,8 @@ public static partial class AutonomousBotGroupCoordinator
             assignedRole = session.PveRoles.TryGetValue(MemberKey(member), out BotPveGroupRole role)
                 ? BotPartyRoles.GroupRoleLabel(role) : string.Empty,
             waitedSeconds = session.Attendance.WaitedMilliseconds(member.DatabaseID, now) / 1000,
+            reason = session.Attendance.MissedAfterDeath(member.DatabaseID) ? "death" :
+                session.UnreachableSince.ContainsKey(MemberKey(member)) ? "route" : "deadline",
             region = member.CurrentRegionID, x = member.X, y = member.Y, z = member.Z,
             rendezvousRegion = session.RendezvousRegion, rendezvousX = session.Rendezvous.X,
             rendezvousY = session.Rendezvous.Y, rendezvousZ = session.Rendezvous.Z,

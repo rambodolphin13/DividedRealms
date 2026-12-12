@@ -1647,7 +1647,7 @@ namespace DOL.GS
                 bool raidMuster = AutonomousRealmRaid.GetView(bot.Group)?.Muster == true;
                 SetStatus(bot, raidMuster ? "Expedition hub route failed" : "Waiting for group no-show timeout", directive.SharedGoal,
                     raidMuster ? "The failed hub approach was logged; the expedition's staging deadline remains authoritative" :
-                    "The assigned route was proven unreachable; holding safely until the existing 15-minute meetup deadline");
+                    "The route is blocked. Waiting for another attempt or the group's revised deadline.");
                 return true;
             }
             if (bot.CurrentRegionID != directive.RendezvousRegion)
@@ -1698,8 +1698,7 @@ namespace DOL.GS
                 // Scanned without stopping (GuardMeetupWalk). A member that backed off and waited for the way to clear
                 // (tried 2026-11-02 on a private copy) died while waiting and fell behind, then caught up alone in
                 // formation travel, which no scan covers: under-10 red and purple deaths before camp went from 136 to 187.
-                GuardMeetupWalk(bot, approach);
-                if (!IssuePath(bot, approach, preciseArrival: true))
+                if (!IssuePath(bot, approach, preciseArrival: true, meetupWalk: true))
                 {
                     AutonomousBotGroupCoordinator.ReportUnreachableRendezvous(
                         bot, directive.GroupId,
@@ -5555,7 +5554,7 @@ namespace DOL.GS
         }
 
         private bool IssuePath(GameBot bot, Vector3 destination, Vector3? validatedContinuation = null,
-            bool preciseArrival = false, bool retargetWhileMoving = false,
+            bool preciseArrival = false, bool retargetWhileMoving = false, bool meetupWalk = false,
             [System.Runtime.CompilerServices.CallerMemberName] string caller = "")
         {
             using var aiProfile = AiProfile.Scope(AiSystem.ControllerIssuePath); // AI_PROFILE: measures only
@@ -5659,6 +5658,15 @@ namespace DOL.GS
                 return true;
             }
 
+            // Scan only after the old destination and combat recovery have been
+            // cleared. Otherwise the first order erases its own newly chosen detour.
+            bool freshDetour = false;
+            if (meetupWalk)
+            {
+                bool hadWaypoint = _routeRecoveryWaypoint.HasValue;
+                GuardMeetupWalk(bot, destination);
+                freshDetour = !hadWaypoint && _routeRecoveryWaypoint.HasValue;
+            }
             if (_routeRecoveryWaypoint.HasValue)
             {
                 Vector3 recovery = _routeRecoveryWaypoint.Value;
@@ -5674,7 +5682,7 @@ namespace DOL.GS
                 {
                     // One order owns the detour until it arrives or explicitly
                     // reports a path failure. Do not pulse PathTo every AI turn.
-                    if (AutonomousRouteRecoveryPolicy.ShouldRetainMovementOrder(bot.IsMoving, now, _nextMoveOrderTick))
+                    if (AutonomousRouteRecoveryPolicy.ShouldRetainMovementOrder(bot.IsMoving, now, _nextMoveOrderTick, freshDetour))
                         return true;
                     bot.ForcePathReplot();
                     _pathSegmentOrigin = current;
