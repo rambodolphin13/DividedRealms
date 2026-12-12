@@ -520,10 +520,9 @@ namespace DOL.GS
             RealmLevel = Math.Max(RealmLevel, AutonomousBotRealmPointRewards.RealmLevelFor(CompanionRealmPoints));
             _companionDirty = true;
 
-            // DR-493: the companion's guild gets the realm points as it does from a player (GamePlayer.GainRealmPoints:
-            // only for a player account, not a GM's).
+            // DR-668: the companion's own guild gets its earned share even when the owner uses Make Me GM.
             Guild guild = CompanionGuildFor(CompanionCharacter?.GuildID, GuildMgr.GetGuildByGuildID);
-            if (guild != null && Owner?.Client?.Account?.PrivLevel == 1)
+            if (guild != null)
                 guild.RealmPoints += amount;
 
             if (Owner?.Client?.ClientState is not GameClient.eClientState.Playing)

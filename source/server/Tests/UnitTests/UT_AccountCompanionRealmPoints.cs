@@ -1,6 +1,9 @@
+using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using DOL.Database;
 using DOL.GS;
 using NUnit.Framework;
 
@@ -11,9 +14,16 @@ namespace DOL.UnitTests
     /// gamebot in the group, keep them on the character, and /spawn helpers still earn nothing.
     /// </summary>
     [TestFixture]
-    public class UT_AccountCompanionRealmPoints
+    public class UT_AccountCompanionRealmPoints : RvrBotFixture
     {
         private double _rate;
+
+        // These bots have no equipped bonuses or server property calculators.
+        private sealed class RewardBot : GameBot
+        {
+            private RewardBot() : base((OfflineWorldBotRecord)null) { }
+            public override int GetModified(eProperty property) => 0;
+        }
 
         // Server properties are not loaded in unit tests (rp_rate reads 0): use the default rate of 1.
         [SetUp]
@@ -28,7 +38,7 @@ namespace DOL.UnitTests
 
         private static GameBot Bot(bool autonomous, bool helper, bool accountCompanion)
         {
-            var bot = (GameBot)RuntimeHelpers.GetUninitializedObject(typeof(GameBot));
+            var bot = (GameBot)RuntimeHelpers.GetUninitializedObject(typeof(RewardBot));
             typeof(GameNPC).GetField("m_brains", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(bot, new ArrayList(1));
             Set(bot, nameof(GameBot.IsAutonomousWorldBot), autonomous);
             Set(bot, nameof(GameBot.IsTemporaryGroupHelper), helper);
@@ -60,6 +70,39 @@ namespace DOL.UnitTests
             companion.GainRealmPoints(GamePlayer.REALMPOINTS_FOR_LEVEL[3], true);
             Assert.That(companion.RealmLevel, Is.EqualTo(3), "RR1L3 at 145 realm points");
             Assert.That(companion.AutonomousRealmPoints, Is.EqualTo(0), "a companion's points are the character's, not a gamebot's");
+        }
+
+        [TestCase(ePrivLevel.Player, true)]
+        [TestCase(ePrivLevel.Player, false)]
+        [TestCase(ePrivLevel.GM, true)]
+        [TestCase(ePrivLevel.GM, false)]
+        public void CompanionCreditsItsOwnGuildOnceAtTheEarnedRate(ePrivLevel privilege, bool sameGuild)
+        {
+            string id = Guid.NewGuid().ToString("N");
+            var guild = new Guild(new DbGuild { GuildID = id, GuildName = "Companion guild", RealmPoints = 100 });
+            GamePlayer owner = UT_EncounterTargets.NewPlayer(privilege);
+            owner.ObjectState = GameObject.eObjectState.Inactive;
+            owner.Guild = sameGuild ? guild : new Guild(new DbGuild { GuildID = "other", GuildName = "Owner guild", RealmPoints = 50 });
+            GameBot companion = Bot(false, true, true);
+            Set(companion, nameof(GameBot.Owner), owner);
+            Set(companion, nameof(GameBot.CompanionCharacter), new DbCoreCharacter { GuildID = id });
+            DOL.GS.ServerProperties.Properties.RP_RATE = 2.0;
+
+            // Register only the ID used by the real award path, without creating a persistent guild.
+            var guilds = (Dictionary<string, Guild>)typeof(GuildMgr)
+                .GetField("_idToGuild", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
+            guilds.Add(id, guild);
+            try
+            {
+                companion.GainRealmPoints(17, true);
+                Assert.That(companion.CompanionRealmPoints, Is.EqualTo(34));
+                Assert.That(guild.RealmPoints, Is.EqualTo(134));
+                Assert.That(owner.Guild.RealmPoints, Is.EqualTo(sameGuild ? 134 : 50));
+            }
+            finally
+            {
+                guilds.Remove(id);
+            }
         }
 
         [Test]
