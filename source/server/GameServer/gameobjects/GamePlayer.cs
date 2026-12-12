@@ -2758,14 +2758,15 @@ namespace DOL.GS
         /// </summary>
         protected readonly int[] m_statBonusPercent = new int[8];
 
+        // Older saves can contain negative balances. Treat them as zero so the next stone grants a credit.
         /// <summary>
         /// Gets/Sets amount of full skill respecs
         /// (delegate to PlayerCharacter)
         /// </summary>
         public virtual int RespecAmountAllSkill
         {
-            get { return DBCharacter != null ? DBCharacter.RespecAmountAllSkill : 0; }
-            set { if (DBCharacter != null) DBCharacter.RespecAmountAllSkill = value; }
+            get { return Math.Max(0, DBCharacter?.RespecAmountAllSkill ?? 0); }
+            set { if (DBCharacter != null) DBCharacter.RespecAmountAllSkill = Math.Max(0, value); }
         }
 
         /// <summary>
@@ -2774,8 +2775,8 @@ namespace DOL.GS
         /// </summary>
         public virtual int RespecAmountSingleSkill
         {
-            get { return DBCharacter != null ? DBCharacter.RespecAmountSingleSkill : 0; }
-            set { if (DBCharacter != null) DBCharacter.RespecAmountSingleSkill = value; }
+            get { return Math.Max(0, DBCharacter?.RespecAmountSingleSkill ?? 0); }
+            set { if (DBCharacter != null) DBCharacter.RespecAmountSingleSkill = Math.Max(0, value); }
         }
 
         /// <summary>
@@ -2784,8 +2785,8 @@ namespace DOL.GS
         /// </summary>
         public virtual int RespecAmountRealmSkill
         {
-            get { return DBCharacter != null ? DBCharacter.RespecAmountRealmSkill : 0; }
-            set { if (DBCharacter != null) DBCharacter.RespecAmountRealmSkill = value; }
+            get { return Math.Max(0, DBCharacter?.RespecAmountRealmSkill ?? 0); }
+            set { if (DBCharacter != null) DBCharacter.RespecAmountRealmSkill = Math.Max(0, value); }
         }
 
         /// <summary>
@@ -2794,8 +2795,8 @@ namespace DOL.GS
         /// </summary>
         public virtual int RespecAmountDOL
         {
-            get { return DBCharacter != null ? DBCharacter.RespecAmountDOL : 0; }
-            set { if (DBCharacter != null) DBCharacter.RespecAmountDOL = value; }
+            get { return Math.Max(0, DBCharacter?.RespecAmountDOL ?? 0); }
+            set { if (DBCharacter != null) DBCharacter.RespecAmountDOL = Math.Max(0, value); }
         }
 
         /// <summary>
@@ -3037,55 +3038,70 @@ namespace DOL.GS
             CharacterClass.OnLevelUp(this, originalLevel);
         }
 
+        // The grace period is measured in played time at this level, including the current session.
+        internal bool HasFreeRespec => Properties.FREE_RESPEC || TimeSpan.FromSeconds(PlayedTimeSinceLevel).TotalHours <= 24;
+        internal bool HasFreeFullRespec => HasFreeRespec || (Level == 5 && !IsLevelRespecUsed);
+
         public virtual bool RespecAll()
         {
-            if(RespecAllLines())
-            {
-                // Wipe skills and styles.
-                RespecAmountAllSkill--; // Decriment players respecs available.
-                if (Level == 5)
-                    IsLevelRespecUsed = true;
+            bool charge = !HasFreeFullRespec;
+            if (charge && RespecAmountAllSkill < 1)
+                return RespecDOL(); // /respec all also accepts a DOL full respec.
 
-                return true;
-            }
+            if (!RespecAllLines())
+                return false;
 
-            return false;
+            if (charge)
+                RespecAmountAllSkill--;
+            if (Level == 5)
+                IsLevelRespecUsed = true;
+            return true;
         }
 
         public virtual bool RespecDOL()
         {
-            if(RespecAllLines()) // Wipe skills and styles.
-            {
-                RespecAmountDOL--; // Decriment players respecs available.
-                return true;
-            }
+            bool charge = !HasFreeRespec;
+            if (charge && RespecAmountDOL < 1)
+                return false;
 
-            return false;
+            if (!RespecAllLines())
+                return false;
+
+            if (charge)
+                RespecAmountDOL--;
+            return true;
         }
 
         public virtual int RespecSingle(Specialization specLine)
         {
-            int specPoints = RespecSingleLine(specLine); // Wipe skills and styles.
-            if (!ServerProperties.Properties.FREE_RESPEC)
-                RespecAmountSingleSkill--; // Decriment players respecs available.
+            bool charge = !HasFreeRespec;
+            if (specLine == null || specLine.Level < 2 || (charge && RespecAmountSingleSkill < 1))
+                return 0;
+
+            int specPoints = RespecSingleLine(specLine);
+            if (specPoints <= 0)
+                return 0;
+
+            if (charge)
+                RespecAmountSingleSkill--;
             if (Level == 20 || Level == 40)
-            {
                 IsLevelRespecUsed = true;
-            }
             return specPoints;
         }
 
         public virtual bool RespecRealm(bool useRespecPoint = true)
         {
-            bool any = m_realmAbilities.Count > 0;
+            bool charge = useRespecPoint && !HasFreeRespec;
+            if ((charge && RespecAmountRealmSkill < 1) || m_realmAbilities.Count == 0)
+                return false;
 
             foreach (Ability ab in m_realmAbilities)
                 RemoveAbility(ab.KeyName);
 
             m_realmAbilities.Clear();
-            if (!ServerProperties.Properties.FREE_RESPEC && useRespecPoint)
+            if (charge)
                 RespecAmountRealmSkill--;
-            return any;
+            return true;
         }
 
         protected virtual bool RespecAllLines()
@@ -3096,8 +3112,8 @@ namespace DOL.GS
             {
                 if (cspec.Level < 2)
                     continue;
-                RespecSingleLine(cspec);
-                ok = true;
+                if (RespecSingleLine(cspec) > 0)
+                    ok = true;
             }
             return ok;
         }
@@ -3112,6 +3128,9 @@ namespace DOL.GS
             int specPoints = (specLine.Level * (specLine.Level + 1) - 2) / 2;
             // Graveen - autotrain 1.87
             specPoints -= GetAutoTrainPoints(specLine, 0);
+            // A partly autotrained line can be below its free cap. A zero refund must leave it alone.
+            if (specPoints <= 0)
+                return 0;
 
             //setting directly the autotrain points in the spec
             if (GetAutoTrainPoints(specLine, 4) == 1 && Level >= 8)
