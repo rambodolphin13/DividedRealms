@@ -11,6 +11,31 @@ namespace DOL.UnitTests
     [TestFixture, NonParallelizable]
     public class UT_FormationBudget : DutyLeaseFixture
     {
+        [Test]
+        public void SimultaneousPassesRunOnSeparateTicksAndKeepTheirOwnCadence()
+        {
+            long pve = 0, rvr = 0;
+            Assert.That(AutonomousBotGroupCoordinator.TakeDueFormation(100, ref pve, ref rvr), Is.EqualTo(eAutonomousObjectiveKind.GroupPve));
+            Assert.That((pve, rvr), Is.EqualTo((15_100L, 0L)));
+
+            // A slow PvE route must leave the RvR pass due immediately, without another 15-second wait.
+            Assert.That(AutonomousBotGroupCoordinator.TakeDueFormation(855, ref pve, ref rvr), Is.EqualTo(eAutonomousObjectiveKind.RvR));
+            Assert.That((pve, rvr), Is.EqualTo((15_100L, 15_855L)));
+            Assert.That(AutonomousBotGroupCoordinator.TakeDueFormation(15_099, ref pve, ref rvr), Is.Null);
+            Assert.That(AutonomousBotGroupCoordinator.TakeDueFormation(15_100, ref pve, ref rvr), Is.EqualTo(eAutonomousObjectiveKind.GroupPve));
+            Assert.That(AutonomousBotGroupCoordinator.TakeDueFormation(15_855, ref pve, ref rvr), Is.EqualTo(eAutonomousObjectiveKind.RvR));
+        }
+
+        [Test]
+        public void OldestOverduePassWinsEvenWhenBothHaveWaitedALongTime()
+        {
+            long pve = 2_000, rvr = 1_000;
+            Assert.That(AutonomousBotGroupCoordinator.TakeDueFormation(30_000, ref pve, ref rvr), Is.EqualTo(eAutonomousObjectiveKind.RvR));
+            Assert.That(AutonomousBotGroupCoordinator.TakeDueFormation(46_010, ref pve, ref rvr), Is.EqualTo(eAutonomousObjectiveKind.GroupPve));
+            Assert.That(AutonomousBotGroupCoordinator.TakeDueFormation(46_020, ref pve, ref rvr), Is.EqualTo(eAutonomousObjectiveKind.RvR));
+            Assert.That(AutonomousBotGroupCoordinator.TakeDueFormation(46_030, ref pve, ref rvr), Is.Null);
+        }
+
         private static Group Party(params GameBot[] bots)
         {
             var group = new Group(bots[0]);
