@@ -235,9 +235,9 @@ something (docs/bot-voices/DESIGN.md 3.7). The lines in `AutonomousBotGuildChatL
   | Social | none |
 
   Your guild keeps whatever dues its leader set; bots you invited pay them.
-- **Merit points:** a bot's level-ups earn its guild the same merit points as a player's
-  (`level × (3 + level/25)`, one award per level gained), and since 1.1.2 its realm ranks do too
-  (`GuildEvents.RealmRankUp`: `(3 × (rank − 1))²` per realm level above RR2L0, none for RR2–RR5 L0).
+- **Merit points** follow the same rules for players and autonomous bots. Each character level earns
+  `level × (3 + level/25)`. Each new realm rank from RR2 earns `3 × (rank − 1)²` once.
+  Reaching RR5L0 earns 48 merit points. RR5L1 through RR5L9 earn none.
 - **Bots in your guild (1.1.2, from a r/daoc report, owner 2026-11-03: "Merit + dues"):** a gamebot you invited
   (`AutonomousBotGuilds`, kept off the bot's `Guild`) pays your leader's dues rate from the real coin it loots, alone,
   in a group split or in a dragon raid, and earns your guild merit for levels and realm ranks, as above. Setting
