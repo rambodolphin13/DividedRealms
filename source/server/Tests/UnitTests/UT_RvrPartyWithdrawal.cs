@@ -31,6 +31,17 @@ public class UT_RvrPartyWithdrawal
     private static readonly Vector3 Here = new(2000, 2000, 10);
     private static readonly Vector2 Threat = new(1700, 2000);
 
+    [TestCase(250, false, true, true)]
+    [TestCase(251, false, true, true)]
+    [TestCase(252, false, true, true)]
+    [TestCase(253, false, true, true)]
+    [TestCase(249, true, true, false)]
+    [TestCase(249, false, true, false)]
+    [TestCase(250, true, true, false)]
+    [TestCase(163, false, false, true)]
+    public void RecognizeOutdoorBattlegroundsDespiteSharedDungeonOffsets(int region, bool zone, bool inferred, bool allowed) =>
+        Assert.That(RvrPartyTactics.Outdoor((ushort)region, zone, inferred), Is.EqualTo(allowed));
+
     [TestCase(2, 4, 25, true, true)]
     [TestCase(2, 2, 10, false, false)]
     [TestCase(1, 5, 20, false, false)]

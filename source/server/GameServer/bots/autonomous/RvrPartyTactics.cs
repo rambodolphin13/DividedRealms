@@ -118,7 +118,7 @@ public static class RvrPartyTactics
             }
         }
         if (!Available(bot, group) || !AutonomousWorldBotController.IsBattleground(bot) ||
-            bot.CurrentZone is not Zone zone || zone.IsDungeon || bot.CurrentRegion?.IsDungeon == true)
+            bot.CurrentZone is not Zone zone || !Outdoor(bot.CurrentRegionID, zone.IsDungeon, bot.CurrentRegion?.IsDungeon == true))
             return null;
         if (active != null)
             return active.Region == bot.CurrentRegionID && Vector3.DistanceSquared(new Vector3(bot.X, bot.Y, bot.Z), active.Point) <= 4500 * 4500
@@ -173,6 +173,11 @@ public static class RvrPartyTactics
         if (bot?.Group is not Group group || !Parties.TryGetValue(group, out Party party)) return false;
         lock (party) return party.Run is { } run && run.Id == id && now < run.Until;
     }
+
+    // Region.IsDungeon infers dungeons from a single zone at offset 8192,8192. The four
+    // outdoor battlegrounds use that same layout. Preserve explicit dungeon zones everywhere.
+    public static bool Outdoor(ushort regionId, bool zoneIsDungeon, bool regionIsDungeon) =>
+        !zoneIsDungeon && (!regionIsDungeon || BattlegroundBrackets.IsBattlegroundRegion(regionId));
 
     public static bool ShouldWithdraw(int allies, int enemies, int health, bool healer) =>
         allies >= 2 && health <= 50 && RvrPartyChoice.Disengage(allies, enemies, health, healer);
