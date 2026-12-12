@@ -1519,7 +1519,7 @@ public static partial class AutonomousBotGroupCoordinator
 
     private static long MemberKey(GameBot bot) => bot.DatabaseID > 0 ? bot.DatabaseID : bot.ObjectID;
 
-    private static bool TryBuildRendezvousSlots(Session session, GameBot[] members)
+    private static bool TryBuildRendezvousSlots(Session session, GameBot[] members, Func<bool> overBudget = null)
     {
         Region region = WorldMgr.GetRegion(session.RendezvousRegion);
         Zone zone = region?.GetZone((int)session.Rendezvous.X, (int)session.Rendezvous.Y);
@@ -1529,6 +1529,8 @@ public static partial class AutonomousBotGroupCoordinator
         var resolved = new Dictionary<long, Vector3>();
         foreach (GameBot member in members)
         {
+            if (overBudget?.Invoke() == true)
+                return false;
             Vector3 desired = DesiredFormationPoint(member, session.Rendezvous, tight);
             if (!AutonomousRendezvousNavigation.TryResolveFormationSlot(PathfindingProvider.Instance,
                     zone, session.Rendezvous, desired, out Vector3 slot))
@@ -1979,6 +1981,10 @@ public static partial class AutonomousBotGroupCoordinator
     /// <summary>The time one group formation pass may spend once it has tried a leader.</summary>
     public const long FormationPassBudgetMilliseconds = 150;
 
+    // DR-639, adapted from Living Server 5154caea25. The usual limit is checked between leaders.
+    // Also stop between route probes for one party. A single running query can still take longer.
+    private const long RendezvousBudgetMilliseconds = 2 * FormationPassBudgetMilliseconds;
+
     /// <summary>Whether a formation pass has spent its budget: at least one leader tried and the budget used. Pure.</summary>
     public static bool FormationPassSpent(int leadersTried, long elapsedMilliseconds) =>
         leadersTried > 0 && elapsedMilliseconds >= FormationPassBudgetMilliseconds;
@@ -2193,7 +2199,14 @@ public static partial class AutonomousBotGroupCoordinator
             }
 
             rendezvousChecks++;
-            Session session = NewSession(group, leader, rolledSize, objectiveKind);
+            int partySize = group.MemberCount;
+            Session session = StartFormation(group, leader, rolledSize, objectiveKind, () => passClock.ElapsedMilliseconds, out bool deferred);
+            if (deferred)
+            {
+                Log.Info($"AUTONOMOUS_GROUP_FORMATION_DEFERRED realm={GlobalConstants.RealmToName(leader.Realm)} " +
+                         $"objective={objectiveKind} leader={leader.Name} size={partySize} passMs={passClock.ElapsedMilliseconds}");
+                break;
+            }
             if (session == null)
             {
                 GameBot[] unmatched = BotMembers(group);
@@ -2223,7 +2236,32 @@ public static partial class AutonomousBotGroupCoordinator
         }
     }
 
-    private static Session NewSession(Group group, GameBot leader, int lockedSize = 0, eAutonomousObjectiveKind objectiveKind = eAutonomousObjectiveKind.GroupPve, SharedCamp raidStaging = null)
+    // Only a new matchmaking attempt has a budget. Replacements, raid assembly and recovery keep their usual checks.
+    private static Session StartFormation(Group group, GameBot leader, int size, eAutonomousObjectiveKind objectiveKind,
+        Func<long> elapsedMilliseconds, out bool deferred)
+    {
+        long spent = 0;
+        bool OverBudget()
+        {
+            if (spent < RendezvousBudgetMilliseconds)
+                spent = elapsedMilliseconds();
+            return spent >= RendezvousBudgetMilliseconds;
+        }
+
+        Session session = NewSession(group, leader, size, objectiveKind, overBudget: OverBudget);
+        deferred = session == null && spent >= RendezvousBudgetMilliseconds;
+        if (deferred)
+        {
+            // An incomplete search says nothing about reachability. Release the provisional group for the next
+            // matchmaking pass without changing anyone's objective or sending the party to solo work.
+            group.DisbandGroup();
+        }
+        return session;
+    }
+
+    private static Session NewSession(Group group, GameBot leader, int lockedSize = 0,
+        eAutonomousObjectiveKind objectiveKind = eAutonomousObjectiveKind.GroupPve, SharedCamp raidStaging = null,
+        Func<bool> overBudget = null)
     {
         Vector3 center;
         string rendezvousName;
@@ -2234,7 +2272,7 @@ public static partial class AutonomousBotGroupCoordinator
             rendezvousName = raidStaging.ZoneName + " raid staging";
             rendezvousRegion = raidStaging.RegionId;
         }
-        else if (!TryChooseRendezvous(leader, objectiveKind, out center, out rendezvousName, out rendezvousRegion)) return null;
+        else if (!TryChooseRendezvous(leader, objectiveKind, out center, out rendezvousName, out rendezvousRegion, overBudget)) return null;
         var session = new Session
         {
             Group = group,
@@ -2250,7 +2288,7 @@ public static partial class AutonomousBotGroupCoordinator
             LeaderStagingDeadlineTick = GameLoop.GameLoopTime + LeaderStagingTimeoutMilliseconds,
             LeaderStagingDeadlineUtc = DateTime.UtcNow.AddMilliseconds(LeaderStagingTimeoutMilliseconds),
         };
-        if (!TryBuildRendezvousSlots(session, BotMembers(group)))
+        if (!TryBuildRendezvousSlots(session, BotMembers(group), overBudget))
             return null;
         if (objectiveKind == eAutonomousObjectiveKind.GroupPve && session.PveRoles.Count == 0)
         {
@@ -3106,17 +3144,20 @@ public static partial class AutonomousBotGroupCoordinator
     }
 
     private static bool TryChooseRendezvous(GameBot leader, eAutonomousObjectiveKind objectiveKind, out Vector3 point,
-        out string rendezvousName, out ushort rendezvousRegion)
+        out string rendezvousName, out ushort rendezvousRegion, Func<bool> overBudget = null)
     {
         point = default;
         rendezvousName = string.Empty;
         rendezvousRegion = leader?.CurrentRegionID ?? 0;
-        if (leader?.CurrentRegion == null)
+        if (overBudget?.Invoke() == true || leader?.CurrentRegion == null)
             return false;
         Vector3 current = new(leader.X, leader.Y, leader.Z);
         GameBot[] members = BotMembers(leader.Group);
         bool TryPoint(Region targetRegion, Vector3 anchor, out Vector3 chosen, bool fixedCenter = false)
         {
+            chosen = default;
+            if (overBudget?.Invoke() == true)
+                return false;
             var nav = PathfindingProvider.Instance;
             Zone zone = targetRegion?.GetZone((int)anchor.X, (int)anchor.Y);
             bool valid = fixedCenter
@@ -3129,6 +3170,8 @@ public static partial class AutonomousBotGroupCoordinator
             bool tight = zone?.IsDungeon == true;
             foreach (GameBot member in members)
             {
+                if (overBudget?.Invoke() == true)
+                    return false;
                 Vector3 desired = DesiredFormationPoint(member, chosen, tight);
                 if (!AutonomousRendezvousNavigation.TryResolveFormationSlot(nav, zone, chosen, desired, out Vector3 slot))
                     return false;
@@ -3169,12 +3212,16 @@ public static partial class AutonomousBotGroupCoordinator
             return true;
         }
 
+        if (overBudget?.Invoke() == true)
+            return false;
         if (IsTownArea(leader) && TryPoint(leader.CurrentRegion, current, out point))
         {
             rendezvousName = TownName(leader);
             return true;
         }
 
+        if (overBudget?.Invoke() == true)
+            return false;
         GameNPC[] safeTownNpcs = leader.CurrentRegion?.Objects.OfType<GameNPC>()
             .Where(npc => npc.ObjectState == GameObject.eObjectState.Active &&
                           npc is GameMerchant or GameTrainer or GameStableMaster &&
