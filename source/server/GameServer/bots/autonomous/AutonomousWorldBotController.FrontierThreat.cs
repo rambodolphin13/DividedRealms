@@ -257,9 +257,19 @@ public sealed partial class AutonomousWorldBotController
         }
         var operatorThreats=visibleTargets.Where(target=>target.IsAttacking && target.TargetObject is GameBot friendly &&
             friendly.Realm==bot.Realm && bot.IsWithinRadius(friendly,1000) && BotSiegeRuntime.HoldingPosition(friendly)).ToArray();
-        GameLiving enemy = SelectDistributedRvrTarget(bot, operatorThreats.Length>0 ? operatorThreats : visibleTargets);
+        GameLiving[] choices = operatorThreats.Length > 0 ? operatorThreats : visibleTargets;
+        GameLiving enemy = SelectDistributedRvrTarget(bot, choices);
         if (enemy == null || !Eligible(enemy)) return false;
         if (previousEngine != null && enemy is GameSiegeWeapon) return false;
+
+        // Keep the original shortlist, including notice delays, rally holds and operator priority.
+        if (!defending && !siegeFighter && bot.Group?.MemberCount > 1 &&
+            (RvrPartyTactics.Enabled || BotDiagnostics.Enabled && Log.IsInfoEnabled))
+        {
+            GameLiving pick = CompareRvrPartyChoice(bot, choices, enemy);
+            if (pick != enemy && pick != null && Array.IndexOf(choices, pick) >= 0 && Eligible(pick))
+                enemy = pick;
+        }
 
         if (defending)
         {

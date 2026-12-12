@@ -89,7 +89,7 @@ namespace DOL.GS
             if (!BattlegroundBrackets.IsBattlegroundRegion(keep.Region)) return;
             // A stray bot of a realm too small for an assault is no siege (Thidranki, 2026-10-17: nine announced
             // sieges in two hours by one or two bots each, none of which went anywhere). Players always count.
-            if (!playerInvolved && AutonomousBattlegroundWave.TooFewForAssault(attacker, BattlegroundBrackets.ForRegion(keep.Region)))
+            if (!playerInvolved && AutonomousBattlegroundWave.TooFewForAssault(attacker, BattlegroundBrackets.ForRegion(keep.Region), keep))
                 return;
             bool fresh;
             lock (BattlegroundSiegePressure)
@@ -370,7 +370,10 @@ namespace DOL.GS
                 // A bot siege whose army was seen marching gathers its defenders before the battle (CallDefendersAtMarch);
                 // attackers and the third realm are recruited only once the battle is on.
                 foreach (var active in Events.Values.Where(e => RecruitsDefenders(e) && IsLatestDefenseFocus(e))
-                             .OrderByDescending(e => e.LastPressureTick).ToArray())
+                             .OrderByDescending(e => e.LastPressureTick)
+                             .ThenBy(e => !SiegeScheduling || e.DefenseReaction ? 0d :
+                                 RealmEventPolicy.DefenseFill(e.Defenders.Values.Sum(), DefenderCapFor(e)))
+                             .ToArray())
                 {
                     int before = active.Attackers.Values.Sum() + active.Defenders.Values.Sum() + active.ThirdRealm.Values.Sum();
                     // A bot guild's own warbands answer first when its claimed keep is attacked (docs/BOT-GUILDS.md, phase 4).

@@ -100,8 +100,7 @@ namespace DOL.GS
             public bool PreparationNoticeSent;
             /// <summary>The stall rule (RealmRaidRecruitmentPolicy.Stalled): when the raid last moved forward, and what it had then.</summary>
             public long LastProgressTick;
-            public int ProgressNamed, ProgressWipes, ProgressLowest = 101;
-            public string ProgressTarget;
+            public RealmRaidRecruitmentPolicy.ProgressWatch Progress = RealmRaidRecruitmentPolicy.ProgressWatch.Start;
             public bool Forced;
             /// <summary>A play test's raid (/epictest): forced recruiting, but the automatic raid's clocks (late and short
             /// starts at the staging deadline, the stall rule in battle), so it ends the way a real raid does.</summary>
@@ -128,7 +127,7 @@ namespace DOL.GS
             public RealmRaidDungeonRoute Transit;
             public long NextGateCheck;
             /// <summary>Named killed and wipes taken at gates already passed (the stall rule's progress).</summary>
-            public int GateNamed, GateWipes;
+            public int GateNamed, GateWipes, GateRetries;
             /// <summary>A dragon raid's attempts and regroups (2026-10-30); null for a dungeon raid.</summary>
             public RealmRaidDragonFight DragonFight;
             public readonly RealmRaidLootOwner.Ledger LootLedger = new();
@@ -170,6 +169,8 @@ namespace DOL.GS
             // A post search that found nothing is not repeated for the same spot for a while (see TryBattlePost).
             public Vector3 FailedPostCenter;
             public long FailedPostUntil;
+            public ushort FailedPostRegion;
+            public bool FailedPostByDanger;
             public View View;
             public View DestinationView;
             /// <summary>A dungeon raid's party staging outside the way in, as before the raid went in (return waves).</summary>
@@ -574,8 +575,10 @@ namespace DOL.GS
                     if (raid.Started && WatchProgress(raid, now))
                     {
                         Log.Info($"REALM_RAID_STALLED event={raid.Definition.Id} minutes={(now - raid.LastProgressTick) / 60_000} " +
-                                 $"named={raid.ProgressNamed} wipes={raid.ProgressWipes} target=\"{raid.ProgressTarget}\" lowest={raid.ProgressLowest}");
-                        End(raid, now, $"Stalled: no named or boss kill, no new low on its target and no wipe for {(raid.Clocked ? RealmRaidRecruitmentPolicy.StalledMilliseconds : RealmRaidRecruitmentPolicy.ForcedStalledMilliseconds) / 60_000} minutes.");
+                                 $"named={raid.Progress.Named} wipes={raid.Progress.Wipes} target=\"{raid.Progress.Target}\" lowest={raid.Progress.Lowest} " +
+                                 $"retries={raid.Progress.Retries} living={raid.Support.Count(b => b.IsAlive)} of={raid.Support.Length} " +
+                                 $"status=\"{(raid.DungeonRoute != null ? ActiveRoute(raid).Status : raid.DragonFight?.Status)}\"");
+                        End(raid, now, $"Stalled: no named or boss kill, new low, wipe or retry for {(raid.Clocked ? RealmRaidRecruitmentPolicy.StalledMilliseconds : RealmRaidRecruitmentPolicy.ForcedStalledMilliseconds) / 60_000} minutes.");
                         continue;
                     }
                     if (!raid.Started)
@@ -1078,14 +1081,14 @@ namespace DOL.GS
             GameNPC target = raid.DungeonRoute != null ? ActiveRoute(raid).NamedTarget : raid.Boss?.IsAlive == true ? raid.Boss : null;
             string name = target?.Name;
             int health = target?.HealthPercent ?? 101;
-            if (RealmRaidRecruitmentPolicy.MadeProgress(raid.ProgressNamed, named, raid.ProgressWipes, wipes, raid.ProgressTarget, name,
-                    raid.ProgressLowest, health))
-                raid.LastProgressTick = now;
-            if (name != raid.ProgressTarget) raid.ProgressLowest = health;
-            else raid.ProgressLowest = Math.Min(raid.ProgressLowest, health);
-            raid.ProgressNamed = named;
-            raid.ProgressWipes = wipes;
-            raid.ProgressTarget = name;
+            // Retiring a transit gate must not erase its retries or credit them a second time.
+            int retries = (raid.DungeonRoute?.RetriesBegun ?? 0) + raid.GateRetries + (raid.Transit?.RetriesBegun ?? 0);
+            var (next, progress, lowReset) = RealmRaidRecruitmentPolicy.WatchStep(raid.Progress, named, wipes, retries, name, health);
+            if (progress) raid.LastProgressTick = now;
+            if (retries > raid.Progress.Retries || lowReset)
+                Log.Info($"REALM_RAID_STALL_CLOCK event={raid.Definition.Id} retry={retries > raid.Progress.Retries} lowReset={lowReset} " +
+                         $"target=\"{name}\" health={health} previousLow={raid.Progress.Lowest} retries={retries} wipes={wipes}");
+            raid.Progress = next;
             return RealmRaidRecruitmentPolicy.Stalled(!raid.Clocked, now, raid.LastProgressTick);
         }
 
@@ -1586,7 +1589,8 @@ namespace DOL.GS
                 string target = raid.Started ? route.TargetName : raid.Definition.Name;
                 bool queued = false;
                 Vector3 front = destination;
-                if (raid.Started && !TryBattlePost(raid, party, destination, region, out destination))
+                var guard = raid.Started ? route.GuardForPosts() : null;
+                if (raid.Started && !TryBattlePost(raid, party, destination, region, out destination, guard))
                 {
                     queued = true;
                     region = party.Anchor.HasValue ? party.AnchorRegion : route.Entrance.SourceRegion;
@@ -1594,7 +1598,14 @@ namespace DOL.GS
                     // Far from the front, a party without a free post there walks to it anyway instead of waiting at its old
                     // post: at Caer Sidi's final staging no post was free, every party waited where it stood, nobody came
                     // near, and the front was moved back down after three minutes, twice (runs 22, 23).
-                    if (region == route.Region && Vector3.DistanceSquared(destination, front) > QueuedApproachDistance * QueuedApproachDistance)
+                    // A queued party must not wait outside the count radius or at an old post now
+                    // inside a boss's aggro. The normal route to the hold point still applies.
+                    if (guard != null && (party.FailedPostByDanger || region == route.Region && guard.Refuses(destination)))
+                    {
+                        region = route.Region;
+                        destination = front;
+                    }
+                    else if (region == route.Region && QueuedWalksToFront(Vector3.Distance(destination, front), route.Hold))
                         destination = front;
                 }
                 party.DestinationView = new(raid.Definition.Id, queued ? "RAID — waiting for a clear formation post" : raid.Started ? "RAID — " + route.Status : "Raid rally",
@@ -1632,25 +1643,37 @@ namespace DOL.GS
         public const long FailedPostRetryMilliseconds = 30_000;
         public const float QueuedApproachDistance = 2_500f;
 
-        private static bool TryBattlePost(Raid raid, Party party, Vector3 center, ushort region, out Vector3 point)
+        // Living Server #843. While holding, allow room for party members to spread around the post.
+        public const float QueuedHoldApproachDistance = 1_200f;
+        public static bool QueuedWalksToFront(float oldPostFromFront, bool holding) =>
+            oldPostFromFront > (holding ? QueuedHoldApproachDistance : QueuedApproachDistance);
+
+        private static bool TryBattlePost(Raid raid, Party party, Vector3 center, ushort region, out Vector3 point,
+            RealmRaidDungeonRoute.PostGuard guard = null)
         {
             if (party.Anchor.HasValue && party.AnchorRegion == region &&
-                Vector3.DistanceSquared(center, party.AnchorCenter) < 128 * 128)
+                Vector3.DistanceSquared(center, party.AnchorCenter) < 128 * 128 && guard?.Refuses(party.Anchor.Value) != true)
             { point = party.Anchor.Value; return true; }
             // Run 4 (2026-10-14): around Prince Abdin no post was free, and every party re-ran the full post search
             // (about 300 path queries, 1-3 s) on every AI turn; 414 such turns averaged 1,026 ms.
             long now = GameLoop.GameLoopTime;
-            if (now < party.FailedPostUntil && Vector3.DistanceSquared(center, party.FailedPostCenter) < 128 * 128)
+            if (now < party.FailedPostUntil && party.FailedPostRegion == region &&
+                (!party.FailedPostByDanger || guard != null) && Vector3.DistanceSquared(center, party.FailedPostCenter) < 128 * 128)
             { point = default; return false; }
             Zone zone = WorldMgr.GetRegion(region)?.GetZone((int)center.X, (int)center.Y);
             Vector3[] occupied = raid.Parties.Values.Where(p => p != party && p.Anchor.HasValue && p.AnchorRegion == region)
                 .Select(p => p.Anchor.Value).ToArray();
-            if (!RealmRaidFormation.TryResolve(PathfindingProvider.Instance, zone, center, party.FormationSlot, occupied, out point))
+            if (!RealmRaidFormation.TryResolve(PathfindingProvider.Instance, zone, center, party.FormationSlot, occupied,
+                    out point, out bool dangerOnly, guard))
             {
+                party.FailedPostRegion = region;
+                party.FailedPostByDanger = dangerOnly;
                 party.FailedPostCenter = center;
                 party.FailedPostUntil = now + FailedPostRetryMilliseconds;
                 return false;
             }
+            party.FailedPostUntil = 0;
+            party.FailedPostByDanger = false;
             party.Anchor = point; party.AnchorRegion = region; party.AnchorCenter = center;
             return true;
         }
@@ -1862,6 +1885,7 @@ namespace DOL.GS
                 if (RealmRaidRouteGate.On && !gate.Complete && !gate.Blocked) return gate;
                 raid.GateNamed += gate.NamedDefeatedCount;
                 raid.GateWipes += gate.WipesSoFar;
+                raid.GateRetries += gate.RetriesBegun;
                 raid.Transit = null;
                 raid.NextGateCheck = now + (gate.Complete ? 0 : RealmRaidRouteGate.SetAsideMilliseconds);
                 main.Resumed(now);
@@ -2577,6 +2601,10 @@ namespace DOL.GS
             using (AiProfile.Lock(Sync, AiSystem.LockRaid)) { if (Raids.ContainsKey(id)) return false; Cooldowns.Remove(id); return true; }
         }
 
+        // Living Server #1114. The launcher uses -1 for a raid without a staging deadline.
+        public static long PublishedRemaining(bool forced, long deadline, long now) =>
+            forced || deadline == long.MaxValue ? -1 : Math.Max(0, deadline - now);
+
         public static Summary[] Snapshot()
         {
             using (AiProfile.Lock(Sync, AiSystem.LockRaid)) return Definitions.Select(d =>
@@ -2591,8 +2619,7 @@ namespace DOL.GS
                     r.Parties.Values.Sum(p => p.Members.Count(b => b.IsAlive && b.CurrentRegionID == p.View.Camp.RegionId &&
                         b.IsWithinRadius(new Point3D(p.View.Camp.X, p.View.Camp.Y, p.View.Camp.Z), 1500))),
                     r.Required,
-                    // Forced expeditions have no clock: -1 tells the launcher to show "No time limit".
-                    r.Forced ? -1 : Math.Max(0, r.Deadline - GameLoop.GameLoopTime), r.Started ? "Battle" :
+                    PublishedRemaining(r.Forced, r.Deadline, GameLoop.GameLoopTime), r.Started ? "Battle" :
                         r.Forced ? !r.HubDeparted ? "Muster" : "Staging" :
                         GameLoop.GameLoopTime >= r.Deadline ? "Waiting" : !r.HubDeparted ? "Muster" : "Staging");
                 GameNPC boss = Bosses.GetValueOrDefault(d.Id);
