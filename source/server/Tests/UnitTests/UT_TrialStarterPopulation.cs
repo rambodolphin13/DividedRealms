@@ -53,10 +53,12 @@ namespace DOL.UnitTests
                 {
                     var npc = new GameNPC(new StandardMobBrain { AggroLevel = aggro })
                     {
-                        Name = name, CurrentRegion = region, X = at.X + dx, Y = at.Y, Z = at.Z + dz
+                        Name = name, Level = 65, CurrentRegion = region, X = at.X + dx, Y = at.Y, Z = at.Z + dz
                     };
+                    npc.Health = npc.MaxHealth;
                     created.Add(npc);
                     Assert.That(npc.AddToWorld(), Is.True);
+                    Assert.That(npc.IsAlive, Is.True, $"{name} health {npc.Health}");
                     return npc;
                 }
 
