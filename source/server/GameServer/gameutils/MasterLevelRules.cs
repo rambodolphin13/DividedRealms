@@ -199,8 +199,16 @@ namespace DOL.GS
         {
             List<Specialization> paths = Paths(player);
             string path = player.MLLine < paths.Count ? paths[player.MLLine].KeyName : "none";
-            string progress = player.MLLevel >= GamePlayer.ML_MAX_LEVEL ? "complete"
-                : $"{player.MLExperience * 100 / Math.Max(1, player.GetMLExperienceForLevel(player.MLLevel + 1))}% toward ML{player.MLLevel + 1}";
+            string progress = "complete";
+            if (player.MLLevel < GamePlayer.ML_MAX_LEVEL)
+            {
+                int next = player.MLLevel + 1;
+                long required = Math.Max(1, player.GetMLExperienceForLevel(next));
+                long current = player.MLExperience;
+                // A single RvR payout can be less than 1% of the bar.
+                progress = FormattableString.Invariant($"{current:N0}/{required:N0} MLXP, {100m * current / required:0.###}% toward ML{next}");
+            }
+
             return player.Level < GamePlayer.MAX_LEVEL
                 ? $"Master Levels start at level {GamePlayer.MAX_LEVEL}. Paths: {string.Join(", ", paths.Select(p => p.KeyName))}."
                 : $"Master Level {player.MLLevel} {path} ({progress}). Paths: {string.Join(", ", paths.Select(p => p.KeyName))}. Use /ml path <name> to change.";
