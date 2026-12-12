@@ -1023,14 +1023,19 @@ public static partial class BotLedGroups
             topic: Topic(what), slots: slots, flags: LeadCall)
             ? picked.Text
             : Fill(Fallback(what), slots);
+        Group group = leader.Group;
         AutonomousLivingServer.Later(leader, 800 + Random.Shared.Next(1_500), null, () =>
         {
             if (what == Lead.AfkLetGo)
                 AutonomousLivingServer.Tell(leader, player, text);
-            else
-                AutonomousLivingServer.Speak(leader, AutonomousLivingServer.Channel.Group, text);
+            else if (group != null && leader.Group == group && AutonomousLivingServer.Speak(leader, AutonomousLivingServer.Channel.Group, text) &&
+                     player.Group == group && NamesAPlace(what) && !string.IsNullOrWhiteSpace(place))
+                AutonomousChatKnowledge.NoteMeeting(player, group, leader, place);
         });
     }
+
+    public static bool NamesAPlace(Lead what) =>
+        what is Lead.Welcome or Lead.WelcomeOnTheWay or Lead.MeetupReminder or Lead.RaidWelcome;
 
     #endregion
 

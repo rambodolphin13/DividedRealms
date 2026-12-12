@@ -228,18 +228,27 @@ public static class AutonomousBotGroupChatter
             .OrderBy(_ => Random.Shared.Next()).ToArray();
         if (mates.Length == 0)
             return;
-        // The talking update: "why?", "ty", a laugh or an answer to a groupmate's question follows on from what was said.
-        if (AutonomousBotChatCoordinator.TryThreadReply(player, message, AutonomousChatThreads.GroupChannel(group),
+        GameBot[] named = mates.Where(mate => AutonomousBotChatCoordinator.ContainsMention(message, mate.Name)).ToArray();
+        string query = named.Length > 0 && AutonomousChatThreads.WithoutName(message, named[0].Name) is { Length: > 0 } unnamed ? unnamed : message;
+        var question = AutonomousChatKnowledge.FollowUp(query);
+        // A party's general thread also holds other players' replies. Never borrow one for "where is that?".
+        var prior = question == AutonomousChatKnowledge.DirectionQuestion.None ? null :
+            AutonomousChatKnowledge.Places.Recent(player, group, player.Realm, GameLoop.GameLoopTime);
+        if (question != AutonomousChatKnowledge.DirectionQuestion.None && prior == null)
+            return;
+        if (prior == null && !AutonomousChatKnowledge.DirectQuestion(query) &&
+            AutonomousBotChatCoordinator.TryThreadReply(player, message, AutonomousChatThreads.GroupChannel(group),
                 AutonomousBotChatCoordinator.ThreadScope.Group))
             return;
         Next next = Groups.GetValue(group, _ => new Next());
         lock (next)
         {
-            if (next.LastPlayerReply > 0 && GameLoop.GameLoopTime - next.LastPlayerReply < PlayerReplyCooldownMs)
+            // A follow-up can come immediately after delivery. Repeating it before the next reply still hits the cooldown.
+            if (next.LastPlayerReply > 0 && GameLoop.GameLoopTime - next.LastPlayerReply < PlayerReplyCooldownMs &&
+                (prior == null || prior.At <= next.LastPlayerReply))
                 return;
             next.LastPlayerReply = GameLoop.GameLoopTime;
         }
-        GameBot[] named = mates.Where(mate => AutonomousBotChatCoordinator.ContainsMention(message, mate.Name)).ToArray();
         // Beta 1.1.2, second pass: a line to someone else in the group draws at most a laugh (light teasing).
         if (named.Length == 0 && AutonomousChatScreen.OtherAddressee(message, null) is { } other)
         {
@@ -256,14 +265,26 @@ public static class AutonomousBotGroupChatter
             return;
         }
         GameBot[] pool = named.Length > 0 ? named : mates;
-        // "eithne what spec r u": the name says who it is for (the holdout check).
-        if (named.Length > 0 && AutonomousChatThreads.WithoutName(message, named[0].Name) is { Length: > 0 } unnamed)
-            message = unnamed;
-        if (AutonomousChatKnowledge.TryAnswer(player, message, out string knowledge))
+        message = query;
+        AutonomousChatKnowledge.Spot place;
+        string knowledge;
+        if (prior != null)
         {
-            GameBot answerer = pool[0];
+            knowledge = AutonomousChatKnowledge.FollowUpAnswer(player, question, prior.Place, out place);
+            if (knowledge == null)
+                return;
+        }
+        else if (!AutonomousChatKnowledge.TryAnswer(player, message, out knowledge, out place))
+            knowledge = null;
+        if (!string.IsNullOrWhiteSpace(knowledge))
+        {
+            GameBot answerer = pool.FirstOrDefault(mate => mate.DatabaseID == prior?.Speaker) ?? pool[0];
             AutonomousLivingServer.Later(answerer, AutonomousBotChatCoordinator.ReplyDelayMs(knowledge, 0, Random.Shared),
-                () => answerer.Group == group && answerer.IsAlive, () => Send(answerer, AutonomousBotVoices.StyleFor(answerer, knowledge), "", player.Name));
+                () => player.Group == group && answerer.Group == group && AutonomousLivingServer.CanTalk(answerer), () =>
+                {
+                    Send(answerer, AutonomousBotVoices.StyleFor(answerer, knowledge), "", player.Name);
+                    AutonomousChatKnowledge.Places.Note(player, group, place, answerer.DatabaseID, player.Realm, GameLoop.GameLoopTime);
+                });
             return;
         }
         eAutonomousChatIntent intent = AutonomousChatIntentModel.Predict(message);

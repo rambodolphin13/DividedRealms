@@ -1576,6 +1576,8 @@ public static class AutonomousBotChatCoordinator
                     if (!AutonomousLivingServer.IsSpeaker(bot) || !bot.IsAlive || player.ObjectState != GameObject.eObjectState.Active)
                         return 0;
                     AutonomousLivingServer.Tell(bot, player, reply.Text, reply.Route == FriendInviteRoute ? AutonomousLivingServer.AskGroupInvite : null);
+                    if (player.Client != null && reply.Route == "knowledge")
+                        AutonomousChatKnowledge.Places.Note(player, bot, reply.Place, bot.DatabaseID, player.Realm, GameLoop.GameLoopTime);
                     AutonomousChatWhy.Record(bot, "tell", "tell from " + player.Name, reply.Route.StartsWith("ack", StringComparison.Ordinal) ? "ack" : "said",
                         reply.Route, AutonomousChatReplyFit.Of(reply.Route, message), "a tell to it gets an answer", reply.Text, reply.Line?.Id, player.Name);
                     return 0;
@@ -1611,6 +1613,20 @@ public static class AutonomousBotChatCoordinator
         // Asking a bot leader with room ("room for a cleric?", "lfg?") gets the group invite box, not "invite me".
         if (AsksToJoinGroup(message) && BotLedGroups.OnPlayerAsked(player, bot))
             return new ReplyChoice(null, "lead invite asked");
+        // Resolve directions within this exact tell before the bot's general thread, which can refer to another player.
+        var direction = AutonomousChatKnowledge.FollowUp(message);
+        if (direction != AutonomousChatKnowledge.DirectionQuestion.None)
+        {
+            var prior = AutonomousChatKnowledge.Places.Recent(player, bot, player.Realm, now);
+            if (prior == null)
+                return new ReplyChoice(AutonomousBotVoices.StyleFor(bot, AutonomousChatKnowledge.Clarify(direction)), "knowledge");
+            string line = AutonomousChatKnowledge.FollowUpAnswer(player, direction, prior.Place, out var next);
+            return line == null ? new ReplyChoice(null, "none directions")
+                : new ReplyChoice(AutonomousBotVoices.StyleFor(bot, line), "knowledge") { Place = next };
+        }
+        bool direct = AutonomousChatKnowledge.DirectQuestion(message) && !AsksWhereYouAre(message);
+        if (direct && AutonomousChatKnowledge.TryAnswer(player, message, out string known, out var place))
+            return new ReplyChoice(AutonomousBotVoices.StyleFor(bot, known), "knowledge") { Place = place };
         if (voices)
         {
             string word = AutonomousChatThreads.FollowUpWord(message);
@@ -1666,8 +1682,8 @@ public static class AutonomousBotChatCoordinator
             return new ReplyChoice(AutonomousBotVoices.StyleFor(bot, friendly), offers ? FriendInviteRoute : "friend chat");
         if (voices && AutonomousChatLiveAnswers.AnswerQuestion(bot, message, true, Random.Shared) is { } fact)
             return new ReplyChoice(fact, "fact " + (AutonomousChatQuestions.SelfQuestion(message) ?? "world"));
-        if (!shortTalk && AutonomousChatKnowledge.TryAnswer(player, message, out string knowledge))
-            return new ReplyChoice(AutonomousBotVoices.StyleFor(bot, knowledge), "knowledge");
+        if (!direct && !shortTalk && AutonomousChatKnowledge.TryAnswer(player, message, out string knowledge, out var location))
+            return new ReplyChoice(AutonomousBotVoices.StyleFor(bot, knowledge), "knowledge") { Place = location };
         return KnownChoice(bot, player, message, () => VoicedChoice(bot, message, () => GenerateDirectedReply(message), player, addressed: true, channel: "tell"));
     }
 
@@ -3057,7 +3073,7 @@ public static class AutonomousBotChatCoordinator
     /// </summary>
     internal static ReplyChoice Budgeted(ReplyChoice choice, GameBot bot, string message, bool addressed, string channel = null, GamePlayer player = null)
     {
-        if (!AutonomousBotVoices.Enabled || choice.Route == "legacy")
+        if (!AutonomousBotVoices.Enabled || choice.Route is "legacy" or "none directions")
             return choice;
         // Beta 1.1.2, round 3: a scam gets silence on every route, whatever answered it ("oh ok", "sure ty" to a fake GM).
         if (AutonomousChatScreen.IsSpam(message))
@@ -3129,7 +3145,10 @@ public static class AutonomousBotChatCoordinator
     }
 
     /// <summary>A reply, the route that chose it (as <c>ChatAuditRoute</c> names routes) and the corpus line, if any (C0).</summary>
-    internal readonly record struct ReplyChoice(string Text, string Route, VC.Line Line = null);
+    internal readonly record struct ReplyChoice(string Text, string Route, VC.Line Line = null)
+    {
+        public AutonomousChatKnowledge.Spot Place { get; init; }
+    }
 
     /// <summary>A friend's small-talk answer that asks the player along ("want in?"): "sure" is then answered with how to group.</summary>
     internal const string FriendInviteRoute = "friend chat invite";
