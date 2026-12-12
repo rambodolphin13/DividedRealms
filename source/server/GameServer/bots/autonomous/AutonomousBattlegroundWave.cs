@@ -48,6 +48,7 @@ public static class AutonomousBattlegroundWave
         public long GatherSince, GoingSince, NextCount, NextTotalCount, NextStatusLog;
         public bool Going;
         public int Total, Gathered, NearKeep, GatheredInCombat, HolderNearKeep;
+        public double InsideLevel, GatheredLevel;
         // Fights a gatherer did not pick (TryEngageFrontierThreat) or dropped (a chase away from the staging point).
         public int Refused, Dropped;
         // The realm's bots that died in this battleground while the wave was going: to the keep's guards, and to anything else.
@@ -62,7 +63,7 @@ public static class AutonomousBattlegroundWave
     /// bots of levels 20-24); they waited at the staging point for a wave of eight that never came, and single bots
     /// that strayed into the keep's guards announced sieges that went nowhere.
     /// </summary>
-    public static bool TooFewForAssault(eRealm realm, BattlegroundBrackets.Bracket bracket)
+    public static bool TooFewForAssault(eRealm realm, BattlegroundBrackets.Bracket bracket, AbstractGameKeep central = null)
     {
         if (bracket == null) return false;
         long now = GameLoop.GameLoopTime;
@@ -72,14 +73,45 @@ public static class AutonomousBattlegroundWave
             if (now >= wave.NextTotalCount)
             {
                 wave.NextTotalCount = now + 5_000;
-                wave.Total = AutonomousBotRegistry.Snapshot().Count(other => other.IsAlive && other.Realm == realm &&
-                    other.CurrentRegionID == bracket.RegionId);
+                int total = 0, levels = 0;
+                foreach (GameBot other in AutonomousBotRegistry.Snapshot())
+                {
+                    if (!other.IsAlive || other.Realm != realm || other.CurrentRegionID != bracket.RegionId) continue;
+                    total++;
+                    levels += other.Level;
+                }
+                wave.Total = total;
+                wave.InsideLevel = total == 0 ? 0 : (double)levels / total;
             }
-            return IsTooFew(wave.Total);
+            // A wave already underway finishes its attempt. Open gates go straight to the lord rally.
+            if (IsTooFew(wave.Total)) return true;
+            return central != null && !wave.Going && FightsInTheField(wave.Total, wave.InsideLevel, GuardLevelOf(central)) &&
+                central.Doors.Values.Any(door => door.IsAlive && door.IsAttackableDoor && door.State == eDoorState.Closed);
         }
     }
 
     public static bool IsTooFew(int realmBotsInside) => realmBotsInside < MinimumWave;
+
+    // Living Server #530. Close to guard level the normal and patience waves still apply.
+    public const int StrongWaveCap = 24;
+    public static int StrongEnoughCount(double gatheredAverageLevel, int guardLevel)
+    {
+        double gap = guardLevel - 3 - gatheredAverageLevel;
+        return gap <= 0 ? 0 : Math.Min(StrongWaveCap, MinimumWave + 2 * (int)Math.Ceiling(gap));
+    }
+
+    public static bool StrongEnough(int gathered, double gatheredAverageLevel, int guardLevel) =>
+        guardLevel <= 0 || gathered >= StrongEnoughCount(gatheredAverageLevel, guardLevel);
+
+    public static bool FightsInTheField(int realmBotsInside, double insideAverageLevel, int guardLevel) =>
+        IsTooFew(realmBotsInside) || !StrongEnough(realmBotsInside, insideAverageLevel, guardLevel);
+
+    /// <summary>Regular central keep guards use AbstractGameKeep.GetBaseLevel and SetGuardLevel.
+    /// Respect the played world's current keep level and multiplier without modifying the guards.</summary>
+    public static int GuardLevelOf(AbstractGameKeep central) =>
+        central is GameKeep { IsBattlegroundKeep: true }
+            ? central.BaseLevel + 1 + (int)(central.Level * ServerProperties.Properties.KEEP_GUARD_LEVEL_MULTIPLIER)
+            : 0;
 
     /// <summary>
     /// The bot is in a battleground whose realm wave is going in on the central keep (RvR perception: it keeps to the
@@ -240,12 +272,14 @@ public static class AutonomousBattlegroundWave
                 wave.HolderNearKeep = central.Realm == eRealm.None ? 0
                     : inside.Count(other => other.Realm == central.Realm && other.IsWithinRadius(keepPoint, 2_500));
                 wave.Total = realmBots.Length;
+                wave.InsideLevel = realmBots.Length == 0 ? 0 : realmBots.Average(other => (double)other.Level);
                 wave.NearKeep = realmBots.Count(other => other.IsWithinRadius(keepPoint, 2_500));
                 if (wave.Staging is { } point)
                 {
                     var stagePoint = new Point3D((int)point.X, (int)point.Y, (int)point.Z);
                     GameBot[] gathered = realmBots.Where(other => other.IsWithinRadius(stagePoint, GatheredRadius)).ToArray();
                     wave.Gathered = gathered.Length;
+                    wave.GatheredLevel = gathered.Length == 0 ? 0 : gathered.Average(other => (double)other.Level);
                     wave.GatheredInCombat = gathered.Count(other => other.InCombat);
                 }
             }
@@ -275,7 +309,10 @@ public static class AutonomousBattlegroundWave
             }
             else going = false;
             bool otherGoing = !going && OtherRealmGoing(bracket.RegionId, bot.Realm, central.Realm, now);
-            if (!going && WaveGoes(wave.Gathered, wave.Total, now - wave.GatherSince, otherGoing))
+            int guardLevel = GuardLevelOf(central);
+            int strengthNeeded = StrongEnoughCount(wave.Gathered == 0 ? wave.InsideLevel : wave.GatheredLevel, guardLevel);
+            if (!going && WaveGoes(wave.Gathered, wave.Total, now - wave.GatherSince, otherGoing) &&
+                StrongEnough(wave.Gathered, wave.GatheredLevel, guardLevel))
             {
                 wave.Going = true;
                 wave.GoingSince = now;
@@ -284,7 +321,7 @@ public static class AutonomousBattlegroundWave
                 going = true;
                 Log.Info($"BG_WAVE_ASSAULT battleground={bracket.Name} realm={GlobalConstants.RealmToName(bot.Realm)} keep=\"{central.Name}\" " +
                          $"gathered={wave.Gathered} needed={WaveSize(wave.Total)} patienceNeeded={PatienceWaveSize(wave.Total)} inside={wave.Total} " +
-                         $"minutes={(now - wave.GatherSince) / 60_000.0:0.0} withOtherRealm={otherGoing}");
+                         $"minutes={(now - wave.GatherSince) / 60_000.0:0.0} withOtherRealm={otherGoing} guardLevel={guardLevel} strongNeeded={strengthNeeded}");
             }
             if (now >= wave.NextStatusLog)
             {
@@ -297,6 +334,7 @@ public static class AutonomousBattlegroundWave
                          $"patienceNeeded={PatienceWaveSize(wave.Total)} waitedSeconds={(wave.Going ? 0 : (now - wave.GatherSince) / 1000)} " +
                          $"staging={at} nearKeep={wave.NearKeep} holderNearKeep={wave.HolderNearKeep} going={(gatesDown ? "gates-down" : !wave.Staging.HasValue ? "no-staging" : wave.Going ? "yes" : "no")} " +
                          $"goingSeconds={(wave.Going ? (now - wave.GoingSince) / 1000 : 0)} fightsRefused={wave.Refused} chasesDropped={wave.Dropped} " +
+                         $"avgLevel={wave.GatheredLevel:0.0} guardLevel={guardLevel} strongNeeded={strengthNeeded} " +
                          $"diedToGuards={wave.DiedToGuards} diedOther={wave.DiedOther}");
                 wave.Refused = 0;
                 wave.Dropped = 0;
@@ -304,7 +342,7 @@ public static class AutonomousBattlegroundWave
             if (wave.Going && !gatesDown) GoingSeen[(bracket.RegionId, bot.Realm)] = now;
             if (going) return false;
             staging = wave.Staging.Value;
-            progress = $"{wave.Gathered}/{WaveSize(wave.Total)} gathered";
+            progress = $"{wave.Gathered}/{Math.Max(WaveSize(wave.Total), strengthNeeded)} gathered";
             return true;
         }
     }

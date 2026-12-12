@@ -99,6 +99,10 @@ public static class AutonomousBattlegroundKeepRally
     public const double LordTakes = 0.60 * 0.95 * 0.85;
     /// <summary>A keep guard below level 50: level/2+1 percent resists (GameKeepGuard.SetResists).</summary>
     public static double GuardTakes(int guardLevel) => 1 - Math.Clamp(guardLevel / 2 + 1, 0, 50) / 100.0;
+
+    /// <summary>Living Server #855. Services such as the gate hastener cannot fight the assault.</summary>
+    public static bool CanBeFought(GameKeepGuard guard) =>
+        guard != null && (guard.Flags & (GameNPC.eFlags.PEACE | GameNPC.eFlags.CANTTARGET)) == 0;
     /// <summary>Square law: the attempt may lose this share of its stormers before the lord falls (the raid's wipe line).</summary>
     public const double AcceptableLosses = 0.5;
     /// <summary>Model choice: no safety margin on top of the square law. The owner wants keeps attempted more often and
@@ -680,7 +684,7 @@ public static class AutonomousBattlegroundKeepRally
         GameBot[] sample = rallied.Length > 0 ? rallied : realmBots;
         int attackerLevel = sample.Length == 0 ? bracket.MaxLevel : (int)Math.Round(sample.Average(other => (double)other.Level));
         int attackerHealth = sample.Length == 0 ? 0 : (int)sample.Average(other => (double)other.MaxHealth);
-        GameKeepGuard[] withLord = keep.Guards.Values.Where(guard => guard != lord && guard.IsAlive && guard is not GuardLord &&
+        GameKeepGuard[] withLord = keep.Guards.Values.Where(guard => guard != lord && CanBeFought(guard) && guard.IsAlive && guard is not GuardLord &&
             guard.CurrentRegionID == lord.CurrentRegionID && guard.IsWithinRadius(lord, (int)LordRoomRadius) &&
             Math.Abs(guard.Z - lord.Z) <= LordFloorHeight).ToArray();
         rally.Modelled = NeededAttackers(lord.Level, lord.Health, attackerLevel, attackerHealth, withLord.Length,
@@ -752,7 +756,7 @@ public static class AutonomousBattlegroundKeepRally
         IPathfindingMgr nav = PathfindingProvider.Instance;
         var none = new RallyPlan(null, 0, 0, float.MaxValue);
         if (zone == null || !nav.IsAvailable || !nav.HasNavmesh(zone)) return none;
-        Vector2[] posts = keep.Guards.Values.Where(guard => guard is not GuardLord && guard.SpawnPoint != null)
+        Vector2[] posts = keep.Guards.Values.Where(guard => guard is not GuardLord && CanBeFought(guard) && guard.SpawnPoint != null)
             .Select(guard => new Vector2(guard.SpawnPoint.X, guard.SpawnPoint.Y)).ToArray();
         float Clearance(Vector3 at) => posts.Length == 0 ? float.MaxValue
             : posts.Min(post => Vector2.Distance(post, new(at.X, at.Y)));

@@ -932,7 +932,9 @@ public static partial class AutonomousRvrEventLayer
         {
             if (string.IsNullOrEmpty(groupId)) return false;
             ActiveEvent attack = Events.Values.FirstOrDefault(active => active.Attackers.ContainsKey(groupId));
-            return attack != null && HomeDefenseTarget(attack, realm, memberCount) != null;
+            if (attack != null) return HomeDefenseTarget(attack, realm, memberCount) != null;
+            ActiveEvent defense = Events.Values.FirstOrDefault(active => active.Defenders.ContainsKey(groupId));
+            return defense != null && OtherDefenseTarget(defense, realm, Math.Max(memberCount, defense.Defenders[groupId])) != null;
         }
     }
 
@@ -943,23 +945,63 @@ public static partial class AutonomousRvrEventLayer
             .FirstOrDefault(active => RealmEventPolicy.BreaksOffToDefend(active.Defenders.Values.Sum(), DefenderCapFor(active),
                 attack.Attackers.Values.Sum(), attack.MarchedAttackers, memberCount));
 
+    // Living Server #854. Only other bot sieges can borrow defenders. The source keeps its
+    // reserve and any mounted relic, and DR's separate player-defense response remains in control.
+    private static ActiveEvent OtherDefenseTarget(ActiveEvent defense, eRealm realm, int memberCount)
+    {
+        if (!SiegeScheduling || defense == null || defense.DefenseReaction || defense.DefenderRealm != realm ||
+            memberCount <= 0 || !RealmEventPolicy.DefenseSendsHelp(MountedRelicsAt(defense.Target))) return null;
+
+        int source = defense.Defenders.Values.Sum(), sourceCap = DefenderCapFor(defense);
+        return Events.Values.Where(active => active != defense && active.DefenderRealm == realm &&
+                !active.DefenseReaction && active.BattleStarted)
+            .OrderBy(active => RealmEventPolicy.DefenseFill(active.Defenders.Values.Sum(), DefenderCapFor(active)))
+            .FirstOrDefault(active => RealmEventPolicy.DefenderBreaksOffToDefend(active.Defenders.Values.Sum(),
+                DefenderCapFor(active), source, sourceCap, memberCount));
+    }
+
+    private static Func<LiveObjective, int> MountedRelicsAt = CountMountedRelicsAt;
+
+    private static int CountMountedRelicsAt(LiveObjective keep)
+    {
+        if (keep == null) return 0;
+        int count = 0;
+        foreach (GameRelic relic in RelicMgr.GetRelics() ?? [])
+            if (relic != null && relic.IsMounted && relic.CurrentRegionID == keep.RegionId &&
+                Math.Abs(relic.X - keep.X) <= AutonomousRelicShrine.PadKeepRadius &&
+                Math.Abs(relic.Y - keep.Y) <= AutonomousRelicShrine.PadKeepRadius)
+                count++;
+        return count;
+    }
+
     private static Plan HomeDefenseBreakOff(Force force, IReadOnlyCollection<LiveObjective> objectives, long nowTick)
     {
         if (!SiegeScheduling || force.AverageLevel < 50) return null;
         ActiveEvent attack = Events.Values.FirstOrDefault(active => active.Attackers.ContainsKey(force.GroupId));
-        if (attack == null) return null;
-        ActiveEvent home = HomeDefenseTarget(attack, force.Realm, force.MemberCount);
+        ActiveEvent source = attack ?? Events.Values.FirstOrDefault(active => active.Defenders.ContainsKey(force.GroupId));
+        if (source == null) return null;
+        ActiveEvent home = attack != null ? HomeDefenseTarget(attack, force.Realm, force.MemberCount)
+            : OtherDefenseTarget(source, force.Realm, Math.Max(force.MemberCount, source.Defenders[force.GroupId]));
         if (home == null || !TryJoin(home.Defenders, force, DefenderCapFor(home))) return null;
-        attack.Attackers.Remove(force.GroupId);
-        attack.Slots.Remove(force.GroupId);
+
+        // Release the source reservation only once the entire force fits at the destination.
+        (attack != null ? source.Attackers : source.Defenders).Remove(force.GroupId);
+        source.Slots.Remove(force.GroupId);
+        foreach (long id in force.MemberIds ?? [])
+        {
+            source.Present.Remove(id);
+            source.DefenseMustered.Remove(id);
+        }
         if (!home.DefenseMustering) BeginDefenseMuster(home, nowTick);
         GoStraightInWhenUnderFire(home, nowTick);
         var log = DOL.Logging.LoggerManager.Create(typeof(AutonomousRvrEventLayer));
         if (log.IsInfoEnabled) log.Info($"RVR_HOME_DEFENSE_BREAKOFF force={force.GroupId} realm={GlobalConstants.RealmToName(force.Realm)} " +
-            $"from={attack.TargetId} to={home.TargetId} size={force.MemberCount} defenders={home.Defenders.Values.Sum()}/{DefenderCapFor(home)} " +
-            $"attackLeft={attack.Attackers.Values.Sum()}");
+            $"from={source.TargetId} to={home.TargetId} size={force.MemberCount} defenders={home.Defenders.Values.Sum()}/{DefenderCapFor(home)} " +
+            (attack != null ? $"attackLeft={attack.Attackers.Values.Sum()}" : $"defenseLeft={source.Defenders.Values.Sum()}"));
         LiveObjective target = objectives.FirstOrDefault(objective => objective.Id == home.TargetId) ?? home.Target;
-        return ToPlan(Intent.DefendEvent, target, true, "Breaking off the attack to defend our own keep under siege.");
+        return ToPlan(Intent.DefendEvent, target, true, attack != null
+            ? "Breaking off the attack to defend our own keep under siege."
+            : "Sending reinforcements from a well-defended keep to another keep under siege.");
     }
 
     private static int DefenseMusterAttendance(ActiveEvent active, long nowTick) => active.DefenseMustered.Values
@@ -1891,6 +1933,9 @@ public static partial class AutonomousRvrEventLayer
 
     private static double JoinPriority(ActiveEvent active, Force force)
     {
+        // Free defenders fill the less protected keep first, preserving forced and staged event priorities.
+        if (SiegeScheduling && force.Realm == active.DefenderRealm && !active.DefenseReaction)
+            return 1d - RealmEventPolicy.DefenseFill(active.Defenders.Values.Sum(), DefenderCapFor(active));
         Dictionary<string, int> compatible = force.Realm == active.AttackerRealm ? active.Attackers :
             force.Realm == active.DefenderRealm ? active.Defenders : active.ThirdRealm;
         double compatibleFill = compatible.Values.Sum() / (double)Capacity(active);

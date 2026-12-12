@@ -64,7 +64,7 @@ namespace DOL.GS
             _rvrSharedEvent = false;
             // Too few of the realm here for a wave: fight in the field instead of standing at the staging point or
             // feeding single bots to the keep's guards (Thidranki, 2026-10-17).
-            bool tooFew = assault && AutonomousBattlegroundWave.TooFewForAssault(bot.Realm, bracket);
+            bool tooFew = assault && AutonomousBattlegroundWave.TooFewForAssault(bot.Realm, bracket, central);
             _rvrIntent = assault && !tooFew ? AutonomousRvrEventLayer.Intent.AssaultKeep : AutonomousRvrEventLayer.Intent.Roam;
             if (tooFew)
                 return RoamBattleground(bot, bracket, central);
@@ -124,9 +124,10 @@ namespace DOL.GS
                 // guard in sight up to 5,000 away, alone (103 deaths "Fighting Armsman", 70 "Fighting Armswoman").
                 if (AutonomousBattlegroundKeepRally.AssistsAgainstGuards(gatesShut, rally.Step) && WaveAssistGuard(bot, central) is { } hitting)
                     target = hitting;
-                else if (target is GameKeepGuard guard && !AutonomousBattlegroundWave.WaveTakesGuard(
+                else if (target is GameKeepGuard guard && (!AutonomousBattlegroundKeepRally.CanBeFought(guard) ||
+                        !AutonomousBattlegroundWave.WaveTakesGuard(
                         AutonomousBattlegroundKeepRally.DisciplinedKeepFight(gatesShut, rally.Step), guard is GuardLord,
-                        bot.GetDistanceTo(guard), FiringOnRealm(bot, guard)))
+                        bot.GetDistanceTo(guard), FiringOnRealm(bot, guard))))
                     target = null;
                 target ??= FindReachableEnemyDoor(bot, central);
                 if (target != null)
@@ -541,7 +542,8 @@ namespace DOL.GS
             bool Assists(GameKeepGuard guard, out float victimToBot)
             {
                 victimToBot = float.MaxValue;
-                if (guard is GuardLord || !guard.IsAlive || guard.CurrentRegionID != bot.CurrentRegionID ||
+                if (guard is GuardLord || !AutonomousBattlegroundKeepRally.CanBeFought(guard) ||
+                    !guard.IsAlive || guard.CurrentRegionID != bot.CurrentRegionID ||
                     !(guard.IsAttacking || guard.IsCasting) || guard.TargetObject is not GameLiving victim ||
                     victim.Realm != bot.Realm || !victim.IsAlive || victim.CurrentRegionID != bot.CurrentRegionID)
                     return false;
