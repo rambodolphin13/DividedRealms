@@ -6,7 +6,7 @@ using System.Numerics;
 namespace DOL.GS;
 
 /// <summary>
-/// DR-680. One bot's unfinished zone crossing or merchant approach. Replay the planner's
+/// DR-680/682. One bot's unfinished crossing, approach or transport choice. Replay the planner's
 /// normal candidate order on each turn, retaining only exact geometry answers. A pause
 /// unwinds before any caller can record a failed crossing, road or service.
 /// </summary>
@@ -48,7 +48,18 @@ public sealed class AutonomousTravelSearch
 
     /// <returns>True or false for a completed search, null to resume on the next turn.</returns>
     public static bool? Run(ref AutonomousTravelSearch pending, IPathfindingMgr nav,
-        Zone zone, Vector3 from, Vector3 goal, Func<bool> plan)
+        Zone zone, Vector3 from, Vector3 goal, Func<bool> plan) =>
+        TryRun(ref pending, nav, zone, from, goal, plan, out bool found) ? found : null;
+
+    // A completed comparison can legitimately choose no ride. Keep that distinct
+    // from pausing before every candidate has been priced and checked.
+    internal static bool TryChoose<T>(ref AutonomousTravelSearch pending, GameBot bot, Vector3 goal,
+        Func<T> plan, out T choice) where T : class =>
+        TryRun(ref pending, PathfindingProvider.Instance, bot.CurrentZone, new(bot.X, bot.Y, bot.Z),
+            goal, plan, out choice);
+
+    private static bool TryRun<T>(ref AutonomousTravelSearch pending, IPathfindingMgr nav,
+        Zone zone, Vector3 from, Vector3 goal, Func<T> plan, out T result)
     {
         var work = pending;
         pending = null;
@@ -59,12 +70,27 @@ public sealed class AutonomousTravelSearch
         _active = work;
         work._started = Stopwatch.GetTimestamp();
         work._queries = 0;
-        try { return plan(); }
+        try
+        {
+            result = plan();
+            return true;
+        }
         catch (Pause)
         {
             pending = work;
-            return null;
+            result = default;
+            return false;
         }
+        finally { _active = previous; }
+    }
+
+    // The shared ticket network is built once under a region cache lock. A pause
+    // there would force every waiting bot to restart the same cold build.
+    internal static T BuildShared<T>(Func<T> build)
+    {
+        var previous = _active;
+        _active = null;
+        try { return build(); }
         finally { _active = previous; }
     }
 

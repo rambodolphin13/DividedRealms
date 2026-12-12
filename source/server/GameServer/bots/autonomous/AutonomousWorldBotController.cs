@@ -111,6 +111,7 @@ namespace DOL.GS
         private long _lastDarknessFallsEvacuationProgressTick;
         private long _nextStatusSaveTick;
         private long _nextStableCheckTick;
+        private AutonomousTravelSearch _stableSearch;
         private AutonomousStableRoutePlanner.Choice _pendingStableChoice;
         private bool _pendingStablePortalRide;
         private bool _connectedPortalRideSearchFoundNoChoice;
@@ -362,6 +363,8 @@ namespace DOL.GS
                 long nowTick = GameLoop.GameLoopTime;
                 if (_boundarySearch?.Expired == true) _boundarySearch = null;
                 if (_serviceSearch?.Expired == true) _serviceSearch = null;
+                if (_stableSearch?.Expired == true) _stableSearch = null;
+                if (_townPortSearch?.Expired == true) _townPortSearch = null;
                 // Living Server body language for a bot that is just standing around (no-op when the switch is off).
                 AutonomousBotBodyLanguage.Ambient(bot, brain.HasAggro);
                 RunTelemetry.BotTick(bot);
@@ -434,6 +437,7 @@ namespace DOL.GS
                     _campStartedTick = 0;
                     _emptyCampSinceTick = 0;
                     _patrolDestination = null;
+                    _stableSearch = null;
                     _pendingStableChoice = null;
                     // A teleporter trip planned for the old task is not this one's (known issues #4: 1 in 30 trips failed;
                     // 2026-10-16, 152 of 566 failures were bots that planned a trip alone and were then led off by a group).
@@ -458,6 +462,7 @@ namespace DOL.GS
                     _campStartedTick = 0;
                     _emptyCampSinceTick = 0;
                     _patrolDestination = null;
+                    _stableSearch = null;
                     _pendingStableChoice = null;
                     ClearTownPort();
                     _nextPlanTick = 0;
@@ -482,6 +487,7 @@ namespace DOL.GS
                     _campStartedTick = 0;
                     _emptyCampSinceTick = 0;
                     _patrolDestination = null;
+                    _stableSearch = null;
                     _pendingStableChoice = null;
                     ClearTownPort();
                     _nextPlanTick = 0;
@@ -5349,6 +5355,7 @@ namespace DOL.GS
             {
                 // Finish the local formation approach on foot. A cached horse
                 // plan must not carry an almost-present member away again.
+                _stableSearch = null;
                 _pendingStableChoice = null;
                 return false;
             }
@@ -5363,8 +5370,12 @@ namespace DOL.GS
                     bot.CurrentZone?.IsDungeon == false && GameLoop.GameLoopTime >= _nextStableCheckTick &&
                     !IsStableSourceQuarantined(bot))
                 {
+                    if (!AutonomousStableRoutePlanner.TrySelectRide(ref _stableSearch, bot, waypoint, out var choice))
+                    {
+                        ResumeTravelSearchSoon(bot);
+                        return true;
+                    }
                     _nextStableCheckTick = GameLoop.GameLoopTime + 30_000;
-                    var choice = AutonomousStableRoutePlanner.FindBest(bot, waypoint);
                     if (RealmRaidStableTravel.TryStart(bot, choice, GameLoop.GameLoopTime))
                         return HandleRealmRaidStableTravel(bot);
                 }
@@ -5398,16 +5409,15 @@ namespace DOL.GS
                     _failedBoardingMasters.Remove(expired);
                 IReadOnlySet<GameStableMaster> excluded = _failedBoardingMasters.Count == 0
                     ? null : _failedBoardingMasters.Keys.ToHashSet();
-                if (connectedPortal.HasValue)
+                if (!AutonomousStableRoutePlanner.TrySelectRide(ref _stableSearch, bot, connectedPortal ?? waypoint,
+                        out var choice, excluded, boundedMeetupApproach: expedition == null && meetup,
+                        portalArrivalRadius: connectedPortal.HasValue ? ZonePointArrivalRadius - 16 : null))
                 {
-                    _pendingStableChoice = AutonomousStableRoutePlanner.FindDirectRideToConnectedPortal(
-                        bot, connectedPortal.Value, ZonePointArrivalRadius - 16, excluded);
-                    _connectedPortalRideSearchFoundNoChoice = _pendingStableChoice == null;
+                    ResumeTravelSearchSoon(bot);
+                    return true;
                 }
-                else
-                    _pendingStableChoice = AutonomousStableRoutePlanner.FindBest(bot, waypoint, excluded,
-                        expedition == null && _groupDirective?.ObjectiveKind == eAutonomousObjectiveKind.GroupPve &&
-                        AutonomousBotGroupCoordinator.IsAssemblyPhase(_groupDirective.Phase));
+                _pendingStableChoice = choice;
+                _connectedPortalRideSearchFoundNoChoice = connectedPortal.HasValue && choice == null;
                 _pendingStablePortalRide = connectedPortal.HasValue;
                 _pendingStableWaypoint = waypoint;
                 _boardingProgressPosition = new(bot.X, bot.Y, bot.Z);
@@ -6571,6 +6581,8 @@ namespace DOL.GS
         {
             _boundarySearch = null;
             _serviceSearch = null;
+            _stableSearch = null;
+            _townPortSearch = null;
             _capitalTransit = null;
             _resolvedBoundaryStep = null;
             _resolvedBoundaryZone = null;
