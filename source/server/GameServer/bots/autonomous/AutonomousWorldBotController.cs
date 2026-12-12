@@ -229,7 +229,7 @@ namespace DOL.GS
         private readonly AutonomousServiceReachability.ApproachFailures _serviceApproachFailures = new();
         // The service currently being walked to, and since when (AutonomousServiceReachability.NearbyApproachTimedOut).
         private GameNPC _serviceRoutingNpc;
-        private long _serviceRoutingSinceTick;
+        private AutonomousServiceReachability.NearbyWalk _nearbyServiceWalk;
         private long _serviceRoutingLastTick;
         private eWorldServiceKind? _serviceKind;
         private long _nextServiceSearchTick;
@@ -1238,13 +1238,13 @@ namespace DOL.GS
             {
                 _serviceSearch = null;
                 _serviceRoutingNpc = _serviceNpc;
-                _serviceRoutingSinceTick = GameLoop.GameLoopTime;
+                _nearbyServiceWalk = default;
             }
             _serviceRoutingLastTick = GameLoop.GameLoopTime;
             if (!bot.IsWithinRadius(_serviceNpc, interactionRadius) &&
-                AutonomousServiceReachability.NearbyApproachTimedOut(bot.CurrentZone == _serviceNpc.CurrentZone,
+                _nearbyServiceWalk.TimedOut(bot.CurrentZone == _serviceNpc.CurrentZone,
                     Vector3.Distance(new(bot.X, bot.Y, bot.Z), new(destination.X, destination.Y, destination.Z)),
-                    _serviceRoutingSinceTick, GameLoop.GameLoopTime))
+                    GameLoop.GameLoopTime))
             {
                 string service = AutonomousServiceReachability.Key(_serviceNpc);
                 bool shared = AutonomousServiceReachability.ReportFailure(service, bot.DatabaseID, GameLoop.GameLoopTime);
@@ -5758,7 +5758,9 @@ namespace DOL.GS
                     bool? found = AutonomousZoneItinerary.PlanTravelStep(ref _boundarySearch, bot.CurrentRegion,
                         currentZone, destinationZone, current, destination, PathfindingProvider.Instance,
                         out var resolved, out _resolvedBoundaryGoal,
-                        zone => AutonomousRealmBoundary.Allows(bot.Realm, bot.CurrentRegionID, zone.ID));
+                        zone => AutonomousRealmBoundary.Allows(bot.Realm, bot.CurrentRegionID, zone.ID),
+                        _seamReversals > 0 && GameLoop.GameLoopTime - _lastSeamStepTick < 5 * 60_000 &&
+                        Vector3.DistanceSquared(_lastSeamGoal, destination) < 500f * 500f ? _lastSeamStep : null);
                     if (found == null)
                     {
                         ResumeTravelSearchSoon(bot);

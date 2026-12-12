@@ -63,6 +63,25 @@ namespace DOL.GS.Tests
         }
 
         [Test]
+        public void RepeatedPropertiesAndExtraSlotUseTheSameCapWithoutPerItemBuffers()
+        {
+            var profile = Warrior();
+            profile.Worn[eProperty.Strength] = 75;
+            var old = Ring(45, (eProperty.Strength, 2), (eProperty.Strength, 4));
+            var item = Ring(45, (eProperty.Strength, 7), (eProperty.Strength, -2));
+            item.ExtraBonusType = (int)eProperty.Strength;
+            item.ExtraBonus = 4;
+            int expected = BotGearValue.Value(profile, Ring(45, (eProperty.Strength, 9)), Ring(45, (eProperty.Strength, 6)));
+            Assert.That(BotGearValue.Value(profile, item, old), Is.EqualTo(expected));
+            long before = System.GC.GetAllocatedBytesForCurrentThread();
+            int sum = 0;
+            for (int i = 0; i < 1000; i++) sum += BotGearValue.Value(profile, item, old);
+            long allocated = System.GC.GetAllocatedBytesForCurrentThread() - before;
+            Assert.That(sum, Is.EqualTo(expected * 1000));
+            Assert.That(allocated, Is.LessThan(32000));
+        }
+
+        [Test]
         public void AWarriorWantsStrengthNotPiety()
         {
             DbInventoryItem strength = Ring(45, (eProperty.Strength, 15));

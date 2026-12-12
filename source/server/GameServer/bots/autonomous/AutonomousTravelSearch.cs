@@ -27,11 +27,13 @@ public sealed class AutonomousTravelSearch
     private readonly Zone _zone;
     private readonly Vector3 _from, _goal;
     internal Vector3 Goal => _goal;
+    internal AutonomousZoneBoundaryRouting.Step? AvoidReverseOf;
     internal bool MatchesOrigin(IPathfindingMgr nav, Zone zone, Vector3 from) =>
         _nav == nav && _zone == zone && _from == from && !Expired;
     private long _started;
     internal bool Expired => Stopwatch.GetElapsedTime(_started).TotalSeconds >= 30;
     private int _queries;
+    private Func<bool> _formationDeadline;
     private readonly record struct Proof(Zone Zone, AutonomousCorridorCache.Key Key, bool Door);
     private Dictionary<Proof, bool> _answers;
     private Proof _partial;
@@ -94,6 +96,17 @@ public sealed class AutonomousTravelSearch
         finally { _active = previous; }
     }
 
+    // New groups are provisional. Their roster may change before the next
+    // pass, so keep only completed shared corridor proofs on deferral.
+    public static T PlanFormation<T>(IPathfindingMgr nav, Func<bool> expired, Func<T> plan) where T : class
+    {
+        var previous = _active;
+        _active = new AutonomousTravelSearch(nav, null, default, default) { _formationDeadline = expired };
+        try { return plan(); }
+        catch (Pause) { return null; }
+        finally { _active = previous; }
+    }
+
     internal bool TryGet(Zone zone, AutonomousCorridorCache.Key key, bool door, out bool answer)
     {
         answer = false;
@@ -104,7 +117,7 @@ public sealed class AutonomousTravelSearch
     {
         // The shared zone cache can evict the beginning of a long search between turns.
         // Keep a private copy for this request only, never an answer for changed geometry.
-        if (NavigationGeometryRevision.Read(zone) != key.Revision) return;
+        if (_formationDeadline != null || NavigationGeometryRevision.Read(zone) != key.Revision) return;
         _answers ??= new();
         // The planner bounds the number of candidates. Truncating the memo halfway
         // through one of those lists would repeat the same tail on every turn.
@@ -124,6 +137,11 @@ public sealed class AutonomousTravelSearch
 
     internal void BeforeQuery(Zone zone, AutonomousCorridorCache.Key key, ReadOnlySpan<Vector3> visited = default)
     {
+        if (_formationDeadline != null)
+        {
+            if (_formationDeadline()) throw new Pause();
+            return;
+        }
         // Always allow one new query, even if reconstructing candidates took a whole slice.
         if (_queries > 0 && (_queries >= QueriesPerSlice ||
             Stopwatch.GetElapsedTime(_started).TotalMilliseconds >= SliceMilliseconds))

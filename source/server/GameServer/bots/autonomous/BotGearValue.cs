@@ -79,9 +79,12 @@ namespace DOL.GS
                 }
                 profile.FillRoles();
                 if (bot.Inventory != null)
+                {
+                    Span<(eProperty, int)> buffer = stackalloc (eProperty, int)[BonusSlots];
                     foreach (DbInventoryItem item in bot.Inventory.EquippedItems)
-                        foreach ((eProperty property, int value) in Bonuses(item))
+                        foreach ((eProperty property, int value) in ReadBonuses(item, buffer))
                             profile.Worn[property] = profile.WornBonus(property) + value;
+                }
                 return profile;
             }
 
@@ -130,6 +133,40 @@ namespace DOL.GS
             eProperty.BuffEffectiveness, eProperty.DebuffEffectiveness, eProperty.HealingEffectiveness, eProperty.SpellDuration,
             eProperty.ArcaneSyphon, eProperty.Fatigue,
         ];
+
+        // Ten regular slots plus the extra bonus. A vendor comparison can score hundreds
+        // of items. Keep the two small totals on the caller's stack, in first-seen order.
+        private const int BonusSlots = 11;
+        private static ReadOnlySpan<(eProperty Property, int Value)> ReadBonuses(DbInventoryItem item,
+            Span<(eProperty Property, int Value)> buffer)
+        {
+            if (item == null) return default;
+            int count = 0;
+            Add(buffer, ref count, item.Bonus1Type, item.Bonus1);
+            Add(buffer, ref count, item.Bonus2Type, item.Bonus2);
+            Add(buffer, ref count, item.Bonus3Type, item.Bonus3);
+            Add(buffer, ref count, item.Bonus4Type, item.Bonus4);
+            Add(buffer, ref count, item.Bonus5Type, item.Bonus5);
+            Add(buffer, ref count, item.Bonus6Type, item.Bonus6);
+            Add(buffer, ref count, item.Bonus7Type, item.Bonus7);
+            Add(buffer, ref count, item.Bonus8Type, item.Bonus8);
+            Add(buffer, ref count, item.Bonus9Type, item.Bonus9);
+            Add(buffer, ref count, item.Bonus10Type, item.Bonus10);
+            Add(buffer, ref count, item.ExtraBonusType, item.ExtraBonus);
+            return buffer[..count];
+
+            static void Add(Span<(eProperty Property, int Value)> slots, ref int count, int type, int value)
+            {
+                if (type < 0 || value == 0) return;
+                for (int i = 0; i < count; i++)
+                    if (slots[i].Property == (eProperty)type)
+                    {
+                        slots[i].Value += value;
+                        return;
+                    }
+                slots[count++] = ((eProperty)type, value);
+            }
+        }
 
         /// <summary>Every (property, amount) bonus an item gives (the ten bonus slots and the extra bonus).</summary>
         public static IEnumerable<(eProperty Property, int Value)> Bonuses(DbInventoryItem item)
@@ -331,12 +368,8 @@ namespace DOL.GS
             if (profile == null)
                 return baseValue;
 
-            var occupantBonus = new Dictionary<eProperty, int>();
-            foreach ((eProperty property, int value) in Bonuses(occupant))
-                occupantBonus[property] = occupantBonus.GetValueOrDefault(property) + value;
-            var itemBonus = new Dictionary<eProperty, int>();
-            foreach ((eProperty property, int value) in Bonuses(item))
-                itemBonus[property] = itemBonus.GetValueOrDefault(property) + value;
+            var occupantBonus = ReadBonuses(occupant, stackalloc (eProperty, int)[BonusSlots]);
+            var itemBonus = ReadBonuses(item, stackalloc (eProperty, int)[BonusSlots]);
 
             double worth = 0;
             foreach ((eProperty property, int value) in itemBonus)
@@ -353,7 +386,10 @@ namespace DOL.GS
                 double counted = value;
                 if (cap != int.MaxValue)
                 {
-                    int room = Math.Max(0, cap - (profile.WornBonus(property) - occupantBonus.GetValueOrDefault(property)));
+                    int removed = 0;
+                    foreach (var old in occupantBonus)
+                        if (old.Property == property) { removed = old.Value; break; }
+                    int room = Math.Max(0, cap - (profile.WornBonus(property) - removed));
                     counted = Math.Min(value, room) + OverCapShare * Math.Max(0, value - room);
                 }
                 worth += weight * counted;

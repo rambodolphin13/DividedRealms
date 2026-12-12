@@ -53,6 +53,43 @@ public class UT_AutonomousTravelSearch
     }
 
     [Test]
+    public void FormationDeadlineCanInterruptOneCorridorWithoutRecordingFailure()
+    {
+        var nav = new Mesh { Partial = true, Reachable = (_, _) => true };
+        Zone zone = Map(62042);
+        bool Walk() => AutonomousZoneItinerary.HasDirectCorridor(nav, zone, default, new(1300, 0, 0));
+        string result = AutonomousTravelSearch.PlanFormation(nav, () => nav.Calls >= 4,
+            () => Walk() ? "connected" : "failed");
+        Assert.That(result, Is.Null);
+        Assert.That(nav.Calls, Is.EqualTo(4));
+        Assert.That(Walk(), Is.True);
+        Assert.That(nav.Calls, Is.EqualTo(17));
+    }
+
+    [Test]
+    public void RepeatedBacktrackCanUseAnotherCrossingWithoutChangingTheSharedRoute()
+    {
+        var region = new Region(new RegionData { Id = 62044, Name = "test", Description = "test", Mobs = [] });
+        Zone from = Map(62044, region), to = Map(62045, region, 65536);
+        region.Zones.Add(from);
+        region.Zones.Add(to);
+        Vector3 start = new(64000, 1000, 512), goal = new(67000, 1000, 512);
+        var nav = new Mesh { Reachable = (_, _) => true };
+        Assert.That(AutonomousZoneItinerary.TryNextStep(region, from, to, start, goal, nav, out var first), Is.True);
+        var last = new AutonomousZoneBoundaryRouting.Step(first.Outside, first.Inside);
+        AutonomousTravelSearch pending = null;
+        AutonomousZoneBoundaryRouting.Step alternative = default;
+        bool? result = null;
+        for (int i = 0; i < 100 && result == null; i++)
+            result = AutonomousZoneItinerary.PlanTravelStep(ref pending, region, from, to, start, goal, nav,
+                out alternative, out _, previous: last);
+        Assert.That(result, Is.True);
+        Assert.That(AutonomousZoneBoundaryRouting.IsReversal(last, alternative), Is.False);
+        Assert.That(AutonomousZoneItinerary.TryNextStep(region, from, to, start, goal, nav, out var shared), Is.True);
+        Assert.That(shared, Is.EqualTo(first));
+    }
+
+    [Test]
     public void LateCrossingSurvivesDeferralWithoutCachingAFailedZoneStep()
     {
         var region = new Region(new RegionData { Id = 62001, Name = "test", Description = "test", Mobs = [] });

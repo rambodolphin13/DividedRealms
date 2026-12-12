@@ -161,6 +161,7 @@ namespace DOL.GS
         public static bool? PlanTravelStep(ref AutonomousTravelSearch pending, Region region, Zone from, Zone to,
             Vector3 start, Vector3 goal, IPathfindingMgr nav, out AutonomousZoneBoundaryRouting.Step step,
             out Vector3 plannedGoal, Func<Zone, bool> allowed = null,
+            AutonomousZoneBoundaryRouting.Step? previous = null,
             [CallerMemberName] string caller = "", [CallerFilePath] string callerFile = "")
         {
             if (pending != null && pending.MatchesOrigin(nav, from, start) && to != null && Contains(to, pending.Goal) &&
@@ -168,8 +169,26 @@ namespace DOL.GS
                 goal = pending.Goal;
             plannedGoal = goal;
             AutonomousZoneBoundaryRouting.Step resolved = default;
-            bool? found = AutonomousTravelSearch.Run(ref pending, nav, from, start, goal,
-                () => TryNextStep(region, from, to, start, goal, nav, out resolved, allowed, caller, callerFile));
+            bool? found = AutonomousTravelSearch.Run(ref pending, nav, from, start, goal, Plan);
+
+            bool Plan()
+            {
+                if (!TryNextStep(region, from, to, start, goal, nav, out resolved, allowed, caller, callerFile))
+                    return false;
+                if (previous is not { } last || !AutonomousZoneBoundaryRouting.IsReversal(last, resolved))
+                    return true;
+                // A repeated backtrack: look for a proven alternative for this actor
+                // only. Keep the original result and cycle recovery if there is none.
+                var work = AutonomousTravelSearch.For(nav);
+                work.AvoidReverseOf = last;
+                try
+                {
+                    if (TryNextStepCore(region, from, to, start, goal, nav, out var alternate, allowed))
+                        resolved = alternate;
+                }
+                finally { work.AvoidReverseOf = null; }
+                return true;
+            }
             step = resolved;
             return found;
         }
@@ -189,6 +208,8 @@ namespace DOL.GS
                 // spot, zone pair, goal area and allowed zones fail the same way for a while.
                 step = default;
                 if (region == null || from == null || to == null) return false;
+                if (AutonomousTravelSearch.For(nav)?.AvoidReverseOf != null)
+                    return TryNextStepCore(region, from, to, start, goal, nav, out step, allowed);
                 int allowedMask = 0;
                 if (allowed != null)
                     foreach (Zone zone in region.Zones) allowedMask = allowedMask * 31 + (allowed(zone) ? zone.ID : 0);
@@ -483,6 +504,8 @@ namespace DOL.GS
                 // With seam data an unlisted crossing takes the area of the listed point at the same
                 // spot: none means it is not on real ground, and passing through, its ground must
                 // continue along the zone chain. Checked first: data lookups, no corridor proofs.
+                if (AutonomousTravelSearch.For(nav)?.AvoidReverseOf is { } last &&
+                    AutonomousZoneBoundaryRouting.IsReversal(last, candidate)) continue;
                 if (AutonomousSeamCrossingQuarantine.IsQuarantined(topology.RegionId, candidate.Inside))
                 {
                     _probeTrace?.Add($"  {edge.From.ID}>{edge.To.ID} {(listed ? "seam" : "sample")} {candidate.Inside} benched (bots could not reach it)");

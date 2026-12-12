@@ -2164,6 +2164,10 @@ public static partial class AutonomousBotGroupCoordinator
                                               AutonomousGroupMatchmakingPatience.PairStage(leaderStage, PatienceOf(candidate))),
                                           midFightAllowed: true)))
                 .OrderBy(candidate => AutonomousBotRealmGuilds.GuildmateRank(leader, candidate))
+                // Keep mid-fight recruitment available when roles are scarce, but prefer
+                // members who can actually set off before the attendance clock starts.
+                .ThenBy(candidate => pve && (candidate.InCombat || candidate.IsAttacking ||
+                    (candidate.Brain as BotBrain)?.HasAggro == true))
                 // Then the leader's friends (AutonomousBotBonds): bots who had good groups together look for each other.
                 .ThenBy(candidate => pve ? AutonomousBotBonds.FriendRank(leader, candidate) : 0)
                 .ThenBy(candidate => pve ? 0 : Math.Abs(candidate.Level - leader.Level))
@@ -2257,7 +2261,8 @@ public static partial class AutonomousBotGroupCoordinator
             return spent >= RendezvousBudgetMilliseconds;
         }
 
-        Session session = NewSession(group, leader, size, objectiveKind, overBudget: OverBudget);
+        Session session = AutonomousTravelSearch.PlanFormation(PathfindingProvider.Instance, OverBudget,
+            () => NewSession(group, leader, size, objectiveKind, overBudget: OverBudget));
         deferred = session == null && spent >= RendezvousBudgetMilliseconds;
         if (deferred)
         {
