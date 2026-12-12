@@ -9,6 +9,7 @@ using DOL.GS.PropertyCalc;
 using DOL.GS.ServerProperties;
 using DOL.GS.ServerRules;
 using DOL.GS.Trials;
+using DOL.Logging;
 using NUnit.Framework;
 
 namespace DOL.UnitTests
@@ -16,6 +17,9 @@ namespace DOL.UnitTests
     [TestFixture, NonParallelizable]
     public class UT_TrialStarterPopulation
     {
+        [OneTimeSetUp]
+        public void InitializeLogging() => LoggerManager.InitializeWithExplicitLibrary(null, LogLibrary.None);
+
         private sealed class Server : GameServer
         {
             protected override IServerRules ServerRulesImpl => new NormalServerRules();
