@@ -89,6 +89,8 @@ try
 
     var tools = new TestTools(null);
     Tool Find(string name) => tools.All.Single(t => t.Name == name);
+    foreach (string name in new[] { "move_item", "use_item" })
+        Check(Find(name).Schema["properties"]?["wait_ms"]?["type"]?.ToString() == "integer", name + " exposes its reply window");
     var replay = new ReproHistory();
     replay.Remember(Find("login"), new JsonObject { ["name"] = "Demo", ["class"] = "cleric", ["password"] = "never-save", ["session"] = "private" });
     replay.Remember(Find("command"), new JsonObject { ["text"] = "/loc" });

@@ -109,11 +109,11 @@ namespace OfflineDaoc.TestClient
             All.Add(Make("use_ability", "Use an ability or style by name.", UseAbility, new[] { "name" }, ("name", "string", ""),
                 ("wait_ms", "integer", "Default 1000")));
             All.Add(Make("inventory", "Carried and worn items by slot.", Inventory, none));
-            All.Add(Make("use_item", "Use the item in a slot.", UseItem, new[] { "slot" }, ("slot", "integer", ""), ("type", "integer", "1 use (default), 0 click")));
+            All.Add(Make("use_item", "Use the item in a slot.", UseItem, new[] { "slot" }, ("slot", "integer", ""), ("type", "integer", "1 use (default), 0 click"), ("wait_ms", "integer", "Reply window in milliseconds, 0 to 30000, default 1000")));
             All.Add(Make("move_item", "Move, swap or equip an item.", MoveItem, new[] { "to" }, ("from", "integer", "Slot, or give from_name"),
                 ("from_name", "string", "Instead of from: the first backpack item (slots 40-79) whose name has this text, e.g. one just made with /item create"),
                 ("to", "integer", ""),
-                ("count", "integer", "Default 1")));
+                ("count", "integer", "Default 1"), ("wait_ms", "integer", "Reply window in milliseconds, 0 to 30000, default 500")));
             All.Add(Make("interact", "Right-click a living or object.", Interact, new[] { "who" }, ("who", "string", ""), ("wait_ms", "integer", "Default 800")));
             All.Add(Make("pick_up", "Pick up an object on the ground.", PickUp, new[] { "who" }, ("who", "string", "")));
             All.Add(Make("craft", "Craft a recipe by its client recipe id (tdl.crf), as the crafting window does; waits for the result.", Craft,
@@ -713,7 +713,7 @@ namespace OfflineDaoc.TestClient
             TestSession s = Session(a);
             long since = s.LastSeq;
             s.UseSlot(Whole(a, "slot", 0), Whole(a, "type", 1));
-            return Collect(s, since, 1000);
+            return Collect(s, since, Math.Clamp(Whole(a, "wait_ms", 1000), 0, 30000));
         }
 
         object MoveItem(JsonObject a)
@@ -730,7 +730,7 @@ namespace OfflineDaoc.TestClient
                 from = (int)item["slot"];
             }
             s.MoveItem(from, Whole(a, "to", 0), Whole(a, "count", 1));
-            return Collect(s, since, 500);
+            return Collect(s, since, Math.Clamp(Whole(a, "wait_ms", 500), 0, 30000));
         }
 
         object Interact(JsonObject a)
