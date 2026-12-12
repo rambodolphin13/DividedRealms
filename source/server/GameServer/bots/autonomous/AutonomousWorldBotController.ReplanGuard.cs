@@ -51,7 +51,8 @@ namespace DOL.GS
             }
             if (bot.IsMoving || now < _nextReplanGuardScanTick)
                 return false;
-            _nextReplanGuardScanTick = now + AutonomousReplanGuardPolicy.ScanMilliseconds + bot.ObjectID % 200;
+            int scanDelay = AutonomousReplanGuardPolicy.ScanMilliseconds + bot.ObjectID % 200;
+            _nextReplanGuardScanTick = now + scanDelay;
 
             Zone zone = bot.CurrentZone;
             if (zone == null || IsSafeArea(bot))
@@ -66,6 +67,14 @@ namespace DOL.GS
             if (threats.Length == 0)
             {
                 _replanStepBacks = 0;
+                if (_nextPlanTick > now && aggressors.Length > 0 && bot.Brain is BotBrain watching)
+                {
+                    float closest = float.MaxValue;
+                    foreach (GameNPC npc in aggressors)
+                        if (npc.IsMoving)
+                            closest = Math.Min(closest, AutonomousReplanGuardPolicy.Slack(here, Monster(npc), margin));
+                    watching.ThinkInterval = AutonomousReplanGuardPolicy.WaitInterval(watching.ThinkInterval, scanDelay, closest);
+                }
                 return HoldRoadRest(bot, now);
             }
             if (_replanStepBacks >= ReplanStepBackLimit)
@@ -98,7 +107,9 @@ namespace DOL.GS
                 }
             }
             // No way out: stay and defend; look again in a few seconds (each BackAwayFrom failure is logged).
-            _nextReplanGuardScanTick = now + 5_000;
+            _nextReplanGuardScanTick = now + AutonomousReplanGuardPolicy.BlockedRetryMilliseconds;
+            if (bot.Brain is BotBrain blocked)
+                blocked.ThinkInterval = Math.Min(blocked.ThinkInterval, AutonomousReplanGuardPolicy.BlockedRetryMilliseconds);
             if (now >= _nextReplanNoWayLogTick && BotDiagnostics.Enabled)
             {
                 _nextReplanNoWayLogTick = now + 30_000;

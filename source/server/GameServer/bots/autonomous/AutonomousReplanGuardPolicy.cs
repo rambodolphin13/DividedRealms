@@ -23,7 +23,16 @@ namespace DOL.GS
         public const int DungeonMargin = AutonomousRouteThreatPolicy.RangedMargin + AutonomousRouteThreatPolicy.RetreatClearance;
         /// <summary>How far past the reach a trail point must be to count as clear.</summary>
         public const int TrailClearance = AutonomousRouteThreatPolicy.RetreatClearance;
-        public const long ScanMilliseconds = 1_000;
+        public const int ScanMilliseconds = 1_000;
+        public const int BlockedRetryMilliseconds = 5_000;
+
+        // DR-647: at high populations the normal planning interval can outlast the guard's next scan.
+        // A moving monster just outside the safety margin can cross it before that next decision.
+        public static int WaitInterval(int normalInterval, int scanDelay, float nearestMovingSlack)
+        {
+            return nearestMovingSlack < TrailClearance ? Math.Min(normalInterval, scanDelay) : normalInterval;
+        }
+
         /// <summary>A new trail point every this many units walked, the newest kept.</summary>
         public const float TrailSpacing = 200f;
         public const int TrailLength = 24;

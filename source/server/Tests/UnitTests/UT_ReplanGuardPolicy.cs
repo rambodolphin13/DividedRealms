@@ -11,6 +11,18 @@ public sealed class UT_ReplanGuardPolicy
     private static AutonomousSoloPackPolicy.Monster At(float x, float y, int aggro = 400) => new(new Vector3(x, y, 0), aggro);
 
     [Test]
+    public void AWaitingBotWatchesNearbyMovementWithoutAcceleratingSafePlansOrSlowingCombat()
+    {
+        int background = AutonomousFidelityPolicy.IntervalMilliseconds(eAutonomousThinkMode.Planning, eAutonomousFidelity.Efficient, 4500);
+        int scan = AutonomousReplanGuardPolicy.ScanMilliseconds + 37;
+        Assert.That(background, Is.GreaterThan(AutonomousReplanGuardPolicy.BlockedRetryMilliseconds));
+        Assert.That(AutonomousReplanGuardPolicy.WaitInterval(background, scan, 1), Is.EqualTo(scan));
+        Assert.That(AutonomousReplanGuardPolicy.WaitInterval(background, scan, AutonomousReplanGuardPolicy.TrailClearance), Is.EqualTo(background));
+        Assert.That(AutonomousReplanGuardPolicy.WaitInterval(background, scan, float.MaxValue), Is.EqualTo(background));
+        Assert.That(AutonomousReplanGuardPolicy.WaitInterval(500, scan, 1), Is.EqualTo(500));
+    }
+
+    [Test]
     public void AMonsterWhoseReachCoversTheBotIsAThreat()
     {
         AutonomousSoloPackPolicy.Monster[] room = [At(500, 0)];
