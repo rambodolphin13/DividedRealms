@@ -1,19 +1,28 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using DOL.Database;
 using DOL.GS;
 using DOL.GS.Spells;
+using DOL.Logging;
 using NUnit.Framework;
 
 namespace DOL.UnitTests
 {
     [TestFixture, NonParallelizable]
-    public sealed class UT_BotPoisonCoating : SkillBase
+    public sealed class UT_BotPoisonCoating
     {
         private const int MinorLethalPoison = 77400;
         private static readonly SpellLine Envenom = new("Infiltrator Envenom", "Envenom", Specs.Envenom, false);
         private Spell _previous;
+        private EpicTestServerScope _server;
+        private PetTestLanguageScope _language;
+
+        private sealed class Index : SkillBase
+        {
+            public static Dictionary<int, Spell> Spells => m_spellIndex;
+        }
 
         private sealed class Assassin : GameBot
         {
@@ -54,8 +63,11 @@ namespace DOL.UnitTests
         [SetUp]
         public void SetUp()
         {
-            m_spellIndex.TryGetValue(MinorLethalPoison, out _previous);
-            m_spellIndex[MinorLethalPoison] = new Spell(new DbSpell
+            LoggerManager.InitializeWithExplicitLibrary(null, LogLibrary.None);
+            _server = new EpicTestServerScope();
+            _language = new PetTestLanguageScope();
+            Index.Spells.TryGetValue(MinorLethalPoison, out _previous);
+            Index.Spells[MinorLethalPoison] = new Spell(new DbSpell
             {
                 SpellID = MinorLethalPoison, Name = "Minor Lethal Poison", Type = "DamageOverTime",
                 Target = "Enemy", Damage = 9, Duration = 20, Frequency = 39
@@ -66,9 +78,11 @@ namespace DOL.UnitTests
         public void TearDown()
         {
             if (_previous == null)
-                m_spellIndex.Remove(MinorLethalPoison);
+                Index.Spells.Remove(MinorLethalPoison);
             else
-                m_spellIndex[MinorLethalPoison] = _previous;
+                Index.Spells[MinorLethalPoison] = _previous;
+            _language.Dispose();
+            _server.Dispose();
         }
 
         private static Spell Buff(string type = "PoisonCoating")
@@ -111,7 +125,7 @@ namespace DOL.UnitTests
             npc.Level = 5;
             Assert.That(new Coating(npc, Buff()).Child.Damage, Is.EqualTo(0.9));
             Assert.That(new OtherProc(Bot(5), Buff("OffensiveProc")).Child.Damage, Is.EqualTo(0.9));
-            Assert.That(GetSpellByID(MinorLethalPoison).Damage, Is.EqualTo(9));
+            Assert.That(SkillBase.GetSpellByID(MinorLethalPoison).Damage, Is.EqualTo(9));
         }
     }
 }
