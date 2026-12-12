@@ -487,7 +487,7 @@ namespace DOL.UnitTests
             Assert.That(BotGroupSupport.TryReserveOrderedResurrection(_fighter, _enemy), Is.False);
             object Scan(string name, params object[] args) => typeof(BotBrain).GetMethod(name, Hidden).Invoke(_fighter.Brain, args);
             Assert.That(Scan("HasResurrectionDuty"), Is.False);
-            Assert.That(Scan("GroupmateHasStrongerSpeed", new Spell(new DbSpell { Type = "SpeedEnhancement" }, 10)), Is.False);
+            Assert.That(Scan("GroupmateHasStrongerSpeed", new Spell(new DbSpell { Type = "SpeedEnhancement", Target = "Group" }, 10)), Is.False);
             Assert.That(Scan("GroupIsHitting", _enemy), Is.False);
             Assert.That(Scan("GroupFightsUncontrolled"), Is.False);
         }
