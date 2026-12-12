@@ -1,0 +1,111 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Numerics;
+
+namespace DOL.GS;
+
+/// <summary>
+/// DR-680. One bot's unfinished zone crossing or merchant approach. Replay the planner's
+/// normal candidate order on each turn, retaining only exact geometry answers. A pause
+/// unwinds before any caller can record a failed crossing, road or service.
+/// </summary>
+public sealed class AutonomousTravelSearch
+{
+    public const int SliceMilliseconds = 20;
+    public const int QueriesPerSlice = 24;
+    public const int RetryMilliseconds = 100;
+    private sealed class Pause : Exception { }
+
+    // The caller owns the work between turns. Only synchronous corridor and road
+    // checks inside Run participate, even if the next turn runs on another thread.
+    [ThreadStatic] private static AutonomousTravelSearch _active;
+    internal static AutonomousTravelSearch For(IPathfindingMgr nav) =>
+        ReferenceEquals(_active?._nav, nav) ? _active : null;
+
+    private readonly IPathfindingMgr _nav;
+    private readonly Zone _zone;
+    private readonly Vector3 _from, _goal;
+    private long _started;
+    internal bool Expired => Stopwatch.GetElapsedTime(_started).TotalSeconds >= 30;
+    private int _queries;
+    private readonly record struct Proof(Zone Zone, AutonomousCorridorCache.Key Key, bool Door);
+    private Dictionary<Proof, bool> _answers;
+    private Proof _partial;
+    private Vector3[] _visited;
+    private int _count;
+
+    private AutonomousTravelSearch(IPathfindingMgr nav, Zone zone, Vector3 from, Vector3 goal)
+    {
+        _nav = nav;
+        _zone = zone;
+        _from = from;
+        _goal = goal;
+    }
+
+    /// <returns>True or false for a completed search, null to resume on the next turn.</returns>
+    public static bool? Run(ref AutonomousTravelSearch pending, IPathfindingMgr nav,
+        Zone zone, Vector3 from, Vector3 goal, Func<bool> plan)
+    {
+        var work = pending;
+        pending = null;
+        if (work == null || work._nav != nav || work._zone != zone || work._from != from || work._goal != goal)
+            work = new(nav, zone, from, goal);
+
+        var previous = _active;
+        _active = work;
+        work._started = Stopwatch.GetTimestamp();
+        work._queries = 0;
+        try { return plan(); }
+        catch (Pause)
+        {
+            pending = work;
+            return null;
+        }
+        finally { _active = previous; }
+    }
+
+    internal bool TryGet(Zone zone, AutonomousCorridorCache.Key key, bool door, out bool answer)
+    {
+        answer = false;
+        return _answers != null && _answers.TryGetValue(new(zone, key, door), out answer);
+    }
+
+    internal void Remember(Zone zone, AutonomousCorridorCache.Key key, bool door, bool answer)
+    {
+        // The shared zone cache can evict the beginning of a long search between turns.
+        // Keep a private copy for this request only, never an answer for changed geometry.
+        if (NavigationGeometryRevision.Read(zone) != key.Revision) return;
+        _answers ??= new();
+        if (_answers.Count < 8192) _answers.TryAdd(new(zone, key, door), answer);
+    }
+
+    // A corridor may take up to 16 native queries. Keep its actual visited points so
+    // resuming preserves both the segment limit and the existing cycle check.
+    internal int Resume(Zone zone, AutonomousCorridorCache.Key key, Span<Vector3> visited)
+    {
+        if (_count == 0 || _partial != new Proof(zone, key, false)) return 1;
+        _visited.AsSpan(0, _count).CopyTo(visited);
+        int count = _count;
+        _count = 0;
+        return count;
+    }
+
+    internal void BeforeQuery(Zone zone, AutonomousCorridorCache.Key key, ReadOnlySpan<Vector3> visited = default)
+    {
+        // Always allow one new query, even if reconstructing candidates took a whole slice.
+        if (_queries > 0 && (_queries >= QueriesPerSlice ||
+            Stopwatch.GetElapsedTime(_started).TotalMilliseconds >= SliceMilliseconds))
+        {
+            if (visited.Length > 1)
+            {
+                _partial = new(zone, key, false);
+                _visited ??= new Vector3[17];
+                visited.CopyTo(_visited);
+                _count = visited.Length;
+            }
+            throw new Pause();
+        }
+        _queries++;
+    }
+}

@@ -103,6 +103,8 @@ namespace DOL.GS
         private readonly record struct FailedSavageMeleePullHandoff(ushort TargetId, ushort RegionId,
             Group Group, string AssignmentId, long RetryAfterTick);
         private long _nextMoveOrderTick;
+        private AutonomousTravelSearch _boundarySearch;
+        private AutonomousTravelSearch _serviceSearch;
         private long _nextDarknessFallsEvacuationProbeTick;
         private Vector3 _lastDarknessFallsEvacuationPosition;
         private long _lastDarknessFallsEvacuationProgressTick;
@@ -357,6 +359,8 @@ namespace DOL.GS
             try
             {
                 long nowTick = GameLoop.GameLoopTime;
+                if (_boundarySearch?.Expired == true) _boundarySearch = null;
+                if (_serviceSearch?.Expired == true) _serviceSearch = null;
                 // Living Server body language for a bot that is just standing around (no-op when the switch is off).
                 AutonomousBotBodyLanguage.Ambient(bot, brain.HasAggro);
                 RunTelemetry.BotTick(bot);
@@ -1225,6 +1229,7 @@ namespace DOL.GS
             // A new service, or the same one again after a break in routing (a fight, the next task), starts a new clock.
             if (_serviceRoutingNpc != _serviceNpc || GameLoop.GameLoopTime - _serviceRoutingLastTick > 30_000)
             {
+                _serviceSearch = null;
                 _serviceRoutingNpc = _serviceNpc;
                 _serviceRoutingSinceTick = GameLoop.GameLoopTime;
             }
@@ -1278,10 +1283,21 @@ namespace DOL.GS
                     // authored point preserves legacy behavior without a mesh.
                     // The Realm Exchange prefers a point with a clear view of the
                     // broker so bots never trade through a pillar or hallway wall.
-                    if (!TryResolveConnectedApproach(bot, rawPoint, Math.Max(16, interactionRadius - 16), out point,
-                            needed == eWorldServiceKind.RealmExchange
-                                ? AutonomousZonePointApproach.ClearSightOf(PathfindingProvider.Instance, _serviceNpc.CurrentZone, rawPoint)
-                                : null) &&
+                    var nav = PathfindingProvider.Instance;
+                    bool Resolve() => TryResolveConnectedApproach(bot, rawPoint, Math.Max(16, interactionRadius - 16), out point,
+                        needed == eWorldServiceKind.RealmExchange
+                            ? AutonomousZonePointApproach.ClearSightOf(nav, _serviceNpc.CurrentZone, rawPoint)
+                            : null);
+                    bool? connected = bot.CurrentZone == _serviceNpc.CurrentZone
+                        ? AutonomousTravelSearch.Run(ref _serviceSearch, nav, bot.CurrentZone,
+                            new(bot.X, bot.Y, bot.Z), rawPoint, Resolve)
+                        : Resolve();
+                    if (connected == null)
+                    {
+                        ResumeTravelSearchSoon(bot);
+                        return true; // No failed approach, service skip or fallback movement yet.
+                    }
+                    if (connected == false &&
                         _serviceApproachFailures.Observe(AutonomousServiceReachability.Key(_serviceNpc),
                             Vector3.Distance(new(bot.X, bot.Y, bot.Z), rawPoint), GameLoop.GameLoopTime))
                     {
@@ -5512,6 +5528,34 @@ namespace DOL.GS
             return move;
         }
 
+        // A retarget can leave a superseded movement order active. Stop it once so
+        // the search origin stays put. Normal combat and goal selection still run.
+        private void ResumeTravelSearchSoon(GameBot bot)
+        {
+            if (bot.IsMoving || bot.movementComponent.HasPendingMoveRequest)
+            {
+                bot.StopMovingOnPath();
+                bot.StopMoving();
+            }
+            _nextMoveOrderTick = 0;
+            _lastRouteProgressTick = GameLoop.GameLoopTime;
+            if (bot.Brain is BotBrain brain)
+                brain.ThinkInterval = Math.Min(brain.ThinkInterval, AutonomousTravelSearch.RetryMilliseconds);
+        }
+
+        private bool? PlanBoundary(GameBot bot, Zone from, Zone to, Vector3 current, Vector3 destination,
+            out AutonomousZoneBoundaryRouting.Step step)
+        {
+            var nav = PathfindingProvider.Instance;
+            AutonomousZoneBoundaryRouting.Step resolved = default;
+            bool? found = AutonomousTravelSearch.Run(ref _boundarySearch, nav, from, current, destination,
+                () => AutonomousZoneItinerary.TryNextStep(bot.CurrentRegion, from, to, current, destination,
+                    nav, out resolved, zone => AutonomousRealmBoundary.Allows(bot.Realm, bot.CurrentRegionID, zone.ID),
+                    caller: nameof(IssuePath)));
+            step = resolved;
+            return found;
+        }
+
         private bool IssuePath(GameBot bot, Vector3 destination, Vector3? validatedContinuation = null,
             bool preciseArrival = false, bool retargetWhileMoving = false,
             [System.Runtime.CompilerServices.CallerMemberName] string caller = "")
@@ -5713,10 +5757,13 @@ namespace DOL.GS
             {
                 if (!_resolvedBoundaryStep.HasValue || _resolvedBoundaryZone != currentZone)
                 {
-                    IPathfindingMgr nav = PathfindingProvider.Instance;
-                    if (!AutonomousZoneItinerary.TryNextStep(bot.CurrentRegion, currentZone, destinationZone,
-                            current, destination, nav, out var resolved,
-                            zone => AutonomousRealmBoundary.Allows(bot.Realm, bot.CurrentRegionID, zone.ID)))
+                    bool? found = PlanBoundary(bot, currentZone, destinationZone, current, destination, out var resolved);
+                    if (found == null)
+                    {
+                        ResumeTravelSearchSoon(bot);
+                        return true; // No route failure, fallback transit or quarantine until the search finishes.
+                    }
+                    if (found == false)
                     {
                         if (TryPlanCapitalTransit(bot, destination))
                             return HandleCapitalTransit(bot);
@@ -6527,6 +6574,8 @@ namespace DOL.GS
 
         private void ResetRouteOrderState()
         {
+            _boundarySearch = null;
+            _serviceSearch = null;
             _capitalTransit = null;
             _resolvedBoundaryStep = null;
             _resolvedBoundaryZone = null;
