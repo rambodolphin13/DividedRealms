@@ -116,7 +116,8 @@ namespace DOL.UnitTests
             Actor bot = Bot();
             bot.CurrentRegion = region;
             bot.X = start; bot.Y = 1000; bot.Z = 512;
-            bot.movementComponent = new NpcMovementComponent(bot);
+            // An uninitialized actor bypasses the normal GameLiving / GameNPC field binding.
+            ((GameLiving)bot).movementComponent = bot.movementComponent = new NpcMovementComponent(bot);
             var master = (GameStableMaster)RuntimeHelpers.GetUninitializedObject(typeof(GameStableMaster));
             master.CurrentRegion = region;
             master.ObjectState = GameObject.eObjectState.Active;
