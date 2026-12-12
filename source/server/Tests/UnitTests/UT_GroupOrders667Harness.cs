@@ -100,7 +100,6 @@ namespace DOL.UnitTests
             public override ICharacterClass CharacterClass => TestClass;
             public override IControlledBrain ControlledBrain { get; set; }
             public override void StopAttack() { }
-            public override void StopFollowing() { }
         }
 
         private sealed class Brain : BotBrain
