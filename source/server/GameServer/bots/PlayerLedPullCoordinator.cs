@@ -164,6 +164,9 @@ namespace DOL.GS
         public static void OnAttack(GameLiving actor, AttackData attack)
         {
             if (attack?.Target is not GameLiving target || attack.Attacker != actor || !attack.CausesCombat) return;
+            // DR-454: a landed or resisted control spell also raises OnAttackEnemy. As at cast start,
+            // it must not send companions onto the held target or cancel a pull on a different enemy.
+            if (attack.AttackType == AttackData.eAttackType.Spell && IsCrowdControl(attack.SpellHandler?.Spell)) return;
             if (actor is GamePlayer player) { LeaderEngaged(player, target); return; }
             // Do not resolve a companion's pet through GetPlayerOwner: that would
             // mistake a bot's pet for a human-initiated override of the tank gate.
