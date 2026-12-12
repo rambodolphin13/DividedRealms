@@ -1989,20 +1989,29 @@ public static partial class AutonomousBotGroupCoordinator
     public static bool FormationPassSpent(int leadersTried, long elapsedMilliseconds) =>
         leadersTried > 0 && elapsedMilliseconds >= FormationPassBudgetMilliseconds;
 
-    private static void TryFormGroups()
+    // DR-639: both 15-second timers used to fire on the same tick. Spending one party's
+    // route budget still started a second pass under the same lock. Leave the other clock
+    // due for the next tick, giving priority to the older deadline after a long pause.
+    public static eAutonomousObjectiveKind? TakeDueFormation(long now, ref long nextPve, ref long nextRvr)
     {
-        TryFormGroups(eAutonomousObjectiveKind.GroupPve);
-        TryFormGroups(eAutonomousObjectiveKind.RvR);
+        if (now < nextPve && now < nextRvr)
+            return null;
+
+        const long period = 15_000;
+        if (nextPve <= nextRvr)
+        {
+            nextPve = now + period;
+            return eAutonomousObjectiveKind.GroupPve;
+        }
+
+        nextRvr = now + period;
+        return eAutonomousObjectiveKind.RvR;
     }
 
-    private static void TryFormGroups(eAutonomousObjectiveKind objectiveKind)
+    private static void TryFormGroups()
     {
-        ref long nextFormationTick = ref objectiveKind == eAutonomousObjectiveKind.RvR
-            ? ref _nextRvrFormationTick
-            : ref _nextGroupPveFormationTick;
-        if (GameLoop.GameLoopTime < nextFormationTick)
+        if (TakeDueFormation(GameLoop.GameLoopTime, ref _nextGroupPveFormationTick, ref _nextRvrFormationTick) is not { } objectiveKind)
             return;
-        nextFormationTick = GameLoop.GameLoopTime + 15_000;
 
         // One existing low-frequency pass expires whole groups, including a
         // warband whose own members are currently all on horses or in combat.
