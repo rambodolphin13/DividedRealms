@@ -40,6 +40,8 @@ namespace DOL.GS
             ["player-event-army"] = "is following its /wavestart or /defstart event's orders",
             ["frontier-threat"] = "is engaging an enemy in the frontier",
             ["resurrect-player"] = "is resurrecting someone",
+            ["companion-rez"] = "is following your order to raise a fallen group member",
+            ["companion-cc"] = "is following your order to control the selected enemy",
             ["defensive-pull-hold"] = "is holding still for a defensive pull",
             ["necro-servant-buff"] = "is waiting for its servant to finish a buff",
             ["return-to-leader"] = "is coming back to you (or raising you)",

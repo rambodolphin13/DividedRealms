@@ -1052,8 +1052,8 @@ namespace DOL.AI.Brain
             if (enemy == null && (Body.IsAttacking || Body.InCombat || HasAggro) && Body.TargetObject is GameLiving own && own.IsAlive &&
                 GameServer.ServerRules.IsAllowedToAttack(Body, own, true))
                 enemy = own;
-            if (enemy == null && Body.Group != null)
-                enemy = Body.Group.GetMembersInTheGroup()
+            if (enemy == null && Body.Group is Group group)
+                enemy = group.GetMembersInTheGroup()
                     .Where(m => m != Body && m.IsAlive && m.IsAttacking && m.CurrentRegion == Body.CurrentRegion)
                     .Select(m => m.TargetObject as GameLiving)
                     .FirstOrDefault(t => t != null && GameServer.ServerRules.IsAllowedToAttack(Body, t, true));
@@ -3232,9 +3232,10 @@ namespace DOL.AI.Brain
         /// </summary>
         private bool GroupmateHasStrongerSpeed(Spell speed)
         {
-            if (Body?.Group == null || speed == null)
+            // A disband can clear Body.Group between a check and a second read (Living Server #1139).
+            if (speed == null || Body?.Group is not Group group)
                 return false;
-            foreach (GameLiving member in Body.Group.GetMembersInTheGroup())
+            foreach (GameLiving member in group.GetMembersInTheGroup())
             {
                 if (member == Body || !member.IsAlive)
                     continue;
@@ -6272,9 +6273,9 @@ namespace DOL.AI.Brain
             bool startedCasting = false;
 
             // Check group health
-            if (Body.Group != null)
+            if (Body.Group is Group healingGroup)
             {
-                foreach (GameLiving member in Body.Group.GetMembersInTheGroup())
+                foreach (GameLiving member in healingGroup.GetMembersInTheGroup())
                 {
                     if (!member.IsAlive || !InSupportReach(member))
                         continue;
@@ -6729,10 +6730,10 @@ namespace DOL.AI.Brain
         {
             GameBot bot = BotBody;
             Spell resurrection = bot?.ResurrectionSpell;
-            if (resurrection == null || bot.Group == null || !bot.IsAlive)
+            if (resurrection == null || !bot.IsAlive || bot.Group is not Group group)
                 return false;
             int range = bot.castingComponent.CalculateSpellRange(resurrection);
-            bool corpseWaiting = bot.Group.GetMembersInTheGroup().Any(member => member != bot && !member.IsAlive &&
+            bool corpseWaiting = group.GetMembersInTheGroup().Any(member => member != bot && !member.IsAlive &&
                 member.ObjectState == GameObject.eObjectState.Active && member.CurrentRegionID == bot.CurrentRegionID &&
                 bot.IsWithinRadius(member, range) && member.TempProperties.GetProperty<GameLiving>("RESURRECT_CASTER") == null);
             return BotGroupSupport.ResurrectionOutranksUpkeep(true, true, bot.Mana >= bot.PowerCost(resurrection), corpseWaiting);
@@ -6839,7 +6840,7 @@ namespace DOL.AI.Brain
         private bool TryResurrectGroupMember()
         {
             Spell resurrection = BotBody.ResurrectionSpell;
-            if (Body.Group != null)
+            if (Body.Group is Group party)
             {
                 if (Body.IsCasting && Body.castingComponent.SpellHandler?.Spell?.SpellType == eSpellType.Resurrect)
                     return BotGroupSupport.ContinueResurrection(BotBody);
@@ -6847,7 +6848,7 @@ namespace DOL.AI.Brain
                 // A queued resurrection that hasn't started yet is not a reason to queue a second (play test 2026-10-27: two
                 // casts reached the player back to back, and the second dialog's arrival declined the first).
                 if (Body.castingComponent.HasPendingSkillRequests &&
-                    Body.Group.GetMembersInTheGroup().Any(member => member != Body && !member.IsAlive))
+                    party.GetMembersInTheGroup().Any(member => member != Body && !member.IsAlive))
                     return true;
                 if (Body.IsCasting || !CheckHealSpell(resurrection))
                 {
@@ -6858,7 +6859,7 @@ namespace DOL.AI.Brain
                 }
                 // A real player is raised where the caster stands: clear what would hit them first (play test 2026-10-28).
                 int raiseRange = BotBody.castingComponent.CalculateSpellRange(resurrection);
-                GameLiving playerCorpse = Body.Group.GetMembersInTheGroup().FirstOrDefault(member => member is GamePlayer && !member.IsAlive &&
+                GameLiving playerCorpse = party.GetMembersInTheGroup().FirstOrDefault(member => member is GamePlayer && !member.IsAlive &&
                     member.ObjectState == GameObject.eObjectState.Active && member.CurrentRegionID == Body.CurrentRegionID &&
                     Body.IsWithinRadius(member, raiseRange));
                 GameNPC threat = playerCorpse != null ? BotGroupSupport.ThreatToRaisedPlayer(BotBody) : null;

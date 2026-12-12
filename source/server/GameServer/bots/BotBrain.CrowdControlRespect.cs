@@ -34,8 +34,8 @@ namespace DOL.AI.Brain
         private bool GroupFightsUncontrolled()
         {
             var fighters = new System.Collections.Generic.List<GameLiving>();
-            if (Body.Group != null)
-                fighters.AddRange(Body.Group.GetMembersInTheGroup());
+            if (Body.Group is Group group)
+                fighters.AddRange(group.GetMembersInTheGroup());
             if (AssistedPlayer is GameLiving assisted && !fighters.Contains(assisted))
                 fighters.Add(assisted);
 

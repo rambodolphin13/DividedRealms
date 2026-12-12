@@ -474,6 +474,25 @@ namespace DOL.UnitTests
         }
 
         [Test]
+        public void DisbandEndsTheOrderAndTheBrainCanScanWithoutAParty()
+        {
+            Give(GroupOrder.Hold);
+            _fighter.LearnResurrection();
+            _fighter.Group = null;
+            _owner.Group = null;
+            Assert.That(PlayerGroupOrders.Current(_owner), Is.EqualTo(GroupOrder.None));
+            Assert.That(CompanionPvpEngagement.Leader(_fighter), Is.Null);
+            Assert.That(PlayerLedPullCoordinator.IsWaiting(_fighter), Is.False);
+            Assert.That(PlayerGroupOrders.MayFight(_fighter, _enemy), Is.True);
+            Assert.That(BotGroupSupport.TryReserveOrderedResurrection(_fighter, _enemy), Is.False);
+            object Scan(string name, params object[] args) => typeof(BotBrain).GetMethod(name, Hidden).Invoke(_fighter.Brain, args);
+            Assert.That(Scan("HasResurrectionDuty"), Is.False);
+            Assert.That(Scan("GroupmateHasStrongerSpeed", new Spell(new DbSpell { Type = "SpeedEnhancement" }, 10)), Is.False);
+            Assert.That(Scan("GroupIsHitting", _enemy), Is.False);
+            Assert.That(Scan("GroupFightsUncontrolled"), Is.False);
+        }
+
+        [Test]
         public void AnOrderDoesNotCarryOverIntoANewGroup()
         {
             Give(GroupOrder.Hold);

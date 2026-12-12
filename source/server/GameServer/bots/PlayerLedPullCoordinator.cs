@@ -112,7 +112,7 @@ namespace DOL.GS
 
         public static bool IsWaiting(GameBot bot)
         {
-            if (bot?.Group == null || !States.TryGetValue(bot.Group, out GroupState state)) return false;
+            if (bot?.Group is not Group group || !States.TryGetValue(group, out GroupState state)) return false;
             Order order = Volatile.Read(ref state.Pending);
             if (order == null || Volatile.Read(ref order.Finished) != 0) return false;
             if (order.Leader.Group != order.Group || !order.Group.IsInTheGroup(order.Leader) ||
@@ -141,9 +141,9 @@ namespace DOL.GS
         public static void LeaderEngaged(GamePlayer player, GameLiving target, bool fromPet = false)
         {
             CompanionEngagementMode.RememberPull(player, target);
-            if (player?.Group == null || !player.Group.IsInTheGroup(player) || !ValidEnemy(player, target)) return;
+            if (player?.Group is not Group group || !group.IsInTheGroup(player) || !ValidEnemy(player, target)) return;
             CompanionPvpEngagement.Order(player, target);
-            if (States.TryGetValue(player.Group, out GroupState state))
+            if (States.TryGetValue(group, out GroupState state))
             {
                 Order order = Volatile.Read(ref state.Pending);
                 // Another human's attack never breaks this pull's tank gate; it engages only the bots that human leads
@@ -182,7 +182,7 @@ namespace DOL.GS
 
         public static void OnGroupThreat(GameLiving member)
         {
-            if (member?.Group != null && States.TryGetValue(member.Group, out GroupState state))
+            if (member?.Group is Group group && States.TryGetValue(group, out GroupState state))
             {
                 // Incoming danger overrides ordered-pull waiting, not group/range
                 // restrictions. The existing defensive broadcast chooses the foe.
@@ -218,8 +218,8 @@ namespace DOL.GS
 
         private static void Engage(GamePlayer player, GameLiving target, bool orderHumanPet, bool onlyIdle = false)
         {
-            if (player?.Group == null || !ValidEnemy(player, target)) return;
-            foreach (GameLiving member in player.Group.GetMembersInTheGroup())
+            if (player?.Group is not Group group || !ValidEnemy(player, target)) return;
+            foreach (GameLiving member in group.GetMembersInTheGroup())
             {
                 if (member is GameBot bot && bot.PlayerGroupLeader == player && Available(bot, player) &&
                     bot.IsWithinRadius(target, BotBrain.GROUP_DEFENSE_ASSIST_RADIUS) && bot.Brain is BotBrain brain &&
@@ -277,7 +277,7 @@ namespace DOL.GS
         {
             if (victim is GameNPC { Brain: IControlledBrain controlled } && controlled.GetLivingOwner() is GameLiving owner)
                 victim = owner;
-            return victim == player || player.Group.IsInTheGroup(victim);
+            return victim == player || player.Group?.IsInTheGroup(victim) == true;
         }
 
         /// <summary>A spell that holds a monster rather than hurts it: mesmerize, stun, root.</summary>

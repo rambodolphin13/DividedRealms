@@ -70,8 +70,8 @@ namespace DOL.AI.Brain
         /// <summary>True when a groupmate (or a groupmate's pet) is meleeing or casting a harmful spell at this enemy.</summary>
         private bool GroupIsHitting(GameLiving enemy)
         {
-            if (enemy == null || Body.Group == null) return false;
-            foreach (GameLiving member in Body.Group.GetMembersInTheGroup())
+            if (enemy == null || Body.Group is not Group group) return false;
+            foreach (GameLiving member in group.GetMembersInTheGroup())
             {
                 if (member == null || member == Body || !member.IsAlive) continue;
                 if (Hitting(member, enemy) || member.ControlledBrain?.Body is GameNPC pet && Hitting(pet, enemy)) return true;
