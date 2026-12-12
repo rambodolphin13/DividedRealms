@@ -125,14 +125,13 @@ namespace DOL.GS
 				{
 					player.Out.SendDebugMessage("DATABASE: SALVAGEYIELD ID " + salvageYield.ID);
 				}
+				// The recipe can be cached. Apply this player's penalty to a private copy.
+				salvageYield = (DbSalvageYield)salvageYield.Clone();
+				salvageYield.Count = GetYieldPenalty(player, item, salvageYield.Count);
 			}
 			else
 			{
-				var sCalc = new SalvageCalculator();
-				var ReturnSalvage = sCalc.GetSalvage(player, item);
-				salvageYield = new DbSalvageYield();
-				salvageYield.Count = ReturnSalvage.Count;
-				salvageYield.MaterialId_nb = (string) ReturnSalvage.ID;
+				salvageYield = GetCalculatedYield(player, item);
 			}
 
 			if (salvageYield.MaterialId_nb == string.Empty)
@@ -141,9 +140,6 @@ namespace DOL.GS
 				return 0;
 			}
 			
-			//Calculate a penalty based on players secondary crafting skill level
-			salvageYield.Count = salvageYield.Count < 1 ? 0 : GetYieldPenalty(player, item, salvageYield.Count);
-
 			if (player.IsMoving || player.IsStrafing)
 			{
 				player.Out.SendMessage(LanguageMgr.GetTranslation(player.Client.Account.Language, "Salvage.BeginWork.InterruptSalvage"), eChatType.CT_System, eChatLoc.CL_SystemWindow);
@@ -172,8 +168,29 @@ namespace DOL.GS
 			return 1;
 		}
 		
-		 public static int GetYieldPenalty(GamePlayer player, DbInventoryItem item, int SalvageCount)
+		// DR-669: sized equipment follows the same material rules as other drops.
+		// Preserve Atlas's flat yield for accessories and other non-equipment items.
+		private static bool IsAtlasDrop(DbInventoryItem item) => item.Description?.Contains("Atlas ROG") == true;
+		private static bool IsEquipment(DbInventoryItem item) => GlobalConstants.IsWeapon(item.Object_Type) || GlobalConstants.IsArmor(item.Object_Type);
+		public static bool UsesCalculatedAtlasYield(DbInventoryItem item) => item.SalvageYieldID == 0 && IsAtlasDrop(item);
+		internal static bool HasFixedAtlasYield(DbInventoryItem item) => IsAtlasDrop(item) && !IsEquipment(item);
+
+		/// <summary>Actual yield after the player's skill penalty, for items without an explicit recipe.</summary>
+		public static DbSalvageYield GetCalculatedYield(GamePlayer player, DbInventoryItem item)
+		{
+			SalvageReturn result = new SalvageCalculator().GetSalvage(player, item);
+			return new DbSalvageYield
+			{
+				MaterialId_nb = result.ID,
+				Count = GetYieldPenalty(player, item, result.Count)
+			};
+		}
+
+		public static int GetYieldPenalty(GamePlayer player, DbInventoryItem item, int SalvageCount)
         {
+            if (SalvageCount < 1)
+                return 0;
+
             int Multiplier = 0;
             int ReturnCount = SalvageCount;
 
@@ -718,7 +735,7 @@ namespace DOL.GS
                 maxCount = usureoverall;
             }
 
-            if (item.Description.Contains("Atlas ROG"))
+            if (HasFixedAtlasYield(item))
 	            maxCount = 2;
 
             if (maxCount < 1)
