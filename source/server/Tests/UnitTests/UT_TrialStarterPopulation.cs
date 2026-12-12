@@ -6,6 +6,7 @@ using DOL.AI.Brain;
 using DOL.Database;
 using DOL.GS;
 using DOL.GS.PropertyCalc;
+using DOL.GS.ServerProperties;
 using DOL.GS.ServerRules;
 using DOL.GS.Trials;
 using NUnit.Framework;
@@ -38,6 +39,8 @@ namespace DOL.UnitTests
             var calculators = (IPropertyCalculator[])typeof(GameLiving)
                 .GetField("m_propertyCalc", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
             IPropertyCalculator previousHealth = calculators[(int)eProperty.MaxHealth];
+            IPropertyCalculator previousSpeed = calculators[(int)eProperty.MaxSpeed];
+            short previousCon = Properties.MOB_AUTOSET_CON_BASE;
             var region = new Region(new RegionData { Id = id, Name = "Twilight", Description = "Twilight", Mobs = [] });
             var created = new List<GameNPC>();
             try
@@ -45,6 +48,8 @@ namespace DOL.UnitTests
                 GameServer.LoadTestDouble(server);
                 server.SetUpNpcs();
                 calculators[(int)eProperty.MaxHealth] = new MaxHealthCalculator();
+                calculators[(int)eProperty.MaxSpeed] = new MaxSpeedCalculator();
+                Properties.MOB_AUTOSET_CON_BASE = 30; // Normal server default, including for level-one construction.
                 WorldMgr.Regions.Add(id, region);
                 region.Zones.Add(new Zone(region, id, "Twilight", 0, 0, 65536, 65536, id, false, 0, false, 0, 0, 0, 0, 0));
                 TrialDefinition trial = TrialCatalog.Find("3.1");
@@ -55,7 +60,6 @@ namespace DOL.UnitTests
                     {
                         Name = name, Level = 65, CurrentRegion = region, X = at.X + dx, Y = at.Y, Z = at.Z + dz
                     };
-                    npc.Health = npc.MaxHealth;
                     created.Add(npc);
                     Assert.That(npc.AddToWorld(), Is.True);
                     Assert.That(npc.IsAlive, Is.True, $"{name} health {npc.Health}");
@@ -98,6 +102,8 @@ namespace DOL.UnitTests
                     WorldMgr.Regions.Remove(id);
                     ((List<TrialStarter>)TrialManager.AllStarters).RemoveAll(s => s.CurrentRegion == region);
                     calculators[(int)eProperty.MaxHealth] = previousHealth;
+                    calculators[(int)eProperty.MaxSpeed] = previousSpeed;
+                    Properties.MOB_AUTOSET_CON_BASE = previousCon;
                     GameServer.LoadTestDouble(previous);
                 }
             }
