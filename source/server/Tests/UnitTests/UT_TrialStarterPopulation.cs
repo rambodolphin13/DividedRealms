@@ -26,9 +26,9 @@ namespace DOL.UnitTests
             }
         }
 
-        [TestCase(37)]
-        [TestCase(80)]
-        [TestCase(137)]
+        [TestCase((ushort)37)]
+        [TestCase((ushort)80)]
+        [TestCase((ushort)137)]
         public void TwilightClearsOnlyHostilesInRangeBeforeFirstZoneTick(ushort id)
         {
             // GameServerEvent.Started populates the trials before the first ZoneService tick.
