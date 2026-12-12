@@ -70,6 +70,23 @@ try
     Check(ScenarioRunner.Run(JsonNode.Parse("""{"steps":[{"tool":"status","expect":["yes"]}]}""").AsObject(),
         "fixture", "abc", 123, (_, _) => new ToolReply(true, "yes"), false, null) == 0, "legacy mode without a report");
 
+    scenario = JsonNode.Parse("""
+        {"steps":[
+          {"tool":"events","expect":["Leo's pieces fade","Leo\\u0027s pieces fade","\"oid\":7"]},
+          {"tool":"events","forbid":["Leo's pieces fade"]},
+          {"tool":"events","blocked_if":["Leo's pieces fade"]},
+          {"tool":"events","expect":["Leo's pieces fade away"]},
+          {"tool":"events","expect":["Leo's pieces fade"]}
+        ]}
+        """).AsObject();
+    string victory = JsonSerializer.Serialize(new { oid = 7, events = new[] { new { text = "Leo's pieces fade" }, new { text = " away" } } });
+    int eventCalls = 0;
+    ScenarioRunner.Run(scenario, "fixture", "abc", 123, (_, _) =>
+        new ToolReply(true, ++eventCalls == 5 ? victory + " malformed" : victory), false, path);
+    outcomes = JsonNode.Parse(File.ReadAllText(path))["steps"].AsArray();
+    Check(outcomes.Select(s => (string)s["status"]).SequenceEqual(["pass", "fail", "blocked", "fail", "fail"]),
+        "Match escaped and decoded text, preserving event boundaries and ignoring malformed JSON");
+
     var tools = new TestTools(null);
     Tool Find(string name) => tools.All.Single(t => t.Name == name);
     var replay = new ReproHistory();

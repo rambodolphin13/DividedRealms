@@ -16,6 +16,20 @@ public static class ScenarioRunner
 
     static string Clip(string text, int size) => text.Length <= size ? text : text[..size] + " …";
 
+    static List<string> EscapedValues(string text)
+    {
+        var values = new List<string>();
+        try
+        {
+            var reader = new Utf8JsonReader(System.Text.Encoding.UTF8.GetBytes(text));
+            while (reader.Read())
+                if (reader.TokenType == JsonTokenType.String && reader.ValueIsEscaped)
+                    values.Add(reader.GetString());
+        }
+        catch (JsonException) { values.Clear(); } // Tool errors can be plain text.
+        return values;
+    }
+
     static string Evidence(string text, string match)
     {
         if (match != null)
@@ -88,7 +102,16 @@ public static class ScenarioRunner
             {
                 var reply = call(tool, item["args"]?.DeepClone().AsObject() ?? new JsonObject());
                 string text = reply.Text;
-                bool Contains(string token) => token.Length > 0 && text.Contains(token, StringComparison.OrdinalIgnoreCase);
+                // Keep raw JSON assertions. A game message may also contain punctuation encoded as \u0027 etc.
+                List<string> decoded = null;
+                bool Contains(string token)
+                {
+                    if (token.Length == 0) return false;
+                    if (text.Contains(token, StringComparison.OrdinalIgnoreCase)) return true;
+                    if (!text.Contains('\\')) return false;
+                    decoded ??= EscapedValues(text);
+                    return decoded.Any(value => value.Contains(token, StringComparison.OrdinalIgnoreCase));
+                }
                 var missing = Strings(item["expect"]).Where(t => !Contains(t)).ToArray();
                 var forbidden = Strings(item["forbid"]).Where(Contains).ToArray();
                 string blocker = Strings(item["blocked_if"]).FirstOrDefault(Contains);
