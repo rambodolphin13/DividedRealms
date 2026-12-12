@@ -26,6 +26,9 @@ public sealed class AutonomousTravelSearch
     private readonly IPathfindingMgr _nav;
     private readonly Zone _zone;
     private readonly Vector3 _from, _goal;
+    internal Vector3 Goal => _goal;
+    internal bool MatchesOrigin(IPathfindingMgr nav, Zone zone, Vector3 from) =>
+        _nav == nav && _zone == zone && _from == from && !Expired;
     private long _started;
     internal bool Expired => Stopwatch.GetElapsedTime(_started).TotalSeconds >= 30;
     private int _queries;
@@ -49,7 +52,7 @@ public sealed class AutonomousTravelSearch
     {
         var work = pending;
         pending = null;
-        if (work == null || work._nav != nav || work._zone != zone || work._from != from || work._goal != goal)
+        if (work == null || !work.MatchesOrigin(nav, zone, from) || work._goal != goal)
             work = new(nav, zone, from, goal);
 
         var previous = _active;
@@ -77,7 +80,9 @@ public sealed class AutonomousTravelSearch
         // Keep a private copy for this request only, never an answer for changed geometry.
         if (NavigationGeometryRevision.Read(zone) != key.Revision) return;
         _answers ??= new();
-        if (_answers.Count < 8192) _answers.TryAdd(new(zone, key, door), answer);
+        // The planner bounds the number of candidates. Truncating the memo halfway
+        // through one of those lists would repeat the same tail on every turn.
+        _answers.TryAdd(new(zone, key, door), answer);
     }
 
     // A corridor may take up to 16 native queries. Keep its actual visited points so

@@ -104,6 +104,7 @@ namespace DOL.GS
             Group Group, string AssignmentId, long RetryAfterTick);
         private long _nextMoveOrderTick;
         private AutonomousTravelSearch _boundarySearch;
+        private Vector3 _resolvedBoundaryGoal;
         private AutonomousTravelSearch _serviceSearch;
         private long _nextDarknessFallsEvacuationProbeTick;
         private Vector3 _lastDarknessFallsEvacuationPosition;
@@ -1267,27 +1268,27 @@ namespace DOL.GS
                 {
                     point = _verifiedApproachPoint.Value;
                 }
-                else if (AutonomousRouteHotspotRepair.TryResolveJordheimServiceApproach(
-                        PathfindingProvider.Instance, _serviceNpc.CurrentZone, bot.CurrentRegionID,
-                        new(bot.X, bot.Y, bot.Z), rawPoint, interactionRadius, out point))
-                {
-                    _verifiedApproachTarget = rawPoint;
-                    _verifiedApproachPoint = point;
-                    _verifiedApproachZone = _serviceNpc.CurrentZone;
-                    _verifiedApproachRadius = interactionRadius;
-                }
                 else
                 {
-                    // Use the same connected interaction-point resolver already
-                    // used by trainers and real zone gates. Falling back to the
-                    // authored point preserves legacy behavior without a mesh.
-                    // The Realm Exchange prefers a point with a clear view of the
-                    // broker so bots never trade through a pillar or hallway wall.
                     var nav = PathfindingProvider.Instance;
-                    bool Resolve() => TryResolveConnectedApproach(bot, rawPoint, Math.Max(16, interactionRadius - 16), out point,
-                        needed == eWorldServiceKind.RealmExchange
-                            ? AutonomousZonePointApproach.ClearSightOf(nav, _serviceNpc.CurrentZone, rawPoint)
-                            : null);
+                    bool Resolve()
+                    {
+                        if (AutonomousRouteHotspotRepair.TryResolveJordheimServiceApproach(nav, _serviceNpc.CurrentZone,
+                                bot.CurrentRegionID, new(bot.X, bot.Y, bot.Z), rawPoint, interactionRadius, out point))
+                        {
+                            _verifiedApproachTarget = rawPoint;
+                            _verifiedApproachPoint = point;
+                            _verifiedApproachZone = _serviceNpc.CurrentZone;
+                            _verifiedApproachRadius = interactionRadius;
+                            return true;
+                        }
+                        // Use the gate resolver with the same authored-point fallback as before.
+                        // Prefer a clear view of the exchange broker.
+                        return TryResolveConnectedApproach(bot, rawPoint, Math.Max(16, interactionRadius - 16), out point,
+                            needed == eWorldServiceKind.RealmExchange
+                                ? AutonomousZonePointApproach.ClearSightOf(nav, _serviceNpc.CurrentZone, rawPoint)
+                                : null);
+                    }
                     bool? connected = bot.CurrentZone == _serviceNpc.CurrentZone
                         ? AutonomousTravelSearch.Run(ref _serviceSearch, nav, bot.CurrentZone,
                             new(bot.X, bot.Y, bot.Z), rawPoint, Resolve)
@@ -5543,19 +5544,6 @@ namespace DOL.GS
                 brain.ThinkInterval = Math.Min(brain.ThinkInterval, AutonomousTravelSearch.RetryMilliseconds);
         }
 
-        private bool? PlanBoundary(GameBot bot, Zone from, Zone to, Vector3 current, Vector3 destination,
-            out AutonomousZoneBoundaryRouting.Step step)
-        {
-            var nav = PathfindingProvider.Instance;
-            AutonomousZoneBoundaryRouting.Step resolved = default;
-            bool? found = AutonomousTravelSearch.Run(ref _boundarySearch, nav, from, current, destination,
-                () => AutonomousZoneItinerary.TryNextStep(bot.CurrentRegion, from, to, current, destination,
-                    nav, out resolved, zone => AutonomousRealmBoundary.Allows(bot.Realm, bot.CurrentRegionID, zone.ID),
-                    caller: nameof(IssuePath)));
-            step = resolved;
-            return found;
-        }
-
         private bool IssuePath(GameBot bot, Vector3 destination, Vector3? validatedContinuation = null,
             bool preciseArrival = false, bool retargetWhileMoving = false,
             [System.Runtime.CompilerServices.CallerMemberName] string caller = "")
@@ -5757,7 +5745,10 @@ namespace DOL.GS
             {
                 if (!_resolvedBoundaryStep.HasValue || _resolvedBoundaryZone != currentZone)
                 {
-                    bool? found = PlanBoundary(bot, currentZone, destinationZone, current, destination, out var resolved);
+                    bool? found = AutonomousZoneItinerary.PlanTravelStep(ref _boundarySearch, bot.CurrentRegion,
+                        currentZone, destinationZone, current, destination, PathfindingProvider.Instance,
+                        out var resolved, out _resolvedBoundaryGoal,
+                        zone => AutonomousRealmBoundary.Allows(bot.Realm, bot.CurrentRegionID, zone.ID));
                     if (found == null)
                     {
                         ResumeTravelSearchSoon(bot);
@@ -5850,7 +5841,10 @@ namespace DOL.GS
                     {
                         // Both seam points were validated by the itinerary. If
                         // this enters the goal zone, its final corridor was too.
-                        Vector3? final = destinationZone == bot.CurrentRegion.GetZone((int)step.Outside.X, (int)step.Outside.Y)
+                        // If a moving target changed during planning, let the next turn plot
+                        // its new last leg instead of claiming that leg has already been checked.
+                        Vector3? final = destination == _resolvedBoundaryGoal &&
+                            destinationZone == bot.CurrentRegion.GetZone((int)step.Outside.X, (int)step.Outside.Y)
                             ? destination : null;
                         mover.PathAcrossValidatedSeam(step.Inside, step.Outside, final, bot.MaxSpeed);
                     }
@@ -5859,6 +5853,7 @@ namespace DOL.GS
                 return true;
             }
 
+            _boundarySearch = null;
             // The canonical Detour destination is authoritative. Do not insert
             // per-bot lateral corridor waypoints: those cosmetic offsets made
             // otherwise valid routes cut toward wall and collision edges.

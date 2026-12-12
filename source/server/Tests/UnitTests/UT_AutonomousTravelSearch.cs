@@ -70,6 +70,31 @@ public class UT_AutonomousTravelSearch
         Assert.That(nav.Calls, Is.EqualTo(calls), "The completed step should use the normal shared cache");
     }
 
+    [TestCase(false)]
+    [TestCase(true)]
+    public void MovingLeaderKeepsTheCrossingUntilTheDestinationCellChanges(bool changesCell)
+    {
+        ushort id = (ushort)(changesCell ? 62010 : 62012);
+        var region = new Region(new RegionData { Id = id, Name = "test", Description = "test", Mobs = [] });
+        Zone from = Map(id, region), to = Map((ushort)(id + 1), region, 65536);
+        region.Zones.Add(from);
+        region.Zones.Add(to);
+        var nav = new Mesh { Reachable = (a, b) => a.X < 65536 || a.Y > 65000 || b.X >= 70000 };
+        Vector3 start = new(64000, 1000, 512), original = new(67000, 1000, 512);
+        AutonomousTravelSearch pending = null;
+        Vector3 planned = default;
+        bool? result = null;
+        for (int i = 0; i < 100 && result == null; i++)
+        {
+            Vector3 live = original + new Vector3(i == 0 || !changesCell ? i : 3000, 0, 0);
+            result = AutonomousZoneItinerary.PlanTravelStep(ref pending, region, from, to, start, live, nav, out _, out planned);
+            if (i == 0) Assert.That(result, Is.Null);
+        }
+        Assert.That(result, Is.True);
+        Assert.That(planned.X, Is.EqualTo(changesCell ? 70000 : 67000));
+        Assert.That(pending, Is.Null);
+    }
+
     [TestCase(true)]
     [TestCase(false)]
     public void ServiceChecksAllCandidatesInTheOriginalOrder(bool lastReachable)

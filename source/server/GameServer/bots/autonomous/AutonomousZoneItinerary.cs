@@ -153,6 +153,27 @@ namespace DOL.GS
             return Array.Empty<Zone>();
         }
 
+        private static int GoalCell(float coordinate) => (int)coordinate >> 11;
+
+        // A leader's predicted formation slot can change every think. Finish the crossing
+        // already in progress while it still belongs to the same zone-step cache cell.
+        // Corridor proofs themselves always use exact coordinates.
+        public static bool? PlanTravelStep(ref AutonomousTravelSearch pending, Region region, Zone from, Zone to,
+            Vector3 start, Vector3 goal, IPathfindingMgr nav, out AutonomousZoneBoundaryRouting.Step step,
+            out Vector3 plannedGoal, Func<Zone, bool> allowed = null,
+            [CallerMemberName] string caller = "", [CallerFilePath] string callerFile = "")
+        {
+            if (pending != null && pending.MatchesOrigin(nav, from, start) && to != null && Contains(to, pending.Goal) &&
+                GoalCell(goal.X) == GoalCell(pending.Goal.X) && GoalCell(goal.Y) == GoalCell(pending.Goal.Y))
+                goal = pending.Goal;
+            plannedGoal = goal;
+            AutonomousZoneBoundaryRouting.Step resolved = default;
+            bool? found = AutonomousTravelSearch.Run(ref pending, nav, from, start, goal,
+                () => TryNextStep(region, from, to, start, goal, nav, out resolved, allowed, caller, callerFile));
+            step = resolved;
+            return found;
+        }
+
         public static bool TryNextStep(Region region, Zone from, Zone to, Vector3 start, Vector3 goal,
             IPathfindingMgr nav, out AutonomousZoneBoundaryRouting.Step step, Func<Zone, bool> allowed = null,
             [System.Runtime.CompilerServices.CallerMemberName] string caller = "",
@@ -172,7 +193,7 @@ namespace DOL.GS
                 if (allowed != null)
                     foreach (Zone zone in region.Zones) allowedMask = allowedMask * 31 + (allowed(zone) ? zone.ID : 0);
                 var key = (region.ID, from.ID, to.ID, (int)start.X >> 9, (int)start.Y >> 9, (int)start.Z >> 8,
-                    (int)goal.X >> 11, (int)goal.Y >> 11, allowedMask);
+                    GoalCell(goal.X), GoalCell(goal.Y), allowedMask);
                 long now = GameLoop.GameLoopTime;
                 if (FailedSteps.TryGetValue(key, out long until) && now < until) return false;
                 if (SolvedSteps.TryGetValue(key, out var solved) && now < solved.Until &&
