@@ -80,6 +80,7 @@ namespace DOL.GS.Commands
             { message = "Use /grind stop before /bots hunt."; return false; }
             if (!Sessions.TryAdd(player, new Session { Player = player, Group = player.Group }))
             { message = "Your bots are already hunting."; return false; }
+            PlayerGroupOrders.Cancel(player, "hunt");
             PlayerBotStay.Release(BotsOf(player));      // hunting means roaming with you: a stay order ends
             message = $"Your bots are hunting within {HuntRadius} units of you: tanks pull, attackers join, healers stay with you. " +
                 "They start the next fight when everyone is ready. /bots follow calls them back.";
@@ -92,6 +93,7 @@ namespace DOL.GS.Commands
         public static void CallBack(GamePlayer player)
         {
             Stop(player);
+            PlayerGroupOrders.Cancel(player, "follow");
             PlayerBotStay.Release(BotsOf(player));
             PlayerLedPullCoordinator.OnGroupThreat(player);
             foreach (GameBot bot in BotsOf(player))
@@ -133,8 +135,14 @@ namespace DOL.GS.Commands
                     ChatUtil.SendSystemMessage(player, !player.IsAlive ? "You died: your bots stop hunting." : "Your group changed: your bots stop hunting.");
                     return;
                 }
+                if (PlayerGroupOrders.Current(player) != GroupOrder.None)
+                {
+                    session.Target = null;
+                    session.Detail = "Waiting for your group order to end";
+                    return;
+                }
                 long now = GameLoop.GameLoopTime;
-                GameLiving[] members = player.Group.GetMembersInTheGroup().ToArray();
+                GameLiving[] members = session.Group.GetMembersInTheGroup().ToArray();
                 bool fighting = members.Any(PlayerCompanionGrind.Fighting);
                 if (session.Target != null)
                 {
@@ -186,6 +194,7 @@ namespace DOL.GS.Commands
     [CmdAttribute("&bots", ePrivLevel.Player, "Orders for the bots in your group",
         "/bots hunt - tanks and attackers find their own fights near you, healers stay with you",
         "/bots attack - they attack your target now",
+        "/bots order attack|assist|hold|regroup|cc|rez|cancel - temporary orders for your companions",
         "/bots follow [name] - stop hunting, drop the fight and come back to you (or only the named bot)",
         "/bots stay [name] - hold the spot they stand on (they still defend themselves); /bots follow brings them back",
         "/bots stance aggressive|defensive|passive [name] - how readily your companions fight (all, or the named one)",
@@ -259,6 +268,7 @@ namespace DOL.GS.Commands
             if (bots.Length == 0)
                 return name == null ? "You have no companions in your group." : $"None of your companions is called '{name}'.";
 
+            PlayerGroupOrders.Cancel(player);
             if (name == null)
             {
                 // Everyone: the group-wide setting carries aggressive/defensive, and per-companion stances are dropped.
@@ -411,6 +421,9 @@ namespace DOL.GS.Commands
             GamePlayer player = client.Player;
             switch (args.Length < 2 ? "" : args[1].ToLowerInvariant())
             {
+                case "order":
+                    GroupOrderCommand.Run(player, Rest(args, 2), line => DisplayMessage(client, line));
+                    break;
                 case "hunt":
                     PlayerBotHunt.TryStart(player, out string message);
                     DisplayMessage(client, message);
@@ -467,11 +480,13 @@ namespace DOL.GS.Commands
                     DisplayMessage(client, RoleOrder(player, args.Length > 2 ? args[2] : null, Rest(args, 3)));
                     break;
                 case "orders":
+                    DisplayMessage(client, GroupOrderCommand.Status(player));
                     foreach (string line in OrdersLines(player))
                         DisplayMessage(client, line);
                     break;
                 case "stay":
                 case "hold":
+                    PlayerGroupOrders.Cancel(player, "stay");
                     PlayerBotHunt.Stop(player);
                     int held = PlayerBotStay.Hold(player, PlayerBotHunt.BotsOf(player));
                     DisplayMessage(client, held == 0

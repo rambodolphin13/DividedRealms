@@ -42,6 +42,15 @@ NORMAL PLAYER COMMANDS
   healers stay with you. Works with any bot in your group and you can keep moving. The next pull
   waits until everyone is alive with 70% health and 30% power.
 
+/bots order attack|assist|hold|regroup|cc|rez|cancel
+/order attack|assist|hold|regroup|cc|rez|cancel
+  Give your own grouped companions a temporary order. Passive companions and those told to stay
+  keep their orders. Type /bots order for help and /bots orders to see the current order.
+  attack locks on your selected enemy. assist follows your attacks as you switch targets.
+  hold allows self-defense and healing. regroup breaks off and brings companions back.
+  cc asks one caster to control your target. rez raises fallen group members, healers first.
+  cancel clears the temporary order. Your saved stance, assist, role and adds settings are unchanged.
+
 /bots attack
   The bots in your group attack your target now.
 

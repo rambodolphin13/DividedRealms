@@ -10,6 +10,7 @@ namespace DOL.GS
         private static readonly ConditionalWeakTable<GamePlayer, Mode> Modes = new();
         public static void Set(GamePlayer player, bool defensive)
         {
+            PlayerGroupOrders.Cancel(player);
             Mode mode = Modes.GetOrCreateValue(player);
             mode.Defensive = defensive;
             mode.Pull = null;
@@ -41,6 +42,11 @@ namespace DOL.GS
         public static bool Allows(GameLiving actor, GameLiving target)
         {
             CompanionStance stance = StanceOf(actor, out GamePlayer leader);
+            if (leader != null)
+            {
+                if (!PlayerGroupOrders.MayFight(actor, target)) return false;
+                if (stance != CompanionStance.Passive && PlayerGroupOrders.LetsThrough(actor, target)) return true;
+            }
             return Allows(stance, leader, actor, target);
         }
 

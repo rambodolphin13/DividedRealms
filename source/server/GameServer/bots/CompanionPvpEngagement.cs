@@ -113,6 +113,7 @@ namespace DOL.GS
         {
             GamePlayer leader = Leader(helper);
             if (leader?.IsAlive != true || !PlayerLedPullCoordinator.Available(helper, leader)) return;
+            if (PlayerGroupOrders.SuppressesOwnPick(leader) && PlayerGroupOrders.Obeys(helper, leader)) return;
             State state = States.GetOrCreateValue(leader);
             GameLiving focus;
             lock (state)

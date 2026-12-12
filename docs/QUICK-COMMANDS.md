@@ -31,6 +31,14 @@ modifier, create one bot. Start small and increase population for your PC's capa
 |---|---|
 | `/fish` | Face open water with a fishing pole and cast your line; you keep casting after each catch until you move or type `/fish stop`. `/fish active` makes you reel in each bite yourself (type `/fish` within 4 seconds), `/fish stats` shows your skill and best catch, `/fish pole` gives you a pole if you have none. `/fish craft` lists the better poles and camp kits you can make and `/fish craft <number>` makes one; use a camp kit from your backpack to make camp, and `/fish camp` / `/fish camp break` show or pack it up. `/fish spots` lists fishing spots and `/fish go <number>` travels to one in your realm; `/fish mark <name>` saves the shore you stand on (facing water) as a new spot and `/fish unmark <number>` removes one you marked. |
 | `/grind` | Start automated grinding with a companion-bot group, including for AFK use. |
+| `/bots order` or `/order` | List temporary fight orders for your own grouped companions. Passive companions and those on `/bots stay` keep their orders. |
+| `/order attack` | Focus the selected enemy. Changing your selection leaves the focus in place. |
+| `/order assist` | Follow your attacks as you switch enemies. Your saved `/bots assist <member>` preference resumes afterward. |
+| `/order hold` | Allow self-defense and healing. Use `/bots stay` to hold a position. |
+| `/order regroup` | Break off and come back. A companion in danger can defend itself. |
+| `/order cc` | Select an enemy. One caster tries to mesmerize, stun or root it. Other companions leave that target alone. |
+| `/order rez` | Raise nearby fallen group members, starting with healers. |
+| `/order cancel` | End the temporary order early. Use `/bots orders` for status and `/bots follow` to call everyone back. |
 | `/pull` | Order your companion group and pets to engage your selected enemy. When possible, a tank makes first contact before the rest of the group joins the fight. |
 | `/train <line> <level>` | Train a specialization to the chosen level using your available specialization points. Select a valid trainer for your class first. |
 | `/spawn` | Open the menu of valid companion bots to summon. |

@@ -2756,6 +2756,12 @@ namespace DOL.GS.ServerProperties
 		[ServerProperty("bots", "bot_incoming_fire_reaction", "Autonomous gamebots hit by a player, bot or pet react like a player: a 0.3-2.5 s reaction delay (healers heal meanwhile; shorter for tanks and bold personalities), an area spell from a distance doesn't make its caster the bot's target, and healers cure a dotted group with the group cure. Companions and bots in your group are not affected. False keeps the immediate reaction.", true)]
 		public static bool BOT_INCOMING_FIRE_REACTION;
 
+		[ServerProperty("bots", "bot_party_main_assist", "Autonomous PvE parties focus the first tank's monster. Bots leave controlled monsters alone and defend themselves below half health. Player groups, raids and battle zones keep their own targeting.", true)]
+		public static bool BOT_PARTY_MAIN_ASSIST;
+
+		[ServerProperty("bots", "bot_group_orders", "Enable temporary /bots order and /order commands for your own grouped companions. Passive companions and those told to stay keep their orders.", true)]
+		public static bool BOT_GROUP_ORDERS;
+
 		/// <summary>
 		/// RvR perception (owner 2026-11-01): autonomous gamebots notice enemy players in RvR by chance, react after a moment and call it to their group.
 		/// </summary>

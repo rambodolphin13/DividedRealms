@@ -807,7 +807,15 @@ namespace DOL.AI.Brain
 
         public void AssistPlayerAttack(GameLiving target)
         {
-            CompanionEngagementMode.RememberPull(AssistedPlayer, target);
+            // Leader and pet attack events may arrive between brain ticks.
+            GameLiving focus = PlayerGroupOrders.FocusFor(BotBody, out bool byOrder);
+            if (byOrder)
+            {
+                if (focus == null) return;
+                target = focus;
+            }
+            else
+                CompanionEngagementMode.RememberPull(AssistedPlayer, target);
             if (!CompanionEngagementMode.Allows(Body, target)) return;
             if (CompanionPvpEngagement.Enemy(CompanionPvpEngagement.Leader(Body), target))
                 BotBody.WakeTemporaryCompanionRest();
@@ -1136,12 +1144,13 @@ namespace DOL.AI.Brain
 
         public void EnforceCompanionEngagementRange()
         {
-            if (CompanionEngagementMode.DefensiveLeader(Body) == null) return;
+            if (CompanionEngagementMode.DefensiveLeader(Body) == null && !PlayerGroupOrders.Restricts(Body)) return;
             foreach (GameLiving target in AggroList.Keys)
                 if (!CompanionEngagementMode.Allows(Body, target)) RemoveFromAggroList(target);
             if (ActiveOrderedPullTarget is GameLiving order && !CompanionEngagementMode.Allows(Body, order))
                 CancelOrderedPull(order);
-            if (Body.TargetObject is GameLiving current && !CompanionEngagementMode.Allows(Body, current))
+            if (Body.TargetObject is GameLiving current && !CompanionEngagementMode.Allows(Body, current) &&
+                !PvpControlInFlight)
             {
                 Body.StopAttack();
                 Body.StopFollowing();
@@ -1539,6 +1548,13 @@ namespace DOL.AI.Brain
                 }
             }
 
+            // An explicit order can start before combat. A controller does not need a damage target first.
+            if (BotBody?.IsTemporaryGroupHelper == true)
+            {
+                if (TryGroupOrderRez()) { Gate("companion-rez"); return; }
+                if (TryGroupOrderControl()) { Gate("companion-cc"); return; }
+            }
+
             if (TryResurrectNearbyPlayer())
                 { Gate("resurrect-player"); return; }
 
@@ -1577,8 +1593,10 @@ namespace DOL.AI.Brain
             }
 
             // The player's mesmerize, stun or root joins the fight on another monster of the pack (owner 2026-10-29).
-            GameLiving leaderTarget = PlayerLedPullCoordinator.FindLeaderTarget(AssistedPlayer) ??
-                PlayerLedPullCoordinator.FindLeaderControlFight(AssistedPlayer, BotBody);
+            GameLiving leaderTarget = PlayerGroupOrders.FocusFor(BotBody, out bool byOrder);
+            if (!byOrder)
+                leaderTarget = PlayerLedPullCoordinator.FindLeaderTarget(AssistedPlayer) ??
+                    PlayerLedPullCoordinator.FindLeaderControlFight(AssistedPlayer, BotBody);
             if (leaderTarget != null && PlayerLedPullCoordinator.Available(BotBody, AssistedPlayer) &&
                 Body.IsWithinRadius(leaderTarget, GROUP_DEFENSE_ASSIST_RADIUS))
                 AssistPlayerAttack(leaderTarget);
@@ -3698,7 +3716,8 @@ namespace DOL.AI.Brain
             // previous pull and used to make archers/casters repeatedly switch
             // away from the fight their pet had already started.
             // A companion in a player's group fights the leader's target before its own attacker (DR-417/418/421).
-            Body.TargetObject = protectionTarget ?? LeaderFocusTarget() ?? directAttacker ?? activePetTarget ?? CalculateNextAttackTarget();
+            Body.TargetObject = protectionTarget ?? LeaderFocusTarget() ?? PartyMainAssistTarget(directAttacker) ??
+                directAttacker ?? activePetTarget ?? CalculateNextAttackTarget();
             RedirectPetFromControlledTarget(Body.TargetObject as GameLiving);
             MaintainTankPeel();
             // A tethered boss outside its tether is immune: stop hitting it and lead it home (AutonomousTetherReset).
@@ -3708,6 +3727,10 @@ namespace DOL.AI.Brain
             // at home, or the boss it dies with. May set a new target and fight on, or use this turn to stand off.
             if (Body.TargetObject is GameNPC tacticTarget && EpicEncounterTactics.TryHandle(BotBody, tacticTarget))
                 return;
+
+            // Publish the party target only after tether resets and encounter overrides have had their turn.
+            OfferPartyKillTarget(Body.TargetObject as GameLiving,
+                protectionTarget != null && Body.TargetObject == protectionTarget && protectionTarget.TargetObject != Body);
 
             if (Body.TargetObject is GameLiving wallTarget && AutonomousRvrDefense.HoldWall(BotBody, wallTarget))
             {
@@ -6218,6 +6241,8 @@ namespace DOL.AI.Brain
 
             AlreadyCheckedHeals = true;
 
+            if (TryGroupOrderRez())
+                return true;
             if (TryResurrectGroupMember())
                 return true;
             if (TryResurrectSiegeComrade())

@@ -221,6 +221,13 @@ namespace DOL.GS.Commands
                     player.LastPlayerActivityTime = now;
                     player.Out.SendPlayerJump(false);
                 }
+                if (PlayerGroupOrders.Current(player) != GroupOrder.None)
+                {
+                    session.Target = null;
+                    session.ReadySince = 0;
+                    session.Detail = "Waiting for your group order to end";
+                    return;
+                }
                 bool actualCombat = members.Any(Fighting);
                 if (session.Target != null)
                 {

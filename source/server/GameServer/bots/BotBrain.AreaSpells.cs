@@ -73,7 +73,8 @@ namespace DOL.AI.Brain
             // A boss this bot must not hit at all (Funus while his puzzle is on) vetoes the blast like a mesmerized monster,
             // and so does one the blast's damage type would heal (1.2: a cold area spell aimed at Kvasir's adds reaches him).
             _blastCandidates.Add(new(center.GetDistanceTo(living), IsEngagedEnemy(living),
-                IsBreakablyControlled(living) || EpicEncounterTactics.MustNotHit(BotBody, living) ||
+                IsBreakablyControlled(living) || !PlayerGroupOrders.MayFight(Body, living) ||
+                EpicEncounterTactics.MustNotHit(BotBody, living) ||
                 EpicEncounterTactics.ForbidsSpell(BotBody, living, spell)));
         }
 

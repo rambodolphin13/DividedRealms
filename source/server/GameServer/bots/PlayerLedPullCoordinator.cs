@@ -40,6 +40,7 @@ namespace DOL.GS
             // player instead; taking over is /lead (docs/BOT-LED-GROUPS.md, B2).
             if (BotLedGroups.HostedPlayerOf(group) == player)
                 return BotLedGroups.BotLeadsMessage(group.LivingLeader?.Name);
+            PlayerGroupOrders.Cancel(player, "pull");
             GroupState state = States.GetOrCreateValue(group);
             // Play with friends (1.2): another human's tank-gated pull still waiting is theirs; this /pull doesn't cancel
             // it, and engages this player's own bots at once instead.
@@ -99,6 +100,14 @@ namespace DOL.GS
                 return "Pull cancelled: the tank could not engage that target.";
             }
             return $"{tank.Name} leads the pull. Attackers wait for tank contact; healers and buffers support.";
+        }
+
+        // A companion order may interrupt its owner's tank gate, never a co-op partner's.
+        public static void CancelPendingFor(GamePlayer player)
+        {
+            if (player?.Group is not Group group || !States.TryGetValue(group, out GroupState state)) return;
+            Order pending = Volatile.Read(ref state.Pending);
+            if (pending?.Leader == player) Cancel(pending, false);
         }
 
         public static bool IsWaiting(GameBot bot)

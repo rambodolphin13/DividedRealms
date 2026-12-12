@@ -18,17 +18,18 @@ namespace DOL.AI.Brain
             if (BotBody?.IsPlayerLedGroup != true || AssistedPlayer is not GamePlayer leader)
                 return null;
 
-            // /bots assist <member>: that member's fight comes first, tanks included (the player chose it), then the
-            // leader's target as before.
-            GameLiving focus = AssistedMemberTarget(CompanionOrders.AssistedMember(BotBody, leader));
-            if (focus == null && BotPartyRoles.IsTank(BotBody))
-                return null;    // tanks otherwise keep their own choice (they hold the boss and peel adds)
+            // A temporary focus takes precedence over the saved assist and adds preferences for this fight.
+            GameLiving focus = PlayerGroupOrders.FocusFor(BotBody, out bool byOrder);
+            if (!byOrder)
+            {
+                focus = AssistedMemberTarget(CompanionOrders.AssistedMember(BotBody, leader));
+                if (focus == null && BotPartyRoles.IsTank(BotBody))
+                    return null;    // tanks otherwise keep their own choice (they hold the boss and peel adds)
 
-            focus ??= PlayerLedPullCoordinator.FindLeaderTarget(leader) ?? ActiveOrderedPullTarget;
-
-            // The clear-adds habit (/bots adds): monsters attacking the group and the boss's copies or adds first.
-            if (ClearAddsTarget(leader, focus) is GameLiving add)
-                return add;
+                focus ??= PlayerLedPullCoordinator.FindLeaderTarget(leader) ?? ActiveOrderedPullTarget;
+                if (ClearAddsTarget(leader, focus) is GameLiving add)
+                    return add;
+            }
             if (focus == null || focus == Body || !focus.IsAlive || focus.ObjectState != GameObject.eObjectState.Active ||
                 focus.CurrentRegion != Body.CurrentRegion || !Body.IsWithinRadius(focus, MAX_AGGRO_LIST_DISTANCE) ||
                 IsBreakablyControlled(focus) || !CompanionEngagementMode.Allows(Body, focus) ||
