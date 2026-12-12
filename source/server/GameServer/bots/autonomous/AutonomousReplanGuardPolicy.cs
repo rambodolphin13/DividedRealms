@@ -45,6 +45,10 @@ namespace DOL.GS
         /// <summary>Trail points closer than this to the bot are not worth walking to.</summary>
         public const float TrailMinimumStep = 150f;
 
+        // DR-679: PathTo queues a request. CurrentSpeed stays zero until the movement service takes it.
+        public static bool MoveInProgress(GameBot bot) =>
+            bot.IsMoving || bot.movementComponent.HasPendingMoveRequest;
+
         public static int Margin(bool dungeon) => dungeon ? DungeonMargin : OutdoorMargin;
 
         /// <summary>How far the bot is outside a monster's reach (negative: inside it).</summary>
