@@ -504,6 +504,7 @@ namespace DOL.UnitTests
             public override byte Level { get; set; }
             public override eRealm Realm { get; set; }
             public override bool MLGranted { get; set; }
+            public override ICharacterClass CharacterClass => new DOL.GS.PlayerClass.ClassHealer();
             public long AwardedChampionExperience;
             public override void GainChampionExperience(long experience, eXPSource source) => AwardedChampionExperience += experience;
             public override DOL.GS.PacketHandler.IPacketLib Out => new BotDummyPacketLib();
@@ -547,6 +548,49 @@ namespace DOL.UnitTests
             Assert.That(player.ChampionExperience, Is.EqualTo(1234), "the old King path cleared champion experience");
             Assert.That(player.ChampionLevel, Is.EqualTo(2));
             Assert.That(ChampionRules.BecomeChampion(player, eRealm.Albion), Is.EqualTo(ChampionRules.KingAnswer.AlreadyChampion));
+        }
+
+        private static ProgressionPlayer LevelFiftyPlayer()
+        {
+            var player = (ProgressionPlayer)RuntimeHelpers.GetUninitializedObject(typeof(ProgressionPlayer));
+            typeof(GamePlayer).GetField("m_dbCharacter", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(player, new DbCoreCharacter());
+            player.Realm = eRealm.Midgard;
+            player.Level = 50;
+            return player;
+        }
+
+        [TestCase(1, 1.0, 167L)]
+        [TestCase(8, 1.0, 20L)]
+        [TestCase(8, 0.04, 0L)]
+        public void RvrExperienceShowsExactProgressEvenBelowOnePercent(int participants, double damage, long expected)
+        {
+            ProgressionPlayer player = LevelFiftyPlayer();
+            long victimValue = AutonomousBotRealmPointRewards.GetPlayerEquivalentExperienceValue(GameServer.ServerRules.GetExperienceForLiving(50));
+            Assert.That(victimValue, Is.EqualTo(player.ExperienceValue));
+            AutonomousBotRealmPointRewards.CalculateExperienceReward(victimValue, player.ExperienceValue, 125, participants, damage, out long share);
+            double rate = DOL.GS.ServerProperties.Properties.ML_XP_RATE;
+            try
+            {
+                DOL.GS.ServerProperties.Properties.ML_XP_RATE = 1;
+                MasterLevelRules.GainExperience(player, share);
+                Assert.That(player.MLExperience, Is.EqualTo(expected));
+                Assert.That(MasterLevelRules.Describe(player), Does.Contain($"{expected}/32,000 MLXP"));
+            }
+            finally
+            {
+                DOL.GS.ServerProperties.Properties.ML_XP_RATE = rate;
+            }
+        }
+
+        [TestCase(0, 1L, "1/32,000 MLXP, 0.003% toward ML1")]
+        [TestCase(9, 31999L, "31,999/32,000 MLXP, 99.997% toward ML10")]
+        [TestCase(10, 0L, "(complete)")]
+        public void ProgressDistinguishesTheFirstAndLastPointFromAnEmptyOrCompleteLevel(int level, long points, string expected)
+        {
+            ProgressionPlayer player = LevelFiftyPlayer();
+            player.MLLevel = level;
+            player.MLExperience = points;
+            Assert.That(MasterLevelRules.Describe(player), Does.Contain(expected));
         }
 
         [Test]
