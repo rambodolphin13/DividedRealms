@@ -95,9 +95,12 @@ namespace DOL.GS.Trials
                         }
                         if (definition.ClearRadius > 0)
                         {
-                            foreach (GameNPC nearby in WorldMgr.GetNPCsCloseToSpot(regionId, definition.Anchor.X, definition.Anchor.Y, definition.Anchor.Z, (ushort)definition.ClearRadius))
+                            // DR-025: at GameServerEvent.Started the region owns the world mobs, but ZoneService
+                            // has not yet inserted them into the subzones searched by GetNPCsCloseToSpot.
+                            Point3D anchor = new(definition.Anchor.X, definition.Anchor.Y, definition.Anchor.Z);
+                            foreach (GameNPC nearby in WorldMgr.GetNPCsFromRegion(regionId))
                             {
-                                if (ShouldClear(nearby))
+                                if (anchor.IsWithinRadius(nearby, definition.ClearRadius) && ShouldClear(nearby))
                                     nearby.Delete();
                             }
                         }
