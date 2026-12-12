@@ -379,6 +379,10 @@ namespace DOL.GS
 
         public static GameLiving ReserveHeal(GameBot bot, Spell spell, GameLiving preferred)
         {
+            // Cures target an ailment. Health-based reassignment could pick an injured ally without it.
+            if (spell.SpellType is eSpellType.CureMezz or eSpellType.CureDisease or eSpellType.CurePoison)
+                return preferred;
+
             if ((!CompanionRaid.IsMember(bot) && !AutonomousRealmRaid.HasSharedSupport(bot)) || !spell.IsHealing || spell.Target != eSpellTarget.REALM || spell.IsInstantCast || spell.Duration > 0)
                 return preferred;
             object scope = AutonomousRealmRaid.SupportScope(bot);

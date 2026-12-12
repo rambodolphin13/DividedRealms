@@ -6207,7 +6207,13 @@ namespace DOL.AI.Brain
             const byte ManaThreshold = 90;
             const long CureDelay = 5000;
 
-            if (AlreadyCheckedHeals || (!Body.CanCastHealSpells && !(Body.Group != null && BotBody.ResurrectionSpell != null)) || Body.IsStunned || Body.IsMezzed || Body.IsSilenced)
+            if (AlreadyCheckedHeals || Body.IsStunned || Body.IsMezzed || Body.IsSilenced)
+                return false;
+
+            // SortSpells stores CureMezz separately. A player-led Minstrel can cure without knowing a health heal.
+            bool canHealOrCure = Body.CanCastHealSpells ||
+                (Body.Group != null && BotBody.IsPlayerLedGroup && BotBody.CureMezz != null);
+            if (!canHealOrCure && (Body.Group == null || BotBody.ResurrectionSpell == null))
                 return false;
 
             AlreadyCheckedHeals = true;
@@ -6217,7 +6223,7 @@ namespace DOL.AI.Brain
             if (TryResurrectSiegeComrade())
                 return true;
 
-            if (!Body.CanCastHealSpells) return false;
+            if (!canHealOrCure) return false;
 
             // Check if we can cast any instant heals
             bool canCastInstantHeal = CheckHealSpell(BotBody.HealInstant);

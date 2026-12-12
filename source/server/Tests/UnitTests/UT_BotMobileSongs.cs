@@ -84,6 +84,8 @@ namespace DOL.UnitTests
         {
             public IPacketLib Packets;
             public override IPacketLib Out => Packets ?? base.Out;
+            public override int MaxHealth => 100;
+            public override int Health { get; set; }
             public short? SpeedForFollow;
             public override short MaxSpeed => SpeedForFollow ?? base.MaxSpeed;
             private Player() : base(null, null) { }
@@ -647,6 +649,78 @@ namespace DOL.UnitTests
             brain.CancelCompanionTravelBuffs();
             Assert.That(pet.castingComponent.SpellHandler, Is.Null);
             Assert.That(brain.HasSpellsQueued(), Is.True, "The queued heal must survive native queue cleanup.");
+        }
+
+        private static Spell SupportSpell(string type, int id)
+        {
+            return new Spell(new DbSpell
+            {
+                SpellID = id, Type = type, Target = "Realm", CastTime = 3, Range = 1500,
+                Power = 5, Value = type == "Heal" ? 50 : 0
+            }, 19);
+        }
+
+        [TestCase(false, 100, true)]
+        [TestCase(true, 100, false)]
+        [TestCase(false, 0, false)]
+        public void CureMezOnlyMinstrelCanFreeTheLeaderWhenAbleToCast(bool mezzed, int power, bool expected)
+        {
+            Bot bot = NewBot(typeof(ClassMinstrel));
+            Player leader = Actor<Player>();
+            leader.Health = 100;
+            leader.IsMezzed = true;
+            CompanionGroup(bot, leader);
+            Spell cure = SupportSpell("CureMezz", 1197);
+            bot.Spells = [cure];
+            bot.CaptureCasts = true;
+            bot.IsMezzed = mezzed;
+            bot.Mana = power;
+
+            Assert.That(bot.CureMezz, Is.SameAs(cure));
+            Assert.That(bot.CanCastHealSpells, Is.False, "A cure alone does not make a bot a health healer.");
+            Assert.That(((BotBrain)bot.Brain).CheckHeals(), Is.EqualTo(expected));
+            Assert.That(bot.LastRequested, Is.SameAs(expected ? cure : null));
+            if (expected)
+                Assert.That(bot.TargetObject, Is.SameAs(leader));
+        }
+
+        [TestCase(typeof(ClassHealer), 3327, true, 100)]
+        [TestCase(typeof(ClassHealer), 3327, true, 25)]
+        [TestCase(typeof(ClassMentalist), 4679, false, 25)]
+        public void CureMezKeepsTheHealthyLeaderAsTarget(Type type, int spellId, bool raid, int healerHealth)
+        {
+            Bot bot = NewBot(type);
+            Player leader = Actor<Player>();
+            leader.Health = 100;
+            leader.IsMezzed = true;
+            Group group = CompanionGroup(bot, leader);
+            if (raid)
+                Assert.That(group.EnableCompanionRaid(leader, 40), Is.True);
+            Spell cure = SupportSpell("CureMezz", spellId);
+            bot.Spells = [cure, SupportSpell("Heal", 99981)];
+            bot.Health = healerHealth;
+            bot.CaptureCasts = true;
+
+            Assert.That(bot.CanCastHealSpells, Is.True);
+            Assert.That(((BotBrain)bot.Brain).CheckHeals(), Is.True);
+            Assert.That(bot.LastRequested, Is.SameAs(cure));
+            Assert.That(bot.TargetObject, Is.SameAs(leader));
+        }
+
+        [TestCase("CureDisease", 3071)]
+        [TestCase("CurePoison", 3072)]
+        [TestCase("Heal", 99981)]
+        public void RaidHealthTriageOnlyRedirectsHealthHeals(string type, int id)
+        {
+            Bot bot = NewBot(typeof(ClassHealer));
+            Player leader = Actor<Player>();
+            leader.Health = 100;
+            Group group = CompanionGroup(bot, leader);
+            Assert.That(group.EnableCompanionRaid(leader, 40), Is.True);
+            bot.Health = 25;
+
+            GameLiving target = BotGroupSupport.ReserveHeal(bot, SupportSpell(type, id), leader);
+            Assert.That(target, Is.SameAs(type == "Heal" ? (GameLiving)bot : leader));
         }
 
         private Group CompanionGroup(Bot bot, Player player)
