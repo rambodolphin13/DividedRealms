@@ -11,6 +11,9 @@ namespace DOL.UnitTests
     [TestFixture, NonParallelizable]
     public class UT_FormationBudget : DutyLeaseFixture
     {
+        [OneTimeSetUp]
+        public void InitializeLogging() => DOL.Logging.LoggerManager.InitializeWithExplicitLibrary(null, DOL.Logging.LogLibrary.None);
+
         private static Group Party(params GameBot[] bots)
         {
             var group = new Group(bots[0]);
