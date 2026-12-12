@@ -8,7 +8,8 @@ namespace OfflineDaoc.TestClient
     // Plays Offline DAoC with no window: as MCP tools for Claude and Codex (the default), or a saved scenario.
     //   OfflineDaoc.TestClient --runtime <folder> [--account aiclaude] [--shared-log <file>]
     //   OfflineDaoc.TestClient --runtime <folder> --scenario <file.json> [--verbose]
-//   OfflineDaoc.TestClient --runtime <folder> --check      (no server needed)
+    //   OfflineDaoc.TestClient --runtime <folder> --check      (no server needed)
+    //   OfflineDaoc.TestClient --capabilities                  (no runtime needed)
     public static class Program
     {
         static readonly JsonSerializerOptions Json = new() { DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull };
@@ -16,6 +17,12 @@ namespace OfflineDaoc.TestClient
 
         public static int Main(string[] args)
         {
+            if (args.Contains("--capabilities"))
+            {
+                var offline = new TestTools(null);
+                Console.WriteLine(JsonSerializer.Serialize(new { client_build = TestConfig.ClientBuild, tools = ToolList(offline) }));
+                return 0;
+            }
             string runtime = Option(args, "--runtime") ?? Environment.GetEnvironmentVariable("DAOC_TEST_RUNTIME");
             if (runtime == null)
             {
@@ -31,13 +38,17 @@ namespace OfflineDaoc.TestClient
             if (Option(args, "--path-audit") is string pathAudit)
                 return PathAudit(config, tools.Nav, pathAudit);
             string scenario = Option(args, "--scenario");
-            int code = 0;
-            if (scenario != null)
-                code = RunScenario(tools, scenario, args.Contains("--verbose"));
-            else
+            try
+            {
+                if (scenario != null)
+                    return RunScenario(tools, scenario, args.Contains("--verbose"), Option(args, "--report"));
                 Serve(tools);
-            tools.LogoutAll();
-            return code;
+                return 0;
+            }
+            finally
+            {
+                tools.LogoutAll();
+            }
         }
 
         // Everything that works with the server off: the zone table, Detour and a walk across Camelot Hills.
@@ -208,6 +219,7 @@ namespace OfflineDaoc.TestClient
         {
             var stdin = new StreamReader(Console.OpenStandardInput(), new UTF8Encoding(false));
             var stdout = new StreamWriter(Console.OpenStandardOutput(), new UTF8Encoding(false)) { AutoFlush = true };
+            var pending = new List<Task>();
             string line;
             while ((line = stdin.ReadLine()) != null)
             {
@@ -220,9 +232,16 @@ namespace OfflineDaoc.TestClient
                 string method = (string)request["method"];
                 JsonObject parameters = request["params"]?.AsObject();
                 // Apart from the reader: a fight in one session must not hold up the other.
-                Task.Run(() => Reply(stdout, id, Answer(tools, method, parameters, out string error), error));
+                pending.RemoveAll(task => task.IsCompleted);
+                pending.Add(Task.Run(() => Reply(stdout, id, Answer(tools, method, parameters, out string error), error)));
             }
+            Task.WaitAll(pending.ToArray());
         }
+
+        static JsonArray ToolList(TestTools tools) => new(tools.All.Select(t => (JsonNode)new JsonObject
+        {
+            ["name"] = t.Name, ["description"] = t.Description, ["inputSchema"] = t.Schema.DeepClone(),
+        }).ToArray());
 
         static void Reply(StreamWriter stdout, JsonNode id, JsonNode result, string error)
         {
@@ -245,17 +264,15 @@ namespace OfflineDaoc.TestClient
                     {
                         ["protocolVersion"] = parameters?["protocolVersion"]?.DeepClone() ?? "2025-06-18",
                         ["capabilities"] = new JsonObject { ["tools"] = new JsonObject() },
-                        ["serverInfo"] = new JsonObject { ["name"] = "daoc-tester", ["version"] = "1.0.0" },
+                        ["serverInfo"] = new JsonObject { ["name"] = "daoc-tester", ["version"] = TestConfig.ClientBuild },
+                        ["instructions"] = $"Target {tools.Config.Install} on port {tools.Config.Port}, server build {tools.Config.ServerBuild}. Check server_status before playing.",
                     };
                 case "ping":
                     return new JsonObject();
                 case "tools/list":
                     return new JsonObject
                     {
-                        ["tools"] = new JsonArray(tools.All.Select(t => (JsonNode)new JsonObject
-                        {
-                            ["name"] = t.Name, ["description"] = t.Description, ["inputSchema"] = t.Schema.DeepClone(),
-                        }).ToArray()),
+                        ["tools"] = ToolList(tools),
                     };
                 case "tools/call":
                     return Call(tools, (string)parameters["name"], parameters["arguments"]?.AsObject() ?? new JsonObject());
@@ -267,78 +284,36 @@ namespace OfflineDaoc.TestClient
 
         static JsonNode Call(TestTools tools, string name, JsonObject arguments)
         {
-            bool failed = !TryRun(tools, name, arguments, out string text);
+            var reply = Execute(tools, name, arguments, scenario: false);
             return new JsonObject
             {
-                ["content"] = new JsonArray(new JsonObject { ["type"] = "text", ["text"] = text }),
-                ["isError"] = failed,
+                ["content"] = new JsonArray(new JsonObject { ["type"] = "text", ["text"] = reply.Text }),
+                ["isError"] = !reply.Success,
             };
         }
 
-        static bool TryRun(TestTools tools, string name, JsonObject arguments, out string text)
+        static ToolReply Execute(TestTools tools, string name, JsonObject arguments, bool scenario)
         {
             try
             {
                 Tool tool = tools.All.FirstOrDefault(t => t.Name == name) ?? throw new InvalidOperationException("Unknown tool " + name);
-                object result = tool.Run(arguments);
-                text = result as string ?? JsonSerializer.Serialize(result, Json);
-                return true;
+                object result = tools.Execute(tool, arguments, captureRepro: !scenario);
+                if (result is EventBatch batch)
+                    return new ToolReply(true, JsonSerializer.Serialize(batch.Render(complete: scenario), Json), batch.Dropped > 0);
+                return new ToolReply(true, result as string ?? JsonSerializer.Serialize(result, Json));
             }
             catch (Exception e) when (e is not OutOfMemoryException)
             {
-                text = e.Message;
-                return false;
+                return new ToolReply(false, e.Message);
             }
         }
 
-        // ---------------------------------------------------------------- saved scenarios
-
-        // { "name": ..., "steps": [ { "tool": "command", "args": { ... }, "expect": ["text"], "forbid": ["text"] } ] }
-        static int RunScenario(TestTools tools, string file, bool verbose)
+        static int RunScenario(TestTools tools, string file, bool verbose, string report)
         {
-            JsonObject scenario = JsonNode.Parse(File.ReadAllText(file)).AsObject();
-            Console.WriteLine($"Scenario: {scenario["name"] ?? file}");
-            int failures = 0, number = 0;
-            foreach (JsonNode node in scenario["steps"].AsArray())
-            {
-                JsonObject step = node.AsObject();
-                number++;
-                bool ok = TryRun(tools, (string)step["tool"], step["args"]?.DeepClone().AsObject() ?? new JsonObject(), out string text);
-                var problems = new List<string>();
-                if (!ok)
-                    problems.Add(text);
-                foreach (JsonNode want in step["expect"]?.AsArray() ?? new JsonArray())
-                {
-                    if (!text.Contains((string)want, StringComparison.OrdinalIgnoreCase))
-                        problems.Add("missing: " + want);
-                }
-                foreach (JsonNode bad in step["forbid"]?.AsArray() ?? new JsonArray())
-                {
-                    if (text.Contains((string)bad, StringComparison.OrdinalIgnoreCase))
-                        problems.Add("found: " + bad);
-                }
-                string about = (string)step["about"] ?? (string)step["tool"];
-                // "optional": true marks a spare step that may find nothing to do (a repeated fight on adds that are
-                // already dead): it shows as SKIP with its reason and does not count as a failure.
-                if (problems.Count > 0 && (bool?)step["optional"] == true)
-                {
-                    Console.WriteLine($"  SKIP {number}. {about} (optional: {problems[0]})");
-                    continue;
-                }
-                Console.WriteLine($"  {(problems.Count == 0 ? "PASS" : "FAIL")} {number}. {about}");
-                if (verbose && problems.Count == 0)
-                    Console.WriteLine("       " + text);
-                if (problems.Count > 0)
-                {
-                    failures++;
-                    problems.ForEach(p => Console.WriteLine("       " + p));
-                    Console.WriteLine("       result: " + (text.Length > 1500 ? text[..1500] + " ..." : text));
-                    if ((bool?)step["required"] == true)
-                        break;
-                }
-            }
-            Console.WriteLine(failures == 0 ? "All steps passed." : $"{failures} step(s) failed.");
-            return failures == 0 ? 0 : 1;
+            var scenario = JsonNode.Parse(File.ReadAllText(file)).AsObject();
+            var config = tools.Config;
+            return ScenarioRunner.Run(scenario, config.Install, config.ServerBuild, config.Port,
+                (tool, args) => Execute(tools, tool, args, scenario: true), verbose, report);
         }
     }
 }

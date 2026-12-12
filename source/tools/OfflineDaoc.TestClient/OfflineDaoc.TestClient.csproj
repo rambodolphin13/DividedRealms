@@ -10,6 +10,7 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="tests/**/*.cs" />
     <!-- The new client's own protocol code, compiled here against GodotShim.cs: one copy of the packet formats. -->
     <Compile Include="..\..\new-client\godot\game\net\DaocClient.cs" Link="DaocClient.cs" />
     <PackageReference Include="System.Data.SQLite.Core" Version="1.0.119" />

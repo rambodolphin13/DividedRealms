@@ -9,6 +9,7 @@ import subprocess
 import sys
 import threading
 import time
+from tester_events import full_reply
 
 exe, runtime, log, out = sys.argv[1:5]
 opts = sys.argv[5:]
@@ -34,6 +35,10 @@ threading.Thread(target=reader, daemon=True).start()
 
 
 def call(tool, **args):
+    return full_reply(request, tool, **args)
+
+
+def request(tool, **args):
     box = queue.Queue()
     with lock:
         counter[0] += 1

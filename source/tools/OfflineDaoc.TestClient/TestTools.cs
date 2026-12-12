@@ -18,12 +18,32 @@ namespace OfflineDaoc.TestClient
 
         public List<Tool> All { get; } = new();
         public NavMesh Nav => _nav;
+        public TestConfig Config => _config;
+        readonly System.Collections.Concurrent.ConcurrentDictionary<string, ReproHistory> _histories = new();
 
         public TestTools(TestConfig config)
         {
             _config = config;
-            _nav = new NavMesh(config);
+            _nav = config == null ? null : new NavMesh(config);
             Define();
+        }
+
+        public object Execute(Tool tool, JsonObject args, bool captureRepro)
+        {
+            string name = Text(args, "session") ?? "main";
+            // Serialize actions on one character. Other sessions can still play independently.
+            var history = _histories.GetOrAdd(name, _ => new ReproHistory());
+            lock (history)
+            {
+                if (tool.Name is not ("events" or "report_finding" or "read_findings" or "server_status" or "db_query"))
+                {
+                    lock (_sessions)
+                        _sessions.GetValueOrDefault(name)?.Journal.BeginAction();
+                    if (captureRepro)
+                        history.Remember(tool, args);
+                }
+                return tool.Run(args);
+            }
         }
 
         Tool Make(string name, string description, Func<JsonObject, object> run, string[] required, params (string name, string type, string about)[] args)
@@ -46,7 +66,7 @@ namespace OfflineDaoc.TestClient
         {
             string[] none = System.Array.Empty<string>();
 
-            All.Add(Make("server_status", "Whether the test server is listening. The tools never start or stop it.", ServerStatus, none));
+            All.Add(Make("server_status", "Target install, runtime, client and server builds, available tools and listening status. Never starts or stops the server.", ServerStatus, none));
             All.Add(Make("login", "Log a character in, creating it on first use. Classes: " + string.Join(", ", TestSession.Presets.Keys)
                 + ". The account is a normal player that mobs can hit, with GM commands such as /jump, /player, /mob and /item granted.",
                 Login, none, ("name", "string", "Character name, letters only"), ("class", "string", "Class, to create the character")));
@@ -56,9 +76,9 @@ namespace OfflineDaoc.TestClient
             All.Add(Make("nearby", "What the character can see, nearest first.", Nearby, none,
                 ("kind", "string", "npc, player or object"), ("name", "string", "Part of the name"),
                 ("radius", "number", "Default 3000"), ("limit", "integer", "Default 30")));
-            All.Add(Make("events", "Chat, combat, spells and every other game event after a cursor. Each tool result gives its cursor.", Events, none,
+            All.Add(Make("events", "Events after a cursor. While more is true, pass the returned cursor as since and keep until and kinds unchanged. A truncated window lost older history.", Events, none,
                 ("since", "integer", "Cursor, default 0"), ("kinds", "string", "Comma list: message, combat, cast, spell_effect, death, dialog ..."),
-                ("limit", "integer", "Default 200")));
+                ("until", "integer", "End of a previous snapshot, inclusive"), ("limit", "integer", "Page size, default 200, max 5000")));
             All.Add(Make("command", "Run a slash command, or say text without the slash. Returns the events it caused.", Command,
                 new[] { "text" }, ("text", "string", "For example /jump to 560000 512000 8000 1 or /player level 50"),
                 ("wait_ms", "integer", "How long to collect the reply, default 800")));
@@ -132,7 +152,8 @@ namespace OfflineDaoc.TestClient
                 new[] { "what" }, ("what", "string", "What is wrong, or what you are claiming"),
                 ("kind", "string", "bug (default), works, claim (an area you are taking, so others stay out), note"),
                 ("severity", "string", "blocker, major, minor"), ("area", "string", "mobs, camps, areas, items, travel, artifacts ..."),
-                ("evidence", "string", "Game messages, ids, the steps to repeat it")));
+                ("evidence", "string", "Game messages, ids, the steps to repeat it"),
+                ("expected", "string", "Optional expected game response for the last action in an automatically saved bug replay")));
             All.Add(Make("read_findings", "Read the shared log, from a line onwards. Read it before you start and when you change area.", ReadFindings, none,
                 ("since", "integer", "Lines already read, default 0"), ("kind", "string", "Only this kind")));
         }
@@ -184,7 +205,8 @@ namespace OfflineDaoc.TestClient
             {
                 listening = false;
             }
-            return new { listening, host = _config.Host, port = _config.Port, runtime = _config.Runtime };
+            return new { listening, host = _config.Host, port = _config.Port, runtime = _config.Runtime, install = _config.Install,
+                client_build = TestConfig.ClientBuild, server_build = _config.ServerBuild, tools = All.Select(t => t.Name) };
         }
 
         object Login(JsonObject a)
@@ -327,13 +349,13 @@ namespace OfflineDaoc.TestClient
         {
             TestSession s = Session(a);
             ISet<string> kinds = Text(a, "kinds")?.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).ToHashSet();
-            return new { cursor = s.LastSeq, events = s.EventsSince((long)Number(a, "since", 0), kinds, Whole(a, "limit", 200)) };
+            return s.Journal.Read((long)Number(a, "since", 0), kinds, (long?)a["until"], Whole(a, "limit", 200));
         }
 
         static object Collect(TestSession s, long since, int waitMs, object extra = null)
         {
             Thread.Sleep(waitMs);
-            return new { result = extra, cursor = s.LastSeq, events = s.TakeEvents() };
+            return s.Journal.Read(since, result: extra);
         }
 
         object Command(JsonObject a)
@@ -572,10 +594,10 @@ namespace OfflineDaoc.TestClient
                 foe = s.Find(oid.ToString());
                 if (foe == null || foe.Health == 0)
                 {
-                    outcome = "it died or left";
+                    outcome = "lost target";
                     break;
                 }
-                if (swings > 0 && s.EventsSince(since, combatKind).Count(e => e.Data is System.Collections.Generic.IDictionary<string, object> d && d.TryGetValue("attacker", out object who) && who is int a && a == s.Oid) >= swings)
+                if (swings > 0 && s.EventsSince(since, combatKind, int.MaxValue).Count(e => e.Data is System.Collections.Generic.IDictionary<string, object> d && d.TryGetValue("attacker", out object who) && who is int a && a == s.Oid) >= swings)
                 {
                     outcome = $"swung {swings}";
                     break;
@@ -607,7 +629,13 @@ namespace OfflineDaoc.TestClient
             }
             s.Halt();
             s.Attack(false);
-            return Collect(s, since, 500, new { outcome, foe = foe == null ? null : Show(s, foe), you = Describe(s) });
+            Thread.Sleep(500);       // The removal can arrive before the final combat packet.
+            var batch = s.Journal.Read(since);
+            var death = batch.DeathOf(oid, s.Oid);
+            if (death.Dead && outcome != "you died")
+                outcome = "target died";
+            return batch with { Result = new { outcome, target_oid = oid, killed_by_you = death.ByPlayer, death_event = death.Sequence,
+                foe = foe == null ? null : Show(s, foe), you = Describe(s) } };
         }
 
         object Abilities(JsonObject a)
@@ -830,14 +858,30 @@ namespace OfflineDaoc.TestClient
             TestSession s;
             lock (_sessions)
                 s = _sessions.GetValueOrDefault(name);
+            string kind = Text(a, "kind") ?? "bug";
+            string replay = null, warning = null;
+            if (string.Equals(kind, "bug", StringComparison.OrdinalIgnoreCase))
+            {
+                try
+                {
+                    var history = _histories.GetOrAdd(name, _ => new ReproHistory());
+                    replay = history.Save(_config.SharedLog, _config.Install, _config.ServerBuild, _config.Port, Text(a, "expected"));
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    warning = "Finding retained, but replay could not be saved: " + ex.Message;
+                }
+            }
             _config.AppendShared(new
             {
                 at = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"), by = _config.AccountPrefix + name,
-                kind = Text(a, "kind") ?? "bug", severity = Text(a, "severity"), area = Text(a, "area"),
+                kind, severity = Text(a, "severity"), area = Text(a, "area"),
                 what = Text(a, "what"), evidence = Text(a, "evidence"),
+                client_build = TestConfig.ClientBuild, server_build = _config.ServerBuild, install = _config.Install,
+                port = _config.Port, replay = replay == null ? null : Path.Combine("repros", Path.GetFileName(replay)), warning,
                 region = s?.Region, zone = s?.CurrentZone?.Name, x = (int?)s?.X, y = (int?)s?.Y, z = (int?)s?.Z,
             });
-            return new { logged_to = _config.SharedLog };
+            return new { logged_to = _config.SharedLog, replay, warning };
         }
 
         object ReadFindings(JsonObject a)

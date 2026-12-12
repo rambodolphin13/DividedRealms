@@ -10,12 +10,34 @@ The server must already be running; the client never starts or stops it.
 
 ```
 OfflineDaoc.TestClient --runtime <install>\runtime --account aiclaude     # MCP tools on stdio
-OfflineDaoc.TestClient --runtime <install>\runtime --scenario smoke.json [--verbose]
+OfflineDaoc.TestClient --runtime <install>\runtime --scenario smoke.json [--verbose] [--report result.json]
+OfflineDaoc.TestClient --capabilities                                    # no runtime or server needed
 OfflineDaoc.TestClient --runtime <install>\runtime --check                # no server needed
 ```
 
-Build with `dotnet build -c Release -o ..\..\..\artifacts\test-client` from this folder (from `Source`, adjust the
-there (`.mcp.json` for Claude, `~/.codex/config.toml` for Codex). Scenarios are JSON lists of tool calls with `expect` and `forbid` text, and exit non-zero on a failure. A step with `"optional": true` that fails prints SKIP and does not count (spare repeated fights on adds that may already be dead).
+Build with `dotnet build -c Release` from this folder. Run offline checks with
+`dotnet run --project tests/ClientChecks.csproj -c Release` and `python tests/test_events.py`.
+Check `server_status` for the selected install, port, tester and server builds and available tools.
+
+## Results and replay
+
+- A scenario contains a `steps` or `client` array. Each action can include `expect`, `forbid`, `issues`,
+  and `blocked_if` (game replies that mean a prerequisite is missing). A failed `setup: true` step is
+  blocked, as are login and server checks by default. A failed `required: true` step blocks later
+  actions. Use `optional: true` for spare actions such as a repeated fight when the target may already be dead.
+- The process exits nonzero if a step fails or is blocked. The optional JSON report is updated after
+  each step with its original one-based number, verdict and evidence, even before a timeout.
+- The tester checks the full event window for each action. For interactive output, request the next
+  `events` page with `since` equal to the previous `cursor`. Reuse the same `until`, session and kind
+  filter while `more` is true. Page before starting the next action. The journal retains 5,000 events
+  and up to 50,000 for the current action. Lost history sets `truncated` and blocks scenario checks.
+- A fight reports `target died` when a death or zero-health combat packet names that opponent.
+  A missing opponent without that evidence gives `lost target`. Check `killed_by_you` for personal credit.
+- An interactive `report_finding` of kind `bug` saves a JSON replay under `repros` beside the shared
+  findings log. Supply `expected` for the correct last response. A replay covers one session and
+  keeps at most 128 actions. It excludes chat, SQL, raw replies and unapproved commands. Review
+  omitted actions or missing assertions before clearing `metadata.review_required` and `partial`.
+  Use a disposable world for replays. A draft never runs automatically.
 
 ## Accounts
 

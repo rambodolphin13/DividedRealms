@@ -40,7 +40,6 @@ namespace OfflineDaoc.TestClient
         const float MeleeReach = 120f;
         const int TickMs = 50;
         public const string Retry = "reconnecting";
-        const int MaxEvents = 5000;
         const int StateSwimming = 0x04;     // PlayerPositionUpdateHandler.StateFlags
 
         // Kept as state only: at this volume they would drown what a test wants to read.
@@ -86,7 +85,7 @@ namespace OfflineDaoc.TestClient
         readonly Thread _pump;
         readonly System.Collections.Generic.Dictionary<int, Entity> _entities = new();
         readonly HashSet<int> _askedFor = new();
-        readonly LinkedList<GameEvent> _events = new();
+        public EventJournal Journal { get; } = new();
         readonly List<CharacterChoice> _characters = new();
         readonly System.Collections.Generic.Dictionary<int, Dictionary> _inventory = new();
         readonly List<Dictionary> _skills = new();
@@ -94,7 +93,6 @@ namespace OfflineDaoc.TestClient
         readonly long _started = Environment.TickCount64;
 
         volatile bool _running = true;
-        long _seq, _delivered;
         bool _loggedIn, _realmKnown, _inWorld;
         int _charactersSeen;
         string _failure;
@@ -130,13 +128,7 @@ namespace OfflineDaoc.TestClient
         public Dictionary LastDialog { get; private set; }
         public bool IsConnected => _client.IsOpen;
         public bool InWorld => _inWorld;
-        public long LastSeq => Interlocked.Read(ref _seq);
-
-        // Everything since the last tool call: an AI thinks for seconds between calls, and what lands then still counts.
-        public List<GameEvent> TakeEvents()
-        {
-            return EventsSince(Interlocked.Exchange(ref _delivered, LastSeq));
-        }
+        public long LastSeq => Journal.LastSeq;
         public bool Walking
         {
             get
@@ -734,21 +726,14 @@ namespace OfflineDaoc.TestClient
 
         void Record(string kind, object data)
         {
-            var e = new GameEvent(Interlocked.Increment(ref _seq), Environment.TickCount64 - _started, kind, data);
-            lock (_events)
-            {
-                _events.AddLast(e);
-                if (_events.Count > MaxEvents)
-                    _events.RemoveFirst();
-            }
+            Journal.Record(Environment.TickCount64 - _started, kind, data);
         }
 
         // ---------------------------------------------------------------- what the tools read
 
         public List<GameEvent> EventsSince(long seq, ISet<string> kinds = null, int limit = 200)
         {
-            lock (_events)
-                return _events.Where(e => e.Seq > seq && (kinds == null || kinds.Contains(e.Kind))).TakeLast(limit).ToList();
+            return Journal.Read(seq, kinds).Events.TakeLast(limit).ToList();
         }
 
         public List<Entity> Nearby(string kind, string name, double radius, int limit)
