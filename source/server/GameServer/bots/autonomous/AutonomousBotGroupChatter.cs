@@ -217,12 +217,11 @@ public static class AutonomousBotGroupChatter
         AutonomousBeggars.OnPlayerAsked(player, message, "group");
         if (player?.Group != null && !string.IsNullOrWhiteSpace(message))
             BotChatTranscript.Player("group", player, message);
-        if (!AutonomousBotVoices.Enabled || player?.Group == null || string.IsNullOrWhiteSpace(message))
+        if (!AutonomousBotVoices.Enabled || player?.Group is not Group group || string.IsNullOrWhiteSpace(message))
             return;
         // Beta 1.1.2: the screen runs before every route, the thread follow-ups too (round 3).
         if (AutonomousBotChatCoordinator.Screened(player, message, "group"))
             return;
-        Group group = player.Group;
         GameBot[] mates = group.GetMembersInTheGroup().OfType<GameBot>()
             .Where(mate => mate.IsAutonomousWorldBot && !mate.IsTemporaryGroupHelper && mate.IsAlive && !mate.InCombat && !mate.IsCasting)
             .OrderBy(_ => Random.Shared.Next()).ToArray();
@@ -282,8 +281,9 @@ public static class AutonomousBotGroupChatter
             AutonomousLivingServer.Later(answerer, AutonomousBotChatCoordinator.ReplyDelayMs(knowledge, 0, Random.Shared),
                 () => player.Group == group && answerer.Group == group && AutonomousLivingServer.CanTalk(answerer), () =>
                 {
-                    Send(answerer, AutonomousBotVoices.StyleFor(answerer, knowledge), "", player.Name);
-                    AutonomousChatKnowledge.Places.Note(player, group, place, answerer.DatabaseID, player.Realm, GameLoop.GameLoopTime);
+                    if (player.Group == group && Send(answerer, AutonomousBotVoices.StyleFor(answerer, knowledge),
+                        "", player.Name, expectedGroup: group))
+                        AutonomousChatKnowledge.Places.Note(player, group, place, answerer.DatabaseID, player.Realm, GameLoop.GameLoopTime);
                 });
             return;
         }
@@ -346,19 +346,23 @@ public static class AutonomousBotGroupChatter
 
     /// <summary>A bot's line in /group. The talking update: remembered in the group's thread (with what it invites, and the
     /// player it answered), so "why?", "ty" and answers to its questions follow on as in /faction.</summary>
-    internal static void Send(GameBot bot, string text, string invites = "", string to = null, bool remember = true)
+    internal static bool Send(GameBot bot, string text, string invites = "", string to = null, bool remember = true,
+        Group expectedGroup = null)
     {
         // 1.1.3, after RC6: the time-of-day pass every bot line takes (AutonomousBotVoiceCorpus.ForNow).
         text = AutonomousBotVoiceCorpus.ForNow(text);
-        if (bot.Group != null && AutonomousLivingServer.GroupHasPlayer(bot.Group))
+        Group group = bot.Group;
+        if (group != null && (expectedGroup == null || expectedGroup == group) && AutonomousLivingServer.GroupHasPlayer(group))
         {
-            bot.Group.SendMessageToGroupMembers(bot, text, eChatType.CT_Group, eChatLoc.CL_ChatWindow);
+            group.SendMessageToGroupMembers(bot, text, eChatType.CT_Group, eChatLoc.CL_ChatWindow);
             BotChatTranscript.Bot("group", bot.Name, bot.Realm, text);
             AutonomousChatEngagement.NoteGroupLine(bot.DatabaseID, text, GameLoop.GameLoopTime);
-            AutonomousChatBudget.Meter.Count(AutonomousChatBudget.Channel.Group, KeyOf(bot.Group), GameLoop.GameLoopTime);
+            AutonomousChatBudget.Meter.Count(AutonomousChatBudget.Channel.Group, KeyOf(group), GameLoop.GameLoopTime);
             if (remember)
-                AutonomousChatThreads.Log.Record(AutonomousChatThreads.GroupChannel(bot.Group), bot.DatabaseID, bot.Name, text, invites,
+                AutonomousChatThreads.Log.Record(AutonomousChatThreads.GroupChannel(group), bot.DatabaseID, bot.Name, text, invites,
                     GameLoop.GameLoopTime, to);
+            return true;
         }
+        return false;
     }
 }

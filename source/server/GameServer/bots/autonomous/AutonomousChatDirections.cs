@@ -53,7 +53,7 @@ public static partial class AutonomousChatKnowledge
             return DirectionQuestion.None;
         text = Regex.Replace(text, @"^(?:(?:ok|okay|and|so|oh|ah|wait|hmm|then|but|sorry|pls|please|lol) )+", "");
         text = Regex.Replace(text, @" (?:please|pls|plz|again|exactly|tho|lol)$", "");
-        if (Regex.IsMatch(text, @"^(?:where(?:s| is| do i find| can i find)?(?: exactly)?(?: (?:it|that|there|he|she|they|him|her|them))?(?: at| located)?|whereabouts|where abouts|how far(?: is (?:it|that)| away)?|which way)$"))
+        if (Regex.IsMatch(text, @"^(?:where(?:s| is| exactly is| do i find| can i find)?(?: exactly)?(?: (?:it|that|there|he|she|they|him|her|them))?(?: at| located)?|whereabouts|where abouts|how far(?: is (?:it|that)| away)?|which way)$"))
             return DirectionQuestion.Where;
         if (Regex.IsMatch(text, @"^(?:how (?:to|(?:do|can|would) (?:i|we|u|you)) (?:get|go|travel) (?:there|to (?:that|it|him|her|them))|which way (?:there|to (?:it|that)))$"))
             return DirectionQuestion.Travel;
