@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Numerics;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
@@ -16,7 +17,7 @@ using Properties = DOL.GS.ServerProperties.Properties;
 namespace DOL.UnitTests
 {
     /// <summary>
-    /// Living Server #667 (3c60a80604), adapted to the Divided Realms companion and co-op rules.
+    /// Living Server #667 and #846 (3c60a80604), adapted to the Divided Realms companion and co-op rules.
     /// Use the same in-memory actors as the pull tests. Run the real group, order and aggro
     /// decisions, stopping at movement and combat execution. No world, timers or network.
     /// </summary>
@@ -54,15 +55,19 @@ namespace DOL.UnitTests
             public bool Fighting;
             public override string Name { get; set; }
             public override byte Level { get => 50; set { } }
-            public override bool IsAlive => ObjectState == GameObject.eObjectState.Active;
+            public override bool IsAlive => !Dead && ObjectState == GameObject.eObjectState.Active;
             public override bool IsAttacking => Attacking;
             public override bool InCombat => Fighting;
             public override bool IsCasting => false;
             public override bool IsMoving => false;
-            public override int X => 0;
+            public int Distance;
+            public bool Dead;
+            public bool Riding;
+            public override bool IsRiding => Riding;
+            public override int X => Distance;
             public override int Y => 0;
             public override int Z => 0;
-            public override ushort CurrentRegionID { get => 1; set { } }
+            public override ushort CurrentRegionID { get; set; }
             public override eRealm Realm { get => eRealm.Albion; set { } }
             public override GameObject TargetObject { get; set; }
             public override IControlledBrain ControlledBrain { get; set; }
@@ -100,6 +105,8 @@ namespace DOL.UnitTests
             public override ICharacterClass CharacterClass => TestClass;
             public override IControlledBrain ControlledBrain { get; set; }
             public override void StopAttack() { }
+            public Vector3? RequestedPath;
+            public override void PathTo(Vector3 position, short speed) => RequestedPath = position;
         }
 
         private sealed class Brain : BotBrain
@@ -153,6 +160,7 @@ namespace DOL.UnitTests
         private Player Human(string name)
         {
             Player player = Actor<Player>();
+            player.CurrentRegionID = 1;
             player.Name = name;
             player.InternalID = "orders-667-" + name;
             return player;
@@ -185,6 +193,267 @@ namespace DOL.UnitTests
             Add(owner.Group, bot);
             Assert.That(bot.EnterPlayerLedGroup(owner), Is.True);
             return bot;
+        }
+
+        private Bot InvitedWorldBot()
+        {
+            Bot visitor = MakeBot("Visitor", new ClassMercenary(), eRealm.Albion);
+            typeof(GameBot).GetProperty(nameof(GameBot.IsAutonomousWorldBot)).SetValue(visitor, true);
+            typeof(GameBot).GetProperty(nameof(GameBot.PlayerGroupLeader)).SetValue(visitor, _owner);
+            Add(_owner.Group, visitor);
+            return visitor;
+        }
+
+        private static void Camp(Player player)
+        {
+            string reply = PartyCamp.Make(player, "command", out bool set);
+            Assert.That(set, Is.True, reply);
+            Assert.That(PartyCamp.Camped(player), Is.True);
+        }
+
+        [Test]
+        public void CampStaysAtTheOriginalPositionUntilMovedOrEnded()
+        {
+            _owner.Distance = _fighter.Distance = 1_000;
+            Camp(_owner);
+            var spot = PartyCamp.For(_fighter);
+            Assert.That(spot, Is.SameAs(PartyCamp.Of(_owner)));
+            Assert.That(spot.Position.X, Is.EqualTo(1_000f));
+            var slot = PartyCamp.Slot(_fighter, spot);
+            _owner.Distance = 2_500;
+            After(PlayerGroupOrders.NoFightMilliseconds + 1);
+            Assert.That(PartyCamp.For(_fighter), Is.SameAs(spot));
+            Assert.That(PartyCamp.Slot(_fighter, spot), Is.EqualTo(slot));
+            Assert.That(PartyCamp.AtCamp(_fighter), Is.True);
+            Assert.That(PartyCamp.LeavesCamp(_fighter, _owner), Is.True);
+            Assert.That(CompanionEngagementMode.Allows(_fighter, _owner), Is.True, "Healing is allowed without walking out.");
+            Camp(_owner);
+            Assert.That(PartyCamp.For(_fighter).Position.X, Is.EqualTo(2_500f));
+            Assert.That(PartyCamp.AtCamp(_fighter), Is.False);
+            Assert.That(PartyCamp.LeavesCamp(_fighter, _owner), Is.False);
+            PartyCamp.Follow(_owner, "command");
+            Assert.That(PartyCamp.Camped(_owner), Is.False);
+            Assert.That(PartyCamp.Restricts(_fighter), Is.False);
+        }
+
+        [Test]
+        public void BrainPathsBackToCampWhenTheOwnerMovesButHonorsAnIndividualStay()
+        {
+            MethodInfo follow = typeof(BotBrain).GetMethod("FollowFormation", Hidden);
+            Vector3? Destination()
+            {
+                _fighter.RequestedPath = null;
+                follow.Invoke(_fighter.Brain, new object[] { false });
+                return _fighter.RequestedPath;
+            }
+
+            _owner.Distance = 1_000;
+            Camp(_owner);
+            Vector3 slot = PartyCamp.Slot(_fighter, PartyCamp.For(_fighter));
+            Assert.That(Destination(), Is.EqualTo(slot));
+            _owner.Distance = 3_000;
+            After(1_000);
+            Assert.That(Destination(), Is.EqualTo(slot));
+            _fighter.Distance = 500;
+            try
+            {
+                Assert.That(PlayerBotStay.Hold(_owner, new[] { _fighter }), Is.EqualTo(1));
+                _fighter.Distance = 0;
+                After(1_000);
+                Assert.That(Destination(), Is.EqualTo(new Vector3(500, 0, 0)));
+            }
+            finally
+            {
+                PlayerBotStay.Release(new[] { _fighter });
+            }
+        }
+
+        [Test]
+        public void CampDropsDistantAggroAndDefendsThePartyAtTheSpot()
+        {
+            Bot healer = Companion(_owner, "Cleric", new ClassCleric());
+            var brain = (Brain)_fighter.Brain;
+            brain.AssistPlayerAttack(_enemy);
+            Assert.That(brain.HasAggro, Is.True);
+            Camp(_owner);
+            Assert.That(brain.HasAggro, Is.False);
+            _owner.Distance = _enemy.Distance;
+            _owner.TargetObject = _enemy;
+            _owner.Attacking = true;
+            Assert.That(CompanionEngagementMode.Allows(_fighter, _enemy), Is.False);
+            _enemy.Distance = PartyCamp.CampRadius;
+            Assert.That(CompanionEngagementMode.Allows(_fighter, _enemy), Is.True);
+            _enemy.Distance++;
+            Assert.That(CompanionEngagementMode.Allows(_fighter, _enemy), Is.False);
+            _enemy.Attacking = true;
+            _enemy.TargetObject = _owner;
+            Assert.That(CompanionEngagementMode.Allows(_fighter, _enemy), Is.False, "The puller is away from camp.");
+            _enemy.TargetObject = healer;
+            Assert.That(CompanionEngagementMode.Allows(_fighter, _enemy), Is.True);
+            _enemy.TargetObject = _fighter;
+            Assert.That(CompanionEngagementMode.Allows(_fighter, _enemy), Is.True);
+        }
+
+        [TestCase(GroupOrder.Attack)]
+        [TestCase(GroupOrder.Assist)]
+        public void AnExplicitFightOrderAllowsOnlyItsTargetOutsideCamp(GroupOrder order)
+        {
+            Bot other = MakeBot("Other", new ClassWarrior(), eRealm.Midgard);
+            other.Distance = _enemy.Distance;
+            Camp(_owner);
+            _owner.TargetObject = _enemy;
+            _owner.Attacking = true;
+            Give(order);
+            Assert.That(CompanionEngagementMode.Allows(_fighter, _enemy), Is.True);
+            Assert.That(PartyCamp.MayFight(_fighter, other), Is.False);
+            PlayerGroupOrders.Cancel(_owner);
+            Assert.That(PartyCamp.Holds(_fighter), Is.True);
+            Assert.That(CompanionEngagementMode.Allows(_fighter, _enemy), Is.False);
+        }
+
+        [Test]
+        public void AnExplicitPullAllowsOneEnemyOnlyDuringTheContactWindow()
+        {
+            Bot other = MakeBot("Other", new ClassWarrior(), eRealm.Midgard);
+            other.Distance = _enemy.Distance;
+            Camp(_owner);
+            string reply = PlayerLedPullCoordinator.Begin(_owner, _enemy);
+            Assert.That(CompanionEngagementMode.Allows(_fighter, _enemy), Is.True, reply);
+            Assert.That(CompanionEngagementMode.Allows(_fighter, other), Is.False);
+            After(PlayerLedPullCoordinator.ContactTimeoutMilliseconds + 1);
+            Assert.That(CompanionEngagementMode.Allows(_fighter, _enemy), Is.False);
+            Assert.That(PartyCamp.Holds(_fighter), Is.True);
+        }
+
+        [Test]
+        public void CampForgetsADeadPullTargetEvenIfItRespawnsWithinTheContactWindow()
+        {
+            Camp(_owner);
+            string reply = PlayerLedPullCoordinator.Begin(_owner, _enemy);
+            Assert.That(CompanionEngagementMode.Allows(_fighter, _enemy), Is.True, reply);
+            _enemy.Alive = false;
+            Assert.That(PartyCamp.Holds(_fighter), Is.True);
+            _enemy.Alive = true;
+            Assert.That(CompanionEngagementMode.Allows(_fighter, _enemy), Is.False);
+        }
+
+        [Test]
+        public void ReturningToTheOriginalGroupDoesNotRestoreACompanionsCampOrder()
+        {
+            Bot second = Companion(_owner, "Second");
+            Camp(_owner);
+            Add(new Group(_fighter), _fighter);
+            Assert.That(PartyCamp.Holds(_fighter), Is.False);
+            _fighter.Group = _owner.Group;
+            Assert.That(PlayerGroupOrders.Obeys(_fighter, _owner), Is.True);
+            Assert.That(PartyCamp.Holds(_fighter), Is.False);
+            Assert.That(PartyCamp.Holds(second), Is.True);
+        }
+
+        [Test]
+        public void CampReplacesRegroupAndRespectsHoldUntilRegroupBreaksCamp()
+        {
+            Give(GroupOrder.Regroup);
+            Camp(_owner);
+            Assert.That(PlayerGroupOrders.Current(_owner), Is.EqualTo(GroupOrder.None));
+            _enemy.Distance = 100;
+            Assert.That(CompanionEngagementMode.Allows(_fighter, _enemy), Is.True);
+            Give(GroupOrder.Hold);
+            Assert.That(PartyCamp.Holds(_fighter), Is.True);
+            Assert.That(CompanionEngagementMode.Allows(_fighter, _enemy), Is.False);
+            Give(GroupOrder.Regroup);
+            Assert.That(PartyCamp.Camped(_owner), Is.False);
+        }
+
+        [Test]
+        public void CoOpOwnersCanCampAndFollowIndependentlyInOneGroup()
+        {
+            Player friend = Human("Friend");
+            Add(_owner.Group, friend);
+            Bot theirs = Companion(friend, "FriendHelper");
+            Bot visitor = InvitedWorldBot();
+            Camp(_owner);
+            Assert.That(PartyCamp.Holds(theirs), Is.False);
+            friend.Distance = 2_000;
+            Camp(friend);
+            Assert.That(PartyCamp.Holds(visitor), Is.False);
+            Assert.That(PartyCamp.For(theirs).Position.X, Is.EqualTo(2_000f));
+            Assert.That(PartyCamp.For(_fighter).Position.X, Is.Zero);
+            Assert.That(PartyCamp.Release(_owner, theirs), Is.False);
+            PartyCamp.Follow(_owner, "command");
+            Assert.That(PartyCamp.Holds(_fighter), Is.False);
+            Assert.That(PartyCamp.Holds(theirs), Is.True);
+        }
+
+        [Test]
+        public void IndividualFollowReleasesOnlyThatCompanionUntilTheNextCamp()
+        {
+            Bot second = Companion(_owner, "Second");
+            Camp(_owner);
+            Assert.That(PartyCamp.Release(_owner, _fighter), Is.True);
+            Assert.That(PartyCamp.Holds(_fighter), Is.False);
+            Assert.That(CompanionEngagementMode.Allows(_fighter, _enemy), Is.True);
+            Assert.That(PartyCamp.Holds(second), Is.True);
+            Assert.That(CompanionEngagementMode.Allows(second, _enemy), Is.False);
+            Camp(_owner);
+            Assert.That(PartyCamp.Holds(_fighter), Is.True);
+        }
+
+        [Test]
+        public void CampAndFollowPreserveIndependentStayAndPassiveOrders()
+        {
+            Bot passive = Companion(_owner, "Passive");
+            Bot posted = Companion(_owner, "Posted");
+            CompanionOrders.SetStance(_owner, passive.Name, CompanionStance.Passive);
+            try
+            {
+                Assert.That(PlayerBotStay.Hold(_owner, new[] { posted }), Is.EqualTo(1));
+                Camp(_owner);
+                Assert.That(PartyCamp.Holds(posted), Is.False);
+                Assert.That(PartyCamp.Holds(passive), Is.False);
+                Assert.That(PartyCamp.Holds(Companion(_owner, "LateArrival")), Is.False);
+                PartyCamp.Follow(_owner, "command");
+                Assert.That(PlayerBotStay.IsHeld(posted), Is.True);
+                Assert.That(CompanionOrders.OwnStance(_owner, passive.Name), Is.EqualTo(CompanionStance.Passive));
+            }
+            finally
+            {
+                CompanionOrders.SetStance(_owner, passive.Name, null);
+                PlayerBotStay.Release(new[] { posted });
+            }
+        }
+
+        [Test]
+        public void CampIsNotInheritedByANewGroupOrRestoredAfterDisband()
+        {
+            Camp(_owner);
+            Add(new Group(_owner), _owner);
+            Add(_owner.Group, _fighter);
+            Assert.That(PartyCamp.Camped(_owner), Is.False);
+            Camp(_owner);
+            _owner.Group = null;
+            Assert.That(PartyCamp.Camped(_owner), Is.False);
+        }
+
+        [Test]
+        public void RegionChangeDeathAndMountingEndCampEvenAfterThePlayerReturns()
+        {
+            Camp(_owner);
+            _owner.CurrentRegionID = 2;
+            Assert.That(PartyCamp.Camped(_owner), Is.False);
+            _owner.CurrentRegionID = 1;
+            Assert.That(PartyCamp.Holds(_fighter), Is.False);
+            Camp(_owner);
+            _owner.Dead = true;
+            Assert.That(PartyCamp.Camped(_owner), Is.False);
+            _owner.Dead = false;
+            Camp(_owner);
+            _owner.Riding = true;
+            Assert.That(PartyCamp.Camped(_owner), Is.False);
+            PartyCamp.Make(_owner, "command", out bool set);
+            Assert.That(set, Is.False);
+            _owner.Riding = false;
+            Assert.That(PartyCamp.Holds(_fighter), Is.False);
         }
 
         private void Give(GroupOrder order)
@@ -244,6 +513,8 @@ namespace DOL.UnitTests
         public void DisabledOrdersCannotSendTheGroupIntoCombat()
         {
             Properties.BOT_GROUP_ORDERS = false;
+            PartyCamp.Make(_owner, "command", out bool camped);
+            Assert.That(camped, Is.False);
             _owner.TargetObject = _enemy;
             PlayerGroupOrders.Give(_owner, GroupOrder.Attack, "command", out bool given);
             Assert.That(given, Is.False);
@@ -355,10 +626,7 @@ namespace DOL.UnitTests
             Player friend = Human("Friend");
             Add(_owner.Group, friend);
             Bot theirs = Companion(friend, "FriendHelper");
-            Bot visitor = MakeBot("Visitor", new ClassMercenary(), eRealm.Albion);
-            typeof(GameBot).GetProperty(nameof(GameBot.IsAutonomousWorldBot)).SetValue(visitor, true);
-            typeof(GameBot).GetProperty(nameof(GameBot.PlayerGroupLeader)).SetValue(visitor, _owner);
-            Add(_owner.Group, visitor);
+            Bot visitor = InvitedWorldBot();
             _owner.TargetObject = _enemy;
             Give(GroupOrder.Attack);
             Assert.That(PlayerGroupOrders.Obeying(_owner), Is.EquivalentTo(new[] { _fighter }));
@@ -383,6 +651,8 @@ namespace DOL.UnitTests
             try
             {
                 _owner.TargetObject = _enemy;
+                PartyCamp.Make(_owner, "command", out bool set);
+                Assert.That(set, Is.False);
                 PlayerGroupOrders.Give(_owner, GroupOrder.Attack, "command", out bool given);
                 Assert.That(given, Is.False);
                 Assert.That(PlayerGroupOrders.Current(_owner), Is.EqualTo(GroupOrder.None));

@@ -61,6 +61,8 @@ namespace DOL.GS
                     : "You have no companions near enough to pull with.";
             }
             foreach (GameBot bot in helpers) bot.EnterPlayerLedGroup(player);
+            // Only a deliberate pull lets a camped party leave its perimeter. Ordinary leader attacks do not.
+            PartyCamp.OrderPull(player, target);
             if (CompanionPvpEngagement.Enemy(player, target) && helpers.Any(bot => CompanionPvpEngagement.Leader(bot) == player))
             {
                 // RvR is not a PvE tank-contact pull. A resting companion or an
@@ -187,8 +189,7 @@ namespace DOL.GS
                 // Incoming danger overrides ordered-pull waiting, not group/range
                 // restrictions. The existing defensive broadcast chooses the foe.
                 Order order = Volatile.Read(ref state.Pending);
-                if (order != null && Interlocked.CompareExchange(ref order.Finished, 1, 0) == 0)
-                    (order.Tank.Brain as BotBrain)?.CancelOrderedPull(order.Target);
+                Cancel(order, false);
             }
         }
 
@@ -293,6 +294,7 @@ namespace DOL.GS
         private static void Cancel(Order order, bool inform)
         {
             if (order == null || Interlocked.CompareExchange(ref order.Finished, 1, 0) != 0) return;
+            PartyCamp.OrderPull(order.Leader, null);
             (order.Tank.Brain as BotBrain)?.CancelOrderedPull(order.Target);
             if (inform && order.Leader.Group == order.Group)
                 order.Leader.Out.SendMessage("Pull cancelled: the tank could not make contact. Reposition and use /pull again.",

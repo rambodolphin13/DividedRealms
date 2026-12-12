@@ -80,6 +80,7 @@ namespace DOL.GS.Commands
             { message = "Use /grind stop before /bots hunt."; return false; }
             if (!Sessions.TryAdd(player, new Session { Player = player, Group = player.Group }))
             { message = "Your bots are already hunting."; return false; }
+            PartyCamp.End(player, "hunt");
             PlayerGroupOrders.Cancel(player, "hunt");
             PlayerBotStay.Release(BotsOf(player));      // hunting means roaming with you: a stay order ends
             message = $"Your bots are hunting within {HuntRadius} units of you: tanks pull, attackers join, healers stay with you. " +
@@ -93,6 +94,7 @@ namespace DOL.GS.Commands
         public static void CallBack(GamePlayer player)
         {
             Stop(player);
+            PartyCamp.End(player, "follow");
             PlayerGroupOrders.Cancel(player, "follow");
             PlayerBotStay.Release(BotsOf(player));
             PlayerLedPullCoordinator.OnGroupThreat(player);
@@ -112,6 +114,7 @@ namespace DOL.GS.Commands
             PlayerBotStay.Release(chosen);
             foreach (GameBot bot in chosen)
             {
+                PartyCamp.Release(player, bot);
                 if (bot.Brain is BotBrain brain)
                     brain.PrepareForTankPull();
                 bot.EnterPlayerLedGroup(player);
@@ -194,6 +197,7 @@ namespace DOL.GS.Commands
     [CmdAttribute("&bots", ePrivLevel.Player, "Orders for the bots in your group",
         "/bots hunt - tanks and attackers find their own fights near you, healers stay with you",
         "/bots attack - they attack your target now",
+        "/bots camp [off] - gather your companions here, or end camp without changing individual stay orders",
         "/bots order attack|assist|hold|regroup|cc|rez|cancel - temporary orders for your companions",
         "/bots follow [name] - stop hunting, drop the fight and come back to you (or only the named bot)",
         "/bots stay [name] - hold the spot they stand on (they still defend themselves); /bots follow brings them back",
@@ -210,11 +214,12 @@ namespace DOL.GS.Commands
     {
         private static string BotsStatus(GamePlayer player, GameBot[] bots)
         {
-            string[] with = bots.Where(bot => PlayerLedStragglers.IsWith(bot, player)).Select(bot => bot.Name).ToArray();
-            string[] away = bots.Where(bot => !PlayerLedStragglers.IsWith(bot, player)).Select(bot => bot.Name).ToArray();
-            return (with.Length > 0 ? $"Following you: {string.Join(", ", with)}. " : "") +
-                   (away.Length > 0 ? $"On the way to you: {string.Join(", ", away)}. " : "") +
-                   (PlayerBotStay.Names(player, bots) is { Length: > 0 } staying ? $"Staying put: {staying}. " : "") +
+            var groups = bots.ToLookup(bot => PartyCamp.Holds(bot) ? "camp" : PlayerBotStay.IsHeld(bot) ? "stay" :
+                PlayerLedStragglers.IsWith(bot, player) ? "with" : "away");
+            return (groups.Contains("camp") ? $"At camp: {Names(groups["camp"])}. " : "") +
+                   (groups.Contains("with") ? $"Following you: {Names(groups["with"])}. " : "") +
+                   (groups.Contains("away") ? $"On the way to you: {Names(groups["away"])}. " : "") +
+                   (groups.Contains("stay") ? $"Staying put: {Names(groups["stay"])}. " : "") +
                    (PlayerBotHunt.Status(player) is string status ? $"Hunting: {status}." : "Not hunting.");
         }
 
@@ -421,6 +426,9 @@ namespace DOL.GS.Commands
             GamePlayer player = client.Player;
             switch (args.Length < 2 ? "" : args[1].ToLowerInvariant())
             {
+                case "camp":
+                    GroupOrderCommand.Run(player, Rest(args, 1), line => DisplayMessage(client, line));
+                    break;
                 case "order":
                     GroupOrderCommand.Run(player, Rest(args, 2), line => DisplayMessage(client, line));
                     break;
@@ -461,6 +469,8 @@ namespace DOL.GS.Commands
                 {
                     GameBot[] named = Named(player, Rest(args, 2));
                     int count = PlayerBotStay.Hold(player, named);
+                    foreach (GameBot bot in named)
+                        PartyCamp.Release(player, bot);
                     DisplayMessage(client, count == 0
                         ? $"No bot following you is called '{Rest(args, 2)}'."
                         : $"{Names(named)} {(count == 1 ? "holds its" : "hold their")} spot. /bots follow {named[0].Name} brings it back.");
@@ -486,6 +496,7 @@ namespace DOL.GS.Commands
                     break;
                 case "stay":
                 case "hold":
+                    PartyCamp.End(player, "stay");
                     PlayerGroupOrders.Cancel(player, "stay");
                     PlayerBotHunt.Stop(player);
                     int held = PlayerBotStay.Hold(player, PlayerBotHunt.BotsOf(player));

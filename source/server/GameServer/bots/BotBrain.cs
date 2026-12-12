@@ -1144,7 +1144,8 @@ namespace DOL.AI.Brain
 
         public void EnforceCompanionEngagementRange()
         {
-            if (CompanionEngagementMode.DefensiveLeader(Body) == null && !PlayerGroupOrders.Restricts(Body)) return;
+            if (CompanionEngagementMode.DefensiveLeader(Body) == null && !PlayerGroupOrders.Restricts(Body) &&
+                !PartyCamp.Restricts(Body)) return;
             foreach (GameLiving target in AggroList.Keys)
                 if (!CompanionEngagementMode.Allows(Body, target)) RemoveFromAggroList(target);
             if (ActiveOrderedPullTarget is GameLiving order && !CompanionEngagementMode.Allows(Body, order))
@@ -1167,9 +1168,10 @@ namespace DOL.AI.Brain
 
             GamePlayer leader = AssistedPlayer;
             CabalistRestDiagnostics.Observe(bot, leader);
-            bool atPlayer = leader?.IsAlive == true && bot.Group == leader.Group &&
+            bool atCamp = PartyCamp.AtCamp(bot);
+            bool atPlayer = atCamp || !PartyCamp.Holds(bot) && leader?.IsAlive == true && bot.Group == leader.Group &&
                             leader.CurrentRegionID == bot.CurrentRegionID && bot.IsWithinRadius(leader, 350);
-            bool movementBlocksRest = !CanSettleForCompanionRest(bot, leader) && (leader == null || AutonomousRestPolicy.MovementBlocksRest(
+            bool movementBlocksRest = atCamp ? bot.IsMoving : !CanSettleForCompanionRest(bot, leader) && (leader == null || AutonomousRestPolicy.MovementBlocksRest(
                 bot.IsMoving,
                 leader.IsMoving,
                 _ambientWanderMovement));
@@ -1300,6 +1302,21 @@ namespace DOL.AI.Brain
                 if (PlayerBotStay.ShouldWalkBack(Body.GetDistanceTo(new Point3D((int)stayPost.X, (int)stayPost.Y, (int)stayPost.Z))))
                     Body.PathTo(stayPost, Body.MaxSpeed);
                 else if (Body.IsMoving)
+                    Body.StopMoving();
+                return;
+            }
+            // A shared camp is fixed in the world. Never lead the slot by the moving owner's velocity.
+            if (PartyCamp.For(BotBody) is { } camp)
+            {
+                _ambientWanderMovement = false;
+                Vector3 slot = PartyCamp.Slot(BotBody, camp);
+                if (Body.FollowTarget != null) Body.StopFollowing();
+                if (Body.GetDistanceTo(new Point3D((int)slot.X, (int)slot.Y, (int)slot.Z)) > PartyCamp.ArrivalTolerance)
+                {
+                    CompanionFollowPolicy.BeginFormation(BotBody, slot);
+                    Body.PathTo(slot, Body.MaxSpeed);
+                }
+                else if (Body.IsMoving && CompanionFollowPolicy.HasFormationOrder(BotBody))
                     Body.StopMoving();
                 return;
             }
@@ -6219,6 +6236,7 @@ namespace DOL.AI.Brain
         private bool ApproachSupportTarget(GameLiving target)
         {
             if (target == null || target == Body || !InSupportReach(target) || LeavesPlayerToSupport(target) ||
+                PartyCamp.LeavesCamp(BotBody, target) ||
                 !_supportReach.KeepApproaching(target, Body.GetDistanceTo(target), GameLoop.GameLoopTime))
                 return false;
             BotBody.WalkTo(new Point3D(target.X, target.Y, target.Z), BotBody.MaxSpeed);
@@ -6934,7 +6952,8 @@ namespace DOL.AI.Brain
                                  member.CurrentRegionID == Body.CurrentRegionID)
                 // Raise nearby casualties, but do not abandon recovery to chase
                 // a distant corpse back into the failed pull/dungeon room.
-                .Where(member => !regrouping || BotBody.IsWithinRadius(member, range))
+                .Where(member => !PartyCamp.LeavesCamp(BotBody, member) &&
+                    (!regrouping || BotBody.IsWithinRadius(member, range)))
                 .OrderBy(member => member == AssistedPlayer ? 0 : 1)
                 .ThenBy(Body.GetDistanceTo)
                 .FirstOrDefault();

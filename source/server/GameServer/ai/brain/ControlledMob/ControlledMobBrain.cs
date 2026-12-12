@@ -873,7 +873,7 @@ namespace DOL.AI.Brain
 		/// </summary>
 		public override void AttackMostWanted()
 		{
-            if (CompanionEngagementMode.DefensiveLeader(Body) != null || PlayerGroupOrders.Restricts(Body))
+            if (CompanionEngagementMode.DefensiveLeader(Body) != null || PlayerGroupOrders.Restricts(Body) || PartyCamp.Restricts(Body))
             {
                 foreach (GameLiving enemy in AggroList.Keys)
                     if (!CompanionEngagementMode.Allows(Body, enemy)) RemoveFromAggroList(enemy);

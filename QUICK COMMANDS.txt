@@ -79,6 +79,17 @@ On the launcher, click + Lv.1, + Lv.20 or + Lv.50 under a faction
 /bots hunt
   Tanks and attackers in your group (any bots, gamebots too) find their own fights near you while
   healers stay with you. Good for playing a healer or support class. You can keep moving.
+/bots camp
+/order camp
+  Gather your available companions around your current position. Repeat to move camp.
+  They defend the camp within 700 units while you pull. An explicit attack or pull can send them out.
+  Your passive companions and those on individual stays keep their orders. Camping stops hunt and grind.
+
+/bots camp off
+/order follow
+  Break camp and keep individual stays. /bots follow <name> calls one companion back.
+  /bots follow recalls everyone and clears stays. /order regroup also ends camp.
+
 /bots order attack|assist|hold|regroup|cc|rez|cancel
 /order attack|assist|hold|regroup|cc|rez|cancel
   Give your own grouped companions a temporary order. Passive companions and those told to stay

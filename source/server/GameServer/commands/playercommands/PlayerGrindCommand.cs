@@ -161,6 +161,7 @@ namespace DOL.GS.Commands
                 NextClientSessionRefresh = GameLoop.GameLoopTime + ClientSessionRefreshInterval };
             if (!Sessions.TryAdd(player, session))
             { message = "Grind mode is already active."; return false; }
+            PartyCamp.End(player, "grind");
             // Park once, not a movement-suppression loop. Walking manually cancels
             // the mode instead of fighting the client's movement or teleporting it.
             player.CurrentSpeed = 0;

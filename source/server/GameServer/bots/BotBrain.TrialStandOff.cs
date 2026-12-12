@@ -20,7 +20,7 @@ namespace DOL.AI.Brain
         /// <summary>Whether this companion takes a stand-off spot in trial fights (see <see cref="TrialStandOff.Applies"/>).</summary>
         internal bool TakesTrialStandOff() =>
             BotBody is { } bot && TrialStandOff.Applies(bot.IsPlayerCompanion, bot.IsPlayerLedGroup, bot.IsAlive,
-                PrefersCurrentSpellRange(), BotPartyRoles.IsSupport(bot), PlayerBotStay.IsHeld(bot));
+                PrefersCurrentSpellRange(), BotPartyRoles.IsSupport(bot), PlayerBotStay.IsHeld(bot) || PartyCamp.Holds(bot));
 
         /// <summary>
         /// True while this companion's player is in a trial fight it spreads out for; <paramref name="spot"/> is where it

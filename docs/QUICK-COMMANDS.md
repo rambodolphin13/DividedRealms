@@ -27,10 +27,15 @@ modifier, create one bot. Start small and increase population for your PC's capa
 
 ## Companion groups, grinding, and raids
 
+To pull back to camp, stand where you want the party and type `/bots camp`. Draw the enemy back yourself. Companions defend the area within 700 units and can also defend themselves or a groupmate there against a more distant attacker. Explicit orders such as `/order attack` or `/pull` can send them out. A personal `/bots stay` holds each bot's own position instead. Camp ends when you regroup, start hunting or grinding, change groups or regions, mount up or die.
+
 | Command | What it does |
 |---|---|
 | `/fish` | Face open water with a fishing pole and cast your line; you keep casting after each catch until you move or type `/fish stop`. `/fish active` makes you reel in each bite yourself (type `/fish` within 4 seconds), `/fish stats` shows your skill and best catch, `/fish pole` gives you a pole if you have none. `/fish craft` lists the better poles and camp kits you can make and `/fish craft <number>` makes one; use a camp kit from your backpack to make camp, and `/fish camp` / `/fish camp break` show or pack it up. `/fish spots` lists fishing spots and `/fish go <number>` travels to one in your realm; `/fish mark <name>` saves the shore you stand on (facing water) as a new spot and `/fish unmark <number>` removes one you marked. |
 | `/grind` | Start automated grinding with a companion-bot group, including for AFK use. |
+| `/bots camp` or `/order camp` | Gather available companions around your current position. Repeat to move camp. Camping stops hunt and grind. |
+| `/bots camp off` or `/order follow` | Break camp and preserve individual stays. Use `/bots follow <name>` to release just one bot. |
+| `/bots status` | See which bots are at camp, staying put, following or catching up. |
 | `/bots order` or `/order` | List temporary fight orders for your own grouped companions. Passive companions and those on `/bots stay` keep their orders. |
 | `/order attack` | Focus the selected enemy. Changing your selection leaves the focus in place. |
 | `/order assist` | Follow your attacks as you switch enemies. Your saved `/bots assist <member>` preference resumes afterward. |

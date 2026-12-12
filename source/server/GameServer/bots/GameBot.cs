@@ -1489,6 +1489,12 @@ namespace DOL.GS
             if (!IsTemporaryGroupHelper || !IsAlive || Owner?.IsAlive != true ||
                 Owner.ObjectState != eObjectState.Active || Owner.CurrentZone == null)
                 return false;
+            // Deliberate separation is not a failed follow. Keep release and revival recovery independent.
+            if (!afterRevival && !IsReturningAfterRelease && PartyCamp.Holds(this))
+            {
+                _companionStallSince = 0;
+                return false;
+            }
             if ((afterRevival || IsReturningAfterRelease) && !TemporaryCompanionRecovery.CanReleaseToOwner(this))
                 return false;
             if (!afterRevival && GameLoop.GameLoopTime < _nextCompanionRecallTick)

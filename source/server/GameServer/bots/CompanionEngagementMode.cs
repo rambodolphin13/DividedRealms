@@ -44,7 +44,7 @@ namespace DOL.GS
             CompanionStance stance = StanceOf(actor, out GamePlayer leader);
             if (leader != null)
             {
-                if (!PlayerGroupOrders.MayFight(actor, target)) return false;
+                if (!PlayerGroupOrders.MayFight(actor, target) || !PartyCamp.MayFight(actor, target)) return false;
                 if (stance != CompanionStance.Passive && PlayerGroupOrders.LetsThrough(actor, target)) return true;
             }
             return Allows(stance, leader, actor, target);
