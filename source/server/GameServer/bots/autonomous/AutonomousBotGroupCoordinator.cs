@@ -2199,9 +2199,14 @@ public static partial class AutonomousBotGroupCoordinator
             }
 
             rendezvousChecks++;
+            int partySize = group.MemberCount;
             Session session = StartFormation(group, leader, rolledSize, objectiveKind, () => passClock.ElapsedMilliseconds, out bool deferred);
             if (deferred)
+            {
+                Log.Info($"AUTONOMOUS_GROUP_FORMATION_DEFERRED realm={GlobalConstants.RealmToName(leader.Realm)} " +
+                         $"objective={objectiveKind} leader={leader.Name} size={partySize} passMs={passClock.ElapsedMilliseconds}");
                 break;
+            }
             if (session == null)
             {
                 GameBot[] unmatched = BotMembers(group);
@@ -2249,10 +2254,7 @@ public static partial class AutonomousBotGroupCoordinator
         {
             // An incomplete search says nothing about reachability. Release the provisional group for the next
             // matchmaking pass without changing anyone's objective or sending the party to solo work.
-            int count = group.MemberCount;
             group.DisbandGroup();
-            Log.Info($"AUTONOMOUS_GROUP_FORMATION_DEFERRED realm={GlobalConstants.RealmToName(leader.Realm)} " +
-                     $"objective={objectiveKind} leader={leader.Name} size={count} passMs={spent}");
         }
         return session;
     }
