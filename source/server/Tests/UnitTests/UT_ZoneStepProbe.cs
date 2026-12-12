@@ -79,24 +79,32 @@ namespace DOL.UnitTests
         {
             Assert.That(from, Is.Not.Null);
             Assert.That(to, Is.Not.Null);
-            AutonomousTravelSearch pending = null;
             AutonomousZoneBoundaryRouting.Step step = default;
             Vector3 approach = default;
             bool Plan() => from == to
                 ? AutonomousZonePointApproach.TryResolve(nav, from, start, goal, 240, out approach)
                 : AutonomousZoneItinerary.ProbeNextStep(zones, region, from, to, start, goal, nav, out step, null);
+            string time = MeasurePlan(nav, from, start, goal, sliced, Plan, out bool ok);
+            string result = !ok ? "FAILED" : from == to ? $"OK {approach}" : $"OK {step.Inside} > {step.Outside}";
+            return $"{start} > {goal} => {result} {time}";
+        }
+
+        private static string MeasurePlan(IPathfindingMgr nav, Zone from, Vector3 start, Vector3 goal,
+            bool sliced, Func<bool> plan, out bool success)
+        {
+            AutonomousTravelSearch pending = null;
             NavQueryProfile.Reset();
             double total = 0, peak = 0;
             for (int turn = 1; turn <= 1000; turn++)
             {
                 var watch = System.Diagnostics.Stopwatch.StartNew();
-                bool? ok = sliced ? AutonomousTravelSearch.Run(ref pending, nav, from, start, goal, Plan) : Plan();
+                bool? ok = sliced ? AutonomousTravelSearch.Run(ref pending, nav, from, start, goal, plan) : plan();
                 double ms = watch.Elapsed.TotalMilliseconds;
                 peak = Math.Max(peak, ms);
                 total += ms;
                 if (!ok.HasValue) continue;
-                string result = !ok.Value ? "FAILED" : from == to ? $"OK {approach}" : $"OK {step.Inside} > {step.Outside}";
-                return $"{start} > {goal} => {result} turns={turn} peak={peak:F2}ms active={total:F2}ms{NavQueryProfile.Summary()}";
+                success = ok.Value;
+                return $"turns={turn} peak={peak:F2}ms active={total:F2}ms{NavQueryProfile.Summary()}";
             }
             throw new TimeoutException("Travel search still pending after 1000 turns");
         }
@@ -175,31 +183,52 @@ namespace DOL.UnitTests
             {
                 foreach (Zone zone in zones) LocalPathfindingMgr.LoadNavMesh(zone);
                 Zone At(Vector3 p) => zones.FirstOrDefault(z => p.X >= z.XOffset && p.X < z.XOffset + z.Width && p.Y >= z.YOffset && p.Y < z.YOffset + z.Height);
+                // DR-682: compare the whole walk to a boarding point, including the final corridor.
+                string mode = Environment.GetEnvironmentVariable("OFFLINE_DAOC_TRAVEL_PROBE");
+                bool timed = mode is "single" or "sliced";
+                if (timed)
+                {
+                    _ = AutonomousZoneRoads.ZoneCount;
+                    _ = AutonomousZoneSeams.Covers(region);
+                }
                 foreach (string item in stepSpec.Split(';', StringSplitOptions.RemoveEmptyEntries))
                 {
                     Vector3[] ends = item.Split('>').Select(p => p.Split(',').Select(float.Parse).ToArray())
                         .Select(v => new Vector3(v[0], v[1], v[2])).ToArray();
                     Zone goalZone = At(ends[1]);
-                    Vector3 at = ends[0];
-                    var crossed = new List<string> { At(at)?.ID.ToString() ?? "?" };
-                    string result = "FAILED";
-                    for (int hop = 0; hop < 16; hop++)
+                    string report = null;
+                    bool Plan()
                     {
-                        Zone from = At(at);
-                        if (from == null) { result = "START OFF ZONES"; break; }
-                        if (from == goalZone)
+                        Vector3 at = ends[0];
+                        var crossed = new List<string> { At(at)?.ID.ToString() ?? "?" };
+                        string result = "FAILED";
+                        for (int hop = 0; hop < 16; hop++)
                         {
-                            // Entering the zone is not enough: a crossing can land on a ledge apart from the goal.
-                            result = AutonomousZoneItinerary.HasCompleteCorridor(nav, goalZone, at, ends[1])
-                                ? "OK" : "IN ZONE, NO PATH TO GOAL";
-                            break;
+                            Zone from = At(at);
+                            if (from == null) { result = "START OFF ZONES"; break; }
+                            if (from == goalZone)
+                            {
+                                // Entering the zone is not enough: a crossing can land on a ledge apart from the goal.
+                                result = AutonomousZoneItinerary.HasCompleteCorridor(nav, goalZone, at, ends[1])
+                                    ? "OK" : "IN ZONE, NO PATH TO GOAL";
+                                break;
+                            }
+                            if (!AutonomousZoneItinerary.ProbeNextStep(zones, region, from, goalZone, at, ends[1], nav, out var step, null))
+                                break;
+                            at = step.Outside;
+                            crossed.Add(At(at)?.ID.ToString() ?? "?");
                         }
-                        if (!AutonomousZoneItinerary.ProbeNextStep(zones, region, from, goalZone, at, ends[1], nav, out var step, null))
-                            break;
-                        at = step.Outside;
-                        crossed.Add(At(at)?.ID.ToString() ?? "?");
+                        report = $"{item} => {result} [{string.Join(">", crossed)}] stopped at {at.X:0},{at.Y:0},{at.Z:0}";
+                        return result == "OK";
                     }
-                    lines.Add($"{item} => {result} [{string.Join(">", crossed)}] stopped at {at.X:0},{at.Y:0},{at.Z:0}");
+                    if (!timed)
+                    {
+                        Plan();
+                        lines.Add(report);
+                        continue;
+                    }
+                    string time = MeasurePlan(nav, At(ends[0]), ends[0], ends[1], mode == "sliced", Plan, out _);
+                    lines.Add($"{report} {time}");
                 }
             }
             finally
