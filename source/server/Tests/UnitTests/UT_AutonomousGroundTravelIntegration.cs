@@ -68,7 +68,7 @@ namespace DOL.UnitTests
             finally
             {
                 mover.CurrentSpeed = 0;
-                ServiceObjectStore.Remove(mover);
+                ServiceObjectStore.Remove<MovementComponent>(mover);
             }
         }
 
