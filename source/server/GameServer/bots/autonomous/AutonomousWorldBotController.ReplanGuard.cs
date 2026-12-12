@@ -45,11 +45,11 @@ namespace DOL.GS
                 return false;
             if (_replanSteppingBack)
             {
-                if (bot.IsMoving)
+                if (AutonomousReplanGuardPolicy.MoveInProgress(bot))
                     return true;
                 _replanSteppingBack = false;
             }
-            if (bot.IsMoving || now < _nextReplanGuardScanTick)
+            if (AutonomousReplanGuardPolicy.MoveInProgress(bot) || now < _nextReplanGuardScanTick)
                 return false;
             int scanDelay = AutonomousReplanGuardPolicy.ScanMilliseconds + bot.ObjectID % 200;
             _nextReplanGuardScanTick = now + scanDelay;
@@ -87,7 +87,8 @@ namespace DOL.GS
             bot.WakeRecoveryRest();
             GameNPC nearest = threats[0];
             string waiting = bot.ActivityBeforeFight;
-            if (BackAwayFrom(bot, nav, zone, nearest, threats, margin, aggressors) && bot.IsMoving)
+            if (BackAwayFrom(bot, nav, zone, nearest, threats, margin, aggressors) &&
+                AutonomousReplanGuardPolicy.MoveInProgress(bot))
                 return StartedStepBack(bot, nearest, threats.Length, "pack", margin, waiting);
 
             AutonomousSoloPackPolicy.Monster[] all = aggressors.Select(Monster).ToArray();
