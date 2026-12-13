@@ -139,7 +139,7 @@ namespace DOL.GS.Spells
         }
     }
 
-    [SpellHandler(eSpellType.ArmorFactorBuff)]
+    // Only the concrete variants below have constructors the spell cache can use.
     public abstract class ArmorFactorBuff(GameLiving caster, Spell spell, SpellLine line) : SingleStatBuff(caster, spell, line)
     {
         public override bool BuffReceivesSpecBonus => true;

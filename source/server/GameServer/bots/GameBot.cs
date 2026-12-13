@@ -1412,11 +1412,10 @@ namespace DOL.GS
         private void AnnounceRvrDeath(GameObject killer)
         {
             GameLiving owner = AutonomousBotRealmPointRewards.ResolveRootRewardOwner(killer as GameLiving);
-            if (owner == null || owner.Realm == eRealm.None || owner.Realm == Realm || CurrentRegion == null)
+            Region region = CurrentRegion;
+            if (owner == null || owner.Realm == eRealm.None || owner.Realm == Realm || region == null)
                 return;
-            string location = CurrentAreas.Count > 0 && CurrentAreas[0] is AbstractArea { } area and not Area.BindArea
-                ? area.Description
-                : CurrentZone?.Description ?? string.Empty;
+            string location = AutonomousDeathDiagnostics.RvrDeathLocation(region, _deathLocation);
             eChatType type = owner.Realm switch
             {
                 eRealm.Albion => eChatType.CT_KilledByAlb,
@@ -1425,7 +1424,7 @@ namespace DOL.GS
                 _ => eChatType.CT_PlayerDied,
             };
             bool killerIsPlayerLike = owner is GamePlayer || owner is GameBot { IsAutonomousWorldBot: true };
-            foreach (GamePlayer player in ClientService.Instance.GetPlayersOfRegion(CurrentRegion))
+            foreach (GamePlayer player in ClientService.Instance.GetPlayersOfRegion(region))
             {
                 if (player.Realm != Realm && !(killerIsPlayerLike && player.Realm == owner.Realm) &&
                     !(ServerProperties.Properties.DEATH_MESSAGES_ALL_REALMS && (killerIsPlayerLike || owner is Keeps.GameKeepGuard)))
