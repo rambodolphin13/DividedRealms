@@ -26,7 +26,7 @@ from contextlib import closing
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlparse, parse_qs
+from urllib.parse import urlparse, parse_qs, quote
 
 HERE = Path(__file__).resolve().parent
 FROZEN = getattr(sys, 'frozen', False)          # the packaged WorldWorkshop.exe (app.py)
@@ -192,8 +192,35 @@ def digest(data):
     return hashlib.sha256(json.dumps(data, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 
+LONG_PREFIX = '\\\\?\\'
+
+
+def long_path(path: Path, windows: bool = os.name == 'nt') -> Path:
+    """The path in Windows' extended-length form (\\\\?\\C:\\... or \\\\?\\UNC\\server\\...), so files under it can go past
+    the 260-character MAX_PATH limit without the LongPathsEnabled setting (DR-689: the preview cache under a deep install
+    failed with WinError 206). Python's file calls, Pillow and SQLite accept it and keep it through resolve(); a child
+    process's working folder does not (see plain_path). Unchanged off Windows and when already in that form."""
+    text = str(path)
+    if not windows or text.startswith(LONG_PREFIX):
+        return path
+    if os.name == 'nt':
+        text = os.path.abspath(text)
+    return Path(LONG_PREFIX + 'UNC\\' + text[2:] if text.startswith('\\\\') else LONG_PREFIX + text)
+
+
+def plain_path(path: Path) -> str:
+    """The ordinary form of a long_path, for a child process's working folder and for tools that may not read the other."""
+    text = str(path)
+    if text.startswith(LONG_PREFIX + 'UNC\\'):
+        return '\\\\' + text[len(LONG_PREFIX) + 4:]
+    return text[len(LONG_PREFIX):] if text.startswith(LONG_PREFIX) else text
+
+
 def connect(db):
-    con = sqlite3.connect(db.resolve().as_uri() + '?mode=ro', uri=True, timeout=1)
+    db = db.resolve()
+    # as_uri() turns a long_path's \\?\ into an authority SQLite refuses; a fully escaped path keeps it (DR-689).
+    uri = 'file:' + quote(str(db), safe='') if str(db).startswith(LONG_PREFIX) else db.as_uri()
+    con = sqlite3.connect(uri + '?mode=ro', uri=True, timeout=1)
     con.row_factory = sqlite3.Row
     return con
 
@@ -288,7 +315,8 @@ def ensure_closed(roots):
 
 class Editor:
     def __init__(self, db, client, state, geometry=None, exporter=None, targets=None):
-        self.db, self.client, self.state = db.resolve(), client.resolve(), state.resolve()
+        # The state folder holds the deep caches (previews, textures, geometry, backups): long form on Windows (DR-689).
+        self.db, self.client, self.state = db.resolve(), client.resolve(), long_path(state.resolve())
         if not self.db.is_file() or not (self.client / 'zones/zones.mpk').is_file():
             raise ValueError('Select an existing world database and a client containing zones/zones.mpk')
         self.state.mkdir(parents=True, exist_ok=True)
@@ -546,7 +574,7 @@ class Editor:
             if not self.exporter:
                 raise ValueError('Collision exporter is unavailable. Build OpenDAoC-BuildNav or select its executable with --exporter.')
             cmd = [str(self.exporter), '--daoc='+str(self.client), '--zones='+str(zid), '--obj=true']
-            result = subprocess.run(cmd, cwd=cache, env={**os.environ, 'DAOC_BUILDNAV_BASE': str(cache)},
+            result = subprocess.run(cmd, cwd=plain_path(cache), env={**os.environ, 'DAOC_BUILDNAV_BASE': plain_path(cache)},
                                     capture_output=True, text=True, timeout=240,
                                     creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
             (cache / f'zone{zid:03}-export.log').write_text(result.stdout + result.stderr, encoding='utf-8')
