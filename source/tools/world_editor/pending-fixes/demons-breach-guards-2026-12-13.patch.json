@@ -1,0 +1,69 @@
+{
+ "format": "offline-daoc-world-editor-2",
+ "created": "2026-12-13T12:16:51.750231+00:00",
+ "clientWorld": "a4e2c57490d7f89c0c47af0ed9de1583ddcd5ca8847a814f6baa5017dc97e47d",
+ "changes": [
+  {
+   "table": "Mob",
+   "key": "ebd720a2-f717-4e59-b79c-efa9dd686208",
+   "op": "update",
+   "before": {
+    "ClassType": "DOL.GS.Keeps.GuardFighter",
+    "Brain": "DOL.AI.Brain.KeepGuardBrain",
+    "AggroLevel": 50,
+    "AggroRange": 100
+   },
+   "after": {
+    "ClassType": "DOL.GS.GameNPC",
+    "Brain": "",
+    "AggroLevel": 90,
+    "AggroRange": 750
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "fa704317-2ea6-4a46-85b6-9106a310bdbf",
+   "op": "update",
+   "before": {
+    "ClassType": "DOL.GS.Keeps.GuardFighter",
+    "Brain": "DOL.AI.Brain.KeepGuardBrain",
+    "AggroLevel": 50,
+    "AggroRange": 100
+   },
+   "after": {
+    "ClassType": "DOL.GS.GameNPC",
+    "Brain": "",
+    "AggroLevel": 90,
+    "AggroRange": 750
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "0d778243-dde9-44ba-a551-1709142b84b8",
+   "op": "update",
+   "before": {
+    "Brain": "DOL.AI.Brain.KeepGuardBrain"
+   },
+   "after": {
+    "Brain": ""
+   }
+  },
+  {
+   "table": "Mob",
+   "key": "632c7842-1560-4589-9f1e-b6ba7ce6388d",
+   "op": "update",
+   "before": {
+    "Brain": "DOL.AI.Brain.KeepGuardBrain"
+   },
+   "after": {
+    "Brain": ""
+   }
+  }
+ ],
+ "note": "Server-sent NPC/object positions need no client binary patch. Geometry edits require matching client assets and rebuilt navigation.",
+ "source": {
+  "edits": "demons-breach-guards-2026-12-13.edits.json",
+  "about": "DR-688 / GitHub #16: the two Hibernian Guardians at the Nergal's Breach entrance of Demon's Breach (region 489) are keep-guard classes with no keep, so GameKeepGuard.SetRealm takes the zone's realm (0), renames them Renegade and forces aggro 99/1000: they kill same-realm players on arrival. Make them plain guards like the Balban entrance (GameNPC, default brain, aggro 90/750). Also clear the stray KeepGuardBrain on the two Albion GameGuard Armswomen at the same entrance.",
+  "issue": "DR-688"
+ }
+}

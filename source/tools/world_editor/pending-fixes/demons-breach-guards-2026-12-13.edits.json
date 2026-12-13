@@ -1,0 +1,19 @@
+{
+ "about": "DR-688 / GitHub #16: the two Hibernian Guardians at the Nergal's Breach entrance of Demon's Breach (region 489) are keep-guard classes with no keep, so GameKeepGuard.SetRealm takes the zone's realm (0), renames them Renegade and forces aggro 99/1000: they kill same-realm players on arrival. Make them plain guards like the Balban entrance (GameNPC, default brain, aggro 90/750). Also clear the stray KeepGuardBrain on the two Albion GameGuard Armswomen at the same entrance.",
+ "issue": "DR-688",
+ "vars": {},
+ "edits": [
+  {
+   "table": "Mob",
+   "where": {"Region": 489, "ClassType": "DOL.GS.Keeps.GuardFighter", "Brain": "DOL.AI.Brain.KeepGuardBrain", "PackageID": "dr530-demons-breach"},
+   "expect": 2,
+   "set": {"ClassType": "DOL.GS.GameNPC", "Brain": "", "AggroLevel": 90, "AggroRange": 750}
+  },
+  {
+   "table": "Mob",
+   "where": {"Region": 489, "ClassType": "DOL.GS.GameGuard", "Brain": "DOL.AI.Brain.KeepGuardBrain", "PackageID": "dr530-demons-breach"},
+   "expect": 2,
+   "set": {"Brain": ""}
+  }
+ ]
+}
