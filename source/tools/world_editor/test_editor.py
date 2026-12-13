@@ -1,6 +1,7 @@
 """Guardrail and round-trip tests using isolated, synthetic world databases."""
 import copy
 import json
+import os
 import sqlite3
 import struct
 import tempfile
@@ -13,7 +14,7 @@ from contextlib import closing
 from pathlib import Path
 from unittest.mock import patch
 
-from .editor import Editor, FIELDS, KEYS, Handler, ThreadingHTTPServer, REPO, pcx, validate_changes
+from .editor import Editor, FIELDS, KEYS, Handler, ThreadingHTTPServer, REPO, pcx, validate_changes, long_path, plain_path
 
 
 def mpk(path, files):
@@ -105,6 +106,37 @@ class EditorTests(unittest.TestCase):
         result=self.ed.apply(self.make_patch())
         self.assertEqual(self.value(),9100)
         self.assertTrue((Path(result['backup'])/'world-before.db').is_file())
+
+    def test_long_path_forms(self):
+        """DR-689: the extended-length form for drive and network paths, and back."""
+        self.assertEqual(str(long_path(Path(r'E:\Games\DR'), windows=True)), '\\\\?\\E:\\Games\\DR')
+        self.assertEqual(str(long_path(Path(r'\\nas\share\DR'), windows=True)), '\\\\?\\UNC\\nas\\share\\DR')
+        once = long_path(Path(r'E:\Games\DR'), windows=True)
+        self.assertEqual(long_path(once, windows=True), once)
+        self.assertEqual(long_path(Path('/srv/dr'), windows=False), Path('/srv/dr'))
+        self.assertEqual(plain_path(once), r'E:\Games\DR')
+        self.assertEqual(plain_path(long_path(Path(r'\\nas\share\DR'), windows=True)), r'\\nas\share\DR')
+        self.assertEqual(plain_path(Path(r'E:\Games\DR')), r'E:\Games\DR')
+
+    @unittest.skipUnless(os.name == 'nt', 'MAX_PATH is a Windows limit')
+    def test_state_folder_past_max_path_works(self):
+        """DR-689: an install so deep that the state folder's caches pass 260 characters still applies, backs up and
+        writes preview textures (WinError 206 before)."""
+        deep = self.root / ('DividedRealms-DR-dev-0.1n-Wings-Walls-and-Rest-' * 2) / ('runtime-' * 8) / 'world-workshop-data'
+        self.ed = Editor(self.db, self.client, deep)
+        self.assertTrue(str(self.ed.state).startswith('\\\\?\\'))
+        result = self.ed.apply(self.make_patch())
+        backup = Path(result['backup']) / 'world-before.db'
+        self.assertGreater(len(plain_path(backup)), 260)
+        self.assertTrue(backup.is_file())
+        self.assertEqual(self.value(), 9100)
+        self.ed.rollback(result['id'])
+        self.assertEqual(self.value(), 9000)
+        texture = self.ed.state / 'visuals' / ('a' * 64) / 'scenery' / ('b' * 18) / 'textures' / ('c' * 40 + '.png')
+        texture.parent.mkdir(parents=True)
+        texture.write_bytes(b'png')
+        self.assertTrue(texture.resolve().is_relative_to(self.ed.state / 'visuals'))
+        self.assertEqual(texture.read_bytes(), b'png')
 
     def test_sync_apply_and_restore(self):
         target=self.root/'target';mpk(target/'zones/zones.mpk',{'zones.dat':b'old'})
