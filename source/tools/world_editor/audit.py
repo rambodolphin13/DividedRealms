@@ -142,11 +142,13 @@ def run(db: Path, navmesh: Path, regions=None, zones=None, routes=True, progress
             n += 1
             if n % 5000 == 0:
                 progress(f'{n} NPCs checked')
+        startup_keys = {c[1] for c in con.execute('PRAGMA table_info(StartupLocation)')}
+        startup_id = 'StartupLoc_ID' if 'StartupLoc_ID' in startup_keys else 'StartupLocation_ID'
         for table, key, region, x, y, z, label in (
                 ('BindPoint', 'BindPoint_ID', 'Region', 'X', 'Y', 'Z', "'bind point'"),
                 ('Teleport', 'Teleport_ID', 'RegionID', 'X', 'Y', 'Z', 'TeleportID'),
                 ('ZonePoint', 'ZonePoint_ID', 'TargetRegion', 'TargetX', 'TargetY', 'TargetZ', 'Id'),
-                ('StartupLocation', 'StartupLocation_ID', 'Region', 'XPos', 'YPos', 'ZPos', "'start location'")):
+                ('StartupLocation', startup_id, 'Region', 'XPos', 'YPos', 'ZPos', "'start location'")):
             try:
                 rows = con.execute(f'SELECT {key}, {label}, {region}, {x}, {y}, {z} FROM {table}').fetchall()
             except sqlite3.Error:

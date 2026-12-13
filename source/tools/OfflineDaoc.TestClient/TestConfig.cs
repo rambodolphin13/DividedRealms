@@ -28,6 +28,17 @@ namespace OfflineDaoc.TestClient
         };
 
         public string Runtime { get; }
+        public string Install => Directory.GetParent(Runtime)?.Name ?? Runtime;
+        public static string ClientBuild { get; } = BuildOf(typeof(TestConfig).Assembly.Location);
+        public string ServerBuild { get; }
+
+        static string BuildOf(string path)
+        {
+            if (!File.Exists(path))
+                return "unknown";
+            var version = System.Diagnostics.FileVersionInfo.GetVersionInfo(path).ProductVersion;
+            return version?.Split('+').LastOrDefault() ?? "unknown";
+        }
         public string Host { get; } = "127.0.0.1";
         public int Port { get; }
         public string AccountPrefix { get; }
@@ -45,6 +56,7 @@ namespace OfflineDaoc.TestClient
         {
             SharedLog = sharedLog ?? Path.Combine(StateFolder, "test-findings.jsonl");
             Runtime = Path.GetFullPath(runtime);
+            ServerBuild = BuildOf(Path.Combine(Runtime, "server", "GameServer.dll"));
             AccountPrefix = accountPrefix;
             if (!File.Exists(Database))
                 throw new FileNotFoundException("No world database in the runtime folder", Database);

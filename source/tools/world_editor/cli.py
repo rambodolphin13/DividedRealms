@@ -30,7 +30,9 @@ validates it and prints what would change; `check` does the same without writing
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import re
 import sqlite3
 import sys
 import uuid
@@ -63,7 +65,8 @@ def open_editor(args):
         db, client = args.db, args.client
         state = args.state or db.resolve().parent.parent / 'world-workshop-data'
     else:
-        game = args.game or PROFILES[args.profile or 'classic']
+        default = next((key for key in ('modern', 'classic', 'stormforged') if runtime_of(PROFILES[key])), 'modern')
+        game = args.game or PROFILES[args.profile or default]
         found = runtime_of(game)
         if not found:
             raise SystemExit(f'{game} is not an Offline DAoC game folder')
@@ -187,22 +190,37 @@ def cmd_check(ed, args):
 
 
 def cmd_plan(ed, args):
+    edits_path = Path(args.edits)
+    edits_hash = hashlib.sha256(edits_path.read_bytes()).hexdigest().upper()
     doc, changes, notes = plan_file(ed, args.edits)
+    if edits_hash != hashlib.sha256(edits_path.read_bytes()).hexdigest().upper():
+        raise ValueError('The edits file changed while planning. Review and plan again.')
     if not changes:
         raise SystemExit('Nothing would change: every row already has those values.')
     fingerprint = ed.world_fingerprint(fresh=True)
     parts = edits_v2.split(changes)
-    edits_path = Path(args.edits)
     base = Path(args.out) if args.out else (
         edits_path.with_name(edits_path.name[:-len('.edits.json')] + '.patch.json')
         if edits_path.name.endswith('.edits.json') else edits_path.with_suffix('.patch.json'))
-    targets = [base] if len(parts) == 1 else \
-        [base.with_name(base.name.replace('.patch.json', f'.part{i}.patch.json')) for i in range(1, len(parts) + 1)]
+    stem = base.name.removesuffix('.patch.json') if base.name.endswith('.patch.json') else base.stem
+    targets = [base] if len(parts) == 1 else [
+        base.with_name(f'{stem}.part{i}.patch.json') for i in range(1, len(parts) + 1)]
+    manifest = base.with_name(stem + '.plan.json')
+    if edits_path.resolve() in {p.resolve() for p in [*targets, manifest]}:
+        raise ValueError('A plan cannot overwrite its edits file.')
+    plan = {'version': 1, 'edits': edits_path.name, 'editsSha256': edits_hash, 'clientWorld': fingerprint,
+            'changesSha256': hashlib.sha256(json.dumps(changes, sort_keys=True).encode()).hexdigest().upper(),
+            'patches': []}
     for i, (part, target) in enumerate(zip(parts, targets), 1):
         patch = ed.patch(part, fingerprint)
         patch['source'] = {'edits': edits_path.name, 'about': doc.get('about', ''), 'issue': doc.get('issue', ''),
                            **({'part': f'{i}/{len(parts)}'} if len(parts) > 1 else {})}
-        target.write_text(json.dumps(patch, indent=1, ensure_ascii=False), encoding='utf-8')
+        raw = json.dumps(patch, indent=1, ensure_ascii=False).encode('utf-8')
+        target.write_bytes(raw)
+        plan['patches'].append({'file': target.name, 'sha256': hashlib.sha256(raw).hexdigest().upper()})
+    staged = manifest.with_suffix(f'.{uuid.uuid4().hex}.tmp')
+    staged.write_text(json.dumps(plan, indent=2, ensure_ascii=False), encoding='utf-8')
+    staged.replace(manifest)
     lines = describe(changes)
     for line in lines if args.full or len(lines) <= 400 else lines[:200] + [f'... {len(lines) - 200} more (--full)']:
         print(line)
@@ -211,6 +229,7 @@ def cmd_plan(ed, args):
     print(f'\n{len(changes)} row edits ({edits_v2.summary(changes)}) for {ed.db}')
     for target in targets:
         print(f'Patch: {target}')
+    print(f'Plan: {manifest}')
     print('(nothing applied yet' + (f'; apply the {len(targets)} parts in order' if len(targets) > 1 else '') + ')')
 
 
@@ -254,7 +273,22 @@ def cmd_schema(ed, args):
 
 
 def cmd_apply(ed, args):
-    patch = json.loads(Path(args.patch).read_text(encoding='utf-8'))
+    path = Path(args.patch)
+    raw = path.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest().upper()
+    if args.sha256 and digest != args.sha256.upper():
+        raise ValueError('The patch changed after review. Nothing applied.')
+    # The plain CLI can be used without DevKit. Honor the sibling plan there too,
+    # including stale numbered files left behind when a plan shrank to one patch.
+    stem = path.name.removesuffix('.patch.json') if path.name.endswith('.patch.json') else path.stem
+    manifest = path.with_name(stem + '.plan.json')
+    if not manifest.exists():
+        manifest = path.with_name(re.sub(r'\.part\d+$', '', stem) + '.plan.json')
+    if manifest.exists():
+        plan = json.loads(manifest.read_text(encoding='utf-8'))
+        if not any(p['file'] == path.name and p['sha256'] == digest for p in plan.get('patches', [])):
+            raise ValueError('Patch is missing from the latest plan or changed since review. Nothing applied.')
+    patch = json.loads(raw.decode('utf-8'))
     ed.check_patch(patch)
     print('\n'.join(describe(patch['changes'])))
     result = ed.apply(patch)
@@ -337,6 +371,7 @@ def main(argv=None):
     p.add_argument('--samples', action='store_true', help='also the commonest values of each column')
     p = sub.add_parser('apply', help='apply a patch with a backup (game and server must be closed)')
     p.add_argument('patch')
+    p.add_argument('--sha256', help='require the digest recorded in the reviewed plan')
     p = sub.add_parser('audit', help='check NPCs, routes and arrival points against the navmeshes (read-only)')
     p.add_argument('--region', action='append')
     p.add_argument('--zone', action='append')

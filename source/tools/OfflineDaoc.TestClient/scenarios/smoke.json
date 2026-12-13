@@ -83,7 +83,8 @@
         "timeout_s": 90
       },
       "expect": [
-        "it died or left"
+        "\"outcome\":\"target died\"",
+        "\"killed_by_you\":true"
       ]
     },
     {
