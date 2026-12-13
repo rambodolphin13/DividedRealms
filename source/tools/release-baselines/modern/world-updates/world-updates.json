@@ -150,6 +150,12 @@
    "From": "DR-dev-0.1n",
    "File": "world-DR-dev-0.1o.json",
    "Sha256": "98114A283583D9A1B02393F82A341699ADDF78247503C60642CB7AD8F138D3D0"
+  },
+  {
+   "Version": "DR-dev-0.1p",
+   "From": "DR-dev-0.1o",
+   "File": "world-DR-dev-0.1p.json",
+   "Sha256": "1FACD607FD629E558851332A424001662EC1971E92612F25C9026143C2C1C298"
   }
  ]
 }
