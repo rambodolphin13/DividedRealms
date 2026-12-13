@@ -103,11 +103,15 @@ namespace DOL.GS
         private readonly record struct FailedSavageMeleePullHandoff(ushort TargetId, ushort RegionId,
             Group Group, string AssignmentId, long RetryAfterTick);
         private long _nextMoveOrderTick;
+        private AutonomousTravelSearch _boundarySearch;
+        private Vector3 _resolvedBoundaryGoal;
+        private AutonomousTravelSearch _serviceSearch;
         private long _nextDarknessFallsEvacuationProbeTick;
         private Vector3 _lastDarknessFallsEvacuationPosition;
         private long _lastDarknessFallsEvacuationProgressTick;
         private long _nextStatusSaveTick;
         private long _nextStableCheckTick;
+        private AutonomousTravelSearch _stableSearch;
         private AutonomousStableRoutePlanner.Choice _pendingStableChoice;
         private bool _pendingStablePortalRide;
         private bool _connectedPortalRideSearchFoundNoChoice;
@@ -225,7 +229,7 @@ namespace DOL.GS
         private readonly AutonomousServiceReachability.ApproachFailures _serviceApproachFailures = new();
         // The service currently being walked to, and since when (AutonomousServiceReachability.NearbyApproachTimedOut).
         private GameNPC _serviceRoutingNpc;
-        private long _serviceRoutingSinceTick;
+        private AutonomousServiceReachability.NearbyWalk _nearbyServiceWalk;
         private long _serviceRoutingLastTick;
         private eWorldServiceKind? _serviceKind;
         private long _nextServiceSearchTick;
@@ -357,6 +361,10 @@ namespace DOL.GS
             try
             {
                 long nowTick = GameLoop.GameLoopTime;
+                if (_boundarySearch?.Expired == true) _boundarySearch = null;
+                if (_serviceSearch?.Expired == true) _serviceSearch = null;
+                if (_stableSearch?.Expired == true) _stableSearch = null;
+                if (_townPortSearch?.Expired == true) _townPortSearch = null;
                 // Living Server body language for a bot that is just standing around (no-op when the switch is off).
                 AutonomousBotBodyLanguage.Ambient(bot, brain.HasAggro);
                 RunTelemetry.BotTick(bot);
@@ -429,6 +437,7 @@ namespace DOL.GS
                     _campStartedTick = 0;
                     _emptyCampSinceTick = 0;
                     _patrolDestination = null;
+                    _stableSearch = null;
                     _pendingStableChoice = null;
                     // A teleporter trip planned for the old task is not this one's (known issues #4: 1 in 30 trips failed;
                     // 2026-10-16, 152 of 566 failures were bots that planned a trip alone and were then led off by a group).
@@ -453,6 +462,7 @@ namespace DOL.GS
                     _campStartedTick = 0;
                     _emptyCampSinceTick = 0;
                     _patrolDestination = null;
+                    _stableSearch = null;
                     _pendingStableChoice = null;
                     ClearTownPort();
                     _nextPlanTick = 0;
@@ -477,6 +487,7 @@ namespace DOL.GS
                     _campStartedTick = 0;
                     _emptyCampSinceTick = 0;
                     _patrolDestination = null;
+                    _stableSearch = null;
                     _pendingStableChoice = null;
                     ClearTownPort();
                     _nextPlanTick = 0;
@@ -1225,14 +1236,15 @@ namespace DOL.GS
             // A new service, or the same one again after a break in routing (a fight, the next task), starts a new clock.
             if (_serviceRoutingNpc != _serviceNpc || GameLoop.GameLoopTime - _serviceRoutingLastTick > 30_000)
             {
+                _serviceSearch = null;
                 _serviceRoutingNpc = _serviceNpc;
-                _serviceRoutingSinceTick = GameLoop.GameLoopTime;
+                _nearbyServiceWalk = default;
             }
             _serviceRoutingLastTick = GameLoop.GameLoopTime;
             if (!bot.IsWithinRadius(_serviceNpc, interactionRadius) &&
-                AutonomousServiceReachability.NearbyApproachTimedOut(bot.CurrentZone == _serviceNpc.CurrentZone,
+                _nearbyServiceWalk.TimedOut(bot.CurrentZone == _serviceNpc.CurrentZone,
                     Vector3.Distance(new(bot.X, bot.Y, bot.Z), new(destination.X, destination.Y, destination.Z)),
-                    _serviceRoutingSinceTick, GameLoop.GameLoopTime))
+                    GameLoop.GameLoopTime))
             {
                 string service = AutonomousServiceReachability.Key(_serviceNpc);
                 bool shared = AutonomousServiceReachability.ReportFailure(service, bot.DatabaseID, GameLoop.GameLoopTime);
@@ -1262,26 +1274,37 @@ namespace DOL.GS
                 {
                     point = _verifiedApproachPoint.Value;
                 }
-                else if (AutonomousRouteHotspotRepair.TryResolveJordheimServiceApproach(
-                        PathfindingProvider.Instance, _serviceNpc.CurrentZone, bot.CurrentRegionID,
-                        new(bot.X, bot.Y, bot.Z), rawPoint, interactionRadius, out point))
-                {
-                    _verifiedApproachTarget = rawPoint;
-                    _verifiedApproachPoint = point;
-                    _verifiedApproachZone = _serviceNpc.CurrentZone;
-                    _verifiedApproachRadius = interactionRadius;
-                }
                 else
                 {
-                    // Use the same connected interaction-point resolver already
-                    // used by trainers and real zone gates. Falling back to the
-                    // authored point preserves legacy behavior without a mesh.
-                    // The Realm Exchange prefers a point with a clear view of the
-                    // broker so bots never trade through a pillar or hallway wall.
-                    if (!TryResolveConnectedApproach(bot, rawPoint, Math.Max(16, interactionRadius - 16), out point,
+                    var nav = PathfindingProvider.Instance;
+                    bool Resolve()
+                    {
+                        if (AutonomousRouteHotspotRepair.TryResolveJordheimServiceApproach(nav, _serviceNpc.CurrentZone,
+                                bot.CurrentRegionID, new(bot.X, bot.Y, bot.Z), rawPoint, interactionRadius, out point))
+                        {
+                            _verifiedApproachTarget = rawPoint;
+                            _verifiedApproachPoint = point;
+                            _verifiedApproachZone = _serviceNpc.CurrentZone;
+                            _verifiedApproachRadius = interactionRadius;
+                            return true;
+                        }
+                        // Use the gate resolver with the same authored-point fallback as before.
+                        // Prefer a clear view of the exchange broker.
+                        return TryResolveConnectedApproach(bot, rawPoint, Math.Max(16, interactionRadius - 16), out point,
                             needed == eWorldServiceKind.RealmExchange
-                                ? AutonomousZonePointApproach.ClearSightOf(PathfindingProvider.Instance, _serviceNpc.CurrentZone, rawPoint)
-                                : null) &&
+                                ? AutonomousZonePointApproach.ClearSightOf(nav, _serviceNpc.CurrentZone, rawPoint)
+                                : null);
+                    }
+                    bool? connected = bot.CurrentZone == _serviceNpc.CurrentZone
+                        ? AutonomousTravelSearch.Run(ref _serviceSearch, nav, bot.CurrentZone,
+                            new(bot.X, bot.Y, bot.Z), rawPoint, Resolve)
+                        : Resolve();
+                    if (connected == null)
+                    {
+                        ResumeTravelSearchSoon(bot);
+                        return true; // No failed approach, service skip or fallback movement yet.
+                    }
+                    if (connected == false &&
                         _serviceApproachFailures.Observe(AutonomousServiceReachability.Key(_serviceNpc),
                             Vector3.Distance(new(bot.X, bot.Y, bot.Z), rawPoint), GameLoop.GameLoopTime))
                     {
@@ -1624,7 +1647,7 @@ namespace DOL.GS
                 bool raidMuster = AutonomousRealmRaid.GetView(bot.Group)?.Muster == true;
                 SetStatus(bot, raidMuster ? "Expedition hub route failed" : "Waiting for group no-show timeout", directive.SharedGoal,
                     raidMuster ? "The failed hub approach was logged; the expedition's staging deadline remains authoritative" :
-                    "The assigned route was proven unreachable; holding safely until the existing 15-minute meetup deadline");
+                    "The route is blocked. Waiting for another attempt or the group's revised deadline.");
                 return true;
             }
             if (bot.CurrentRegionID != directive.RendezvousRegion)
@@ -1675,8 +1698,7 @@ namespace DOL.GS
                 // Scanned without stopping (GuardMeetupWalk). A member that backed off and waited for the way to clear
                 // (tried 2026-11-02 on a private copy) died while waiting and fell behind, then caught up alone in
                 // formation travel, which no scan covers: under-10 red and purple deaths before camp went from 136 to 187.
-                GuardMeetupWalk(bot, approach);
-                if (!IssuePath(bot, approach, preciseArrival: true))
+                if (!IssuePath(bot, approach, preciseArrival: true, meetupWalk: true))
                 {
                     AutonomousBotGroupCoordinator.ReportUnreachableRendezvous(
                         bot, directive.GroupId,
@@ -5332,6 +5354,7 @@ namespace DOL.GS
             {
                 // Finish the local formation approach on foot. A cached horse
                 // plan must not carry an almost-present member away again.
+                _stableSearch = null;
                 _pendingStableChoice = null;
                 return false;
             }
@@ -5346,8 +5369,12 @@ namespace DOL.GS
                     bot.CurrentZone?.IsDungeon == false && GameLoop.GameLoopTime >= _nextStableCheckTick &&
                     !IsStableSourceQuarantined(bot))
                 {
+                    if (!AutonomousStableRoutePlanner.TrySelectRide(ref _stableSearch, bot, waypoint, out var choice))
+                    {
+                        ResumeTravelSearchSoon(bot);
+                        return true;
+                    }
                     _nextStableCheckTick = GameLoop.GameLoopTime + 30_000;
-                    var choice = AutonomousStableRoutePlanner.FindBest(bot, waypoint);
                     if (RealmRaidStableTravel.TryStart(bot, choice, GameLoop.GameLoopTime))
                         return HandleRealmRaidStableTravel(bot);
                 }
@@ -5381,16 +5408,15 @@ namespace DOL.GS
                     _failedBoardingMasters.Remove(expired);
                 IReadOnlySet<GameStableMaster> excluded = _failedBoardingMasters.Count == 0
                     ? null : _failedBoardingMasters.Keys.ToHashSet();
-                if (connectedPortal.HasValue)
+                if (!AutonomousStableRoutePlanner.TrySelectRide(ref _stableSearch, bot, connectedPortal ?? waypoint,
+                        out var choice, excluded, boundedMeetupApproach: expedition == null && meetup,
+                        portalArrivalRadius: connectedPortal.HasValue ? ZonePointArrivalRadius - 16 : null))
                 {
-                    _pendingStableChoice = AutonomousStableRoutePlanner.FindDirectRideToConnectedPortal(
-                        bot, connectedPortal.Value, ZonePointArrivalRadius - 16, excluded);
-                    _connectedPortalRideSearchFoundNoChoice = _pendingStableChoice == null;
+                    ResumeTravelSearchSoon(bot);
+                    return true;
                 }
-                else
-                    _pendingStableChoice = AutonomousStableRoutePlanner.FindBest(bot, waypoint, excluded,
-                        expedition == null && _groupDirective?.ObjectiveKind == eAutonomousObjectiveKind.GroupPve &&
-                        AutonomousBotGroupCoordinator.IsAssemblyPhase(_groupDirective.Phase));
+                _pendingStableChoice = choice;
+                _connectedPortalRideSearchFoundNoChoice = connectedPortal.HasValue && choice == null;
                 _pendingStablePortalRide = connectedPortal.HasValue;
                 _pendingStableWaypoint = waypoint;
                 _boardingProgressPosition = new(bot.X, bot.Y, bot.Z);
@@ -5512,8 +5538,23 @@ namespace DOL.GS
             return move;
         }
 
+        // A retarget can leave a superseded movement order active. Stop it once so
+        // the search origin stays put. Normal combat and goal selection still run.
+        private void ResumeTravelSearchSoon(GameBot bot)
+        {
+            if (bot.IsMoving || bot.movementComponent.HasPendingMoveRequest)
+            {
+                bot.StopMovingOnPath();
+                bot.StopMoving();
+            }
+            _nextMoveOrderTick = 0;
+            _lastRouteProgressTick = GameLoop.GameLoopTime;
+            if (bot.Brain is BotBrain brain)
+                brain.ThinkInterval = Math.Min(brain.ThinkInterval, AutonomousTravelSearch.RetryMilliseconds);
+        }
+
         private bool IssuePath(GameBot bot, Vector3 destination, Vector3? validatedContinuation = null,
-            bool preciseArrival = false, bool retargetWhileMoving = false,
+            bool preciseArrival = false, bool retargetWhileMoving = false, bool meetupWalk = false,
             [System.Runtime.CompilerServices.CallerMemberName] string caller = "")
         {
             using var aiProfile = AiProfile.Scope(AiSystem.ControllerIssuePath); // AI_PROFILE: measures only
@@ -5617,6 +5658,15 @@ namespace DOL.GS
                 return true;
             }
 
+            // Scan only after the old destination and combat recovery have been
+            // cleared. Otherwise the first order erases its own newly chosen detour.
+            bool freshDetour = false;
+            if (meetupWalk)
+            {
+                bool hadWaypoint = _routeRecoveryWaypoint.HasValue;
+                GuardMeetupWalk(bot, destination);
+                freshDetour = !hadWaypoint && _routeRecoveryWaypoint.HasValue;
+            }
             if (_routeRecoveryWaypoint.HasValue)
             {
                 Vector3 recovery = _routeRecoveryWaypoint.Value;
@@ -5632,7 +5682,7 @@ namespace DOL.GS
                 {
                     // One order owns the detour until it arrives or explicitly
                     // reports a path failure. Do not pulse PathTo every AI turn.
-                    if (AutonomousRouteRecoveryPolicy.ShouldRetainMovementOrder(bot.IsMoving, now, _nextMoveOrderTick))
+                    if (AutonomousRouteRecoveryPolicy.ShouldRetainMovementOrder(bot.IsMoving, now, _nextMoveOrderTick, freshDetour))
                         return true;
                     bot.ForcePathReplot();
                     _pathSegmentOrigin = current;
@@ -5713,10 +5763,18 @@ namespace DOL.GS
             {
                 if (!_resolvedBoundaryStep.HasValue || _resolvedBoundaryZone != currentZone)
                 {
-                    IPathfindingMgr nav = PathfindingProvider.Instance;
-                    if (!AutonomousZoneItinerary.TryNextStep(bot.CurrentRegion, currentZone, destinationZone,
-                            current, destination, nav, out var resolved,
-                            zone => AutonomousRealmBoundary.Allows(bot.Realm, bot.CurrentRegionID, zone.ID)))
+                    bool? found = AutonomousZoneItinerary.PlanTravelStep(ref _boundarySearch, bot.CurrentRegion,
+                        currentZone, destinationZone, current, destination, PathfindingProvider.Instance,
+                        out var resolved, out _resolvedBoundaryGoal,
+                        zone => AutonomousRealmBoundary.Allows(bot.Realm, bot.CurrentRegionID, zone.ID),
+                        _seamReversals > 0 && GameLoop.GameLoopTime - _lastSeamStepTick < 5 * 60_000 &&
+                        Vector3.DistanceSquared(_lastSeamGoal, destination) < 500f * 500f ? _lastSeamStep : null);
+                    if (found == null)
+                    {
+                        ResumeTravelSearchSoon(bot);
+                        return true; // No route failure, fallback transit or quarantine until the search finishes.
+                    }
+                    if (found == false)
                     {
                         if (TryPlanCapitalTransit(bot, destination))
                             return HandleCapitalTransit(bot);
@@ -5803,7 +5861,10 @@ namespace DOL.GS
                     {
                         // Both seam points were validated by the itinerary. If
                         // this enters the goal zone, its final corridor was too.
-                        Vector3? final = destinationZone == bot.CurrentRegion.GetZone((int)step.Outside.X, (int)step.Outside.Y)
+                        // If a moving target changed during planning, let the next turn plot
+                        // its new last leg instead of claiming that leg has already been checked.
+                        Vector3? final = destination == _resolvedBoundaryGoal &&
+                            destinationZone == bot.CurrentRegion.GetZone((int)step.Outside.X, (int)step.Outside.Y)
                             ? destination : null;
                         mover.PathAcrossValidatedSeam(step.Inside, step.Outside, final, bot.MaxSpeed);
                     }
@@ -5812,6 +5873,7 @@ namespace DOL.GS
                 return true;
             }
 
+            _boundarySearch = null;
             // The canonical Detour destination is authoritative. Do not insert
             // per-bot lateral corridor waypoints: those cosmetic offsets made
             // otherwise valid routes cut toward wall and collision edges.
@@ -6527,6 +6589,10 @@ namespace DOL.GS
 
         private void ResetRouteOrderState()
         {
+            _boundarySearch = null;
+            _serviceSearch = null;
+            _stableSearch = null;
+            _townPortSearch = null;
             _capitalTransit = null;
             _resolvedBoundaryStep = null;
             _resolvedBoundaryZone = null;

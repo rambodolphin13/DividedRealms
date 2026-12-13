@@ -1989,20 +1989,29 @@ public static partial class AutonomousBotGroupCoordinator
     public static bool FormationPassSpent(int leadersTried, long elapsedMilliseconds) =>
         leadersTried > 0 && elapsedMilliseconds >= FormationPassBudgetMilliseconds;
 
-    private static void TryFormGroups()
+    // DR-639: both 15-second timers used to fire on the same tick. Spending one party's
+    // route budget still started a second pass under the same lock. Leave the other clock
+    // due for the next tick, giving priority to the older deadline after a long pause.
+    public static eAutonomousObjectiveKind? TakeDueFormation(long now, ref long nextPve, ref long nextRvr)
     {
-        TryFormGroups(eAutonomousObjectiveKind.GroupPve);
-        TryFormGroups(eAutonomousObjectiveKind.RvR);
+        if (now < nextPve && now < nextRvr)
+            return null;
+
+        const long period = 15_000;
+        if (nextPve <= nextRvr)
+        {
+            nextPve = now + period;
+            return eAutonomousObjectiveKind.GroupPve;
+        }
+
+        nextRvr = now + period;
+        return eAutonomousObjectiveKind.RvR;
     }
 
-    private static void TryFormGroups(eAutonomousObjectiveKind objectiveKind)
+    private static void TryFormGroups()
     {
-        ref long nextFormationTick = ref objectiveKind == eAutonomousObjectiveKind.RvR
-            ? ref _nextRvrFormationTick
-            : ref _nextGroupPveFormationTick;
-        if (GameLoop.GameLoopTime < nextFormationTick)
+        if (TakeDueFormation(GameLoop.GameLoopTime, ref _nextGroupPveFormationTick, ref _nextRvrFormationTick) is not { } objectiveKind)
             return;
-        nextFormationTick = GameLoop.GameLoopTime + 15_000;
 
         // One existing low-frequency pass expires whole groups, including a
         // warband whose own members are currently all on horses or in combat.
@@ -2155,6 +2164,10 @@ public static partial class AutonomousBotGroupCoordinator
                                               AutonomousGroupMatchmakingPatience.PairStage(leaderStage, PatienceOf(candidate))),
                                           midFightAllowed: true)))
                 .OrderBy(candidate => AutonomousBotRealmGuilds.GuildmateRank(leader, candidate))
+                // Keep mid-fight recruitment available when roles are scarce, but prefer
+                // members who can actually set off before the attendance clock starts.
+                .ThenBy(candidate => pve && (candidate.InCombat || candidate.IsAttacking ||
+                    (candidate.Brain as BotBrain)?.HasAggro == true))
                 // Then the leader's friends (AutonomousBotBonds): bots who had good groups together look for each other.
                 .ThenBy(candidate => pve ? AutonomousBotBonds.FriendRank(leader, candidate) : 0)
                 .ThenBy(candidate => pve ? 0 : Math.Abs(candidate.Level - leader.Level))
@@ -2248,7 +2261,8 @@ public static partial class AutonomousBotGroupCoordinator
             return spent >= RendezvousBudgetMilliseconds;
         }
 
-        Session session = NewSession(group, leader, size, objectiveKind, overBudget: OverBudget);
+        Session session = AutonomousTravelSearch.PlanFormation(PathfindingProvider.Instance, OverBudget,
+            () => NewSession(group, leader, size, objectiveKind, overBudget: OverBudget));
         deferred = session == null && spent >= RendezvousBudgetMilliseconds;
         if (deferred)
         {
@@ -2865,8 +2879,6 @@ public static partial class AutonomousBotGroupCoordinator
         foreach (GameBot member in members)
         {
             int deathCount = member.PersistentRecord?.DeathCount ?? 0;
-            // Read before ReachedDeathLimit moves the member's deadline to now: read after, it was always the full
-            // 15-minute wait (in game 2026-10-18 both events said waitedSeconds=900, 5 and 7 minutes into the meetup).
             long waitedMs = session.Attendance.WaitedMilliseconds(member.DatabaseID, now);
             if (session.Attendance.ReachedDeathLimit(member.DatabaseID, deathCount, now))
                 Log.Warn($"AUTONOMOUS_GROUP_MEETUP_DEATHS group={session.Id} bot={member.Name} id={member.DatabaseID} " +
@@ -3683,6 +3695,8 @@ public static partial class AutonomousBotGroupCoordinator
             assignedRole = session.PveRoles.TryGetValue(MemberKey(member), out BotPveGroupRole role)
                 ? BotPartyRoles.GroupRoleLabel(role) : string.Empty,
             waitedSeconds = session.Attendance.WaitedMilliseconds(member.DatabaseID, now) / 1000,
+            reason = session.Attendance.MissedAfterDeath(member.DatabaseID) ? "death" :
+                session.UnreachableSince.ContainsKey(MemberKey(member)) ? "route" : "deadline",
             region = member.CurrentRegionID, x = member.X, y = member.Y, z = member.Z,
             rendezvousRegion = session.RendezvousRegion, rendezvousX = session.Rendezvous.X,
             rendezvousY = session.Rendezvous.Y, rendezvousZ = session.Rendezvous.Z,

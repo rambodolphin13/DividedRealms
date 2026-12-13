@@ -239,12 +239,21 @@ namespace DOL.GS;
         /// </summary>
         public static bool TryGetEquipmentUpgrade(GameBot bot, DbInventoryItem item, out eInventorySlot equipSlot)
         {
+            BotGearValue.Profile profile = null;
+            return TryUpgradeInScan(bot, item, out equipSlot, ref profile);
+        }
+
+        // One synchronous inventory or vendor scan uses a single view of the
+        // worn bonuses. Never retain it across a purchase, equip or later turn.
+        private static bool TryUpgradeInScan(GameBot bot, DbInventoryItem item, out eInventorySlot equipSlot,
+            ref BotGearValue.Profile profile)
+        {
             equipSlot = eInventorySlot.Invalid;
             // A piece made for another bot's order is the buyer's, never its maker's upgrade.
             if (bot?.Inventory == null || !CanUseEquipment(bot, item) || AutonomousBotCraftOrders.IsHeldForOrder(item))
                 return false;
 
-            equipSlot = ResolveEquipmentSlot(bot, item);
+            equipSlot = ResolveSlotInScan(bot, item, ref profile);
             if (equipSlot == eInventorySlot.Invalid)
                 return false;
 
@@ -254,8 +263,10 @@ namespace DOL.GS;
             if (bot.CharacterClass?.ID == (int)eCharacterClass.Savage &&
                 BotWeaponStats.IsMeleeWeapon((eObjectType)item.Object_Type))
                 return SavageBotWeaponPolicy.IsUpgrade(bot, item, equipSlot);
-            int improvement = EquipmentGain(bot, item, equipped);
-            return equipped == null || improvement > MinimumEquipmentUpgrade;
+            if (equipped == null) return true;
+            profile ??= BotGearValue.Profile.For(bot);
+            return BotGearValue.Value(profile, item, equipped) - BotGearValue.Value(profile, equipped, equipped)
+                > MinimumEquipmentUpgrade;
         }
 
         /// <summary>
@@ -471,11 +482,12 @@ namespace DOL.GS;
         {
             if (bot?.Inventory == null || !SellsForCoin(merchant) || merchant?.TradeItems == null) return false;
             long coin = GetMoney(bot.DatabaseID);
+            BotGearValue.Profile profile = null;
             foreach (DbItemTemplate template in merchant.TradeItems.GetAllItems().Values.OfType<DbItemTemplate>())
             {
                 if (template.Price <= 0 || template.Price > coin) continue;
                 DbInventoryItem item = GameInventoryItem.Create(template);
-                if (item != null && TryGetEquipmentUpgrade(bot, item, out _)) return true;
+                if (item != null && TryUpgradeInScan(bot, item, out _, ref profile)) return true;
             }
             return false;
         }
@@ -607,6 +619,12 @@ namespace DOL.GS;
 
     private static eInventorySlot ResolveEquipmentSlot(GameBot bot, DbInventoryItem item)
     {
+        BotGearValue.Profile profile = null;
+        return ResolveSlotInScan(bot, item, ref profile);
+    }
+
+    private static eInventorySlot ResolveSlotInScan(GameBot bot, DbInventoryItem item, ref BotGearValue.Profile profile)
+    {
         eInventorySlot requested = (eInventorySlot)item.Item_Type;
         if (BotWeaponStats.IsMeleeWeapon((eObjectType)item.Object_Type))
         {
@@ -628,15 +646,15 @@ namespace DOL.GS;
             if (!BotWeaponStats.FitsConfiguredSlot(bot, item, requested)) return eInventorySlot.Invalid;
         }
         if (requested is eInventorySlot.LeftRing or eInventorySlot.RightRing)
-            return WorseSlot(bot, eInventorySlot.LeftRing, eInventorySlot.RightRing);
+            return WorseSlot(bot, eInventorySlot.LeftRing, eInventorySlot.RightRing, ref profile);
         if (requested is eInventorySlot.LeftBracer or eInventorySlot.RightBracer)
-            return WorseSlot(bot, eInventorySlot.LeftBracer, eInventorySlot.RightBracer);
+            return WorseSlot(bot, eInventorySlot.LeftBracer, eInventorySlot.RightBracer, ref profile);
         return requested is >= eInventorySlot.MinEquipable and <= eInventorySlot.MaxEquipable
             ? requested
             : eInventorySlot.Invalid;
     }
 
-        private static eInventorySlot WorseSlot(GameBot bot, eInventorySlot first, eInventorySlot second)
+        private static eInventorySlot WorseSlot(GameBot bot, eInventorySlot first, eInventorySlot second, ref BotGearValue.Profile profile)
     {
         DbInventoryItem firstItem = bot.Inventory.GetItem(first);
         DbInventoryItem secondItem = bot.Inventory.GetItem(second);
@@ -644,7 +662,8 @@ namespace DOL.GS;
             return first;
         if (secondItem == null)
             return second;
-        return EquippedValue(bot, firstItem) <= EquippedValue(bot, secondItem) ? first : second;
+        profile ??= BotGearValue.Profile.For(bot);
+        return BotGearValue.Value(profile, firstItem, firstItem) <= BotGearValue.Value(profile, secondItem, secondItem) ? first : second;
     }
 
         public static ListingCandidate FindValuableListingCandidate(GameBot bot)
@@ -660,6 +679,7 @@ namespace DOL.GS;
             if (!ownWorkSpace)
                 return null;
             HashSet<DbInventoryItem> operationalLoadout = FindOperationalLoadoutItems(bot);
+            BotGearValue.Profile profile = null;
             return bot.Inventory.AllItems
             .Where(item => item != null && item.IsTradable && !string.IsNullOrWhiteSpace(item.Name) &&
                            item.OwnerLot == 0 && item.SlotPosition >= (int)eInventorySlot.FirstBackpack &&
@@ -668,7 +688,7 @@ namespace DOL.GS;
                            !AutonomousBotQuests.IsHeldForQuest(bot, item) &&
                            !AutonomousBotCraftOrders.IsHeldForOrder(item) &&
                            (space || AutonomousBotCrafting.IsOwnWork(bot, item)) &&
-                           !TryGetEquipmentUpgrade(bot, item, out _))
+                           !TryUpgradeInScan(bot, item, out _, ref profile))
             .Select(item => new ListingCandidate(item, RecommendListingPrice(item)))
             .Where(candidate => WorthListing(candidate.Item, candidate.PriceCopper) &&
                                 !RealmExchangeSaturation.IsSaturated(bot.Realm, candidate.Item))
@@ -685,12 +705,13 @@ namespace DOL.GS;
                 return null;
 
             bool canList = HasListingSpace(bot);
+            BotGearValue.Profile profile = null;
             HashSet<DbInventoryItem> operationalLoadout = FindOperationalLoadoutItems(bot);
             return bot.Inventory.AllItems
                 .Where(item => item != null && item.IsDropable && item.OwnerLot == 0 &&
                                item.SlotPosition >= (int)eInventorySlot.FirstBackpack &&
                                item.SlotPosition <= (int)eInventorySlot.LastBackpack)
-                .Where(item => !IsProtectedFromVendor(bot, item, canList, operationalLoadout))
+                .Where(item => !ProtectedInScan(bot, item, canList, operationalLoadout, ref profile))
                 .Where(item => CalculateStandardVendorSaleCopper(item) > 0)
                 .OrderBy(item => EquipmentValue(item))
                 .ThenBy(item => item.Price)
@@ -700,10 +721,17 @@ namespace DOL.GS;
         private static bool IsProtectedFromVendor(GameBot bot, DbInventoryItem item,
             bool canList, HashSet<DbInventoryItem> operationalLoadout)
         {
+            BotGearValue.Profile profile = null;
+            return ProtectedInScan(bot, item, canList, operationalLoadout, ref profile);
+        }
+
+        private static bool ProtectedInScan(GameBot bot, DbInventoryItem item, bool canList,
+            HashSet<DbInventoryItem> operationalLoadout, ref BotGearValue.Profile profile)
+        {
             if (item is GameInventoryRelic || BotSiegeRuntime.IsSupply(item.Id_nb) ||
                 operationalLoadout.Contains(item))
                 return true;
-            if (TryGetEquipmentUpgrade(bot, item, out _))
+            if (TryUpgradeInScan(bot, item, out _, ref profile))
                 return true;
             if (item.Count > 0 && AutonomousBotCrafting.IsMaterialFor(bot, item))
                 return true;
@@ -816,11 +844,12 @@ namespace DOL.GS;
             // Only what the bot can pay for: the best upgrade overall was chosen first and, when it cost more than the
             // bot had, nothing was bought although cheaper upgrades were on the same list (run 1c, 2026-10-30).
             long coin = GetMoney(bot.DatabaseID);
+            BotGearValue.Profile profile = null;
             DbInventoryItem[] upgrades = merchant.TradeItems.GetAllItems().Values
                 .OfType<DbItemTemplate>()
                 .Where(template => template.Price > 0 && template.Price <= coin)
                 .Select(GameInventoryItem.Create)
-                .Where(item => item != null && TryGetEquipmentUpgrade(bot, item, out _))
+                .Where(item => item != null && TryUpgradeInScan(bot, item, out _, ref profile))
                 .OrderByDescending(EquipmentValue)
                 .ToArray();
             DbInventoryItem selected = upgrades.FirstOrDefault();

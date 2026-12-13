@@ -164,13 +164,23 @@ public static class AutonomousZoneRoads
     /// <summary>The Detour path between the two points passes a door polygon.</summary>
     public static bool CrossesDoor(IPathfindingMgr nav, Zone zone, Vector3 from, Vector3 to)
     {
+        var work = AutonomousTravelSearch.For(nav);
+        AutonomousCorridorCache.Key key = default;
+        if (work != null)
+        {
+            key = new(from, to, NavigationGeometryRevision.Read(zone));
+            if (work.TryGet(zone, key, true, out bool answer)) return answer;
+            work.BeforeQuery(zone, key);
+        }
         WrappedPathfindingNode[] nodes = System.Buffers.ArrayPool<WrappedPathfindingNode>.Shared.Rent(512);
         try
         {
             PathfindingResult path = nav.GetPathStraight(zone, from, to, nav.DefaultFilters, nodes);
+            bool crosses = false;
             for (int i = 0; i < Math.Min(path.NodeCount, 512); i++)
-                if ((nodes[i].Flags & EDtPolyFlags.AnyDoor) != 0) return true;
-            return false;
+                if ((nodes[i].Flags & EDtPolyFlags.AnyDoor) != 0) { crosses = true; break; }
+            work?.Remember(zone, key, true, crosses);
+            return crosses;
         }
         finally { System.Buffers.ArrayPool<WrappedPathfindingNode>.Shared.Return(nodes); }
     }

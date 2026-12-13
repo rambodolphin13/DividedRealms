@@ -91,7 +91,7 @@ namespace DOL.GS
         /// bandit camp, released there and walked into it again.
         /// </summary>
         private bool GuardMeetupWalk(GameBot bot, Vector3 destination) =>
-            GuardRoute(bot, destination, alone: true, out _, mayTurnBack: false);
+            GuardRoute(bot, destination, alone: true, out _, mayTurnBack: false, rvrTravel: true);
 
         /// <summary>
         /// A frontier march to a keep (the RvR objective's own travel), scanned for PvE monsters like a lone walk: it goes
