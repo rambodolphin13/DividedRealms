@@ -77,7 +77,9 @@ namespace DOL.GS.Keeps
 		/// </summary>
 		public void InitialiseGuards()
 		{
-			Component.Keep.Patrols.Add(PatrolID, this);
+			// /keepguard path save calls this again on a patrol that is already registered; Add threw on the same key
+			// after the path was saved, so the live patrol kept its old path until restart (DR-674).
+			Component.Keep.Patrols[PatrolID] = this;
 
 			//need this here becuase it's checked in add to world
 			PatrolPath = PositionMgr.LoadPatrolPath(PatrolID, Component);
