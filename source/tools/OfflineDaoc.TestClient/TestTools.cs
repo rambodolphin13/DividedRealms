@@ -144,7 +144,9 @@ namespace OfflineDaoc.TestClient
                 ("copper", "integer", "Money to offer, in copper"), ("wait_ms", "integer", "Default 1000")));
             All.Add(Make("buy", "Buy from the open merchant window.", Buy, new[] { "item_slot" }, ("item_slot", "integer", ""),
                 ("count", "integer", "Default 1"), ("menu", "integer", "Default 0")));
-            All.Add(Make("answer_dialog", "Answer the open yes / no dialog.", AnswerDialog, none, ("response", "integer", "1 yes (default), 0 no")));
+            All.Add(Make("answer_dialog", "Answer the open yes / no dialog, or a quest offer (Accept / Decline) or quest reward window (Finish).", AnswerDialog, none,
+                ("response", "integer", "1 yes / accept / finish (default), 0 no"),
+                ("choice", "integer", "quest reward window: the optional reward to take, 0 = first in the list")));
             All.Add(Make("wait", "Let time pass and return the events.", Wait, new[] { "seconds" }, ("seconds", "number", "")));
             All.Add(Make("db_query", "Read the world database with one SELECT, to find what to test: Mob, Zones, ItemTemplate, Spell, DOLCharacters ...", DbQuery,
                 new[] { "sql" }, ("sql", "string", "Read only"), ("limit", "integer", "Default 200")));
@@ -843,7 +845,7 @@ namespace OfflineDaoc.TestClient
         {
             TestSession s = Session(a);
             long since = s.LastSeq;
-            s.AnswerDialog(Whole(a, "response", 1));
+            s.AnswerDialog(Whole(a, "response", 1), Whole(a, "choice", -1));
             return Collect(s, since, 800);
         }
 

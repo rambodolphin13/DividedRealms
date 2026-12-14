@@ -950,10 +950,19 @@ namespace OfflineDaoc.TestClient
             _client.Send(0xEB, w);
         }
 
-        public void AnswerDialog(int response)
+        public void AnswerDialog(int response, int choice = -1)
         {
             Dictionary d = LastDialog ?? throw new InvalidOperationException("No dialog is open.");
-            _client.DialogResponse((int)d["data1"], (int)d["data2"], (int)d["data3"], (int)d["code"], response);
+            int code = (int)d["code"];
+            if (code == 0x22)
+                // A quest offer window: Accept / Decline go back as a QuestSubscribe answer (DialogResponseHandler,
+                // data1 = quest id, data2 = the NPC, data3 0 = subscribe), as the retail client sends them.
+                _client.DialogResponse((int)d["data1"], (int)d["data2"], 0, 0x64, response);
+            else if (code == 0x21)
+                // A quest reward window: Finish with the reward picked by its place in the list (QuestRewardChosenHandler).
+                _client.QuestRewardChosen((int)d["data1"], (int)d["data2"], response, choice);
+            else
+                _client.DialogResponse((int)d["data1"], (int)d["data2"], (int)d["data3"], code, response);
             LastDialog = null;
         }
 

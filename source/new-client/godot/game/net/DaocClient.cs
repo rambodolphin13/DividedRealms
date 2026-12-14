@@ -481,6 +481,21 @@ public partial class DaocClient : Node
 		Send(0x82, w);
 	}
 
+	// QuestRewardChosenHandler: Finish (1) on a quest reward window, with one optional reward picked by its place in the
+	// list (choice < 0: none). questId and giver are the window's data1 / data2.
+	public void QuestRewardChosen(int questId, int giver, int response, int choice)
+	{
+		var w = new Writer();
+		w.Byte((byte)response);
+		w.Byte((byte)(choice >= 0 ? 1 : 0));
+		for (int i = 0; i < 8; i++)
+			w.Byte((byte)(i == 0 && choice >= 0 ? choice : 0));
+		w.Short(0); w.Short(0); w.Short(0);
+		w.Short((ushort)questId);
+		w.Short((ushort)giver);
+		Send(0x40, w);
+	}
+
 	// QuestRemoveRequestHandler: abort a quest (its place in your quest list - the journal's index less one).
 	public void RemoveQuest(int index)
 	{
