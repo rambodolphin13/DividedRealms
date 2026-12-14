@@ -150,15 +150,17 @@ namespace DOL.GS;
 
         // Appraise matching goods before limiting results. Cheap unusable bot
         // wares must not hide a useful player listing beyond the first 48 rows.
+        // This scan only ranks offers. A purchase or equipment change gets a fresh scan.
+        BotGearValue.Profile profile = null;
         return FindAffordableExchangeItems(bot, int.MaxValue)
-            .Select(item => ScorePurchase(bot, item))
+            .Select(item => ScorePurchase(bot, item, ref profile))
             .Where(candidate => candidate != null && candidate.Utility > 0)
             .OrderByDescending(candidate => candidate.Utility)
             .ThenBy(candidate => candidate.Item.SellPrice)
             .FirstOrDefault();
     }
 
-        private static PurchaseCandidate ScorePurchase(GameBot bot, DbInventoryItem item)
+        private static PurchaseCandidate ScorePurchase(GameBot bot, DbInventoryItem item, ref BotGearValue.Profile profile)
         {
             if (item == null || item.Template == null || item.LevelRequirement > bot.Level ||
                 !BotWeaponStats.HasFunctionalMeleeStats(item) ||
@@ -168,13 +170,12 @@ namespace DOL.GS;
                 !GameServer.ServerRules.CheckAbilityToUseItem(bot, item.Template))
                 return null;
 
-        eInventorySlot equipSlot = ResolveEquipmentSlot(bot, item);
+        eInventorySlot equipSlot = ResolveSlotInScan(bot, item, ref profile);
         bool isPlayerListing = IsPlayerListing(item.OwnerID);
         int playerPreference = isPlayerListing ? 650 : 0;
         if (equipSlot != eInventorySlot.Invalid)
         {
             DbInventoryItem equipped = bot.Inventory.GetItem(equipSlot);
-            int improvement = EquipmentGain(bot, item, equipped);
             if (bot.CharacterClass?.ID == (int)eCharacterClass.Savage &&
                 BotWeaponStats.IsMeleeWeapon((eObjectType)item.Object_Type))
             {
@@ -185,6 +186,7 @@ namespace DOL.GS;
                         equipSlot, true, isPlayerListing);
                 return null;
             }
+            int improvement = EquipmentGainInScan(bot, item, equipped, ref profile);
             if (equipped == null)
                 improvement += 250;
             if (improvement > 8)
@@ -225,7 +227,14 @@ namespace DOL.GS;
         {
             if (bot == null)
                 return EquipmentValue(item) - EquipmentValue(replaced);
-            BotGearValue.Profile profile = BotGearValue.Profile.For(bot);
+            BotGearValue.Profile profile = null;
+            return EquipmentGainInScan(bot, item, replaced, ref profile);
+        }
+
+        private static int EquipmentGainInScan(GameBot bot, DbInventoryItem item, DbInventoryItem replaced,
+            ref BotGearValue.Profile profile)
+        {
+            profile ??= BotGearValue.Profile.For(bot);
             return BotGearValue.Value(profile, item, replaced) - BotGearValue.Value(profile, replaced, replaced);
         }
 
@@ -264,9 +273,7 @@ namespace DOL.GS;
                 BotWeaponStats.IsMeleeWeapon((eObjectType)item.Object_Type))
                 return SavageBotWeaponPolicy.IsUpgrade(bot, item, equipSlot);
             if (equipped == null) return true;
-            profile ??= BotGearValue.Profile.For(bot);
-            return BotGearValue.Value(profile, item, equipped) - BotGearValue.Value(profile, equipped, equipped)
-                > MinimumEquipmentUpgrade;
+            return EquipmentGainInScan(bot, item, equipped, ref profile) > MinimumEquipmentUpgrade;
         }
 
         /// <summary>
