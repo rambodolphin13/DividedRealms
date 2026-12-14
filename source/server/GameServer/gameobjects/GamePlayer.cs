@@ -2832,18 +2832,19 @@ namespace DOL.GS
         {
             get
             {
-                return (RespecBought < m_numRespecsCanBuyOnLevel[Level - 1]);
+                return Level is >= 1 and <= 50 && RespecAmountSingleSkill == 0 && !HasLevelLineRespec;
             }
         }
 
-        /// <summary>
-        /// Gets/Sets amount of bought respecs
-        /// (delegate to PlayerCharacter)
-        /// </summary>
+        // Preserve legacy nonnegative purchase counts. The high bit marks one unspent
+        // purchase across relogs so level-up never expires a stone instead.
+        private const int PendingPurchase = int.MinValue;
+        private bool HasPurchasedLine => (DBCharacter?.RespecBought & PendingPurchase) == PendingPurchase;
+
         public virtual int RespecBought
         {
-            get { return DBCharacter != null ? DBCharacter.RespecBought : 0; }
-            set { if (DBCharacter != null) DBCharacter.RespecBought = value; }
+            get { return (DBCharacter?.RespecBought ?? 0) & int.MaxValue; }
+            set { if (DBCharacter != null) DBCharacter.RespecBought = Math.Max(0, value) | (HasPurchasedLine ? PendingPurchase : 0); }
         }
 
 
@@ -2878,7 +2879,7 @@ namespace DOL.GS
             762,1905,3429,5335,7240,9526,11813,14099, //39
             843,2109,3796,5906,8015,10546,13078,15609, //40
             930,2327,4189,6516,8844,11637,14430,17222, //41
-            1024,2560,4608,7168,9728,1280,15872,18944, //42
+            1024,2560,4608,7168,9728,12800,15872,18944, //42
             1123,2807,5053,7861,10668,14037,17406,20776, //43
             1228,3070,5527,8597,11668,15353,19037,22722, //44
             1339,3349,6029,9378,12725,16748,20767,24787,28806, //45
@@ -2893,27 +2894,54 @@ namespace DOL.GS
         /// <summary>
         /// How much does this player have to pay for a respec?
         /// </summary>
-        public virtual long RespecCost
+        public virtual long RespecCost => LineRespecPrice(RespecBought);
+
+        internal int LineRespecPrice(int bought)
         {
-            get
-            {
-                if (Level <= 12) //1-12
-                    return m_respecCost[0];
-
-                if (CanBuyRespec)
-                {
-                    int t = 0;
-                    for (int i = 13; i < Level; i++)
-                    {
-                        t += m_numRespecsCanBuyOnLevel[i - 1];
-                    }
-
-                    return m_respecCost[t + RespecBought];
-                }
-
+            if (Level is < 1 or > 50)
                 return -1;
-            }
+            if (Level <= 12)
+                return m_respecCost[0];
+
+            int start = 0;
+            for (int level = 13; level < Level; level++)
+                start += m_numRespecsCanBuyOnLevel[level - 1];
+
+            // The last price in each row repeats once the discounts run out.
+            return m_respecCost[start + Math.Clamp(bought, 0, m_numRespecsCanBuyOnLevel[Level - 1] - 1)];
         }
+
+        internal bool TryBuyLineRespec(byte level, int bought)
+        {
+            if (DBCharacter == null || level != Level || bought != RespecBought || bought == int.MaxValue || !CanBuyRespec ||
+                !RemoveMoney(Money.GetMoney(0, 0, LineRespecPrice(bought), 0, 0)))
+                return false;
+
+            DBCharacter.RespecBought = PendingPurchase | (bought + 1);
+            RespecAmountSingleSkill++;
+            SaveIntoDatabase();
+            return true;
+        }
+
+        internal void ExpirePurchasedLine()
+        {
+            if (!HasPurchasedLine)
+                return;
+
+            DBCharacter.RespecBought = RespecBought;
+            RespecAmountSingleSkill--;
+        }
+
+        internal bool HasLevelLineRespec => Level is 20 or 40 && !IsLevelRespecUsed;
+        internal bool HasFreeLineRespec => HasFreeRespec || HasLevelLineRespec;
+
+        public bool CanAcceptRespecStone(string id) => id switch
+        {
+            "respec_single" => RespecAmountSingleSkill + (HasLevelLineRespec ? 1 : 0) < 2,
+            "respec_full" => RespecAmountAllSkill == 0 && RespecAmountDOL == 0,
+            "respec_realm" => RespecAmountRealmSkill == 0,
+            _ => false
+        };
 
         /// <summary>
         /// give player a new Specialization or improve existing one
@@ -3074,7 +3102,7 @@ namespace DOL.GS
 
         public virtual int RespecSingle(Specialization specLine)
         {
-            bool charge = !HasFreeRespec;
+            bool charge = !HasFreeLineRespec;
             if (specLine == null || specLine.Level < 2 || (charge && RespecAmountSingleSkill < 1))
                 return 0;
 
@@ -3083,8 +3111,12 @@ namespace DOL.GS
                 return 0;
 
             if (charge)
+            {
                 RespecAmountSingleSkill--;
-            if (Level == 20 || Level == 40)
+                if (HasPurchasedLine)
+                    DBCharacter.RespecBought = RespecBought;
+            }
+            else if (!HasFreeRespec && HasLevelLineRespec)
                 IsLevelRespecUsed = true;
             return specPoints;
         }
