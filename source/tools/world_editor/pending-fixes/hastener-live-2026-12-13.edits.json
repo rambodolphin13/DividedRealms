@@ -1,0 +1,9 @@
+{
+  "about": "Hastener Speed of the Realm and Speed of the Hunt gems to live: 170% for 15 minutes (patch notes 1.115: 150% -> 170%; 1.110: 15 minutes; EoD archive spell 2430 = 170/900). Owner approved 12-13 (GOALS A19). Mount speed is a separate owner question (O17 Q5).",
+  "issue": "DR-690",
+  "edits": [
+    {"table": "Spell", "where": {"SpellID": 2430, "Value": 147.0, "Duration": 600}, "set": {"Value": 170.0, "Duration": 900, "Description": "The movement speed of the target is increased by 170%"}, "expect": 1},
+    {"table": "Spell", "where": {"SpellID": 2432, "Value": 147.0, "Duration": 600}, "set": {"Value": 170.0, "Duration": 900}, "expect": 1},
+    {"table": "Spell", "where": {"SpellID": 2434, "Value": 147.0, "Duration": 600}, "set": {"Value": 170.0, "Duration": 900}, "expect": 1}
+  ]
+}
