@@ -1,0 +1,17 @@
+{
+  "about": "DR-658 small rows (GOALS A25, owner approved 12-13). (1) Door 115000102 has two rows at Odin's Gate's second Gate Fort (client fixture 2, n-gatefort-s.nif): the east row becomes 115000101, following Hibernia's gate forts in zone 214 (..01 east gate, ..02 west gate); the west row keeps 115000102. Needs an in-game /door check of both gates. (2) StarterEquipment: 6 rows name leaf_tacuil_* items that never existed (the working leaf_tacuil_*3 rows already give Hero, Blademaster and Champion the same armour; class 52 Guardian is a base class the 1.130 client cannot create), and Bead_Of_Regeneration is an Atlas freeshard item not in our world or on live: deleted. (3) Path: 3 rows with no points, each a broken copy of a working path (HS_SnowdoniaFortress_CastleSauvage, hs_halgost_hafheim, HS_VindsaulFaste_SvasudFaste); no ticket, item or code names them: deleted.",
+  "issue": "DR-658",
+  "edits": [
+    {"table": "Door", "where": {"Door_ID": "167c505a-2da3-4abc-807e-64943266aff4", "InternalID": 115000102, "X": 622243}, "set": {"InternalID": 115000101}, "expect": 1},
+    {"table": "StarterEquipment", "delete": true, "where": {"StarterEquipmentID": 13, "TemplateID": "leaf_tacuil_gauntlets"}, "expect": 1},
+    {"table": "StarterEquipment", "delete": true, "where": {"StarterEquipmentID": 14, "TemplateID": "leaf_tacuil_boots"}, "expect": 1},
+    {"table": "StarterEquipment", "delete": true, "where": {"StarterEquipmentID": 76, "TemplateID": "leaf_tacuil_sleeves"}, "expect": 1},
+    {"table": "StarterEquipment", "delete": true, "where": {"StarterEquipmentID": 77, "TemplateID": "leaf_tacuil_leggings"}, "expect": 1},
+    {"table": "StarterEquipment", "delete": true, "where": {"StarterEquipmentID": 78, "TemplateID": "leaf_tacuil_vest"}, "expect": 1},
+    {"table": "StarterEquipment", "delete": true, "where": {"StarterEquipmentID": 109, "TemplateID": "leaf_tacuil_helm"}, "expect": 1},
+    {"table": "StarterEquipment", "delete": true, "where": {"StarterEquipmentID": 119, "TemplateID": "Bead_Of_Regeneration"}, "expect": 1},
+    {"table": "Path", "delete": true, "where": {"Path_ID": "322943e2-bda4-4e6a-b79a-d80964bb49bb", "PathID": "HS_SnowdoniaFortress_CastleSavauge"}, "expect": 1},
+    {"table": "Path", "delete": true, "where": {"Path_ID": "756b31a5-35c2-44f8-9029-0570dab91704"}, "expect": 1},
+    {"table": "Path", "delete": true, "where": {"Path_ID": "f8143aa6-7ec8-40af-bf5c-933b81c53f7d", "PathID": "HS_VindsaulFaste_SvasudFaste replace"}, "expect": 1}
+  ]
+}
