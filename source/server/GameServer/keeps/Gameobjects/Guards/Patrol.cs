@@ -133,13 +133,44 @@ namespace DOL.GS.Keeps
 			}
 		}
 
+		/// <summary>
+		/// CreatePatrolGuard registers each patrol guard in Keep.Guards under a random key, and GameKeepGuard.Delete only
+		/// removes hook point guards, so a guard dropped from the patrol (level 5 to 4, or the patrol deleted) stayed in
+		/// the keep's registry (DR-675). Remove it by reference.
+		/// </summary>
+		private void UnregisterGuard(GameKeepGuard guard)
+		{
+			var guards = Component?.Keep?.Guards;
+			if (guards == null)
+				return;
+
+			lock (guards)
+			{
+				string key = null;
+				foreach (var entry in guards)
+				{
+					if (ReferenceEquals(entry.Value, guard))
+					{
+						key = entry.Key;
+						break;
+					}
+				}
+
+				if (key != null)
+					guards.Remove(key);
+			}
+		}
+
 		public void DeletePatrol()
 		{
 			if (Component != null && Component.Keep != null)
 				Component.Keep.Patrols.Remove(PatrolID); // .Remove(this) - InitialiseGuards() adds patrols using PatrolID as the key
 
 			foreach (GameKeepGuard guard in PatrolGuards)
+			{
+				UnregisterGuard(guard);
 				guard.DeleteObject();
+			}
 
 			PatrolGuards.Clear();
 			Component = null;
@@ -201,6 +232,7 @@ namespace DOL.GS.Keeps
 				}
 				else
 				{
+					UnregisterGuard(guard);
 					guard.Delete();
 				}
 			}
