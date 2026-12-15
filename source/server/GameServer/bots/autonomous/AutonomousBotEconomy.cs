@@ -1047,54 +1047,76 @@ namespace DOL.GS;
             RealmExchangeSaturation.IsSaturated(bot.Realm, item))
             return false;
 
-        lock (RealmExchangeBroker.TransactionLock)
-        using (AiProfile.Lock(AutonomousBotStatusPersistence.DatabaseWriteLock, AiSystem.LockDatabaseWrite))
+        var timing = new ExchangeTiming(AiProfile.Timestamp());
+        try
         {
-        string ownerId = GetOwnerId(bot.DatabaseID);
-        if (!bot.Inventory.AllItems.Contains(item))
-            return false;
-
-        // A retained inventory instance can carry a stale persistence flag.
-        // Never INSERT its existing primary key again, and never adopt another
-        // owner's row or an item already on sale. This runs only at listing,
-        // not in the ordinary bot tick or inventory appraisal.
-        if (!item.IsPersisted && !string.IsNullOrWhiteSpace(item.ObjectId))
-        {
-            DbInventoryItem stored = GameServer.Database.SelectObject<DbInventoryItem>(
-                DB.Column("Inventory_ID").IsEqualTo(item.ObjectId));
-            if (stored != null)
+            lock (RealmExchangeBroker.TransactionLock)
             {
-                if (!CanReconcileListingItem(item, stored, ownerId))
-                    return false;
-                item.IsPersisted = true;
-                item.Dirty = true;
+                timing.ExchangeEntered = timing.Now();
+                timing.MoneyEntered = timing.ExchangeEntered;
+                return ListLocked(bot, item, priceCopper, ref timing);
             }
         }
-
-        int slot = FindFreeListingSlot(ownerId, AutonomousBotCrafting.IsOwnWork(bot, item));
-        int originalSlot = item.SlotPosition;
-        if (slot < 0 || !bot.Inventory.RemoveItemWithoutDbDeletion(item))
-            return false;
-
-        item.OwnerID = ownerId;
-        item.OwnerLot = RealmExchangeBroker.GetOwnerLot(bot.Realm);
-        item.SlotPosition = slot;
-        item.SellPrice = priceCopper;
-        item.RealmExchangeListedUtc = DateTime.UtcNow.ToString("O");
-        bool saved = item.IsPersisted ? GameServer.Database.SaveObject(item) : GameServer.Database.AddObject(item);
-        if (!saved)
+        finally
         {
-            item.OwnerLot = 0;
-            item.SellPrice = 0;
-            item.RealmExchangeListedUtc = string.Empty;
-            bot.Inventory.AddItem((eInventorySlot)originalSlot, item);
-            return false;
+            // Format and log only after releasing all transaction locks.
+            if (timing.Report("list", bot?.DatabaseID ?? 0, timing.Now()) is string report)
+                Log.Warn(report);
         }
-        MarketCache.AddItem(item);
-        MarkInventoryChanged(bot);
-        RealmExchangeSaturation.NoteListed(item);
-        RunTelemetry.Trade(bot, "exchange-list", null, item, priceCopper, Math.Max(1, item.Count));
-        return true;
+    }
+
+    private static bool ListLocked(GameBot bot, DbInventoryItem item, int priceCopper, ref ExchangeTiming timing)
+    {
+        using (AiProfile.Lock(AutonomousBotStatusPersistence.DatabaseWriteLock, AiSystem.LockDatabaseWrite))
+        {
+            timing.DatabaseEntered = timing.Now();
+            string ownerId = GetOwnerId(bot.DatabaseID);
+            if (!bot.Inventory.AllItems.Contains(item))
+                return false;
+
+            // A retained inventory instance can carry a stale persistence flag.
+            // Never INSERT its existing primary key again, and never adopt another
+            // owner's row or an item already on sale. This runs only at listing,
+            // not in the ordinary bot tick or inventory appraisal.
+            if (!item.IsPersisted && !string.IsNullOrWhiteSpace(item.ObjectId))
+            {
+                DbInventoryItem stored = GameServer.Database.SelectObject<DbInventoryItem>(
+                    DB.Column("Inventory_ID").IsEqualTo(item.ObjectId));
+                if (stored != null)
+                {
+                    if (!CanReconcileListingItem(item, stored, ownerId))
+                        return false;
+                    item.IsPersisted = true;
+                    item.Dirty = true;
+                }
+            }
+
+            int slot = FindFreeListingSlot(ownerId, AutonomousBotCrafting.IsOwnWork(bot, item));
+            int originalSlot = item.SlotPosition;
+            if (slot < 0 || !bot.Inventory.RemoveItemWithoutDbDeletion(item))
+                return false;
+
+            item.OwnerID = ownerId;
+            item.OwnerLot = RealmExchangeBroker.GetOwnerLot(bot.Realm);
+            item.SlotPosition = slot;
+            item.SellPrice = priceCopper;
+            item.RealmExchangeListedUtc = DateTime.UtcNow.ToString("O");
+            timing.SaveStart = timing.Now();
+            bool saved = item.IsPersisted ? GameServer.Database.SaveObject(item) : GameServer.Database.AddObject(item);
+            timing.SaveEnd = timing.Now();
+            if (!saved)
+            {
+                item.OwnerLot = 0;
+                item.SellPrice = 0;
+                item.RealmExchangeListedUtc = string.Empty;
+                bot.Inventory.AddItem((eInventorySlot)originalSlot, item);
+                return false;
+            }
+            MarketCache.AddItem(item);
+            MarkInventoryChanged(bot);
+            RealmExchangeSaturation.NoteListed(item);
+            RunTelemetry.Trade(bot, "exchange-list", null, item, priceCopper, Math.Max(1, item.Count));
+            return true;
         }
     }
 
@@ -1128,10 +1150,32 @@ namespace DOL.GS;
 
     public static bool TryBuy(GameBot bot, DbInventoryItem item)
     {
-        lock (RealmExchangeBroker.TransactionLock)
-        lock (typeof(AutonomousBotEconomy))
+        var timing = new ExchangeTiming(AiProfile.Timestamp());
+        try
+        {
+            lock (RealmExchangeBroker.TransactionLock)
+            {
+                timing.ExchangeEntered = timing.Now();
+                lock (typeof(AutonomousBotEconomy))
+                {
+                    timing.MoneyEntered = timing.Now();
+                    return BuyLocked(bot, item, ref timing);
+                }
+            }
+        }
+        finally
+        {
+            // Format and log only after releasing all transaction locks.
+            if (timing.Report("buy", bot?.DatabaseID ?? 0, timing.Now()) is string report)
+                Log.Warn(report);
+        }
+    }
+
+    private static bool BuyLocked(GameBot bot, DbInventoryItem item, ref ExchangeTiming timing)
+    {
         using (AiProfile.Lock(AutonomousBotStatusPersistence.DatabaseWriteLock, AiSystem.LockDatabaseWrite))
         {
+            timing.DatabaseEntered = timing.Now();
             if (bot?.IsAutonomousWorldBot != true || bot.IsTemporaryGroupHelper || bot.PersistentRecord == null ||
                 bot.DatabaseID <= 0 || !RealmExchangeBroker.IsAvailableListing(item, bot.Realm) ||
                 item.OwnerID == GetOwnerId(bot.DatabaseID))
@@ -1168,7 +1212,10 @@ namespace DOL.GS;
             payment.Apply();
             var sale = new RealmExchangeSaleLedger.Sale((int)bot.Realm, item.Name, item.Count, price,
                 sellerId, payment.SellerName, GetOwnerId(bot.DatabaseID), bot.Name, DateTime.UtcNow, item.IsCrafted);
-            if (!RealmExchangeSaleLedger.CommitSale(GameServer.Database, sale, item, bot.PersistentRecord, payment.Row))
+            timing.SaveStart = timing.Now();
+            bool saved = RealmExchangeSaleLedger.CommitSale(GameServer.Database, sale, item, bot.PersistentRecord, payment.Row);
+            timing.SaveEnd = timing.Now();
+            if (!saved)
             {
                 payment.Restore();
                 bot.Inventory.RemoveItemWithoutDbDeletion(item);
