@@ -22,7 +22,7 @@ public static class BattlegroundBotLevels
         new("Abermenai", 253, 15, 19),
         new("Thidranki", 252, 20, 24),
         new("Murdaigean", 251, 25, 29),
-        new("Caledonia", 250, 30, 35),
+        new("Caledonia", 250, 30, 34),
     ];
 
     /// <summary>Thidranki 20-24, the bracket "+ Lv.20" makes bots for.</summary>

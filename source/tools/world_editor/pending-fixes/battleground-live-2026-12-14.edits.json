@@ -1,0 +1,74 @@
+{
+ "about": "Battleground table to live (board A20 / B2, DR-657 K13/K14). Source: 1.130 client help.txt 'Names and Levels of Battlegrounds' (Wilton 30-34) and 'Realm Points and Ranks in Battlegrounds' (1L3, 1L5, 2L0, 2L5, 5L0 = realm levels 3, 5, 10, 15, 40). Our four classic battlegrounds stand in for live's Killaloe/Thidranki/Braemar/Wilton by bracket. Molvik (241) and Leirvik (242/zone 254) rows are left out: no way in for players, bot brackets only know 250-253, zone 254 has no navmesh (DR-601). MaxRealmLevel is not a hard cap here (owner 2026-10-07: level is the only limit); it only decides whether kill RP gets the realm-rank adjustment (AbstractServerRules.cs:2289).",
+ "issue": "DR-702",
+ "edits": [
+  {
+   "table": "Battleground",
+   "where": {
+    "RegionID": 253,
+    "MinLevel": 15,
+    "MaxLevel": 19
+   },
+   "set": {
+    "MaxRealmLevel": 3
+   },
+   "expect": 1,
+   "why": "15-19 bracket (live Killaloe): 1L3 = realm level 3 (was 2)"
+  },
+  {
+   "table": "Battleground",
+   "copy": "Thidranki (Level 20-24 - RR2L0)",
+   "key": "Thidranki (Level 20-24)",
+   "set": {
+    "MaxRealmLevel": 5
+   },
+   "why": "Thidranki 20-24: 1L5 = 5 (was 10); the name's 'RR2L0' no longer holds (renamed: the name is the row key, so copy then delete)"
+  },
+  {
+   "table": "Battleground",
+   "delete": "Thidranki (Level 20-24 - RR2L0)",
+   "why": "old name of Thidranki (Level 20-24)"
+  },
+  {
+   "table": "Battleground",
+   "where": {
+    "RegionID": 251,
+    "MinLevel": 25,
+    "MaxLevel": 29
+   },
+   "set": {
+    "MaxRealmLevel": 10
+   },
+   "expect": 1,
+   "why": "25-29 bracket (live Braemar): 2L0 = 10 (was 5, lower than the bracket below it)"
+  },
+  {
+   "table": "Battleground",
+   "copy": "Caledonia (Level 34-39 - RR3L5)",
+   "key": "Caledonia (Level 30-34)",
+   "set": {
+    "MaxLevel": 34,
+    "MaxRealmLevel": 15
+   },
+   "why": "30-34 bracket (live Wilton): one level too long (35), 2L5 = 15 (was 25); the name said 34-39 and RR3L5 (renamed: the name is the row key, so copy then delete)"
+  },
+  {
+   "table": "Battleground",
+   "delete": "Caledonia (Level 34-39 - RR3L5)",
+   "why": "old name of Caledonia (Level 30-34)"
+  },
+  {
+   "table": "Battleground",
+   "where": {
+    "RegionID": 165,
+    "MinLevel": 45,
+    "MaxLevel": 49
+   },
+   "set": {
+    "MaxRealmLevel": 40
+   },
+   "expect": 1,
+   "why": "Cathal Valley 45-49: 5L0 = 40 (was 45)"
+  }
+ ]
+}

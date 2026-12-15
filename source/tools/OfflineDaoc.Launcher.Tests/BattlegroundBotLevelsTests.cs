@@ -38,7 +38,7 @@ public sealed class BattlegroundBotLevelsTests
     {
         IReadOnlyList<BattlegroundBotLevels.Bracket> brackets = BattlegroundBotLevels.Period;
         Assert.That(brackets[0].MinLevel, Is.EqualTo(15));
-        Assert.That(brackets[^1].MaxLevel, Is.EqualTo(35));
+        Assert.That(brackets[^1].MaxLevel, Is.EqualTo(34));
         for (int index = 1; index < brackets.Count; index++)
             Assert.That(brackets[index].MinLevel, Is.EqualTo(brackets[index - 1].MaxLevel + 1));
     }
