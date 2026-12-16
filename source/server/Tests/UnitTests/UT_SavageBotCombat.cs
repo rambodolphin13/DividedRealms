@@ -267,9 +267,9 @@ public class UT_SavageBotCombat
         var scorePurchase = typeof(AutonomousBotEconomy).GetMethod("ScorePurchase",
             BindingFlags.Static | BindingFlags.NonPublic)!;
         var strongerPurchase = (AutonomousBotEconomy.PurchaseCandidate)scorePurchase.Invoke(
-            null, new object[] { bot, stronger })!;
+            null, new object[] { bot, stronger, null })!;
         var highBonusPurchase = (AutonomousBotEconomy.PurchaseCandidate)scorePurchase.Invoke(
-            null, new object[] { bot, highBonus })!;
+            null, new object[] { bot, highBonus, null })!;
 
         Assert.That(strongerPurchase, Is.Not.Null);
         Assert.That(highBonusPurchase, Is.Not.Null);

@@ -73,12 +73,15 @@ public static class AutonomousBotCrafting
     public static List<KeyValuePair<eCraftingSkill, int>> ParseSkills(string saved)
     {
         var skills = new List<KeyValuePair<eCraftingSkill, int>>();
-        foreach (string entry in (saved ?? string.Empty).Split(';', StringSplitOptions.RemoveEmptyEntries))
+        ReadOnlySpan<char> remaining = saved.AsSpan();
+        Span<bool> seen = stackalloc bool[(int)eCraftingSkill._Last + 1];
+        seen.Clear();
+        while (TryReadSkill(ref remaining, out var skill))
         {
-            string[] parts = entry.Split('|');
-            if (parts.Length == 2 && int.TryParse(parts[0], out int id) && int.TryParse(parts[1], out int value) &&
-                Enum.IsDefined(typeof(eCraftingSkill), id) && id != 0 && skills.All(pair => pair.Key != (eCraftingSkill)id))
-                skills.Add(new((eCraftingSkill)id, value));
+            if (seen[(int)skill.Key])
+                continue;
+            seen[(int)skill.Key] = true;
+            skills.Add(skill);
         }
         return skills;
     }
@@ -86,11 +89,41 @@ public static class AutonomousBotCrafting
     public static string SerializeSkills(IEnumerable<KeyValuePair<eCraftingSkill, int>> skills) =>
         string.Join(";", skills.Select(pair => $"{(int)pair.Key}|{pair.Value}"));
 
-    public static int SkillValue(string saved, eCraftingSkill skill) =>
-        ParseSkills(saved).FirstOrDefault(pair => pair.Key == skill).Value;
+    // Appraisal checks many items against the same compact save format. Scan it without
+    // allocating split strings or keeping a stale copy when a bot trains or changes orders.
+    private static bool TryReadSkill(ref ReadOnlySpan<char> remaining,
+        out KeyValuePair<eCraftingSkill, int> skill)
+    {
+        while (!remaining.IsEmpty)
+        {
+            int end = remaining.IndexOf(';');
+            ReadOnlySpan<char> entry = end < 0 ? remaining : remaining[..end];
+            remaining = end < 0 ? default : remaining[(end + 1)..];
+            int bar = entry.IndexOf('|');
+            if (bar <= 0 || !int.TryParse(entry[..bar], out int id) || id == 0 ||
+                !Enum.IsDefined((eCraftingSkill)id) || !int.TryParse(entry[(bar + 1)..], out int value))
+                continue;
+            skill = new((eCraftingSkill)id, value);
+            return true;
+        }
+        skill = default;
+        return false;
+    }
 
-    public static eCraftingSkill Primary(string saved) =>
-        ParseSkills(saved).Select(pair => pair.Key).FirstOrDefault();
+    public static int SkillValue(string saved, eCraftingSkill skill)
+    {
+        ReadOnlySpan<char> remaining = saved.AsSpan();
+        while (TryReadSkill(ref remaining, out var pair))
+            if (pair.Key == skill)
+                return pair.Value;
+        return 0;
+    }
+
+    public static eCraftingSkill Primary(string saved)
+    {
+        ReadOnlySpan<char> remaining = saved.AsSpan();
+        return TryReadSkill(ref remaining, out var pair) ? pair.Key : eCraftingSkill.NoCrafting;
+    }
 
     /// <summary>Joining an order: the primary craft first, then what the order's master teaches, each at 1.</summary>
     public static string Join(eCraftingSkill primary, IEnumerable<eCraftingSkill> taught)
@@ -396,7 +429,8 @@ public static class AutonomousBotCrafting
         Catalog catalog = EnsureCatalog();
         if (catalog == null)
             return true;
-        foreach (KeyValuePair<eCraftingSkill, int> skill in ParseSkills(bot.PersistentRecord.SerializedCraftingSkills))
+        ReadOnlySpan<char> remaining = bot.PersistentRecord.SerializedCraftingSkills.AsSpan();
+        while (TryReadSkill(ref remaining, out var skill))
             if (catalog.MaterialsBySkill.TryGetValue(skill.Key, out HashSet<string> materials) && materials.Contains(item.Name))
                 return true;
         return false;

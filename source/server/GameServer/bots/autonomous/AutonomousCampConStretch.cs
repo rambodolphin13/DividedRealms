@@ -37,8 +37,20 @@ public static class AutonomousCampConStretch
         !provenDeadly && botLevel >= MinimumSoloLevel && roll < SoloChancePercent(felt);
 
     public static bool SoloMayTry(ConColor con, string monster, int botLevel, int roll) =>
-        botLevel >= MinimumSoloLevel && SoloMayTry(AutonomousMobLessons.Felt(con, monster, false),
-            AutonomousMobLessons.IsDeadly(monster, false), botLevel, roll);
+        SoloMayTryWithKey(con, AutonomousMobLessons.Key(monster, false), botLevel, roll);
+
+    internal static bool SoloMayTryWithKey(ConColor con, string soloLessonKey, int botLevel, int roll)
+    {
+        if (botLevel < MinimumSoloLevel)
+            return false;
+        if (!AutonomousMobLessons.Enabled || !AutonomousMobLessons.Lessons.TryGet(soloLessonKey, out var row))
+            return SoloMayTry(con, false, botLevel, roll);
+
+        int wins = row.Wins;
+        int deaths = row.Deaths;
+        return SoloMayTry(AutonomousMobLessons.Felt(con, wins, deaths, false),
+            AutonomousMobLessons.IsDeadly(wins, deaths), botLevel, roll);
+    }
 
     /// <summary>
     /// The levels above the party's average a party may camp at this pick. Pure. <paramref name="roll"/> is 0-99.

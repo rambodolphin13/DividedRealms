@@ -291,7 +291,14 @@ namespace DOL.GS
             // True 1.65 (its owner 2026-11-10): most live monsters of its name around it fly (AutonomousFlyerCampPolicy)
             bool FlyerCamp = false,
             // True 1.65: pack factor, casters, creature type and weaknesses (AutonomousCampKnowledge)
-            AutonomousCampKnowledge.Traits Traits = default);
+            AutonomousCampKnowledge.Traits Traits = default)
+        {
+            // Camp identity is fixed when the catalog is built. Only cache the keys.
+            // The deadlines and learned outcomes still change between decisions.
+            public string SpeciesKey { get; } = AutonomousCampDangerBench.SpeciesKey(RegionId, MonsterName);
+            public string SoloLessonKey { get; } = AutonomousMobLessons.Key(MonsterName, false);
+            public bool IsBenched => AutonomousCampDangerBench.IsBenched(Id) || AutonomousCampDangerBench.IsBenched(SpeciesKey);
+        }
 
         private static CampCatalogCell[] _campCatalog = [];
 
@@ -3989,7 +3996,7 @@ namespace DOL.GS
                                         !AutonomousZoneSeamBlocks.IsBlocked(bot.Realm, cell.RegionId,
                                             cell.RegionId == bot.CurrentRegionID ? (ushort)(bot.CurrentZone?.ID ?? 0) : (ushort)0,
                                             (ushort)(cell.Zone?.ID ?? 0)) &&
-                                        (sharedGroup || !AutonomousCampDangerBench.IsBenched(cell.Id, cell.RegionId, cell.MonsterName)) &&
+                                        (sharedGroup || !cell.IsBenched) &&
                                         IsZoneAccessible(bot.Realm, cell.Zone, bot.CurrentRegionID) &&
                                         AutonomousOrdinaryPveRealmPolicy.CanAssignCamp(bot.Realm, cell.RegionId,
                                             cell.Zone?.ID ?? 0, planningLevel, cell.NewbieShore) &&
@@ -4038,7 +4045,7 @@ namespace DOL.GS
                         ConColor highestCon = soloDarknessFallsHunt && cell.RegionId == AutonomousDarknessFallsPolicy.RegionId
                             ? AutonomousDarknessFallsPolicy.SoloPvpMaximumCon : naturalMaximumTargetCon;
                         if (mayStretch && con > highestCon &&
-                            AutonomousCampConStretch.SoloMayTry(con, cell.MonsterName, bot.Level, stretchRoll))
+                            AutonomousCampConStretch.SoloMayTryWithKey(con, cell.SoloLessonKey, bot.Level, stretchRoll))
                         {
                             stretchedCamps.Add(cell.Id);
                             highestCon = con;

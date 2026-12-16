@@ -80,7 +80,14 @@ public static class AutonomousAtlantisPolicy
 
     public static bool IsAtlantisRegion(ushort region) => region is 30 or 73 or 130;
 
-    public static bool IsOpenTo(eRealm realm, ushort region) => Gateways.Any(gate => gate.Realm == realm && gate.Atlantis == region);
+    public static bool IsOpenTo(eRealm realm, ushort region)
+    {
+        // Called for every destination considered by route planning.
+        foreach (Gateway gate in Gateways)
+            if (gate.Realm == realm && gate.Atlantis == region)
+                return true;
+        return false;
+    }
 
     public static bool CanHuntHere(eRealm realm, ushort region, int planningLevel) =>
         IsOpenTo(realm, region) && planningLevel >= MinimumLevel;
