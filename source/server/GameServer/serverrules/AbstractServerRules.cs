@@ -2206,7 +2206,7 @@ namespace DOL.GS.ServerRules
                 return;
             }
 
-            isWorthAnything = killedPlayer.DeathTime + AutonomousBotRealmPointRewards.RealmPointWorthSeconds(killedPlayer.ReleasedAfterLastDeath) <= killedPlayer.PlayedTime;
+            isWorthAnything = AutonomousBotRealmPointRewards.IsWorthRewards(killedPlayer);
             double damagePercent = CalculateDamagePercent();
             int baseRpReward;
             int baseBpReward;
@@ -2361,6 +2361,17 @@ namespace DOL.GS.ServerRules
 
         public static long CalculateOutpostExperienceBonus(GamePlayer playerToAward, long baseXpReward)
         {
+            return CalculateOutpostExperienceBonus(playerToAward, baseXpReward, playerToAward.Guild);
+        }
+
+        internal static long CalculateOutpostExperienceBonus(GameBot companion, long baseXpReward)
+        {
+            Guild guild = GameBot.CompanionGuildFor(companion.CompanionCharacter?.GuildID, GuildMgr.GetGuildByGuildID);
+            return CalculateOutpostExperienceBonus(companion, baseXpReward, guild);
+        }
+
+        private static long CalculateOutpostExperienceBonus(GameLiving playerToAward, long baseXpReward, Guild guild)
+        {
             //outpost XP
             //1.54 http://www.camelotherald.com/more/567.shtml
             //- Players now receive an exp bonus when fighting within 16,000
@@ -2377,7 +2388,7 @@ namespace DOL.GS.ServerRules
 
             if (keep != null)
             {
-                if (keep.Guild != null && keep.Guild == playerToAward.Guild)
+                if (keep.Guild != null && keep.Guild == guild)
                     outpostPercentBonus = GUILD_OUTPOST_PERCENT_BONUS;
                 else if (keep.Realm == playerToAward.Realm && GameServer.Instance.Configuration.ServerType is EGameServerType.GST_Normal)
                    outpostPercentBonus = REALM_OUTPOST_PERCENT_BONUS;
