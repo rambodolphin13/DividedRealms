@@ -5306,12 +5306,17 @@ namespace DOL.GS
         /// An account companion wields the weapon its player equipped, in the hand it was put in: the active set if it is
         /// usable, else the one-hand set, else the two-hand set. Nothing is made, moved or put away (DR-391).
         /// </summary>
-        private bool ReadyCompanionWeapon()
+        internal eActiveWeaponSlot? EquippedCompanionWeaponSet()
         {
             bool standard = BotWeaponStats.FitsConfiguredSlot(this, Inventory.GetItem(eInventorySlot.RightHandWeapon), eInventorySlot.RightHandWeapon);
             bool twoHanded = BotWeaponStats.FitsConfiguredSlot(this, Inventory.GetItem(eInventorySlot.TwoHandWeapon), eInventorySlot.TwoHandWeapon);
-            eActiveWeaponSlot? wanted = CompanionWeaponSet(ActiveWeaponSlot, standard, twoHanded,
+            return CompanionWeaponSet(ActiveWeaponSlot, standard, twoHanded,
                 standard && twoHanded ? CompanionPrefersTwoHand() : null);
+        }
+
+        private bool ReadyCompanionWeapon()
+        {
+            eActiveWeaponSlot? wanted = EquippedCompanionWeaponSet();
             if (wanted == null)
                 LogCompanionWithoutWeapon();
             // DR-489: a companion loads with its slot already Standard but nothing in hand, so a matching slot alone
@@ -5645,12 +5650,19 @@ namespace DOL.GS
 
         // DR-516: an account companion Savage swings the left-hand hand-to-hand weapon its player equipped, whatever
         // build plan it was given.
-        public override DbInventoryItem ActiveLeftWeapon =>
-            CharacterClass?.ID == (int)eCharacterClass.Savage &&
-            (BotSpec?.WeaponOneType != eObjectType.HandToHand &&
-             !(IsAccountCompanion && base.ActiveLeftWeapon?.Object_Type == (int)eObjectType.HandToHand) ||
-             !BotWeaponStats.FitsConfiguredSlot(this, base.ActiveLeftWeapon, eInventorySlot.LeftHandWeapon))
-                ? null : base.ActiveLeftWeapon;
+        public override DbInventoryItem ActiveLeftWeapon => UsableLeftWeapon(base.ActiveLeftWeapon);
+
+        // DR-706: the readiness check must see the same offhand as combat. Otherwise a
+        // second claw under a different plan makes every pulse restart the swing.
+        private DbInventoryItem UsableLeftWeapon(DbInventoryItem item)
+        {
+            if (item == null || CharacterClass?.ID != (int)eCharacterClass.Savage)
+                return item;
+
+            bool usesClaws = BotSpec?.WeaponOneType == eObjectType.HandToHand ||
+                IsAccountCompanion && item.Object_Type == (int)eObjectType.HandToHand;
+            return usesClaws && BotWeaponStats.FitsConfiguredSlot(this, item, eInventorySlot.LeftHandWeapon) ? item : null;
+        }
 
         public override void SwitchWeapon(eActiveWeaponSlot slot)
         {
@@ -5698,12 +5710,7 @@ namespace DOL.GS
             {
                 eActiveWeaponSlot.Standard =>
                     ReferenceEquals(ActiveWeapon, Inventory.GetItem(eInventorySlot.RightHandWeapon)) &&
-                    ReferenceEquals(ActiveLeftWeapon,
-                        CharacterClass?.ID == (int)eCharacterClass.Savage &&
-                        (BotSpec?.WeaponOneType != eObjectType.HandToHand ||
-                         !BotWeaponStats.FitsConfiguredSlot(this,
-                             Inventory.GetItem(eInventorySlot.LeftHandWeapon), eInventorySlot.LeftHandWeapon))
-                            ? null : Inventory.GetItem(eInventorySlot.LeftHandWeapon)),
+                    ReferenceEquals(ActiveLeftWeapon, UsableLeftWeapon(Inventory.GetItem(eInventorySlot.LeftHandWeapon))),
                 eActiveWeaponSlot.TwoHanded =>
                     ReferenceEquals(ActiveWeapon, Inventory.GetItem(eInventorySlot.TwoHandWeapon)),
                 eActiveWeaponSlot.Distance =>
