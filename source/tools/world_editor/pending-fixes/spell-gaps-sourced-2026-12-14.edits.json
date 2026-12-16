@@ -1,0 +1,20 @@
+{
+ "about": "Spell gaps left after the ref_spell_compare quirk pass (board A24, 2026-12-14): only rows an official patch note settles. Plan: Research/Scopes/SPELL-GAPS-PLAN-2026-12-14.md",
+ "issue": "DR-701",
+ "edits": [
+  {
+   "table": "Spell",
+   "where": {"SpellID": {"in": [71083, 71084, 71085, 71086, 71087]}, "RecastDelay": 90},
+   "set": {"RecastDelay": 180},
+   "expect": 5,
+   "why": "Death Knight (live Necromancer kit) Ignore Weakness/Debilitation/Infirmity/Impunities/Depletion: patch 1.129b 'duration reduced from 45 to 20 seconds, re-use timer increased from 90 to 180 seconds'; daoc.gg recast 180. Our duration is already 20."
+  },
+  {
+   "table": "Spell",
+   "where": {"SpellID": 77822, "Name": "Dazzling Flash", "Power": 35},
+   "set": {"Power": 22},
+   "expect": 1,
+   "why": "Enchanter Enchantment Mastery level 34 DD: patch 1.128c 'Level 34 - Dazzling Flash - from 35 to 22' (its siblings Glimmer 4, Flicker 10, Shimmer 17, Beam 29 already follow that note). daoc.gg's planner put the 22 on the level-11 Light spell of the same name and kept 35 here."
+  }
+ ]
+}
