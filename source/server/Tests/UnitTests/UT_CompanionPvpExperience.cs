@@ -5,6 +5,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using DOL.AI.Brain;
 using DOL.Database;
+using DOL.Events;
 using DOL.GS;
 using DOL.GS.Keeps;
 using DOL.GS.ServerProperties;
@@ -39,7 +40,7 @@ namespace DOL.UnitTests
             public override int Y => 0;
             public override int Z => 0;
             public override int GetModified(eProperty property) => 0;
-            public override void GainBountyPoints(long amount) { }
+            public override void Notify(DOLEvent e, object sender, EventArgs args) { }
         }
 
         private sealed class RewardPlayer : GamePlayer
@@ -54,6 +55,7 @@ namespace DOL.UnitTests
 
         private GameServer _previous;
         private double _mlRate;
+        private double _bpRate;
         private int _cap;
 
         [SetUp]
@@ -61,11 +63,13 @@ namespace DOL.UnitTests
         {
             _previous = GameServer.Instance;
             _mlRate = Properties.ML_XP_RATE;
+            _bpRate = Properties.BP_RATE;
             _cap = Properties.XP_PVP_CAP_PERCENT;
             var server = (RewardServer)RuntimeHelpers.GetUninitializedObject(typeof(RewardServer));
             server.SetKeeps();
             GameServer.LoadTestDouble(server);
             Properties.ML_XP_RATE = 1;
+            Properties.BP_RATE = 1;
             Properties.XP_PVP_CAP_PERCENT = 125;
         }
 
@@ -74,6 +78,7 @@ namespace DOL.UnitTests
         {
             GameServer.LoadTestDouble(_previous);
             Properties.ML_XP_RATE = _mlRate;
+            Properties.BP_RATE = _bpRate;
             Properties.XP_PVP_CAP_PERCENT = _cap;
         }
 
@@ -118,8 +123,10 @@ namespace DOL.UnitTests
                 Properties.RP_WORTH_SECONDS = 300;
                 AutonomousBotRealmPointRewards.Award(victim, null);
                 Assert.That(companion.CompanionMLExperience, Is.EqualTo(167));
+                Assert.That(companion.CompanionBountyPoints, Is.EqualTo(31));
                 AutonomousBotRealmPointRewards.Award(victim, null);
                 Assert.That(companion.CompanionMLExperience, Is.EqualTo(167));
+                Assert.That(companion.CompanionBountyPoints, Is.EqualTo(31));
             }
             finally
             {
@@ -160,6 +167,7 @@ namespace DOL.UnitTests
                 Properties.RP_WORTH_SECONDS = 300;
                 AutonomousBotRealmPointRewards.PayGamebotsForPlayerKill(victim);
                 Assert.That(companion.CompanionMLExperience, Is.EqualTo(expected));
+                Assert.That(companion.CompanionBountyPoints, Is.EqualTo(repeat ? 0 : 15));
             }
             finally
             {
@@ -206,6 +214,36 @@ namespace DOL.UnitTests
                 new Dictionary<GameLiving, double> { [fighter] = 100, [healer] = 0 }, 100);
             Assert.That(fighter.CompanionMLExperience, Is.EqualTo(83));
             Assert.That(healer.CompanionMLExperience, Is.EqualTo(83));
+        }
+
+        [TestCase(100, 20, 3)]
+        [TestCase(15, 3, 0)]
+        public void EightMemberGroupSharesMasterExperienceAndBountiesAtTheirOwnPrecision(int groupDamage, int mlxp, int bp)
+        {
+            var owner = (RewardPlayer)RuntimeHelpers.GetUninitializedObject(typeof(RewardPlayer));
+            owner.Realm = eRealm.Midgard;
+            owner.ObjectState = GameObject.eObjectState.Active;
+            var group = new Group(owner);
+            var members = (List<GameLiving>)typeof(Group).GetField("_groupMembers", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(group);
+            members.Add(owner);
+            owner.Group = group;
+            var contributors = new Dictionary<GameLiving, double> { [owner] = groupDamage };
+            var companions = new List<RewardBot>();
+            for (int i = 0; i < 7; i++)
+            {
+                var companion = Bot(50);
+                companion.Group = group;
+                members.Add(companion);
+                companions.Add(companion);
+                contributors[companion] = 0; // Registered group member, including support.
+            }
+
+            AutonomousBotRealmPointRewards.PayGamebots(Bot(50, false), 900, 0, contributors, 100);
+            foreach (var companion in companions)
+            {
+                Assert.That(companion.CompanionMLExperience, Is.EqualTo(mlxp));
+                Assert.That(companion.CompanionBountyPoints, Is.EqualTo(bp));
+            }
         }
 
         [Test]
