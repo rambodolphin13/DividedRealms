@@ -85,6 +85,15 @@ public class AccountsTests
         Assert.That(switched, Is.EqualTo("Second"));
         Assert.That(PortableCredentials.ReadOrCreate(_runtime).Account, Is.EqualTo("Second"));
         Assert.That(list.Items[0].ToString(), Does.EndWith("(in use)"));
+
+        // DR-707. Selecting a third saved account is separate from running three game windows.
+        name.Text = "Third";
+        formType.GetMethod("MakeAccount", Hidden)!.Invoke(form, null);
+        Assert.That(list.Items, Has.Count.EqualTo(3));
+        Assert.That(switched, Is.EqualTo("Second"));
+        formType.GetMethod("UseSelected", Hidden)!.Invoke(form, null);
+        Assert.That(switched, Is.EqualTo("Third"));
+        Assert.That(PortableCredentials.ReadOrCreate(_runtime).Account, Is.EqualTo("Third"));
     }
 
     [Test] public void MakeMeGmFollowsTheAccountInUse()

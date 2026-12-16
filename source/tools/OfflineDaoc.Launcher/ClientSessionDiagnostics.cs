@@ -73,7 +73,7 @@ public static class ClientSessionDiagnostics
 
                 if (!trackingGameProcess)
                 {
-                    Process? gameProcess = FindGameProcess(clientDirectory, startedUtc, bootstrapProcessId);
+                    Process? gameProcess = FindGameProcess(clientDirectory, startedUtc.AddSeconds(-10), bootstrapProcessId);
                     if (gameProcess != null)
                     {
                         trackedClient = gameProcess;
@@ -149,14 +149,39 @@ public static class ClientSessionDiagnostics
         key?.SetValue("DumpType", 1, RegistryValueKind.DWord); // Small minidump, not a full-memory dump.
     }
 
-    private static Process? FindGameProcess(string clientDirectory, DateTime startedUtc, int bootstrapProcessId)
+    // Local 1.130 launches don't use the legacy session monitor or crash dumps. Only check
+    // for an early connector error. An older game window cannot be this launch's handoff.
+    internal static async Task<string?> ModernLaunchProblemAsync(Process connector, string clientDirectory, DateTime launchedUtc)
+    {
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        try
+        {
+            await connector.WaitForExitAsync(timeout.Token).ConfigureAwait(false);
+            int code = connector.ExitCode;
+            if (code == 0)
+                return null;
+            await Task.Delay(TimeSpan.FromSeconds(2)).ConfigureAwait(false);
+            using var game = FindGameProcess(clientDirectory, launchedUtc, connector.Id);
+            return EarlyExitMessage(code, game != null);
+        }
+        catch (OperationCanceledException) { return null; } // Still running.
+        catch (InvalidOperationException) { return null; }
+        catch (System.ComponentModel.Win32Exception) { return null; }
+    }
+
+    public static string? EarlyExitMessage(int exitCode, bool newGameRunning) =>
+        exitCode == 0 || newGameRunning ? null :
+        $"The game connector exited with code {exitCode} (0x{unchecked((uint)exitCode):X8}). The launcher didn't detect a new game client. " +
+        "If the game didn't open, report this code, your build and how many game windows were already open. Leave out account details.";
+
+    private static Process? FindGameProcess(string clientDirectory, DateTime earliestStartUtc, int bootstrapProcessId)
     {
         foreach (Process candidate in Process.GetProcesses())
         {
             try
             {
                 if (candidate.Id == bootstrapProcessId || candidate.HasExited ||
-                    candidate.StartTime.ToUniversalTime() < startedUtc.AddSeconds(-10) ||
+                    candidate.StartTime.ToUniversalTime() < earliestStartUtc ||
                     !IsGameProcessPath(candidate.MainModule?.FileName, clientDirectory))
                 {
                     candidate.Dispose();
