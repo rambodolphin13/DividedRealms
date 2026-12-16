@@ -133,10 +133,11 @@ namespace DOL.GS;
 
         ushort lot = RealmExchangeBroker.GetOwnerLot(bot.Realm);
         long money = GetMoney(bot.DatabaseID);
+        string ownerId = GetOwnerId(bot.DatabaseID);
         ItemQuery query = new() { Realm = bot.Realm };
         return MarketCache.SearchItems(query)
             .Where(item => item.OwnerLot == lot && item.IsTradable && item.SellPrice > 0 && item.SellPrice <= money &&
-                item.OwnerID != GetOwnerId(bot.DatabaseID) && !RealmExchangeExpiry.IsExpired(item, DateTime.UtcNow))
+                item.OwnerID != ownerId && !RealmExchangeExpiry.IsExpired(item, DateTime.UtcNow))
             .OrderBy(item => item.SellPrice)
             .Take(maximumResults)
             .ToArray();

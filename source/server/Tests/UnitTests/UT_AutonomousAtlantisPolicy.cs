@@ -20,6 +20,20 @@ namespace DOL.UnitTests
             Assert.That(AutonomousAtlantisPolicy.IsOpenTo(realm, region), Is.EqualTo(expected));
         }
 
+        [Test]
+        public void CheckingTravelDestinationsDoesNotAllocatePerGate()
+        {
+            _ = AutonomousAtlantisPolicy.IsOpenTo(eRealm.Midgard, 30);
+            int matches = 0;
+            long before = System.GC.GetAllocatedBytesForCurrentThread();
+            for (int i = 0; i < 512; ++i)
+                if (AutonomousAtlantisPolicy.IsOpenTo(eRealm.Midgard, (ushort)(i % 2 == 0 ? 30 : 130)))
+                    ++matches;
+            long bytes = System.GC.GetAllocatedBytesForCurrentThread() - before;
+            Assert.That(matches, Is.EqualTo(256));
+            Assert.That(bytes, Is.LessThan(1024), "Avoid a captured delegate for each destination.");
+        }
+
         [TestCase(44, false)]
         [TestCase(45, true)]
         [TestCase(50, true)]

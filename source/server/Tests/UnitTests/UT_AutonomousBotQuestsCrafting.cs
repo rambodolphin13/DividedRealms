@@ -624,6 +624,37 @@ namespace DOL.UnitTests
         }
 
         [Test]
+        public void SkillQueriesUseFirstValidValueAndPreserveSavedOrder()
+        {
+            const string saved = ";;99|1;11|1|2;0|92;4|bad; 6 | -3 ;6|501;11|4;1|5;1|6;1|7;;";
+            Assert.That(AutonomousBotCrafting.Primary(saved), Is.EqualTo(eCraftingSkill.MetalWorking));
+            Assert.That(AutonomousBotCrafting.SkillValue(saved, eCraftingSkill.MetalWorking), Is.EqualTo(-3));
+            Assert.That(AutonomousBotCrafting.SkillValue(saved, eCraftingSkill.NoCrafting), Is.Zero);
+            Assert.That(AutonomousBotCrafting.SerializeSkills(AutonomousBotCrafting.ParseSkills(saved)), Is.EqualTo("6|-3;11|4;1|5"));
+            Assert.That(AutonomousBotCrafting.Primary(null), Is.EqualTo(eCraftingSkill.NoCrafting));
+            Assert.That(AutonomousBotCrafting.SkillValue("", eCraftingSkill.Alchemy), Is.Zero);
+            Assert.That(AutonomousBotCrafting.ParseSkills(null), Is.Empty);
+        }
+
+        [Test]
+        public void ReadingSavedSkillsDoesNotAllocateAListOrSubstringPerQuery()
+        {
+            const string saved = "1|500;6|125;11|25";
+            _ = AutonomousBotCrafting.Primary(saved);
+            _ = AutonomousBotCrafting.SkillValue(saved, eCraftingSkill.Tailoring);
+            int total = 0;
+            long before = GC.GetAllocatedBytesForCurrentThread();
+            for (int i = 0; i < 256; ++i)
+            {
+                total += (int)AutonomousBotCrafting.Primary(saved);
+                total += AutonomousBotCrafting.SkillValue(saved, eCraftingSkill.Tailoring);
+            }
+            long bytes = GC.GetAllocatedBytesForCurrentThread() - before;
+            Assert.That(total, Is.EqualTo(26 * 256));
+            Assert.That(bytes, Is.LessThan(1024));
+        }
+
+        [Test]
         public void GainsAddAPointAndSubSkillsStopAtTheirCap()
         {
             string saved = "1|500;6|1300";

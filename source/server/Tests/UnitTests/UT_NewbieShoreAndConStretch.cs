@@ -71,6 +71,35 @@ namespace DOL.UnitTests
         public void AVeryNewBotStaysAtYellowOrEasier() =>
             Assert.That(AutonomousCampConStretch.SoloMayTry(ConColor.ORANGE, false, 4, 0), Is.False);
 
+        [Test, NonParallelizable]
+        public void SoloCampChecksSeeNewLessonsWithoutConfusingThemWithGroupResults()
+        {
+            const string monster = "travel test monster";
+            var lessons = (LivingServerTable<string, OfflineMobLessonRecord>)typeof(AutonomousMobLessons)
+                .GetField("Lessons", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)
+                .GetValue(null);
+            var original = lessons.Where(_ => true);
+            bool enabled = AutonomousMobLessons.Enabled;
+            bool MayTry(int roll) => AutonomousCampConStretch.SoloMayTry(ConColor.RED, monster, 20, roll);
+            try
+            {
+                AutonomousMobLessons.Enabled = true;
+                var solo = new OfflineMobLessonRecord { Lesson = AutonomousMobLessons.Key(monster, false), Wins = 12 };
+                lessons.Load([solo, new OfflineMobLessonRecord { Lesson = AutonomousMobLessons.Key(monster, true), Deaths = 20 }]);
+                Assert.That(MayTry(10), Is.True, "an easy red is assessed as orange");
+                solo.Deaths = 12;
+                Assert.That(MayTry(0), Is.False, "the latest losses rule the monster out");
+                AutonomousMobLessons.Enabled = false;
+                Assert.That(MayTry(0), Is.True);
+                Assert.That(MayTry(10), Is.False, "disabled lessons use the actual con");
+            }
+            finally
+            {
+                lessons.Load(original);
+                AutonomousMobLessons.Enabled = enabled;
+            }
+        }
+
         [Test]
         public void MostPartyPicksKeepThePlusThreeBand() =>
             Assert.That(AutonomousCampConStretch.GroupBand(8, 0, 30, 30), Is.EqualTo((3, 8)));
