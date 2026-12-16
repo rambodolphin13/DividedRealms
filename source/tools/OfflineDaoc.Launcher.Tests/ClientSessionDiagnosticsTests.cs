@@ -14,6 +14,20 @@ public sealed class ClientSessionDiagnosticsTests
     public void ExitCodesReceiveStableReadableClassification(int exitCode, string expected) =>
         Assert.That(ClientSessionDiagnostics.ClassifyExitCode(exitCode), Is.EqualTo(expected));
 
+    [TestCase(0, false)]
+    [TestCase(0, true)]
+    [TestCase(17, true)]
+    public void NormalConnectorExitOrNewGameDoesNotShowAnError(int code, bool newGameRunning) =>
+        Assert.That(ClientSessionDiagnostics.EarlyExitMessage(code, newGameRunning), Is.Null);
+
+    [Test]
+    public void FailedConnectorWithoutANewGameReportsTheCodeWithoutGuessingALimit()
+    {
+        string message = ClientSessionDiagnostics.EarlyExitMessage(unchecked((int)0xC0000005), false);
+        Assert.That(message, Does.Contain("0xC0000005").And.Contain("build").And.Contain("already open"));
+        Assert.That(message, Does.Not.Contain("limit").And.Not.Contain("password"));
+    }
+
     [Test]
     public void GameProcessDetectionRequiresTheActualConfiguredClientFolder()
     {

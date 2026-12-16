@@ -107,6 +107,11 @@ The full guide is [docs/PLAY-MODERN-TEST.md](docs/PLAY-MODERN-TEST.md).
 Please [open a bug report](https://github.com/rambodolphin13/DividedRealms/issues/new/choose). The form asks for your
 build, class, level, realm and zone, and what you saw. Logs from `runtime\server\logs` help a lot.
 
+If another game window fails to open, include the number already running, whether they share a PC,
+and whether you used **Enter Realm** or **Join Friend**. Say whether the failure happened before a window
+opened, at login, or after character selection. Include the exact error or connector exit code if there was one.
+Leave account details, passwords and invite codes out of your report.
+
 Not tested yet, so especially welcome:
 - Joining a friend's world from a second PC.
 - Every creature mount's saddle and barding look.

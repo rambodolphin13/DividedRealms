@@ -3687,7 +3687,11 @@ internal sealed partial class MainForm : Form
             try
             {
                 _modernClient.ValidateServer(_root);
-                Process.Start(_modernClient.CreateStartInfo(credentials.Account, credentials.Password));
+                var start = _modernClient.CreateStartInfo(credentials.Account, credentials.Password);
+                DateTime launchedUtc = DateTime.UtcNow;
+                Process connector = Process.Start(start)
+                    ?? throw new InvalidOperationException("Windows did not start the game connector. Check the client installation and try again.");
+                _ = CheckModernLaunchAsync(connector, _modernClient.ClientDirectory, launchedUtc);
                 CombatNumbersOverlay.EnsureRunning(_modernClient.Port, credentials.Account, Path.Combine(_root, OverlaySettings.FileName));
             }
             catch (Exception ex)
@@ -3708,6 +3712,16 @@ internal sealed partial class MainForm : Form
         {
             ClientSessionDiagnostics.Start(client, _clientDirectory, _logsDirectory);
             CombatNumbersOverlay.EnsureRunning(10300, credentials.Account, Path.Combine(_root, OverlaySettings.FileName));
+        }
+    }
+
+    private async Task CheckModernLaunchAsync(Process connector, string clientDirectory, DateTime launchedUtc)
+    {
+        using (connector)
+        {
+            string? problem = await ClientSessionDiagnostics.ModernLaunchProblemAsync(connector, clientDirectory, launchedUtc);
+            if (problem != null && !Disposing && !IsDisposed && IsHandleCreated)
+                MessageBox.Show(this, problem, "Game connector closed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
     }
 
