@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using DOL.GS.Keeps;
 
 namespace DOL.GS.PacketHandler.Client.v168
@@ -44,121 +45,79 @@ namespace DOL.GS.PacketHandler.Client.v168
 						client.Out.SendWarmapUpdate(GameServer.KeepManager.GetKeepsByRealmMap(client.Player.WarMapPage));
 						WarMapMgr.SendFightInfo(client);
 
-						if (client.Account.PrivLevel == (int)ePrivLevel.Player &&
-							(client.Player.InCombat || client.Player.CurrentRegionID != 163 || GameRelic.IsPlayerCarryingRelic(client.Player)))
-						{
-							return;
-						}
-
-						AbstractGameKeep keep = null;
-
-						if (keepId > 6)
-						{
-							keep = GameServer.KeepManager.GetKeepByID(keepId);
-						}
-
-						if (keep == null && keepId > 6)
-						{
-							return;
-						}
-
-						if (client.Account.PrivLevel == (int)ePrivLevel.Player)
-						{
-							bool found = false;
-
-							if (keep != null)
-							{
-								// if we are requesting to teleport to a keep we need to check that keeps requirements first
-
-								if (keep.Realm != client.Player.Realm)
-								{
-									return;
-								}
-
-								if (keep is GameKeep && ((keep as GameKeep).OwnsAllTowers == false || keep.InCombat))
-								{
-									return;
-								}
-
-								// Missing: Supply line check
-							}
-
-							if (client.Player.CurrentRegionID == 163)
-							{
-								// We are in the frontiers and all keep requirements are met or we are not near a keep
-								// this may be a portal stone in the RvR village, for example
-
-								foreach (GameStaticItem item in client.Player.GetItemsInRadius(WorldMgr.INTERACT_DISTANCE))
-								{
-									if (item is FrontiersPortalStone)
-									{
-										found = true;
-										break;
-									}
-								}
-							}
-
-							if (!found)
-							{
-								client.Player.Out.SendMessage("You cannot teleport unless you are near a valid portal stone.", eChatType.CT_System, eChatLoc.CL_SystemWindow);
-								return;
-							}
-						}
-
-						int x = 0;
-						int y = 0;
-						int z = 0;
-						ushort heading = 0;
-						switch (keepId)
-						{
-							//sauvage
-							case 1:
-							//snowdonia
-							case 2:
-							//svas
-							case 3:
-							//vind
-							case 4:
-							//ligen
-							case 5:
-							//cain
-							case 6:
-								{
-									GameServer.KeepManager.GetBorderKeepLocation(keepId, out x, out y, out z, out heading);
-									break;
-								}
-							default:
-								{
-									if (keep != null && keep is GameKeep)
-									{
-										FrontiersPortalStone stone = keep.TeleportStone;
-										if (stone != null) 
-										{
-											heading = stone.Heading;
-											z = stone.Z;
-											stone.GetTeleportLocation(out x, out y);
-										}
-										else
-										{
-											x = keep.X;
-											y = keep.Y;
-											z = keep.Z+150;
-											heading = keep.Heading;
-										}
-									}
-									break;
-								}
-						}
-
-						if (x != 0)
-						{
-							client.Player.MoveTo(163, x, y, z, heading);
-						}
-
+						Teleport(client.Player, keepId, client.Player.GetItemsInRadius(WorldMgr.INTERACT_DISTANCE));
 						break;
 					}
 			}
 		}
-	}
 
+		private static void Teleport(GamePlayer player, int keepId, IEnumerable<GameStaticItem> nearby)
+		{
+			void Refuse(string message) => player.Out.SendMessage(message, eChatType.CT_System, eChatLoc.CL_SystemWindow);
+
+			var keep = keepId > 6 ? GameServer.KeepManager.GetKeepByID(keepId) as GameKeep : null;
+			if (player.Client.Account.PrivLevel == (int)ePrivLevel.Player)
+			{
+				string refusal = TravelRefusal(player, keep, nearby);
+				if (refusal != null)
+				{
+					Refuse(refusal);
+					return;
+				}
+			}
+
+			int x, y, z;
+			ushort heading;
+			if (keepId is >= 1 and <= 6)
+			{
+				GameServer.KeepManager.GetBorderKeepLocation(keepId, out x, out y, out z, out heading);
+			}
+			else if (keep?.TeleportStone is FrontiersPortalStone stone)
+			{
+				heading = stone.Heading;
+				z = stone.Z;
+				stone.GetTeleportLocation(out x, out y);
+			}
+			else if (keep != null)
+			{
+				x = keep.X;
+				y = keep.Y;
+				z = keep.Z + 150;
+				heading = keep.Heading;
+			}
+			else
+			{
+				Refuse("That destination is unavailable on the New Frontiers map.");
+				return;
+			}
+
+			if (x == 0 || !player.MoveTo(DefaultKeepManager.DEFAULT_FRONTIERS_REGION, x, y, z, heading))
+				Refuse("You couldn't teleport to that destination.");
+		}
+
+		private static string TravelRefusal(GamePlayer player, GameKeep destination, IEnumerable<GameStaticItem> nearby)
+		{
+			if (player.CurrentRegionID != DefaultKeepManager.DEFAULT_FRONTIERS_REGION)
+				return "You must be in New Frontiers to teleport to a keep.";
+			if (player.InCombat)
+				return "You can't teleport while in combat.";
+			if (GameRelic.IsPlayerCarryingRelic(player))
+				return GameRelic.CarrierPortRefusal;
+			if (destination != null && FrontiersPortalStone.KeepRefusal(destination, player.Realm) is string reason)
+				return reason;
+
+			// The player may have moved or lost control of the departure keep since opening the map.
+			string refusal = "You must be near a portal stone to teleport.";
+			foreach (GameStaticItem item in nearby)
+			{
+				if (item is FrontiersPortalStone stone)
+				{
+					refusal = stone.SourceRefusal(player.Realm);
+					if (refusal == null)
+						return null;
+				}
+			}
+			return refusal;
+		}
+	}
 }
