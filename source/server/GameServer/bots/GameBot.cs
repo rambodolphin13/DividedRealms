@@ -2140,6 +2140,13 @@ namespace DOL.GS
         /// </summary>
         public static long CompanionRealmPointAmount(long amount, double rate, int zoneBonusPercent, long itemBonusPercent)
         {
+            return ModifiedCompanionPoints(amount, rate, zoneBonusPercent, itemBonusPercent);
+        }
+
+        // Character BP and RP use the same order of operations: rate, zone award, then
+        // equipment on the rated base. The zone award is paid separately at the rate.
+        internal static long ModifiedCompanionPoints(long amount, double rate, int zoneBonusPercent, long itemBonusPercent)
+        {
             long rated = CompanionRealmPointAmount(amount, rate);
             long zone = rated * zoneBonusPercent / 100;
             long zoneGain = zone > 0 ? (long)(zone * rate) : 0;
@@ -2153,7 +2160,16 @@ namespace DOL.GS
         public override void GainBountyPoints(long amount)
         {
             if (IsAccountCompanion && amount > 0)
+            {
+                double rate = ServerProperties.Properties.BP_RATE;
+                amount = ModifiedCompanionPoints(amount, rate == -1 ? 1 : rate,
+                    ServerProperties.Properties.ENABLE_ZONE_BONUSES ? CurrentZone?.BonusBountypoints ?? 0 : 0,
+                    GetModified(eProperty.BountyPoints));
+                if (amount <= 0)
+                    return;
+
                 GainAccountCompanionBountyPoints(amount);
+            }
             base.GainBountyPoints(amount);
         }
 

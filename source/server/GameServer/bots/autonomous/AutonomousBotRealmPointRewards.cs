@@ -124,11 +124,11 @@ public static class AutonomousBotRealmPointRewards
         return baseExperience;
     }
 
-    private static int CalculateOutpostBountyBonus(GamePlayer player, int bountyPoints)
+    private static int CalculateOutpostBountyBonus(GameLiving earner, int bountyPoints)
     {
-        if (KeepBonusMgr.RealmHasBonus(eKeepBonusType.Bounty_Points_5, player.Realm))
+        if (KeepBonusMgr.RealmHasBonus(eKeepBonusType.Bounty_Points_5, earner.Realm))
             return (int)(bountyPoints / 100.0 * 5);
-        if (KeepBonusMgr.RealmHasBonus(eKeepBonusType.Bounty_Points_3, player.Realm))
+        if (KeepBonusMgr.RealmHasBonus(eKeepBonusType.Bounty_Points_3, earner.Realm))
             return (int)(bountyPoints / 100.0 * 3);
         return 0;
     }
@@ -407,6 +407,7 @@ public static class AutonomousBotRealmPointRewards
             {
                 int bountyPoints = CalculateBountyPointReward(GetPlayerEquivalentBountyPointValue(victim.Level),
                     GetPlayerEquivalentBountyPointValue(bot.Level), groupCount, damagePercent);
+                bountyPoints += CalculateOutpostBountyBonus(bot, bountyPoints);
                 if (bountyPoints > 0) bot.GainBountyPoints(bountyPoints);
             }
         }
