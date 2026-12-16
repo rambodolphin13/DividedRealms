@@ -1,5 +1,5 @@
 {
- "about": "Spell gaps left after the ref_spell_compare quirk pass (board A24, 2026-12-14): only rows an official patch note settles. Plan: Research/Scopes/SPELL-GAPS-PLAN-2026-12-14.md",
+ "about": "DR-701 class spell corrections confirmed by patch notes and the 2026-12-16 owner decision on Skald duration (A24, A48, O21).",
  "issue": "DR-701",
  "edits": [
   {
@@ -15,6 +15,13 @@
    "set": {"Power": 22},
    "expect": 1,
    "why": "Enchanter Enchantment Mastery level 34 DD: patch 1.128c 'Level 34 - Dazzling Flash - from 35 to 22' (its siblings Glimmer 4, Flicker 10, Shimmer 17, Beam 29 already follow that note). daoc.gg's planner put the 22 on the level-11 Light spell of the same name and kept 35 here."
+  },
+  {
+   "table": "Spell",
+   "where": {"SpellID": 74028, "Name": "Soul Bolstering Song", "Type": "AllMagicResistsBuff", "Duration": 1200},
+   "set": {"Duration": 65535},
+   "expect": 1,
+   "why": "Skald Battlesongs 46. Use the permanent duration of Bard Hymn of Soul Protection and Paladin Elemental Shield (1.127 and owner decision O21)."
   }
  ]
 }
