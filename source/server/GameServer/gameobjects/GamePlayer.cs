@@ -3903,7 +3903,25 @@ namespace DOL.GS
         /// <param name="multiply">Should this amount be multiplied by the BP Rate</param>
         /// <param name="sendMessage">Wether to send a message like "You have gained N bountypoints"</param>
         public virtual void GainBountyPoints(long amount, bool modify, bool sendMessage, bool notify)
+            => CreditBountyPoints(amount, modify, sendMessage, notify);
+
+        internal void GainPvpBountyPoints(long amount, List<GameBot> companions)
         {
+            if (companions == null)
+            {
+                GainBountyPoints(amount);
+                return;
+            }
+
+            // DR-705: include the separate zone credit without reading a balance that other awards can change.
+            long credited = CreditBountyPoints(amount, true, true, true);
+            foreach (GameBot companion in companions)
+                companion.GainLeaderBountyPoints(credited);
+        }
+
+        private long CreditBountyPoints(long amount, bool modify, bool sendMessage, bool notify)
+        {
+            long zoneCredit = 0;
             if (modify)
             {
                 //bp rate modifier
@@ -3917,9 +3935,10 @@ namespace DOL.GS
                     int zoneBonus = (((int)amount * ZoneBonus.GetBPBonus(this)) / 100);
                     if (zoneBonus > 0)
                     {
-                        Out.SendMessage(ZoneBonus.GetBonusMessage(this, (int)(zoneBonus * ServerProperties.Properties.BP_RATE), ZoneBonusType.Bp),
+                        zoneCredit = (long)(zoneBonus * ServerProperties.Properties.BP_RATE);
+                        Out.SendMessage(ZoneBonus.GetBonusMessage(this, zoneCredit, ZoneBonusType.Bp),
                             eChatType.CT_Important, eChatLoc.CL_SystemWindow);
-                        GainBountyPoints((long)(zoneBonus * ServerProperties.Properties.BP_RATE), false, false, false);
+                        GainBountyPoints(zoneCredit, false, false, false);
                     }
                 }
 
@@ -3944,6 +3963,7 @@ namespace DOL.GS
                 Out.SendMessage(LanguageMgr.GetTranslation(Client.Account.Language, "GamePlayer.GainBountyPoints.YouGet", amount.ToString()), eChatType.CT_Important, eChatLoc.CL_SystemWindow);
 
             Out.SendUpdatePoints();
+            return amount + zoneCredit;
         }
 
         /// <summary>

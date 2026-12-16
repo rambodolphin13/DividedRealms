@@ -211,8 +211,9 @@ public static class AutonomousBotRealmPointRewards
             return;
 
         int victimRealmPointValue = GetPlayerEquivalentRealmPointValue(killedBot.Level, killedBot.RealmLevel);
-        if (isWorthRealmPoints)
-            PayGamebots(killedBot, victimRealmPointValue, killedBot.RealmLevel, hostileContributors, totalDamage);
+        var companionsByLeader = isWorthRealmPoints
+            ? PayGamebots(killedBot, victimRealmPointValue, killedBot.RealmLevel, hostileContributors, totalDamage)
+            : null;
 
         Dictionary<GamePlayer, EntityCountTotalDamagePair> playerContributions = new();
         Dictionary<Group, EntityCountTotalDamagePair> groupContributions = new();
@@ -311,7 +312,7 @@ public static class AutonomousBotRealmPointRewards
                         bountyPointsEarned += CalculateOutpostBountyBonus(player, bountyPointsEarned);
 
                         if (bountyPointsEarned > 0)
-                            player.GainBountyPoints(bountyPointsEarned);
+                            player.GainPvpBountyPoints(bountyPointsEarned, companionsByLeader?.GetValueOrDefault(player));
                         bountyPointsPaid = bountyPointsEarned;
                     }
 
@@ -348,11 +349,13 @@ public static class AutonomousBotRealmPointRewards
     /// Gamebots earn realm points for PvP kills like players: a share of the victim's value by
     /// their part of the damage, with the same group bonus. Only persistent gamebots and account
     /// companions of a hostile realm within reward range (pets resolve to their bot). /spawn helpers earn nothing.
+    /// Returns the eligible saved companions awaiting their leader's BP award for this kill, if any.
     /// </summary>
-    public static void PayGamebots(GameLiving victim, int victimRealmPointValue, int victimRealmLevel,
+    public static Dictionary<GamePlayer, List<GameBot>> PayGamebots(GameLiving victim, int victimRealmPointValue, int victimRealmLevel,
         IReadOnlyDictionary<GameLiving, double> hostileContributors, double totalDamage)
     {
-        if (victim == null || victimRealmPointValue <= 0 || totalDamage <= 0) return;
+        if (victim == null || victimRealmPointValue <= 0 || totalDamage <= 0) return null;
+        Dictionary<GamePlayer, List<GameBot>> companionsByLeader = null;
         var inRange = hostileContributors
             .Where(pair => pair.Key != null && pair.Key.ObjectState == GameObject.eObjectState.Active &&
                 pair.Key.IsWithinRadius(victim, WorldMgr.MAX_EXPFORKILL_DISTANCE))
@@ -415,15 +418,26 @@ public static class AutonomousBotRealmPointRewards
                     bot.GainExperience(eXPSource.Player, experience);
             }
 
-            // Bounty points as a player gets them (same split, cap and battleground rule); gamebots keep none.
             if (bot.IsAccountCompanion && (Properties.ALLOW_BPS_IN_BGS || victim.CurrentZone?.IsBG != true))
             {
+                // DR-705: only the player payout knows the final BP after its own participant split,
+                // rounding and bonuses. Save eligibility here, including non-damaging support, for this kill only.
+                if (bot.Group?.Leader is GamePlayer leader)
+                {
+                    companionsByLeader ??= new();
+                    if (!companionsByLeader.TryGetValue(leader, out var companions))
+                        companionsByLeader.Add(leader, companions = new());
+                    companions.Add(bot);
+                    continue;
+                }
+
                 int bountyPoints = CalculateBountyPointReward(GetPlayerEquivalentBountyPointValue(victim.Level),
                     GetPlayerEquivalentBountyPointValue(bot.Level), groupCount, damagePercent);
                 bountyPoints += CalculateOutpostBountyBonus(bot, bountyPoints);
                 if (bountyPoints > 0) bot.GainBountyPoints(bountyPoints);
             }
         }
+        return companionsByLeader;
     }
 
     /// <summary>Persistent gamebots and account companions earn realm points; /spawn helpers do not.</summary>
@@ -431,9 +445,9 @@ public static class AutonomousBotRealmPointRewards
         bot is { IsAutonomousWorldBot: true, IsTemporaryGroupHelper: false } or { IsAccountCompanion: true };
 
     /// <summary>A player killed in PvP pays the gamebots that fought them (players are paid by the rules).</summary>
-    public static void PayGamebotsForPlayerKill(GamePlayer killedPlayer)
+    public static Dictionary<GamePlayer, List<GameBot>> PayGamebotsForPlayerKill(GamePlayer killedPlayer)
     {
-        if (killedPlayer == null || !IsWorthRewards(killedPlayer)) return;
+        if (killedPlayer == null || !IsWorthRewards(killedPlayer)) return null;
         KeyValuePair<GameLiving, double>[] raw;
         lock (killedPlayer.XpGainersLock)
             raw = killedPlayer.XPGainers.ToArray();
@@ -444,7 +458,7 @@ public static class AutonomousBotRealmPointRewards
             if (credited == null || credited.Realm == eRealm.None || (DOL.GS.ServerRules.HybridCoopRules.Enabled ? !DOL.GS.ServerRules.HybridCoopRules.RewardEnemies(credited, killedPlayer) : credited.Realm == killedPlayer.Realm)) continue;
             hostile[credited] = hostile.GetValueOrDefault(credited) + pair.Value;
         }
-        PayGamebots(killedPlayer, killedPlayer.RealmPointsValue, killedPlayer.RealmLevel, hostile, hostile.Sum(pair => pair.Value));
+        return PayGamebots(killedPlayer, killedPlayer.RealmPointsValue, killedPlayer.RealmLevel, hostile, hostile.Sum(pair => pair.Value));
     }
 
     internal static bool IsWorthRewards(GamePlayer victim)
