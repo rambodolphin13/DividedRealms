@@ -91,10 +91,9 @@ namespace DOL.UnitTests
             }
         }
 
-        [TestCase(100, true, 15)]
-        [TestCase(100, false, 31)]
-        [TestCase(4, true, 0)]
-        public void GroupBountyPaysAnInRangeSupportCompanionOnlyOnce(int damage, bool registered, long expected)
+        [TestCase(true)]
+        [TestCase(false)]
+        public void EligibleSupportIsIncludedOnceAndWaitsForTheLeaderAward(bool registered)
         {
             const BindingFlags hidden = BindingFlags.Instance | BindingFlags.NonPublic;
             typeof(GameServer).GetField("m_keepManager", hidden)!.SetValue(GameServer.Instance, new DOL.GS.Keeps.DefaultKeepManager());
@@ -109,21 +108,13 @@ namespace DOL.UnitTests
             var members = (List<GameLiving>)typeof(Group).GetField("_groupMembers", hidden)!.GetValue(group);
             members.AddRange(new GameLiving[] { owner, companion });
             owner.Group = companion.Group = group;
-            var contributors = new Dictionary<GameLiving, double> { [owner] = damage };
+            var contributors = new Dictionary<GameLiving, double> { [owner] = 100 };
             if (registered)
                 contributors[companion] = 0;
 
-            double oldRate = Properties.BP_RATE;
-            try
-            {
-                Properties.BP_RATE = 1;
-                AutonomousBotRealmPointRewards.PayGamebots(victim, 900, 0, contributors, 100);
-                Assert.That(companion.CompanionBountyPoints, Is.EqualTo(expected));
-            }
-            finally
-            {
-                Properties.BP_RATE = oldRate;
-            }
+            var recipients = AutonomousBotRealmPointRewards.PayGamebots(victim, 900, 0, contributors, 100);
+            Assert.That(recipients[owner], Is.EqualTo(new[] { companion }));
+            Assert.That(companion.CompanionBountyPoints, Is.Zero);
         }
 
         [TestCase(1.0, 31)]

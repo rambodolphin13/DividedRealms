@@ -2173,6 +2173,16 @@ namespace DOL.GS
             base.GainBountyPoints(amount);
         }
 
+        // Already scaled by the leader's rate, equipment and zone. Persist and notify exactly once.
+        internal void GainLeaderBountyPoints(long amount)
+        {
+            if (!IsAccountCompanion || amount <= 0)
+                return;
+
+            GainAccountCompanionBountyPoints(amount);
+            base.GainBountyPoints(amount);
+        }
+
         public override void EnemyKilled(GameLiving enemy)
         {
             base.EnemyKilled(enemy);
