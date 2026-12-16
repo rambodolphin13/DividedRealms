@@ -10,19 +10,10 @@ namespace DOL.GS.PacketHandler.Client.v168
 		{
 			int code = packet.ReadByte();
 			int RealmMap = packet.ReadByte();
-			int keepId = packet.ReadByte();
+			int selection = packet.ReadByte();
 
 			if (client == null || client.Player == null)
 				return;
-
-			//hack fix new keep ids
-			else if ((int)client.Version >= (int)GameClient.eClientVersion.Version190 && (int)client.Version < (int)GameClient.eClientVersion.Version1115)
-			{
-				if (keepId >= 82)
-					keepId -= 7;
-				else if (keepId >= 62)
-					keepId -= 12;
-			}
 
 			switch (code)
 			{
@@ -45,16 +36,44 @@ namespace DOL.GS.PacketHandler.Client.v168
 						client.Out.SendWarmapUpdate(GameServer.KeepManager.GetKeepsByRealmMap(client.Player.WarMapPage));
 						WarMapMgr.SendFightInfo(client);
 
-						Teleport(client.Player, keepId, client.Player.GetItemsInRadius(WorldMgr.INTERACT_DISTANCE));
+						Teleport(client.Player, selection, client.Player.GetItemsInRadius(WorldMgr.INTERACT_DISTANCE));
 						break;
 					}
 			}
 		}
 
-		private static void Teleport(GamePlayer player, int keepId, IEnumerable<GameStaticItem> nearby)
+		private static int ServerKeepId(GameClient.eClientVersion version, int selection)
+		{
+			// Windows 1.130 sends a map ID even when the teleport request's page is zero.
+			// Translate only the seven keeps per realm. Border keeps already use IDs 1–6.
+			if (version == GameClient.eClientVersion.Version1130)
+			{
+				return selection switch
+				{
+					>= 62 and <= 68 => selection - 12,   // Albion 50–56
+					>= 82 and <= 88 => selection - 7,    // Midgard 75–81
+					>= 107 and <= 113 => selection - 7,  // Hibernia 100–106
+					_ => selection
+				};
+			}
+
+			// Preserve the older numbering and clients that send server IDs directly.
+			if (version is >= GameClient.eClientVersion.Version190 and < GameClient.eClientVersion.Version1115)
+			{
+				if (selection >= 82)
+					return selection - 7;
+				if (selection >= 62)
+					return selection - 12;
+			}
+
+			return selection;
+		}
+
+		private static void Teleport(GamePlayer player, int selection, IEnumerable<GameStaticItem> nearby)
 		{
 			void Refuse(string message) => player.Out.SendMessage(message, eChatType.CT_System, eChatLoc.CL_SystemWindow);
 
+			int keepId = ServerKeepId(player.Client.Version, selection);
 			var keep = keepId > 6 ? GameServer.KeepManager.GetKeepByID(keepId) as GameKeep : null;
 			if (player.Client.Account.PrivLevel == (int)ePrivLevel.Player)
 			{

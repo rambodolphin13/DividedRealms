@@ -140,6 +140,80 @@ namespace DOL.UnitTests
             typeof(WarmapShowRequestHandler).GetMethod("Teleport", BindingFlags.Static | BindingFlags.NonPublic)!
                 .Invoke(null, [player, keepId, nearby]);
 
+        // The Windows 1.130 Teleport button sends the map selection. The 1.127
+        // project client sends the server keep ID, even when the same keep is shown.
+        [TestCase(GameClient.eClientVersion.Version1130, 62, 50)]
+        [TestCase(GameClient.eClientVersion.Version1130, 63, 51)]
+        [TestCase(GameClient.eClientVersion.Version1130, 64, 52)]
+        [TestCase(GameClient.eClientVersion.Version1130, 65, 53)]
+        [TestCase(GameClient.eClientVersion.Version1130, 66, 54)]
+        [TestCase(GameClient.eClientVersion.Version1130, 67, 55)]   // Caer Hurbury
+        [TestCase(GameClient.eClientVersion.Version1130, 68, 56)]
+        [TestCase(GameClient.eClientVersion.Version1130, 82, 75)]
+        [TestCase(GameClient.eClientVersion.Version1130, 83, 76)]
+        [TestCase(GameClient.eClientVersion.Version1130, 84, 77)]
+        [TestCase(GameClient.eClientVersion.Version1130, 85, 78)]
+        [TestCase(GameClient.eClientVersion.Version1130, 86, 79)]   // Glenlock
+        [TestCase(GameClient.eClientVersion.Version1130, 87, 80)]   // Fensalir
+        [TestCase(GameClient.eClientVersion.Version1130, 88, 81)]
+        [TestCase(GameClient.eClientVersion.Version1130, 107, 100)]
+        [TestCase(GameClient.eClientVersion.Version1130, 108, 101)]
+        [TestCase(GameClient.eClientVersion.Version1130, 109, 102)]
+        [TestCase(GameClient.eClientVersion.Version1130, 110, 103)]
+        [TestCase(GameClient.eClientVersion.Version1130, 111, 104)]
+        [TestCase(GameClient.eClientVersion.Version1130, 112, 105)] // Dun Scathaig
+        [TestCase(GameClient.eClientVersion.Version1130, 113, 106)]
+        [TestCase(GameClient.eClientVersion.Version1130, 79, 79)]
+        [TestCase(GameClient.eClientVersion.Version1130, 106, 106)]
+        [TestCase(GameClient.eClientVersion.Version1127, 79, 79)]
+        [TestCase(GameClient.eClientVersion.Version1115, 106, 106)]
+        [TestCase(GameClient.eClientVersion.Version1114, 86, 79)]
+        [TestCase(GameClient.eClientVersion.Version190, 67, 55)]
+        [TestCase(GameClient.eClientVersion.Version189, 79, 79)]
+        public void MapSelectionUsesTheCorrectKeepForThisClient(GameClient.eClientVersion version, int selection, int keepId)
+        {
+            var stone = Stone(170);
+            var visitor = Visitor(stone, eRealm.Midgard, out var packets);
+            visitor.Client.Version = version;
+            var destination = Keep(stone, visitor.Realm);
+            destination.X = 82000;
+            destination.Z = 400;
+            GameServer.KeepManager.Keeps[keepId] = destination;
+
+            Teleport(visitor, selection, [stone]);
+
+            Assert.That(visitor.Moves, Is.EqualTo(new[] { ((ushort)163, 82000, 67000, 550) }));
+            Assert.That(packets.Messages, Is.Empty);
+        }
+
+        [Test]
+        public void WindowsSelectionChecksTheNewFrontiersKeepEvenWhenAnotherKeepHasTheSameNumber()
+        {
+            var stone = Stone(170);
+            var visitor = Visitor(stone, eRealm.Midgard, out var packets);
+            visitor.Client.Version = GameClient.eClientVersion.Version1130;
+            // 82 selects Bledmeer on the map but is Grallarhorn in Old Frontiers.
+            GameServer.KeepManager.Keeps[82] = Keep(Stone(1, regionId: 100), eRealm.Midgard);
+            var bledmeer = Keep(stone, eRealm.Midgard);
+            bledmeer.Towers.Add(new GameKeepTower { DBKeep = new DbKeep { Realm = (byte)eRealm.Albion } });
+            GameServer.KeepManager.Keeps[75] = bledmeer;
+
+            Teleport(visitor, 82, [stone]);
+            Assert.That(packets.Messages, Has.One.Contains("tower"));
+            Assert.That(visitor.Moves, Is.Empty);
+        }
+
+        [Test]
+        public void WindowsBorderSelectionKeepsItsOriginalId()
+        {
+            var stone = Stone(170);
+            var visitor = Visitor(stone, eRealm.Midgard, out var packets);
+            visitor.Client.Version = GameClient.eClientVersion.Version1130;
+            Teleport(visitor, 4, [stone]);
+            Assert.That(visitor.Moves, Is.EqualTo(new[] { ((ushort)163, 715179, 365101, 9432) }));
+            Assert.That(packets.Messages, Is.Empty);
+        }
+
         [Test]
         public void OrdinaryPlayerCanPortToFriendlyKeepAndBackToBorder()
         {
