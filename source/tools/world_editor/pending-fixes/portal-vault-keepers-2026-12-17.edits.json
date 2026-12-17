@@ -1,0 +1,10 @@
+{
+  "about": "DR-712 portal keep vault keepers (Discord 12-16 BornToReign). Castle Sauvage's Vault Keeper (Earl Grael) and Account Vault Keeper (Virsha) stood inside the gate wall (Z 2960, navmesh floor 3475 above and 2186 below), out of the 192 interact range: moved straight down to the ground in front of the gate (navmesh floor 2186, same walkable area as Master Visur and the smith, 330+ units clear of the merchants). Svasud Faste and Druim Ligen keep their Vault Keepers on the wall walk (on the navmesh, same walkable area as the courtyard) and get the missing Account Vault Keeper 120 units beside them, copied from the realm's Cathal Valley account vault keeper (Janash cvmid10, Giorny 330c0dc7). Spots chosen with World Workshop audit.World (navmesh floor + connected area).",
+  "issue": "DR-712",
+  "edits": [
+    {"table": "Mob", "where": {"Mob_ID": "a3c09be1-dda5-4afa-af0c-65003785090f", "Name": "Earl Grael", "Region": 1, "Z": 2964}, "set": {"X": 584061, "Y": 488111, "Z": 2186}, "expect": 1},
+    {"table": "Mob", "where": {"Mob_ID": "cb64fd44-b62c-4713-a485-b335e580e7a0", "Name": "Virsha", "Region": 1, "Z": 2960}, "set": {"X": 583941, "Y": 488111, "Z": 2186}, "expect": 1},
+    {"recipe": "spawn", "like": "cvmid10", "at": [100, 765295, 674302, 6570, 100], "as": "svasud_account_vault"},
+    {"recipe": "spawn", "like": "330c0dc7-ddb0-48f6-aba8-2970f822b886", "at": [200, 334794, 421172, 6016, 3629], "as": "ligen_account_vault"}
+  ]
+}
