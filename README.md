@@ -8,10 +8,9 @@ Divided Realms is a free, single-player Dark Age of Camelot world that runs on y
 **original retail 1.130 client**, every modern class and race, and a world full of bots that level, talk, raid and
 siege whether or not you log in. Bring friends along if you like: one of you hosts, the others join.
 
-[![The Fishing Update](docs/images/fishing-update-banner.png)](https://github.com/rambodolphin13/DividedRealms/releases/tag/DR-dev-0.1e)
+[![The Fishing Update](docs/images/fishing-update-banner.png)](https://github.com/rambodolphin13/DividedRealms/releases)
 
-> **[Download the latest test build (DR-dev-0.1e, Level Spread)](https://github.com/rambodolphin13/DividedRealms/releases/tag/DR-dev-0.1e)**
-> · [All releases](https://github.com/rambodolphin13/DividedRealms/releases)
+> **[Download the latest test build](https://github.com/rambodolphin13/DividedRealms/releases)** (the newest DR-dev build is at the top of the page)
 > · [Report a bug](https://github.com/rambodolphin13/DividedRealms/issues/new/choose)
 > · **[Join us on Discord](https://discord.gg/pq73ErExR)**
 >
@@ -89,7 +88,7 @@ siege whether or not you log in. Bring friends along if you like: one of you hos
 - About 7 GB of free disk space.
 
 **Then:**
-1. Download the zip from the [latest release](https://github.com/rambodolphin13/DividedRealms/releases/tag/DR-dev-0.1e)
+1. Download the zip from the newest DR-dev build at the top of the [releases page](https://github.com/rambodolphin13/DividedRealms/releases)
    and extract it.
 2. Double-click **START DIVIDED REALMS.cmd**. The launcher asks for your DAoC folder, copies the client and patches the
    copy. **Your own install is not changed.**
@@ -121,7 +120,7 @@ other people:
 
 | Who | What we use |
 |---|---|
-| [shadowofze](https://github.com/shadowofze/OfflineDAoC) | **Offline DAoC**, the game this project is built on: the server customizations, gamebots, companions, launcher and tools, plus its upstream AI work |
+| shadowofze (the original `shadowofze/OfflineDAoC` repository closed in November 2026) | **Offline DAoC**, the game this project is built on: the server customizations, gamebots, companions, launcher and tools, plus its upstream AI work |
 | [OpenDAoC](https://github.com/OpenDAoC/OpenDAoC-Core) (and Dawn of Light before it) | The open-source server underneath everything |
 | [chris4aker](https://github.com/chris4aker/OfflineDAoC-LivingServer) | **Living Server**: realm raids, keep sieges, bot guilds, personalities, period chat, the living world and quests |
 | [stefanrows](https://github.com/stefanrows/OfflineDAoC) | The Tailscale co-op that Join Friend is based on, and the route-bend and danger-memory ideas |
@@ -134,7 +133,9 @@ The code was written with AI tools (Claude), and directed and play-tested by the
 the projects it comes from; third-party licenses are in [THIRD_PARTY.md](THIRD_PARTY.md).
 
 Looking for classic Offline DAoC (1.65 rules, Classic + Shrouded Isles, its own client download)? That's
-[shadowofze's project](https://github.com/shadowofze/OfflineDAoC/releases).
+shadowofze's project. Its original repository closed in November 2026; checked copies of its 0.36 to 0.37c release
+files are kept at [chris4aker/OfflineDAoC-base-files](https://github.com/chris4aker/OfflineDAoC-base-files/releases),
+and `GET-OFFLINE-DAOC-v0.37c.cmd` in this repository installs from there.
 
 ## For developers
 
