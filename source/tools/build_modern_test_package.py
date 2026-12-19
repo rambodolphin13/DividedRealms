@@ -218,6 +218,26 @@ def latest_dotnet(dotnet: Path) -> str:
     return max(common, key=lambda v: tuple(int(x) for x in v.split('.')))
 
 
+LANGUAGE_SOURCE = 'source/server/GameServer/language'
+
+
+def install_language_files(repo, runtime):
+    """Copy the repository's language text files over runtime/server/languages. Returns {path: sha} of the
+    files that were new or different. Files only the runtime has are left alone."""
+    source, target = Path(repo) / LANGUAGE_SOURCE, Path(runtime) / 'server/languages'
+    changed = {}
+    if not source.is_dir():
+        return changed
+    for src in sorted(source.rglob('*.txt')):
+        dst = target / src.relative_to(source)
+        if dst.is_file() and dst.read_bytes() == src.read_bytes():
+            continue
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
+        changed['server/languages/' + src.relative_to(source).as_posix()] = sha(dst)
+    return changed
+
+
 def server_config(config: Path):
     """The package's world, relative to the server folder (as the classic packages), automatic account creation, and
     Host for Friends off (loopback, no UPnP, no PublicIP) whatever the developer's install has switched on."""
@@ -353,6 +373,9 @@ def build(install: Path, pristine: Path, classic: Path, repo: Path, out: Path, l
     for name in LAUNCHER_FILES:
         shutil.copy2(launcher_build / name, runtime / name)
         replaced[name] = sha(runtime / name)
+    # The server reads its text from server/languages, which was copied from the install above. Take the
+    # repository's own language files so a text fix ships even when the install was never given it (DR-717).
+    replaced.update(install_language_files(repo, runtime))
 
     # World Workshop for the launcher's WORLD EDITOR button (runtime/world-workshop; it keeps its state beside it).
     shutil.copytree(repo / WORLD_WORKSHOP, runtime / 'world-workshop')
