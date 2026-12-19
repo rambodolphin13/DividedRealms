@@ -732,9 +732,9 @@ namespace DOL.AI.Brain
 
         public override bool Stop()
         {
-            // Unregister from owner attack events
-            if (_subscribedAssistedPlayer != null)
-                GameEventMgr.RemoveHandler(_subscribedAssistedPlayer, GameLivingEvent.AttackedByEnemy, new DOLEventHandler(OnOwnerAttacked));
+            // No per-bot attack handler is ever registered (see RebindAssistedPlayer), so there is
+            // nothing to unregister. Removing one here raced with a rebind during an owner transfer
+            // and threw from GameEventMgr.RemoveHandler (DR-711).
             _subscribedAssistedPlayer = null;
 
             if (base.Stop())
@@ -763,8 +763,6 @@ namespace DOL.AI.Brain
             GamePlayer next = AssistedPlayer;
             if (_subscribedAssistedPlayer == next)
                 return;
-            if (_subscribedAssistedPlayer != null)
-                GameEventMgr.RemoveHandler(_subscribedAssistedPlayer, GameLivingEvent.AttackedByEnemy, new DOLEventHandler(OnOwnerAttacked));
             _subscribedAssistedPlayer = next;
             ResetLeaderActivity(next);
             // GamePlayer.OnAttackedByEnemy performs one group-scoped broadcast.
@@ -1429,12 +1427,6 @@ namespace DOL.AI.Brain
                 _lastIdleRoleplayUtc = now;
         }
 
-
-        private void OnOwnerAttacked(DOLEvent e, object sender, EventArgs args)
-        {
-            if (args is AttackedByEnemyEventArgs attackArgs)
-                OnOwnerAttacked(attackArgs.AttackData);
-        }
 
         /// <summary>
         /// A bot swinging at its target faces it (owner 2026-10-31: gamebots meleed facing away). The attack turns an NPC
