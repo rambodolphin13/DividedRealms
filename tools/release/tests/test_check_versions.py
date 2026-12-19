@@ -40,6 +40,15 @@ class CheckVersions(unittest.TestCase):
     def test_agreeing_files_pass(self):
         self.assertEqual(self.problems(), [])
 
+    def test_a_forks_own_readme_passes_only_when_the_sentence_is_optional(self):
+        self.write(readme="# Divided Realms\nDownload the newest DR-dev build from the releases page.\n")
+        self.assertIn("is out", "\n".join(self.problems()))
+        self.assertEqual(cv.check(self.root, readme_optional=True), [])
+
+    def test_an_optional_readme_that_names_an_old_release_still_fails(self):
+        self.write(readme=README.replace("1.1.1", "1.1"))
+        self.assertIn("links release 1.1-beta", "\n".join(cv.check(self.root, readme_optional=True)))
+
     def test_readme_on_the_previous_release_fails(self):
         self.write(readme=README.replace("1.1.1", "1.1"))
         found = "\n".join(self.problems())

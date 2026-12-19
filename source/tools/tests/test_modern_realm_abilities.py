@@ -7,6 +7,7 @@ WORLD=TOOLS.parents[1]/'artifacts/modern-client-test/runtime/data/opendaoc.sqlit
 
 class ModernRealmAbilitiesTests(unittest.TestCase):
  def setUp(self):
+  if not WORLD.exists():raise unittest.SkipTest('The installed modern test world is required.')
   self.db=sqlite3.connect(':memory:'); self.db.row_factory=sqlite3.Row
   with closing(sqlite3.connect(WORLD.resolve().as_uri()+'?mode=ro',uri=True)) as source:source.backup(self.db)
  def tearDown(self):self.db.close()

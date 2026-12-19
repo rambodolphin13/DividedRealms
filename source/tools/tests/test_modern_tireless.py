@@ -10,6 +10,7 @@ import install_modern_tireless as installer
 ROOT=TOOLS.parents[1];WORLD=ROOT/'artifacts/modern-client-test/runtime/data/opendaoc.sqlite3.db'
 class FreeTirelessTests(unittest.TestCase):
  def setUp(self):
+  if not WORLD.exists():raise unittest.SkipTest('The installed modern test world is required.')
   self.db=sqlite3.connect(':memory:');self.db.row_factory=sqlite3.Row
   with closing(sqlite3.connect(WORLD.resolve().as_uri()+'?mode=ro',uri=True)) as source:
    for table in ['Ability','SpecXAbility','ClassXSpecialization','ClassXRealmAbility_Atlas']:

@@ -10,6 +10,7 @@ spec=importlib.util.spec_from_file_location('valk_completion',TOOLS/'valkyrie_co
 WORLD=TOOLS.parents[1]/'artifacts/modern-client-test/runtime/data/opendaoc.sqlite3.db'
 class ValkyrieCompletionTests(unittest.TestCase):
  def setUp(self):
+  if not WORLD.exists():raise unittest.SkipTest('The installed modern test world is required.')
   self.c=sqlite3.connect(':memory:');self.c.row_factory=sqlite3.Row
   with closing(sqlite3.connect(WORLD.resolve().as_uri()+'?mode=ro',uri=True)) as source:
    for table in ['Spell','Style','StyleXSpell','Ability','ClassXRealmAbility_Atlas','SpecXAbility','ServerProperty']:

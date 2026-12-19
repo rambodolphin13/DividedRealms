@@ -16,6 +16,7 @@ ROOT=TOOLS.parents[1];WORLD=ROOT/'artifacts/modern-client-test/runtime/data/open
 class ExpansionTrainerTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
+  if not WORLD.exists():raise unittest.SkipTest('The installed modern test world is required.')
   with closing(sqlite3.connect(':memory:')) as fixture,closing(sqlite3.connect(WORLD.resolve().as_uri()+'?mode=ro',uri=True)) as source:
    for table in ['Mob','NPCEquipment','Regions','Zones','Spell','SpellLine','Specialization','ClassXSpecialization','LineXSpell','ServerProperty']:
     fixture.execute(source.execute('select sql from sqlite_master where type="table" and name=?',(table,)).fetchone()[0])

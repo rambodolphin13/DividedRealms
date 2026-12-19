@@ -67,8 +67,12 @@ def line_of(text, index):
     return text.count("\n", 0, index) + 1
 
 
-def check(root=ROOT):
-    """A list of problems (empty when everything agrees)."""
+def check(root=ROOT, readme_optional=False):
+    """A list of problems (empty when everything agrees).
+
+    readme_optional: a fork with its own README and release names (Divided Realms: DR-dev builds, no "Beta X is out"
+    sentence) passes without that sentence. Whatever Living Server release the README does name is still checked.
+    """
     problems = []
     changelog = read(root, CHANGELOG)
     readme = read(root, README)
@@ -81,7 +85,7 @@ def check(root=ROOT):
     build = f"{released}-beta"
 
     out = IS_OUT.findall(readme)
-    if not out:
+    if not out and not readme_optional:
         problems.append(f"{README}: no \"**Beta X is out.**\" sentence (the newest release is Beta {released})")
     for version in out:
         if version != released:
@@ -119,9 +123,11 @@ def check(root=ROOT):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", default=str(ROOT), help="repository root (default: this checkout)")
+    ap.add_argument("--readme-optional", action="store_true",
+                    help="don't require the README's \"Beta X is out\" sentence (a fork with its own README)")
     a = ap.parse_args(argv)
     root = Path(a.root)
-    problems = check(root)
+    problems = check(root, a.readme_optional)
     released, development = changelog_headings(read(root, CHANGELOG))
     if problems:
         for p in problems:
