@@ -350,9 +350,8 @@ namespace DOL.GS
 
         #region Resting seated (visual)
 
-        // Bots sit down to rest, visibly (owner 2026-10-31). The NPC packets carry no sit state, so a seated bot is shown by
-        // emote 0xF0 (sit down, then sit-idle) and stood up by 0xF1, sent on each change to the players who see it and
-        // again by SendNPCCreate to a player who first sees it seated. Visual only: recovery and its timing are unchanged.
+        // 1.130 reads a remote player's pose from position updates and ignores emotes 240/241.
+        // Keep those emotes for legacy NPC viewers. Neither path changes recovery or GameLiving.IsSitting.
         internal const eEmote SitEmote = (eEmote)0xF0;
         internal const eEmote StandEmote = (eEmote)0xF1;
         private bool _seatedForClients;
@@ -367,7 +366,15 @@ namespace DOL.GS
             if (ObjectState != eObjectState.Active)
                 return;
             foreach (GamePlayer player in GetPlayersInRadius(WorldMgr.VISIBILITY_DISTANCE))
-                player.Out.SendEmoteAnimation(this, seated ? SitEmote : StandEmote);
+            {
+                if (player.Client?.ClientState != GameClient.eClientState.Playing || !IsVisibleTo(player) || !player.CanDetect(this))
+                    continue;
+
+                if (BotPlayerPresentation.TryGetSession(player.Client, this, out _))
+                    player.Out.SendObjectUpdate(this, udp: false);
+                else if (player.Client.Version < GameClient.eClientVersion.Version1130)
+                    player.Out.SendEmoteAnimation(this, seated ? SitEmote : StandEmote);
+            }
         }
 
         #endregion
@@ -3242,7 +3249,7 @@ namespace DOL.GS
         /// <summary>
         /// Temporary companions expose their general recovery lock to the
         /// player-led coordination layer. The underlying recovery state is also
-        /// used by autonomous playerbots and never changes actor presentation.
+        /// used by autonomous playerbots. The visual pose can change independently during a song.
         /// </summary>
         public bool IsTemporaryCompanionRestLocked =>
             IsTemporaryGroupHelper && _recoveryRestLocked;
@@ -3272,7 +3279,7 @@ namespace DOL.GS
             StopMovingOnPath();
             StopMoving();
             _recoveryRestLocked = true;
-            SetSeatedForClients(true);      // sits down for the rest, visibly (0xF0)
+            SetSeatedForClients(true);
             UpdateHealthManaEndu();
             StartEnhancedRecoveryTimers();
             return true;
@@ -3292,7 +3299,7 @@ namespace DOL.GS
         public void WakeRecoveryRest()
         {
             _recoveryRestLocked = false;
-            SetSeatedForClients(false);     // stands up before it moves, casts or fights (0xF1)
+            SetSeatedForClients(false);
         }
 
         /// <summary>

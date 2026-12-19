@@ -201,10 +201,10 @@ real player can see them, and never in a fight, while casting, stealthed or on a
 - **Cheers:** when you ding, one to three bots standing nearby turn to you and cheer, clap or
   throw a victory pose; a bot's ding nearby gets at most one.
 
-What it can't do: bots can't jump, sit or strafe. The game's updates for an NPC (which a gamebot
-is) carry its position, heading and speed but no jump or sit state, and the new client puts NPCs
-on the ground. All emotes used are ones the new client animates (ids 1–46); the original client
-hasn't been tried.
+With `bot_show_as_players` enabled, the server sends the 1.130 client a seated player pose when
+a gamebot or companion rests on land. Viewers arriving during rest receive that pose too. The
+server clears it when the bot wakes. This does not change recovery rates. NPC presentation has
+no seated state in its position updates. The 1.130 pose has packet tests and awaits a visual check.
 
 ### Beggars (`bot_living_beggars`)
 About 4% of each realm's Crafter bots (4-5 a capital with 900 bots a realm) live as beggars in their own capital. They beg you and
