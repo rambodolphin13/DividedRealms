@@ -72,6 +72,20 @@ try
     Check((int)outcomes[2]["step"] == 3 && (string)outcomes[2]["issues"][0] == "DR-576" &&
         outcomes[2]["detail"].ToString().Contains("own this keep"), "report preserves reason and issue IDs");
 
+    // DR-720: any_of passes when one alternative has all its expect and none of its forbid.
+    scenario = JsonNode.Parse("""
+        {"steps":[
+          {"tool":"fight","expect":["killed"],"any_of":[{"expect":["get 1125"],"forbid":["outnumbered"]},{"expect":["get 1237","(+10%)"]}]},
+          {"tool":"fight","expect":["killed"],"any_of":[{"expect":["get 1125"],"forbid":["outnumbered"]},{"expect":["get 1237","(+10%)"]}]},
+          {"tool":"fight","expect":["killed"],"any_of":[{"expect":["get 1125"],"forbid":["outnumbered"]},{"expect":["get 1237","(+10%)"]}]}
+        ]}
+        """).AsObject();
+    Queue<ToolReply> anyOf = new([new(true, "killed, get 1125"), new(true, "killed, outnumbered (+10%), get 1237"), new(true, "killed, outnumbered (+25%), get 1125")]);
+    ScenarioRunner.Run(scenario, "fixture", "abc123", 123, (_, _) => anyOf.Dequeue(), false, path);
+    var anyOfSteps = JsonNode.Parse(File.ReadAllText(path))["steps"].AsArray();
+    Check(anyOfSteps.Select(s => (string)s["status"]).SequenceEqual(["pass", "pass", "fail"]) &&
+        anyOfSteps[2]["detail"].ToString().Contains("no any_of alternative"), "any_of alternatives");
+
     scenario = JsonNode.Parse("""
         {"steps":[{"tool":"fight","forbid":["Early failure"]},{"tool":"wait","expect":["success"]},{"tool":"fight","optional":true}]}
         """).AsObject();

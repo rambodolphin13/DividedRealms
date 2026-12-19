@@ -115,8 +115,12 @@ public static class ScenarioRunner
                 var missing = Strings(item["expect"]).Where(t => !Contains(t)).ToArray();
                 var forbidden = Strings(item["forbid"]).Where(Contains).ToArray();
                 string blocker = Strings(item["blocked_if"]).FirstOrDefault(Contains);
+                // "any_of": alternatives for a result that legitimately varies (a realm point total with or without the
+                // outnumbered bonus). One alternative must have all of its "expect" and none of its "forbid".
+                bool noAlternative = item["any_of"] is JsonArray alternatives && !alternatives.Any(option =>
+                    Strings(option["expect"]).All(Contains) && !Strings(option["forbid"]).Any(Contains));
                 truncated = reply.Truncated;
-                bool problem = !reply.Success || missing.Length > 0 || forbidden.Length > 0;
+                bool problem = !reply.Success || missing.Length > 0 || forbidden.Length > 0 || noAlternative;
                 bool setup = (bool?)item["setup"] ?? (tool is "server_status" or "login");
                 if (truncated || blocker != null || (problem && setup && !optional))
                     status = "blocked";
@@ -131,6 +135,7 @@ public static class ScenarioRunner
                 if (!reply.Success) reasons.Add("Tool error");
                 reasons.AddRange(missing.Select(x => "missing: " + x));
                 reasons.AddRange(forbidden.Select(x => "found: " + x));
+                if (noAlternative) reasons.Add("no any_of alternative matched");
                 detail = reasons.Count == 0 ? "passed" : Clip(string.Join(", ", reasons), 420) + " | " +
                     Evidence(text, blocker ?? forbidden.FirstOrDefault());
                 if (status == "fail") failures++;

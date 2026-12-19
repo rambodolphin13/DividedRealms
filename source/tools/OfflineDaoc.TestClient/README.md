@@ -22,7 +22,7 @@ Check `server_status` for the selected install, port, tester and server builds a
 ## Results and replay
 
 - A scenario contains a `steps` or `client` array. Each action can include `expect`, `forbid`, `issues`,
-  and `blocked_if` (game replies that mean a prerequisite is missing). A failed `setup: true` step is
+  and `blocked_if` (game replies that mean a prerequisite is missing). `any_of` lists alternatives (`[{"expect": [...], "forbid": [...]}, ...]`) for a result that may rightly differ between runs: one of them must match. A failed `setup: true` step is
   blocked, as are login and server checks by default. A failed `required: true` step blocks later
   actions. Use `optional: true` for spare actions such as a repeated fight when the target may already be dead.
 - The process exits nonzero if a step fails or is blocked. The optional JSON report is updated after
