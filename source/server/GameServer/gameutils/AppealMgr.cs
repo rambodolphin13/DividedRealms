@@ -43,7 +43,7 @@ namespace DOL.GS.Appeal
             }
 
             _appealCache.Clear();
-            List<DbAppeal> allAppeals = DOLDB<DbAppeal>.SelectAllObjects();
+            IList<DbAppeal> allAppeals = DOLDB<DbAppeal>.SelectAllObjects();
 
             foreach (DbAppeal appeal in allAppeals)
                 _appealCache.TryAdd(appeal.Account, appeal);
