@@ -1,0 +1,16 @@
+{
+  "about": "Owner settings batch, answers of 2026-12-18 (GOALS section 3a, rows D1 and D2). XP loss on PvE death off as live 1.126 (pve_exp_loss_level above the level cap, which also stops gravestones); house rent off as live 1.127; PvE run speed 125% on; a lost relic returns after 2 hours; keep and tower claim need 1 (owner's own number, live is 4 and 2; towers use claim_num / 2); live keep bonuses, keep upgrade timer and supply-chain teleport on; personal mounts ride at hastener speed 170% (DR-690).",
+  "issue": "DR-718",
+  "edits": [
+    {"table": "ServerProperty", "where": {"Key": "pve_exp_loss_level", "Value": "6"}, "set": {"Value": "51"}, "expect": 1},
+    {"table": "ServerProperty", "where": {"Key": "rent_due_days", "Value": "7"}, "set": {"Value": "0"}, "expect": 1},
+    {"table": "ServerProperty", "where": {"Key": "enable_pve_speed", "Value": "false"}, "set": {"Value": "True"}, "expect": 1},
+    {"table": "ServerProperty", "where": {"Key": "Relic_Return_Time", "Value": "1200"}, "set": {"Value": "7200"}, "expect": 1},
+    {"table": "ServerProperty", "where": {"Key": "claim_num", "Value": "8"}, "set": {"Value": "1"}, "expect": 1},
+    {"table": "ServerProperty", "where": {"Key": "use_live_keep_bonuses", "Value": "False"}, "set": {"Value": "True"}, "expect": 1},
+    {"table": "ServerProperty", "where": {"Key": "enable_keep_upgrade_timer", "Value": "False"}, "set": {"Value": "True"}, "expect": 1},
+    {"table": "ServerProperty", "where": {"Key": "use_supply_chain", "Value": "False"}, "set": {"Value": "True"}, "expect": 1},
+    {"table": "ServerProperty", "where": {"Key": "mount_under_level_35_speed", "Value": "135"}, "set": {"Value": "170"}, "expect": 1},
+    {"table": "ServerProperty", "where": {"Key": "mount_over_level_35_speed", "Value": "145"}, "set": {"Value": "170"}, "expect": 1}
+  ]
+}
