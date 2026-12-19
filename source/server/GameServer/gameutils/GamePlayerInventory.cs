@@ -723,7 +723,7 @@ namespace DOL.GS
 
         private bool CheckItemClassRestriction(DbInventoryItem item, eInventorySlot slot)
         {
-            if (item == null || string.IsNullOrEmpty(item.AllowedClasses) || m_player.Client.Account.PrivLevel > 1)
+            if (item == null || !ClassItemRules.LocksClasses(item.Template) || m_player.Client.Account.PrivLevel > 1)
                 return true;
 
             if (slot is > eInventorySlot.MaxEquipable or (>= eInventorySlot.FirstBackpack and <= eInventorySlot.LastBackpack))
