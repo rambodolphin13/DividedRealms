@@ -786,6 +786,7 @@ namespace DOL.UnitTests
         {
             public readonly List<byte> States = new();
             public readonly List<byte> Emotes = new();
+            public GamePlayer Observer => m_gameClient.Player;
             public PosePackets(GameClient client) : base(client) { }
 
             public override void SendObjectUpdate(GameObject obj, bool udp = true)
@@ -821,7 +822,8 @@ namespace DOL.UnitTests
             Field(typeof(GameBot), bot, "<IsTemporaryGroupHelper>k__BackingField", temporary);
             bot.CurrentRegion = region;
             var viewers = new List<GamePlayer>();
-            Field(typeof(GameObject), bot, "_objectInRadiusCachesLock", new System.Threading.Lock());
+            FieldInfo cacheLock = typeof(GameObject).GetField("_objectInRadiusCachesLock", Hidden);
+            cacheLock.SetValue(bot, Activator.CreateInstance(cacheLock.FieldType));
             FieldInfo caches = typeof(GameObject).GetField("_objectsInRadiusCaches", Hidden);
             var cache = (IDictionary)Activator.CreateInstance(caches.FieldType);
             cache.Add(eGameObjectType.PLAYER, Activator.CreateInstance(caches.FieldType.GetGenericArguments()[1],
@@ -851,6 +853,8 @@ namespace DOL.UnitTests
                 PosePackets first = Viewer();
                 PosePackets legacy = Viewer(GameClient.eClientVersion.Version1127);
                 PosePackets loading = Viewer(playing: false);
+                PosePackets departed = Viewer();
+                departed.Observer.CurrentRegion = null; // Still in the radius cache, already out of view.
                 Assert.That(temporary ? bot.BeginTemporaryCompanionRest() : bot.BeginRecoveryRest(), Is.True);
                 bot.BeginRecoveryRest();
                 Assert.That(first.States, Is.EqualTo(new byte[] { 0x10 }));
@@ -880,6 +884,8 @@ namespace DOL.UnitTests
                 Assert.That(legacy.Emotes, Is.EqualTo(new byte[] { 240, 241 }));
                 Assert.That(loading.States, Is.Empty);
                 Assert.That(loading.Emotes, Is.Empty);
+                Assert.That(departed.States, Is.Empty);
+                Assert.That(departed.Emotes, Is.Empty);
 
                 GS.ServerProperties.Properties.BOT_SHOW_AS_PLAYERS = false;
                 bot.BeginRecoveryRest();
