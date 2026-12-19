@@ -150,15 +150,10 @@ namespace DOL.GS
             if (lot == RealmExchangeBroker.AlbionOwnerLot) return eRealm.Albion;
             if (lot == RealmExchangeBroker.MidgardOwnerLot) return eRealm.Midgard;
             if (lot == RealmExchangeBroker.HiberniaOwnerLot) return eRealm.Hibernia;
-            if (lot > 0)
-            {
-                if (lot <= 1382)
-                    return eRealm.Albion;
-                else if (lot <= 2573)
-                    return eRealm.Midgard;
-                else if (lot <= 4398)
-                    return eRealm.Hibernia;
-            }
+            // The house knows its realm. Fixed lot number ranges (1382 / 2573 / 4398) do not match our housing zones
+            // (Albion 1-1800, Midgard 2001-3800, Hibernia 4001-5800) and put most lots in the wrong realm (OpenDAoC #106).
+            if (lot > 0 && Housing.HouseMgr.GetHouse(lot) is { } house)
+                return house.Realm;
 
             return eRealm.None;
         }
