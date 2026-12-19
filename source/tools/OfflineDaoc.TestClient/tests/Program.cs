@@ -33,6 +33,18 @@ Check(!journal.Read(449).DeathOf(55, 88).Dead && !journal.Read(449).DeathOf(99, 
 journal.Record(451, "death", new Dictionary<string, object> { ["killer"] = 88, ["oid"] = 77 });
 Check(journal.Read(450).DeathOf(77, 88).ByPlayer, "explicit death event");
 
+// DR-719: with the default size a long run (several actions, 60,000 events) is still read whole from cursor 0.
+var longRun = new EventJournal();
+longRun.Record(1, "message", new { text = "Trial begins" });
+for (int action = 0; action < 6; action++)
+{
+    longRun.BeginAction();
+    for (int i = 0; i < 10_000; i++)
+        longRun.Record(i, "combat", new Dictionary<string, object> { ["attacker"] = 1, ["defender"] = 2, ["health"] = 50 });
+}
+var whole = longRun.Read(0, new HashSet<string> { "message" });
+Check(whole.Dropped == 0 && whole.Events.Count == 1, "a long run keeps its first message");
+
 string root = Directory.CreateTempSubdirectory("tester-fixture-").FullName;
 try
 {

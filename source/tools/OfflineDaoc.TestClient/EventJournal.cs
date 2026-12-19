@@ -2,7 +2,10 @@ namespace OfflineDaoc.TestClient;
 
 // Sequence assignment, retention and snapshots share one lock. A reader must never see a cursor for a
 // packet which hasn't been inserted yet. Retain the current action through all of its interactive pages.
-public sealed class EventJournal(int capacity = 5000, int actionLimit = 50000)
+// DR-719: 5,000 events was less than one Master Level group trial (about 6,000), so the final
+// "was the trial won" read over the whole run came back truncated and every such scenario ended BLOCKED.
+// A run now keeps 100,000 events (a few tens of MB at most) before the oldest are dropped.
+public sealed class EventJournal(int capacity = 100_000, int actionLimit = 250_000)
 {
     readonly LinkedList<GameEvent> _events = new();
     long _seq, _actionStart = long.MaxValue;
