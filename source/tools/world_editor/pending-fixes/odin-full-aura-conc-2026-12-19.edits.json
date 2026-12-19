@@ -1,0 +1,7 @@
+{
+ "about": "Valkyrie Odin's Full Aura (spell 65118, Odin's Will 44) becomes a concentration buff as on daoc.gg (owner answer 2026-12-18, O17 Q19, board row D6; DR-558). The planner gives no concentration cost and the server needs one above zero, so the cost is 1 (owner OK 2026-12-19). Duration 600 -> 0 so it lasts while the Valkyrie holds it; power, cast time, range and the proc are unchanged. Ranks 1-4 (65114-65117) stay timed 10 min as on live.",
+ "issue": "DR-558",
+ "edits": [
+  {"table": "Spell", "where": {"SpellID": 65118, "Concentration": 0, "Duration": 600}, "set": {"Concentration": 1, "Duration": 0}, "expect": 1}
+ ]
+}
