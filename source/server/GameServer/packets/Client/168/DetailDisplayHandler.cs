@@ -1275,7 +1275,7 @@ namespace DOL.GS.PacketHandler.Client.v168
 
 		public void WriteUsableClasses(IList<string> output, DbItemTemplate item, GameClient client)
 		{
-			if (string.IsNullOrEmpty(item.AllowedClasses))
+			if (!ClassItemRules.LocksClasses(item))
 				return;
 
 			output.Add(LanguageMgr.GetTranslation(client.Account.Language, "DetailDisplayHandler.WriteUsableClasses.UsableBy"));

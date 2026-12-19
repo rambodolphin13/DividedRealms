@@ -21,6 +21,21 @@ namespace DOL.UnitTests
         }
 
         [Test]
+        public void ChampionWeaponsCarryNoClassLock()
+        {
+            // DR-571 (owner 12-18): the class list stays as "made for", so the Weaponmaster still offers by class,
+            // but it no longer stops another class from equipping the weapon or shows in its delve.
+            DbItemTemplate staff = Weapon("Ansuz_Bonedancer_Staff", "Ansuz Bonedancer Staff", 2, "27;29;30;59");
+            Assert.That(ClassItemRules.LocksClasses(staff), Is.False);
+            Assert.That(ChampionWeapons.AllowsClass(staff, 30), Is.True, "still made for the Bonedancer");
+            Assert.That(ChampionWeapons.AllowsClass(staff, 21), Is.False);
+
+            Assert.That(ClassItemRules.LocksClasses(Weapon("epic_robe", "Epic Robe", 2, "30", package: "epic")), Is.True, "other items keep their lock");
+            Assert.That(ClassItemRules.LocksClasses(Weapon("open_sword", "Sword", 2, "0", package: "dolpubdb")), Is.False);
+            Assert.That(ClassItemRules.LocksClasses(null), Is.False);
+        }
+
+        [Test]
         public void OnlyTheClassAndRealmSeeTheirWeapons()
         {
             var all = new List<DbItemTemplate>

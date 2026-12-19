@@ -499,7 +499,7 @@ namespace DOL.GS
 
         protected virtual void WriteUsableClasses(List<string> output, GameClient client)
         {
-            if (string.IsNullOrEmpty(AllowedClasses))
+            if (!ClassItemRules.LocksClasses(Template))
                 return;
 
             output.Add(LanguageMgr.GetTranslation(client.Account.Language, "DetailDisplayHandler.WriteUsableClasses.UsableBy"));
