@@ -165,6 +165,17 @@ def quest_row(ch, cls, reward):
     steps = ch["steps"]
     n = len(steps)
     source_texts = [ch["accept"]] + [""] * (n - 1)
+    target_texts = [s["said"] for s in steps]
+    journals = [s["journal"] for s in steps]
+    for i, s in enumerate(steps[:-1]):
+        # DataQuest says nothing when a whisper step advances (OnPlayerWhisper); the new step's SourceText is said
+        # by the NPC that advanced it, so a whisper's answer goes there.
+        if s["type"] == WHISPER:
+            source_texts[i + 1], target_texts[i] = s["said"], ""
+        # a search step advances with no NPC to speak (QuestCommandCompleted), so what it finds opens the next
+        # journal step instead
+        if s["type"] == SEARCH:
+            journals[i + 1], target_texts[i] = s["said"] + " " + journals[i + 1], ""
     return {
         "Name": ch["name"],
         "StartType": 0,
@@ -175,11 +186,11 @@ def quest_row(ch, cls, reward):
         "SourceName": pipes(ch["searches"]),
         "SourceText": pipes(source_texts),
         "StepType": pipes(str(s["type"]) for s in steps),
-        "StepText": pipes(s["journal"] for s in steps),
+        "StepText": pipes(journals),
         "StepItemTemplates": pipes(s["item"] for s in steps),
         "AdvanceText": pipes(s["advance"] for s in steps),
         "TargetName": pipes(s["target"] for s in steps),
-        "TargetText": pipes(s["said"] for s in steps),
+        "TargetText": pipes(target_texts),
         "CollectItemTemplate": pipes(s["collect"] for s in steps),
         "MaxCount": 1,
         "MinLevel": ch["min"],
