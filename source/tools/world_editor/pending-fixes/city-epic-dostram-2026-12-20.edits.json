@@ -1,0 +1,754 @@
+{
+ "about": "Albion city epics 1-5 on Dostram's path: Lost Passages, Haunted Hills, Which Difwych?, Coat for a Turncoat, Bait for a Bandit for Mercenary, Cabalist and Infiltrator. Dostram placed in Camelot, Gregg Miller, Captain Taff, Mick, three caravan ambushers and a visible shady pilferer added; six quest items. Chapter 6 needs an instance and is not here. DR-659 / D8.",
+ "issue": "DR-659",
+ "edits": [
+  {
+   "recipe": "item",
+   "id": "dr_epic_gregg_book",
+   "like": "cq_ajniollia_s_scrolls",
+   "name": "Gregg's Book of Passages"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_salizern_notes",
+   "like": "cq_aegan_s_letter",
+   "name": "Salizern's Notes"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_sealed_difwych_letter",
+   "like": "cq_aegan_s_letter",
+   "name": "Sealed Difwych Letter"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_daffyd_letter",
+   "like": "cq_aegan_s_letter",
+   "name": "Daffyd's Letter"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_taff_earring",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Taff's Earring"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_mick_letter",
+   "like": "cq_aegan_s_letter",
+   "name": "Mick's Letter"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Dostram",
+   "at": [
+    10,
+    32550,
+    27000,
+    7995,
+    0
+   ],
+   "set": {
+    "Flags": 16,
+    "Level": 50
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Guy Reed",
+   "name": "Gregg Miller",
+   "at": [
+    1,
+    530806,
+    477719,
+    2232,
+    0
+   ],
+   "set": {
+    "NPCTemplateID": -1,
+    "Level": 20,
+    "Flags": 16,
+    "Guild": ""
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Shady Pilferer",
+   "name": "shady pilferer",
+   "level": 6,
+   "at": [
+    1,
+    534100,
+    472900,
+    2654,
+    0
+   ],
+   "set": {
+    "NPCTemplateID": -1,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Flags": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "forest smuggler",
+   "name": "Captain Taff",
+   "level": 22,
+   "at": [
+    1,
+    534400,
+    410400,
+    5629,
+    0
+   ],
+   "set": {
+    "NPCTemplateID": -1,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "bandit leader",
+   "name": "Mick",
+   "level": 27,
+   "at": [
+    1,
+    525900,
+    615200,
+    1790,
+    0
+   ],
+   "set": {
+    "NPCTemplateID": -1,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "bandit henchman",
+   "name": "caravan ambusher",
+   "level": 25,
+   "at": [
+    1,
+    525500,
+    615500,
+    1790,
+    0
+   ],
+   "count": 3,
+   "spread": 250,
+   "set": {
+    "NPCTemplateID": -1,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Lost Passages",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "passages",
+    "Description": "<Player>, a friend of mine in Ludlow has lost something that should never have left his keeping: a book of hidden [passages]. Will you help him?",
+    "SourceName": "SEARCH;2;You look through Gregg Miller's room.;1;530806;477719;400;5",
+    "SourceText": "Gregg Miller keeps rooms at the tavern in Ludlow. Go and ask him what happened.||||",
+    "StepType": "4|8|0|2|5",
+    "StepText": "Find Gregg Miller at the tavern in Ludlow, Black Mountains South.|Search Gregg Miller's room in the Ludlow tavern.|Muddy footprints lead out the back of the tavern and north along the treeline. Follow the tracks north behind the Ludlow tavern and catch the thief.|Bring the book of passages to Dostram in Camelot.|Speak with Dostram again.",
+    "StepItemTemplates": "||dr_epic_gregg_book||",
+    "AdvanceText": "||||",
+    "TargetName": "Gregg Miller;1||shady pilferer;1|Dostram;10|Dostram;10",
+    "TargetText": "Dostram sent you? Thank the stars. My book of passages is gone from my room. Have a look around and /search the room for whatever the thief left.||The pilferer falls, still clutching Gregg's book of passages.|Good. This book stays with me now; Gregg will understand. Speak with me again.|",
+    "CollectItemTemplate": "|||dr_epic_gregg_book|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46983",
+    "FinishText": "You move quietly and ask no foolish questions, <Player>. I like that. Wear this.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Mercenary"
+    ]
+   },
+   "unless": {
+    "Name": "Lost Passages",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Mercenary"
+    ]
+   },
+   "why": "Lost Passages (city epic 1, level 5) for Mercenary: reward lv46983"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Lost Passages",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "passages",
+    "Description": "<Player>, a friend of mine in Ludlow has lost something that should never have left his keeping: a book of hidden [passages]. Will you help him?",
+    "SourceName": "SEARCH;2;You look through Gregg Miller's room.;1;530806;477719;400;5",
+    "SourceText": "Gregg Miller keeps rooms at the tavern in Ludlow. Go and ask him what happened.||||",
+    "StepType": "4|8|0|2|5",
+    "StepText": "Find Gregg Miller at the tavern in Ludlow, Black Mountains South.|Search Gregg Miller's room in the Ludlow tavern.|Muddy footprints lead out the back of the tavern and north along the treeline. Follow the tracks north behind the Ludlow tavern and catch the thief.|Bring the book of passages to Dostram in Camelot.|Speak with Dostram again.",
+    "StepItemTemplates": "||dr_epic_gregg_book||",
+    "AdvanceText": "||||",
+    "TargetName": "Gregg Miller;1||shady pilferer;1|Dostram;10|Dostram;10",
+    "TargetText": "Dostram sent you? Thank the stars. My book of passages is gone from my room. Have a look around and /search the room for whatever the thief left.||The pilferer falls, still clutching Gregg's book of passages.|Good. This book stays with me now; Gregg will understand. Speak with me again.|",
+    "CollectItemTemplate": "|||dr_epic_gregg_book|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46943",
+    "FinishText": "You move quietly and ask no foolish questions, <Player>. I like that. Wear this.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Cabalist"
+    ]
+   },
+   "unless": {
+    "Name": "Lost Passages",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Cabalist"
+    ]
+   },
+   "why": "Lost Passages (city epic 1, level 5) for Cabalist: reward lv46943"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Lost Passages",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "passages",
+    "Description": "<Player>, a friend of mine in Ludlow has lost something that should never have left his keeping: a book of hidden [passages]. Will you help him?",
+    "SourceName": "SEARCH;2;You look through Gregg Miller's room.;1;530806;477719;400;5",
+    "SourceText": "Gregg Miller keeps rooms at the tavern in Ludlow. Go and ask him what happened.||||",
+    "StepType": "4|8|0|2|5",
+    "StepText": "Find Gregg Miller at the tavern in Ludlow, Black Mountains South.|Search Gregg Miller's room in the Ludlow tavern.|Muddy footprints lead out the back of the tavern and north along the treeline. Follow the tracks north behind the Ludlow tavern and catch the thief.|Bring the book of passages to Dostram in Camelot.|Speak with Dostram again.",
+    "StepItemTemplates": "||dr_epic_gregg_book||",
+    "AdvanceText": "||||",
+    "TargetName": "Gregg Miller;1||shady pilferer;1|Dostram;10|Dostram;10",
+    "TargetText": "Dostram sent you? Thank the stars. My book of passages is gone from my room. Have a look around and /search the room for whatever the thief left.||The pilferer falls, still clutching Gregg's book of passages.|Good. This book stays with me now; Gregg will understand. Speak with me again.|",
+    "CollectItemTemplate": "|||dr_epic_gregg_book|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46967",
+    "FinishText": "You move quietly and ask no foolish questions, <Player>. I like that. Wear this.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Infiltrator"
+    ]
+   },
+   "unless": {
+    "Name": "Lost Passages",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Infiltrator"
+    ]
+   },
+   "why": "Lost Passages (city epic 1, level 5) for Infiltrator: reward lv46967"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Haunted Hills",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "haunted hills",
+    "Description": "Strange lights burn at night in the hills west of Humberton, <Player>. The farmers call them the [haunted hills]. I call it someone's work.",
+    "SourceName": "",
+    "SourceText": "Start at Humberton Castle. Steward Willie hears every rumor; whisper events to him.|Events? The only event worth the name is the lights in the western hills. Captain Ryder in the village has the whole story; whisper story to him.|The story? A summoner named Salizern calls up the dead in the hills west of here, mostly by night. Stop him, and bring Dostram whatever he carries.||",
+    "StepType": "6|6|0|2|5",
+    "StepText": "Find Steward Willie in Humberton Castle and /whisper events to him.|Find Captain Ryder in Humberton village and /whisper story to him.|Defeat Summoner Salizern in the hills west of Humberton. He is said to walk by night.|Bring Salizern's notes to Dostram in Camelot.|Speak with Dostram again.",
+    "StepItemTemplates": "||dr_epic_salizern_notes||",
+    "AdvanceText": "events|story|||",
+    "TargetName": "Steward Willie;1|Captain Ryder;1|Summoner Salizern;1|Dostram;10|Dostram;10",
+    "TargetText": "||Salizern falls. His notes are full of the names of the old stones.|Stones again. Speak with me again.|",
+    "CollectItemTemplate": "|||dr_epic_salizern_notes|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46984",
+    "FinishText": "These notes will keep me busy for weeks. Take this for your trouble, <Player>.",
+    "QuestDependency": "Lost Passages",
+    "AllowedClasses": [
+     "Mercenary"
+    ]
+   },
+   "unless": {
+    "Name": "Haunted Hills",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Mercenary"
+    ]
+   },
+   "why": "Haunted Hills (city epic 2, level 10) for Mercenary: reward lv46984"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Haunted Hills",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "haunted hills",
+    "Description": "Strange lights burn at night in the hills west of Humberton, <Player>. The farmers call them the [haunted hills]. I call it someone's work.",
+    "SourceName": "",
+    "SourceText": "Start at Humberton Castle. Steward Willie hears every rumor; whisper events to him.|Events? The only event worth the name is the lights in the western hills. Captain Ryder in the village has the whole story; whisper story to him.|The story? A summoner named Salizern calls up the dead in the hills west of here, mostly by night. Stop him, and bring Dostram whatever he carries.||",
+    "StepType": "6|6|0|2|5",
+    "StepText": "Find Steward Willie in Humberton Castle and /whisper events to him.|Find Captain Ryder in Humberton village and /whisper story to him.|Defeat Summoner Salizern in the hills west of Humberton. He is said to walk by night.|Bring Salizern's notes to Dostram in Camelot.|Speak with Dostram again.",
+    "StepItemTemplates": "||dr_epic_salizern_notes||",
+    "AdvanceText": "events|story|||",
+    "TargetName": "Steward Willie;1|Captain Ryder;1|Summoner Salizern;1|Dostram;10|Dostram;10",
+    "TargetText": "||Salizern falls. His notes are full of the names of the old stones.|Stones again. Speak with me again.|",
+    "CollectItemTemplate": "|||dr_epic_salizern_notes|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46944",
+    "FinishText": "These notes will keep me busy for weeks. Take this for your trouble, <Player>.",
+    "QuestDependency": "Lost Passages",
+    "AllowedClasses": [
+     "Cabalist"
+    ]
+   },
+   "unless": {
+    "Name": "Haunted Hills",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Cabalist"
+    ]
+   },
+   "why": "Haunted Hills (city epic 2, level 10) for Cabalist: reward lv46944"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Haunted Hills",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "haunted hills",
+    "Description": "Strange lights burn at night in the hills west of Humberton, <Player>. The farmers call them the [haunted hills]. I call it someone's work.",
+    "SourceName": "",
+    "SourceText": "Start at Humberton Castle. Steward Willie hears every rumor; whisper events to him.|Events? The only event worth the name is the lights in the western hills. Captain Ryder in the village has the whole story; whisper story to him.|The story? A summoner named Salizern calls up the dead in the hills west of here, mostly by night. Stop him, and bring Dostram whatever he carries.||",
+    "StepType": "6|6|0|2|5",
+    "StepText": "Find Steward Willie in Humberton Castle and /whisper events to him.|Find Captain Ryder in Humberton village and /whisper story to him.|Defeat Summoner Salizern in the hills west of Humberton. He is said to walk by night.|Bring Salizern's notes to Dostram in Camelot.|Speak with Dostram again.",
+    "StepItemTemplates": "||dr_epic_salizern_notes||",
+    "AdvanceText": "events|story|||",
+    "TargetName": "Steward Willie;1|Captain Ryder;1|Summoner Salizern;1|Dostram;10|Dostram;10",
+    "TargetText": "||Salizern falls. His notes are full of the names of the old stones.|Stones again. Speak with me again.|",
+    "CollectItemTemplate": "|||dr_epic_salizern_notes|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46968",
+    "FinishText": "These notes will keep me busy for weeks. Take this for your trouble, <Player>.",
+    "QuestDependency": "Lost Passages",
+    "AllowedClasses": [
+     "Infiltrator"
+    ]
+   },
+   "unless": {
+    "Name": "Haunted Hills",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Infiltrator"
+    ]
+   },
+   "why": "Haunted Hills (city epic 2, level 10) for Infiltrator: reward lv46968"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Which Difwych?",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "Difwych",
+    "Description": "A sealed text has been stolen from us, <Player>, and one of the Difwych brothers has it. But which [Difwych]?",
+    "SourceName": "",
+    "SourceText": "Hunter Derwyn knows the brothers. Find him in Camelot Hills and whisper Difwych brothers to him.|The Difwych brothers? Cleddyf is harmless enough, but Cilydd and Daffyd are trouble. Ask Cleddyf where they have gone; he camps to the northeast.||||",
+    "StepType": "6|4|0|0|2|5",
+    "StepText": "Find Hunter Derwyn in Camelot Hills and /whisper Difwych brothers to him.|Find Cleddyf Difwych northeast of Hunter Derwyn and ask after his brothers.|Find Cilydd Difwych east of Cleddyf's camp and take the sealed letter.|Find Daffyd Difwych farther east and defeat him.|Bring Daffyd's letter to Dostram in Camelot.|Speak with Dostram again.",
+    "StepItemTemplates": "||dr_epic_sealed_difwych_letter|dr_epic_daffyd_letter||",
+    "AdvanceText": "Difwych brothers|||||",
+    "TargetName": "Hunter Derwyn;1|Cleddyf Difwych;1|Cilydd Difwych;1|Daffyd Difwych;1|Dostram;10|Dostram;10",
+    "TargetText": "|My brothers? Cilydd went east with a sealed letter, and Daffyd waits for it farther on. Do not tell them I said so.|Cilydd falls. The sealed letter he carried is addressed to Daffyd.|Daffyd falls, and with him a second letter written in Dostram's own cipher.|My own cipher, in a Difwych's hand. Speak with me again.|",
+    "CollectItemTemplate": "||||dr_epic_daffyd_letter|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46985",
+    "FinishText": "Someone close to me is talking, <Player>. That is a problem for another day. This is for today.",
+    "QuestDependency": "Haunted Hills",
+    "AllowedClasses": [
+     "Mercenary"
+    ]
+   },
+   "unless": {
+    "Name": "Which Difwych?",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Mercenary"
+    ]
+   },
+   "why": "Which Difwych? (city epic 3, level 15) for Mercenary: reward lv46985"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Which Difwych?",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "Difwych",
+    "Description": "A sealed text has been stolen from us, <Player>, and one of the Difwych brothers has it. But which [Difwych]?",
+    "SourceName": "",
+    "SourceText": "Hunter Derwyn knows the brothers. Find him in Camelot Hills and whisper Difwych brothers to him.|The Difwych brothers? Cleddyf is harmless enough, but Cilydd and Daffyd are trouble. Ask Cleddyf where they have gone; he camps to the northeast.||||",
+    "StepType": "6|4|0|0|2|5",
+    "StepText": "Find Hunter Derwyn in Camelot Hills and /whisper Difwych brothers to him.|Find Cleddyf Difwych northeast of Hunter Derwyn and ask after his brothers.|Find Cilydd Difwych east of Cleddyf's camp and take the sealed letter.|Find Daffyd Difwych farther east and defeat him.|Bring Daffyd's letter to Dostram in Camelot.|Speak with Dostram again.",
+    "StepItemTemplates": "||dr_epic_sealed_difwych_letter|dr_epic_daffyd_letter||",
+    "AdvanceText": "Difwych brothers|||||",
+    "TargetName": "Hunter Derwyn;1|Cleddyf Difwych;1|Cilydd Difwych;1|Daffyd Difwych;1|Dostram;10|Dostram;10",
+    "TargetText": "|My brothers? Cilydd went east with a sealed letter, and Daffyd waits for it farther on. Do not tell them I said so.|Cilydd falls. The sealed letter he carried is addressed to Daffyd.|Daffyd falls, and with him a second letter written in Dostram's own cipher.|My own cipher, in a Difwych's hand. Speak with me again.|",
+    "CollectItemTemplate": "||||dr_epic_daffyd_letter|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46945",
+    "FinishText": "Someone close to me is talking, <Player>. That is a problem for another day. This is for today.",
+    "QuestDependency": "Haunted Hills",
+    "AllowedClasses": [
+     "Cabalist"
+    ]
+   },
+   "unless": {
+    "Name": "Which Difwych?",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Cabalist"
+    ]
+   },
+   "why": "Which Difwych? (city epic 3, level 15) for Cabalist: reward lv46945"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Which Difwych?",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "Difwych",
+    "Description": "A sealed text has been stolen from us, <Player>, and one of the Difwych brothers has it. But which [Difwych]?",
+    "SourceName": "",
+    "SourceText": "Hunter Derwyn knows the brothers. Find him in Camelot Hills and whisper Difwych brothers to him.|The Difwych brothers? Cleddyf is harmless enough, but Cilydd and Daffyd are trouble. Ask Cleddyf where they have gone; he camps to the northeast.||||",
+    "StepType": "6|4|0|0|2|5",
+    "StepText": "Find Hunter Derwyn in Camelot Hills and /whisper Difwych brothers to him.|Find Cleddyf Difwych northeast of Hunter Derwyn and ask after his brothers.|Find Cilydd Difwych east of Cleddyf's camp and take the sealed letter.|Find Daffyd Difwych farther east and defeat him.|Bring Daffyd's letter to Dostram in Camelot.|Speak with Dostram again.",
+    "StepItemTemplates": "||dr_epic_sealed_difwych_letter|dr_epic_daffyd_letter||",
+    "AdvanceText": "Difwych brothers|||||",
+    "TargetName": "Hunter Derwyn;1|Cleddyf Difwych;1|Cilydd Difwych;1|Daffyd Difwych;1|Dostram;10|Dostram;10",
+    "TargetText": "|My brothers? Cilydd went east with a sealed letter, and Daffyd waits for it farther on. Do not tell them I said so.|Cilydd falls. The sealed letter he carried is addressed to Daffyd.|Daffyd falls, and with him a second letter written in Dostram's own cipher.|My own cipher, in a Difwych's hand. Speak with me again.|",
+    "CollectItemTemplate": "||||dr_epic_daffyd_letter|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46969",
+    "FinishText": "Someone close to me is talking, <Player>. That is a problem for another day. This is for today.",
+    "QuestDependency": "Haunted Hills",
+    "AllowedClasses": [
+     "Infiltrator"
+    ]
+   },
+   "unless": {
+    "Name": "Which Difwych?",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Infiltrator"
+    ]
+   },
+   "why": "Which Difwych? (city epic 3, level 15) for Infiltrator: reward lv46969"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Coat for a Turncoat",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "turncoat",
+    "Description": "The cipher came from one of our own, <Player>. A [turncoat] named Taff sells our secrets in the north.",
+    "SourceName": "",
+    "SourceText": "Go to Swanton Keep in Black Mountains North and find Timmo. Whisper my name to him so he knows you.|Dostram sent you, then. Captain Taff hides with the smugglers in the woods east of Snowdonia Station. He wears an earring Dostram gave him in better days. Bring it to me.||",
+    "StepType": "6|0|2|5",
+    "StepText": "Find Timmo at Swanton Keep and /whisper Dostram to him.|Hunt down Captain Taff in the woods east of Snowdonia Station.|Bring Taff's earring to Timmo at Swanton Keep.|Return to Dostram in Camelot.",
+    "StepItemTemplates": "|dr_epic_taff_earring||",
+    "AdvanceText": "Dostram|||",
+    "TargetName": "Timmo;1|Captain Taff;1|Timmo;1|Dostram;10",
+    "TargetText": "|Taff falls. You take the earring from his ear.|That's the one. Tell Dostram the coat is cut.|",
+    "CollectItemTemplate": "||dr_epic_taff_earring|",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46986",
+    "FinishText": "So Taff is done. Good. Wear this, <Player>, and remember what happens to turncoats.",
+    "QuestDependency": "Which Difwych?",
+    "AllowedClasses": [
+     "Mercenary"
+    ]
+   },
+   "unless": {
+    "Name": "Coat for a Turncoat",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Mercenary"
+    ]
+   },
+   "why": "Coat for a Turncoat (city epic 4, level 20) for Mercenary: reward lv46986"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Coat for a Turncoat",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "turncoat",
+    "Description": "The cipher came from one of our own, <Player>. A [turncoat] named Taff sells our secrets in the north.",
+    "SourceName": "",
+    "SourceText": "Go to Swanton Keep in Black Mountains North and find Timmo. Whisper my name to him so he knows you.|Dostram sent you, then. Captain Taff hides with the smugglers in the woods east of Snowdonia Station. He wears an earring Dostram gave him in better days. Bring it to me.||",
+    "StepType": "6|0|2|5",
+    "StepText": "Find Timmo at Swanton Keep and /whisper Dostram to him.|Hunt down Captain Taff in the woods east of Snowdonia Station.|Bring Taff's earring to Timmo at Swanton Keep.|Return to Dostram in Camelot.",
+    "StepItemTemplates": "|dr_epic_taff_earring||",
+    "AdvanceText": "Dostram|||",
+    "TargetName": "Timmo;1|Captain Taff;1|Timmo;1|Dostram;10",
+    "TargetText": "|Taff falls. You take the earring from his ear.|That's the one. Tell Dostram the coat is cut.|",
+    "CollectItemTemplate": "||dr_epic_taff_earring|",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46946",
+    "FinishText": "So Taff is done. Good. Wear this, <Player>, and remember what happens to turncoats.",
+    "QuestDependency": "Which Difwych?",
+    "AllowedClasses": [
+     "Cabalist"
+    ]
+   },
+   "unless": {
+    "Name": "Coat for a Turncoat",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Cabalist"
+    ]
+   },
+   "why": "Coat for a Turncoat (city epic 4, level 20) for Cabalist: reward lv46946"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Coat for a Turncoat",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "turncoat",
+    "Description": "The cipher came from one of our own, <Player>. A [turncoat] named Taff sells our secrets in the north.",
+    "SourceName": "",
+    "SourceText": "Go to Swanton Keep in Black Mountains North and find Timmo. Whisper my name to him so he knows you.|Dostram sent you, then. Captain Taff hides with the smugglers in the woods east of Snowdonia Station. He wears an earring Dostram gave him in better days. Bring it to me.||",
+    "StepType": "6|0|2|5",
+    "StepText": "Find Timmo at Swanton Keep and /whisper Dostram to him.|Hunt down Captain Taff in the woods east of Snowdonia Station.|Bring Taff's earring to Timmo at Swanton Keep.|Return to Dostram in Camelot.",
+    "StepItemTemplates": "|dr_epic_taff_earring||",
+    "AdvanceText": "Dostram|||",
+    "TargetName": "Timmo;1|Captain Taff;1|Timmo;1|Dostram;10",
+    "TargetText": "|Taff falls. You take the earring from his ear.|That's the one. Tell Dostram the coat is cut.|",
+    "CollectItemTemplate": "||dr_epic_taff_earring|",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46970",
+    "FinishText": "So Taff is done. Good. Wear this, <Player>, and remember what happens to turncoats.",
+    "QuestDependency": "Which Difwych?",
+    "AllowedClasses": [
+     "Infiltrator"
+    ]
+   },
+   "unless": {
+    "Name": "Coat for a Turncoat",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Infiltrator"
+    ]
+   },
+   "why": "Coat for a Turncoat (city epic 4, level 20) for Infiltrator: reward lv46970"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Bait for a Bandit",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "bait",
+    "Description": "The bandits on the Campacorentin road answer to someone, <Player>, and I mean to draw him out. I need someone to play [bait].",
+    "SourceName": "",
+    "SourceText": "Report to Lord Ulfwych at Caer Ulfwych in Campacorentin Forest. His caravan needs a guard.||||||",
+    "StepType": "4|0|0|0|0|2|5",
+    "StepText": "Report to Lord Ulfwych at Caer Ulfwych in Campacorentin Forest.|Clear the caravan ambushers on the road east of Caer Ulfwych.|Clear the caravan ambushers on the road east of Caer Ulfwych.|Clear the last caravan ambusher on the road east of Caer Ulfwych.|Find Mick, the ambushers' leader, near the caravan road and defeat him.|Bring Mick's letter to Dostram in Camelot.|Speak with Dostram again.",
+    "StepItemTemplates": "||||dr_epic_mick_letter||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lord Ulfwych;1|caravan ambusher;1|caravan ambusher;1|caravan ambusher;1|Mick;1|Dostram;10|Dostram;10",
+    "TargetText": "Dostram's guard? Good. The ambushers wait along the caravan road east of the caer. Clear them out; their leader, Mick, will show himself once his men are dead.|One ambusher down.|Two ambushers down.|The last ambusher falls. Somewhere nearby, Mick curses.|Mick falls, and a letter slips from his coat.|Now we see who pays the bandits. Speak with me again.|",
+    "CollectItemTemplate": "|||||dr_epic_mick_letter|",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46987",
+    "FinishText": "You made fine bait, <Player>, and lived. Take this ring.",
+    "QuestDependency": "Coat for a Turncoat",
+    "AllowedClasses": [
+     "Mercenary"
+    ]
+   },
+   "unless": {
+    "Name": "Bait for a Bandit",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Mercenary"
+    ]
+   },
+   "why": "Bait for a Bandit (city epic 5, level 25) for Mercenary: reward lv46987"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Bait for a Bandit",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "bait",
+    "Description": "The bandits on the Campacorentin road answer to someone, <Player>, and I mean to draw him out. I need someone to play [bait].",
+    "SourceName": "",
+    "SourceText": "Report to Lord Ulfwych at Caer Ulfwych in Campacorentin Forest. His caravan needs a guard.||||||",
+    "StepType": "4|0|0|0|0|2|5",
+    "StepText": "Report to Lord Ulfwych at Caer Ulfwych in Campacorentin Forest.|Clear the caravan ambushers on the road east of Caer Ulfwych.|Clear the caravan ambushers on the road east of Caer Ulfwych.|Clear the last caravan ambusher on the road east of Caer Ulfwych.|Find Mick, the ambushers' leader, near the caravan road and defeat him.|Bring Mick's letter to Dostram in Camelot.|Speak with Dostram again.",
+    "StepItemTemplates": "||||dr_epic_mick_letter||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lord Ulfwych;1|caravan ambusher;1|caravan ambusher;1|caravan ambusher;1|Mick;1|Dostram;10|Dostram;10",
+    "TargetText": "Dostram's guard? Good. The ambushers wait along the caravan road east of the caer. Clear them out; their leader, Mick, will show himself once his men are dead.|One ambusher down.|Two ambushers down.|The last ambusher falls. Somewhere nearby, Mick curses.|Mick falls, and a letter slips from his coat.|Now we see who pays the bandits. Speak with me again.|",
+    "CollectItemTemplate": "|||||dr_epic_mick_letter|",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46947",
+    "FinishText": "You made fine bait, <Player>, and lived. Take this ring.",
+    "QuestDependency": "Coat for a Turncoat",
+    "AllowedClasses": [
+     "Cabalist"
+    ]
+   },
+   "unless": {
+    "Name": "Bait for a Bandit",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Cabalist"
+    ]
+   },
+   "why": "Bait for a Bandit (city epic 5, level 25) for Cabalist: reward lv46947"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Bait for a Bandit",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "bait",
+    "Description": "The bandits on the Campacorentin road answer to someone, <Player>, and I mean to draw him out. I need someone to play [bait].",
+    "SourceName": "",
+    "SourceText": "Report to Lord Ulfwych at Caer Ulfwych in Campacorentin Forest. His caravan needs a guard.||||||",
+    "StepType": "4|0|0|0|0|2|5",
+    "StepText": "Report to Lord Ulfwych at Caer Ulfwych in Campacorentin Forest.|Clear the caravan ambushers on the road east of Caer Ulfwych.|Clear the caravan ambushers on the road east of Caer Ulfwych.|Clear the last caravan ambusher on the road east of Caer Ulfwych.|Find Mick, the ambushers' leader, near the caravan road and defeat him.|Bring Mick's letter to Dostram in Camelot.|Speak with Dostram again.",
+    "StepItemTemplates": "||||dr_epic_mick_letter||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lord Ulfwych;1|caravan ambusher;1|caravan ambusher;1|caravan ambusher;1|Mick;1|Dostram;10|Dostram;10",
+    "TargetText": "Dostram's guard? Good. The ambushers wait along the caravan road east of the caer. Clear them out; their leader, Mick, will show himself once his men are dead.|One ambusher down.|Two ambushers down.|The last ambusher falls. Somewhere nearby, Mick curses.|Mick falls, and a letter slips from his coat.|Now we see who pays the bandits. Speak with me again.|",
+    "CollectItemTemplate": "|||||dr_epic_mick_letter|",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46971",
+    "FinishText": "You made fine bait, <Player>, and lived. Take this ring.",
+    "QuestDependency": "Coat for a Turncoat",
+    "AllowedClasses": [
+     "Infiltrator"
+    ]
+   },
+   "unless": {
+    "Name": "Bait for a Bandit",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Infiltrator"
+    ]
+   },
+   "why": "Bait for a Bandit (city epic 5, level 25) for Infiltrator: reward lv46971"
+  }
+ ]
+}

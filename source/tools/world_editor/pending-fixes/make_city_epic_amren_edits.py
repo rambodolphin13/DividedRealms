@@ -161,7 +161,7 @@ def pipes(values):
     return "|".join(values)
 
 
-def quest_row(ch, cls, reward):
+def quest_row(ch, cls, reward, giver="Sir Amren", region=10):
     steps = ch["steps"]
     n = len(steps)
     source_texts = [ch["accept"]] + [""] * (n - 1)
@@ -179,8 +179,8 @@ def quest_row(ch, cls, reward):
     return {
         "Name": ch["name"],
         "StartType": 0,
-        "StartName": "Sir Amren",
-        "StartRegionID": 10,
+        "StartName": giver,
+        "StartRegionID": region,
         "AcceptText": ch["keyword"],
         "Description": ch["offer"],
         "SourceName": pipes(ch["searches"]),
