@@ -1,0 +1,15 @@
+{
+ "about": "Jordheim Traveler's Way offers (12 class trainers, DataQuest 20983-20994) began with the literal placeholder '(your name here)'; use the <Player> token so the trainer says the player's name. DR-754.",
+ "issue": "DR-754",
+ "edits": [
+  {
+   "table": "DataQuest",
+   "where": {"Name": "Traveler's Way", "StartRegionID": 101, "Description": {"like": "(your name here),%"}},
+   "set": {
+    "Description": "<Player>, it is time to send you out into the lands beyond ours. Explore these other lands and tell them of our house's good will and [aid those we can]."
+   },
+   "expect": 12,
+   "note": "Hodr, Igdis, Rana, Hauk, Signa, Pirkko, Hreidar, Grimma, Sven, Galn, Frode, Osten; only the opening placeholder changes"
+  }
+ ]
+}
