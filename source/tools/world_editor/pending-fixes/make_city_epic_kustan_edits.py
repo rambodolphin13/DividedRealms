@@ -158,7 +158,7 @@ def edits():
                 "set": {"NPCTemplateID": -1, "Level": 50, "Flags": 16, "Guild": "Arawn"}})
     for like, name, level, region, x, y, z in [
         ("skeleton", "Loteth", 6, 1, 565158, 528743, 2160),
-        ("putrid zombie", "Inconnu Ghost", 7, 1, 576753, 530715, 2890),
+        ("putrid zombie", "Inconnu Ghost", 7, 1, 576753, 530715, 2293),
         ("poacher", "Wandering Bandit", 12, 1, 486632, 484977, 1000),
         ("tomb raider", "rogue spirit", 22, 1, 602571, 561460, 2558),
         ("tomb raider", "rogue spirit", 22, 1, 602821, 561460, 2558),

@@ -126,13 +126,13 @@ ITEMS = [
 
 def edits():
     out = [{"recipe": "item", "id": i, "like": like, "name": name} for i, like, name in ITEMS]
-    out.append({"recipe": "spawn", "like": "Master Grundelth", "name": "Master Narudos", "at": [10, 33700, 31300, 7967, 0],
+    out.append({"recipe": "spawn", "like": "Master Grundelth", "name": "Master Narudos", "at": [10, 33705, 31166, 7967, 0],
                 "set": {"NPCTemplateID": -1, "Level": 60, "Flags": 16, "Guild": "Academy"}})
     for like, name, level, at, extra in [
         ("putrid zombie", "Ruug", 6, [1, 567113, 528041, 2175, 0], {"AggroLevel": 100, "AggroRange": 400}),
         ("putrid zombie", "Ardrya's zombie", 16, [1, 595600, 545300, 2622, 0], {"AggroLevel": 0}),
         ("putrid zombie", "Ardrya's zombie", 16, [1, 596050, 545300, 2622, 0], {"AggroLevel": 0}),
-        ("tomb raider", "tomb raider commander", 22, [1, 593566, 606668, 2150, 0], {"AggroLevel": 100, "AggroRange": 400}),
+        ("tomb raider", "tomb raider commander", 22, [1, 593566, 606668, 2248, 0], {"AggroLevel": 100, "AggroRange": 400}),
     ]:
         out.append({"recipe": "spawn", "like": like, "name": name, "level": level, "at": at,
                     "set": dict({"NPCTemplateID": -1, "RespawnInterval": 60}, **extra)})
