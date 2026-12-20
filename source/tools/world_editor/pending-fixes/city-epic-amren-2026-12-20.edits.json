@@ -1,0 +1,959 @@
+{
+ "about": "Albion city epics 1-5 on the Defenders of Albion path (Sir Amren, Camelot): Stones of Power, Island Holiday, Defensive Measures, A Friend in Need, Menhir Menace for Armsman, Scout, Friar and Theurgist (Albion Mauler: chapter 1, its later rewards are not in the world). Four quest items, two druid seekers, three druid disenchanters, three drakoran disenchanters. Chapter 6 needs an instance and is not here. DR-659 / D8.",
+ "issue": "DR-659",
+ "edits": [
+  {
+   "recipe": "item",
+   "id": "dr_epic_vaul_orders",
+   "like": "cq_arawnite_orders",
+   "name": "Orders for General Vaul"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_ley_line_map",
+   "like": "cq_citadel_map",
+   "name": "Ley Line Map"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_druids_letter",
+   "like": "cq_aegan_s_letter",
+   "name": "Druid's Letter"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_nimues_letter",
+   "like": "cq_aegan_s_letter",
+   "name": "Lady Nimue's Letter"
+  },
+  {
+   "recipe": "spawn",
+   "like": "druid seer",
+   "name": "druid seeker",
+   "level": 6,
+   "at": [
+    1,
+    503166,
+    468950,
+    2418,
+    0
+   ],
+   "set": {
+    "NPCTemplateID": -1,
+    "Model": 263,
+    "Size": 52,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "druid seer",
+   "name": "druid seeker",
+   "level": 11,
+   "at": [
+    51,
+    544862,
+    519150,
+    3160,
+    0
+   ],
+   "set": {
+    "NPCTemplateID": -1,
+    "Model": 263,
+    "Size": 52,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Druid Disenchanter",
+   "name": "druid disenchanter",
+   "at": [
+    1,
+    590061,
+    580053,
+    2096,
+    0
+   ],
+   "count": 3,
+   "spread": 250,
+   "set": {
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "table": "NpcTemplate",
+   "copy": "*",
+   "where": {
+    "TemplateId": 60160091
+   },
+   "expect": 1,
+   "set": {
+    "TemplateId": 999666659,
+    "Name": "drakoran disenchanter",
+    "Level": "26"
+   },
+   "why": "drakoran mage spells and looks for the Menhir Menace casters (template id tagged with the issue number)"
+  },
+  {
+   "recipe": "spawn",
+   "template": 999666659,
+   "at": [
+    51,
+    497100,
+    512426,
+    3390,
+    0
+   ],
+   "count": 3,
+   "spread": 250,
+   "set": {
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Stones of Power",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "stones",
+    "Description": "<Player>, the Defenders of Albion have need of a willing hand. Something is stirring among the old [stones] of our land.",
+    "SourceName": "SEARCH;3;You run your hands over the weathered carvings of the stone.;1;503016;468850;500;5",
+    "SourceText": "Lady Nimue sends word that someone has been tampering with the standing stones. Go to her at the pond north of Nob's stable in Camelot Hills and hear what she knows.||||",
+    "StepType": "4|6|8|0|5",
+    "StepText": "Speak with Lady Nimue at the pond north of Nob's stable in Camelot Hills.|Find Captain Ryder near the Humberton bind stone in Black Mountains South and /whisper power to him.|Go north of Humberton to the standing stone before the farm and /search it.|Defeat the druid seeker at the standing stone north of Humberton.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "||||",
+    "AdvanceText": "|power|||",
+    "TargetName": "Lady Nimue;1|Captain Ryder;1||druid seeker;1|Sir Amren;10",
+    "TargetText": "Sir Amren sent you? Good. Someone has been reading the carvings on the old stones near Humberton. Captain Ryder keeps watch there. Find him by the bind stone and whisper the word power, so he knows I sent you.|Power, is it? Then Nimue's worry has reached Camelot. A robed stranger was seen at the standing stone north of here, before the farm. Go there and /search the stone.|Fresh carvings glow under the moss. A druid seeker steps out from behind the stone!|The druid seeker falls. Report what you found to Sir Amren in Camelot.|",
+    "CollectItemTemplate": "||||",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|704",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46991",
+    "FinishText": "Druids reading the old stones. This is worse than we feared. You have served the Defenders well, <Player>. Take this as a sign of our thanks.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Armsman"
+    ]
+   },
+   "unless": {
+    "Name": "Stones of Power",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Armsman"
+    ]
+   },
+   "why": "Stones of Power (city epic 1, level 5) for Armsman: reward lv46991"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Stones of Power",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "stones",
+    "Description": "<Player>, the Defenders of Albion have need of a willing hand. Something is stirring among the old [stones] of our land.",
+    "SourceName": "SEARCH;3;You run your hands over the weathered carvings of the stone.;1;503016;468850;500;5",
+    "SourceText": "Lady Nimue sends word that someone has been tampering with the standing stones. Go to her at the pond north of Nob's stable in Camelot Hills and hear what she knows.||||",
+    "StepType": "4|6|8|0|5",
+    "StepText": "Speak with Lady Nimue at the pond north of Nob's stable in Camelot Hills.|Find Captain Ryder near the Humberton bind stone in Black Mountains South and /whisper power to him.|Go north of Humberton to the standing stone before the farm and /search it.|Defeat the druid seeker at the standing stone north of Humberton.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "||||",
+    "AdvanceText": "|power|||",
+    "TargetName": "Lady Nimue;1|Captain Ryder;1||druid seeker;1|Sir Amren;10",
+    "TargetText": "Sir Amren sent you? Good. Someone has been reading the carvings on the old stones near Humberton. Captain Ryder keeps watch there. Find him by the bind stone and whisper the word power, so he knows I sent you.|Power, is it? Then Nimue's worry has reached Camelot. A robed stranger was seen at the standing stone north of here, before the farm. Go there and /search the stone.|Fresh carvings glow under the moss. A druid seeker steps out from behind the stone!|The druid seeker falls. Report what you found to Sir Amren in Camelot.|",
+    "CollectItemTemplate": "||||",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|704",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46959",
+    "FinishText": "Druids reading the old stones. This is worse than we feared. You have served the Defenders well, <Player>. Take this as a sign of our thanks.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Scout"
+    ]
+   },
+   "unless": {
+    "Name": "Stones of Power",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Scout"
+    ]
+   },
+   "why": "Stones of Power (city epic 1, level 5) for Scout: reward lv46959"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Stones of Power",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "stones",
+    "Description": "<Player>, the Defenders of Albion have need of a willing hand. Something is stirring among the old [stones] of our land.",
+    "SourceName": "SEARCH;3;You run your hands over the weathered carvings of the stone.;1;503016;468850;500;5",
+    "SourceText": "Lady Nimue sends word that someone has been tampering with the standing stones. Go to her at the pond north of Nob's stable in Camelot Hills and hear what she knows.||||",
+    "StepType": "4|6|8|0|5",
+    "StepText": "Speak with Lady Nimue at the pond north of Nob's stable in Camelot Hills.|Find Captain Ryder near the Humberton bind stone in Black Mountains South and /whisper power to him.|Go north of Humberton to the standing stone before the farm and /search it.|Defeat the druid seeker at the standing stone north of Humberton.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "||||",
+    "AdvanceText": "|power|||",
+    "TargetName": "Lady Nimue;1|Captain Ryder;1||druid seeker;1|Sir Amren;10",
+    "TargetText": "Sir Amren sent you? Good. Someone has been reading the carvings on the old stones near Humberton. Captain Ryder keeps watch there. Find him by the bind stone and whisper the word power, so he knows I sent you.|Power, is it? Then Nimue's worry has reached Camelot. A robed stranger was seen at the standing stone north of here, before the farm. Go there and /search the stone.|Fresh carvings glow under the moss. A druid seeker steps out from behind the stone!|The druid seeker falls. Report what you found to Sir Amren in Camelot.|",
+    "CollectItemTemplate": "||||",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|704",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47007",
+    "FinishText": "Druids reading the old stones. This is worse than we feared. You have served the Defenders well, <Player>. Take this as a sign of our thanks.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Friar"
+    ]
+   },
+   "unless": {
+    "Name": "Stones of Power",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Friar"
+    ]
+   },
+   "why": "Stones of Power (city epic 1, level 5) for Friar: reward lv47007"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Stones of Power",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "stones",
+    "Description": "<Player>, the Defenders of Albion have need of a willing hand. Something is stirring among the old [stones] of our land.",
+    "SourceName": "SEARCH;3;You run your hands over the weathered carvings of the stone.;1;503016;468850;500;5",
+    "SourceText": "Lady Nimue sends word that someone has been tampering with the standing stones. Go to her at the pond north of Nob's stable in Camelot Hills and hear what she knows.||||",
+    "StepType": "4|6|8|0|5",
+    "StepText": "Speak with Lady Nimue at the pond north of Nob's stable in Camelot Hills.|Find Captain Ryder near the Humberton bind stone in Black Mountains South and /whisper power to him.|Go north of Humberton to the standing stone before the farm and /search it.|Defeat the druid seeker at the standing stone north of Humberton.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "||||",
+    "AdvanceText": "|power|||",
+    "TargetName": "Lady Nimue;1|Captain Ryder;1||druid seeker;1|Sir Amren;10",
+    "TargetText": "Sir Amren sent you? Good. Someone has been reading the carvings on the old stones near Humberton. Captain Ryder keeps watch there. Find him by the bind stone and whisper the word power, so he knows I sent you.|Power, is it? Then Nimue's worry has reached Camelot. A robed stranger was seen at the standing stone north of here, before the farm. Go there and /search the stone.|Fresh carvings glow under the moss. A druid seeker steps out from behind the stone!|The druid seeker falls. Report what you found to Sir Amren in Camelot.|",
+    "CollectItemTemplate": "||||",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|704",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47047",
+    "FinishText": "Druids reading the old stones. This is worse than we feared. You have served the Defenders well, <Player>. Take this as a sign of our thanks.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Theurgist"
+    ]
+   },
+   "unless": {
+    "Name": "Stones of Power",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Theurgist"
+    ]
+   },
+   "why": "Stones of Power (city epic 1, level 5) for Theurgist: reward lv47047"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Stones of Power",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "stones",
+    "Description": "<Player>, the Defenders of Albion have need of a willing hand. Something is stirring among the old [stones] of our land.",
+    "SourceName": "SEARCH;3;You run your hands over the weathered carvings of the stone.;1;503016;468850;500;5",
+    "SourceText": "Lady Nimue sends word that someone has been tampering with the standing stones. Go to her at the pond north of Nob's stable in Camelot Hills and hear what she knows.||||",
+    "StepType": "4|6|8|0|5",
+    "StepText": "Speak with Lady Nimue at the pond north of Nob's stable in Camelot Hills.|Find Captain Ryder near the Humberton bind stone in Black Mountains South and /whisper power to him.|Go north of Humberton to the standing stone before the farm and /search it.|Defeat the druid seeker at the standing stone north of Humberton.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "||||",
+    "AdvanceText": "|power|||",
+    "TargetName": "Lady Nimue;1|Captain Ryder;1||druid seeker;1|Sir Amren;10",
+    "TargetText": "Sir Amren sent you? Good. Someone has been reading the carvings on the old stones near Humberton. Captain Ryder keeps watch there. Find him by the bind stone and whisper the word power, so he knows I sent you.|Power, is it? Then Nimue's worry has reached Camelot. A robed stranger was seen at the standing stone north of here, before the farm. Go there and /search the stone.|Fresh carvings glow under the moss. A druid seeker steps out from behind the stone!|The druid seeker falls. Report what you found to Sir Amren in Camelot.|",
+    "CollectItemTemplate": "||||",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|704",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv57879",
+    "FinishText": "Druids reading the old stones. This is worse than we feared. You have served the Defenders well, <Player>. Take this as a sign of our thanks.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "MaulerAlb"
+    ]
+   },
+   "unless": {
+    "Name": "Stones of Power",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "MaulerAlb"
+    ]
+   },
+   "why": "Stones of Power (city epic 1, level 5) for MaulerAlb: reward lv57879"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Island Holiday",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "island",
+    "Description": "The druid you met was not alone, <Player>. More have been seen across the water, on the [island] they call the Isle of Glass.",
+    "SourceName": "SEARCH;1;You brush the moss from the standing stone.;51;544762;519050;500;5",
+    "SourceText": "Take the portal at Cotswold to Gothwaite Harbor and travel on to Caifelle. A standing stone sits by the lake south of the town. Search it and see who comes. They may well fight.||",
+    "StepType": "8|0|5",
+    "StepText": "Travel to Caifelle on the Isle of Glass and /search the standing stone by the lake south of the town.|Defeat the druid seeker by the lake south of Caifelle.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "||",
+    "AdvanceText": "||",
+    "TargetName": "|druid seeker;51|Sir Amren;10",
+    "TargetText": "As you touch the stone, a druid seeker rises from the reeds to stop you!|Another druid seeker slain. Sir Amren will want to hear of this.|",
+    "CollectItemTemplate": "||",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46992",
+    "FinishText": "Two stones and two druids. They are looking for something, <Player>. Keep this, and keep your eyes open.",
+    "QuestDependency": "Stones of Power",
+    "AllowedClasses": [
+     "Armsman"
+    ]
+   },
+   "unless": {
+    "Name": "Island Holiday",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Armsman"
+    ]
+   },
+   "why": "Island Holiday (city epic 2, level 10) for Armsman: reward lv46992"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Island Holiday",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "island",
+    "Description": "The druid you met was not alone, <Player>. More have been seen across the water, on the [island] they call the Isle of Glass.",
+    "SourceName": "SEARCH;1;You brush the moss from the standing stone.;51;544762;519050;500;5",
+    "SourceText": "Take the portal at Cotswold to Gothwaite Harbor and travel on to Caifelle. A standing stone sits by the lake south of the town. Search it and see who comes. They may well fight.||",
+    "StepType": "8|0|5",
+    "StepText": "Travel to Caifelle on the Isle of Glass and /search the standing stone by the lake south of the town.|Defeat the druid seeker by the lake south of Caifelle.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "||",
+    "AdvanceText": "||",
+    "TargetName": "|druid seeker;51|Sir Amren;10",
+    "TargetText": "As you touch the stone, a druid seeker rises from the reeds to stop you!|Another druid seeker slain. Sir Amren will want to hear of this.|",
+    "CollectItemTemplate": "||",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46960",
+    "FinishText": "Two stones and two druids. They are looking for something, <Player>. Keep this, and keep your eyes open.",
+    "QuestDependency": "Stones of Power",
+    "AllowedClasses": [
+     "Scout"
+    ]
+   },
+   "unless": {
+    "Name": "Island Holiday",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Scout"
+    ]
+   },
+   "why": "Island Holiday (city epic 2, level 10) for Scout: reward lv46960"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Island Holiday",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "island",
+    "Description": "The druid you met was not alone, <Player>. More have been seen across the water, on the [island] they call the Isle of Glass.",
+    "SourceName": "SEARCH;1;You brush the moss from the standing stone.;51;544762;519050;500;5",
+    "SourceText": "Take the portal at Cotswold to Gothwaite Harbor and travel on to Caifelle. A standing stone sits by the lake south of the town. Search it and see who comes. They may well fight.||",
+    "StepType": "8|0|5",
+    "StepText": "Travel to Caifelle on the Isle of Glass and /search the standing stone by the lake south of the town.|Defeat the druid seeker by the lake south of Caifelle.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "||",
+    "AdvanceText": "||",
+    "TargetName": "|druid seeker;51|Sir Amren;10",
+    "TargetText": "As you touch the stone, a druid seeker rises from the reeds to stop you!|Another druid seeker slain. Sir Amren will want to hear of this.|",
+    "CollectItemTemplate": "||",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47008",
+    "FinishText": "Two stones and two druids. They are looking for something, <Player>. Keep this, and keep your eyes open.",
+    "QuestDependency": "Stones of Power",
+    "AllowedClasses": [
+     "Friar"
+    ]
+   },
+   "unless": {
+    "Name": "Island Holiday",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Friar"
+    ]
+   },
+   "why": "Island Holiday (city epic 2, level 10) for Friar: reward lv47008"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Island Holiday",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "island",
+    "Description": "The druid you met was not alone, <Player>. More have been seen across the water, on the [island] they call the Isle of Glass.",
+    "SourceName": "SEARCH;1;You brush the moss from the standing stone.;51;544762;519050;500;5",
+    "SourceText": "Take the portal at Cotswold to Gothwaite Harbor and travel on to Caifelle. A standing stone sits by the lake south of the town. Search it and see who comes. They may well fight.||",
+    "StepType": "8|0|5",
+    "StepText": "Travel to Caifelle on the Isle of Glass and /search the standing stone by the lake south of the town.|Defeat the druid seeker by the lake south of Caifelle.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "||",
+    "AdvanceText": "||",
+    "TargetName": "|druid seeker;51|Sir Amren;10",
+    "TargetText": "As you touch the stone, a druid seeker rises from the reeds to stop you!|Another druid seeker slain. Sir Amren will want to hear of this.|",
+    "CollectItemTemplate": "||",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47048",
+    "FinishText": "Two stones and two druids. They are looking for something, <Player>. Keep this, and keep your eyes open.",
+    "QuestDependency": "Stones of Power",
+    "AllowedClasses": [
+     "Theurgist"
+    ]
+   },
+   "unless": {
+    "Name": "Island Holiday",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Theurgist"
+    ]
+   },
+   "why": "Island Holiday (city epic 2, level 10) for Theurgist: reward lv47048"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Defensive Measures",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "measures",
+    "Description": "The druids grow bold, <Player>. General Vaul must look to our defenses. Will you carry my orders for these defensive [measures]?",
+    "SourceName": "SEARCH;2;You pry at the lid of an old wooden chest.;1;487699;439694;400;5",
+    "SourceText": "Take these orders to General Vaul. He keeps the guard tower east of Tepok's Mine, near the northern edge of Black Mountains South.|||",
+    "StepType": "2|8|2|5",
+    "StepText": "Deliver the orders to General Vaul in the guard tower east of Tepok's Mine.|Search the wooden chest in the ruined house west of Tepok's Mine for General Vaul's Ley Line Map. Goblins camp nearby.|Bring the Ley Line Map to General Vaul in his tower.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "dr_epic_vaul_orders|dr_epic_ley_line_map||",
+    "AdvanceText": "|||",
+    "TargetName": "General Vaul;1||General Vaul;1|Sir Amren;10",
+    "TargetText": "Orders from Camelot. They want me to watch the ley lines, but my map of them was lost when goblins raided a house west of here, outside the mine. Search the old chest in that ruined house and bring the map back. Mind the goblins.|Under the rags in the chest you find a folded map of the ley lines.|Good work. With this I can see where the druids will strike. Tell Sir Amren the tower is ready.|",
+    "CollectItemTemplate": "dr_epic_vaul_orders||dr_epic_ley_line_map|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46993",
+    "FinishText": "Vaul has his map, and Albion is safer for it. Take this, <Player>. You have earned it.",
+    "QuestDependency": "Island Holiday",
+    "AllowedClasses": [
+     "Armsman"
+    ]
+   },
+   "unless": {
+    "Name": "Defensive Measures",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Armsman"
+    ]
+   },
+   "why": "Defensive Measures (city epic 3, level 15) for Armsman: reward lv46993"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Defensive Measures",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "measures",
+    "Description": "The druids grow bold, <Player>. General Vaul must look to our defenses. Will you carry my orders for these defensive [measures]?",
+    "SourceName": "SEARCH;2;You pry at the lid of an old wooden chest.;1;487699;439694;400;5",
+    "SourceText": "Take these orders to General Vaul. He keeps the guard tower east of Tepok's Mine, near the northern edge of Black Mountains South.|||",
+    "StepType": "2|8|2|5",
+    "StepText": "Deliver the orders to General Vaul in the guard tower east of Tepok's Mine.|Search the wooden chest in the ruined house west of Tepok's Mine for General Vaul's Ley Line Map. Goblins camp nearby.|Bring the Ley Line Map to General Vaul in his tower.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "dr_epic_vaul_orders|dr_epic_ley_line_map||",
+    "AdvanceText": "|||",
+    "TargetName": "General Vaul;1||General Vaul;1|Sir Amren;10",
+    "TargetText": "Orders from Camelot. They want me to watch the ley lines, but my map of them was lost when goblins raided a house west of here, outside the mine. Search the old chest in that ruined house and bring the map back. Mind the goblins.|Under the rags in the chest you find a folded map of the ley lines.|Good work. With this I can see where the druids will strike. Tell Sir Amren the tower is ready.|",
+    "CollectItemTemplate": "dr_epic_vaul_orders||dr_epic_ley_line_map|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46961",
+    "FinishText": "Vaul has his map, and Albion is safer for it. Take this, <Player>. You have earned it.",
+    "QuestDependency": "Island Holiday",
+    "AllowedClasses": [
+     "Scout"
+    ]
+   },
+   "unless": {
+    "Name": "Defensive Measures",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Scout"
+    ]
+   },
+   "why": "Defensive Measures (city epic 3, level 15) for Scout: reward lv46961"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Defensive Measures",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "measures",
+    "Description": "The druids grow bold, <Player>. General Vaul must look to our defenses. Will you carry my orders for these defensive [measures]?",
+    "SourceName": "SEARCH;2;You pry at the lid of an old wooden chest.;1;487699;439694;400;5",
+    "SourceText": "Take these orders to General Vaul. He keeps the guard tower east of Tepok's Mine, near the northern edge of Black Mountains South.|||",
+    "StepType": "2|8|2|5",
+    "StepText": "Deliver the orders to General Vaul in the guard tower east of Tepok's Mine.|Search the wooden chest in the ruined house west of Tepok's Mine for General Vaul's Ley Line Map. Goblins camp nearby.|Bring the Ley Line Map to General Vaul in his tower.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "dr_epic_vaul_orders|dr_epic_ley_line_map||",
+    "AdvanceText": "|||",
+    "TargetName": "General Vaul;1||General Vaul;1|Sir Amren;10",
+    "TargetText": "Orders from Camelot. They want me to watch the ley lines, but my map of them was lost when goblins raided a house west of here, outside the mine. Search the old chest in that ruined house and bring the map back. Mind the goblins.|Under the rags in the chest you find a folded map of the ley lines.|Good work. With this I can see where the druids will strike. Tell Sir Amren the tower is ready.|",
+    "CollectItemTemplate": "dr_epic_vaul_orders||dr_epic_ley_line_map|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47009",
+    "FinishText": "Vaul has his map, and Albion is safer for it. Take this, <Player>. You have earned it.",
+    "QuestDependency": "Island Holiday",
+    "AllowedClasses": [
+     "Friar"
+    ]
+   },
+   "unless": {
+    "Name": "Defensive Measures",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Friar"
+    ]
+   },
+   "why": "Defensive Measures (city epic 3, level 15) for Friar: reward lv47009"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Defensive Measures",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "measures",
+    "Description": "The druids grow bold, <Player>. General Vaul must look to our defenses. Will you carry my orders for these defensive [measures]?",
+    "SourceName": "SEARCH;2;You pry at the lid of an old wooden chest.;1;487699;439694;400;5",
+    "SourceText": "Take these orders to General Vaul. He keeps the guard tower east of Tepok's Mine, near the northern edge of Black Mountains South.|||",
+    "StepType": "2|8|2|5",
+    "StepText": "Deliver the orders to General Vaul in the guard tower east of Tepok's Mine.|Search the wooden chest in the ruined house west of Tepok's Mine for General Vaul's Ley Line Map. Goblins camp nearby.|Bring the Ley Line Map to General Vaul in his tower.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "dr_epic_vaul_orders|dr_epic_ley_line_map||",
+    "AdvanceText": "|||",
+    "TargetName": "General Vaul;1||General Vaul;1|Sir Amren;10",
+    "TargetText": "Orders from Camelot. They want me to watch the ley lines, but my map of them was lost when goblins raided a house west of here, outside the mine. Search the old chest in that ruined house and bring the map back. Mind the goblins.|Under the rags in the chest you find a folded map of the ley lines.|Good work. With this I can see where the druids will strike. Tell Sir Amren the tower is ready.|",
+    "CollectItemTemplate": "dr_epic_vaul_orders||dr_epic_ley_line_map|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47049",
+    "FinishText": "Vaul has his map, and Albion is safer for it. Take this, <Player>. You have earned it.",
+    "QuestDependency": "Island Holiday",
+    "AllowedClasses": [
+     "Theurgist"
+    ]
+   },
+   "unless": {
+    "Name": "Defensive Measures",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Theurgist"
+    ]
+   },
+   "why": "Defensive Measures (city epic 3, level 15) for Theurgist: reward lv47049"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A Friend in Need",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "friend",
+    "Description": "Someone has tried to take Lady Nimue's life, <Player>. She is a [friend] of the Defenders, and we must learn who did this.",
+    "SourceName": "",
+    "SourceText": "Go to Lady Nimue at her pond in Camelot Hills. She will tell you where to look.|||||",
+    "StepType": "4|0|0|0|2|5",
+    "StepText": "Speak with Lady Nimue at her pond in Camelot Hills.|Defeat the first of the three druid disenchanters at the lone stone northeast of Stonehenge on Salisbury Plains.|Defeat the second druid disenchanter at the lone stone.|Defeat the last druid disenchanter at the lone stone.|Bring the Druid's Letter to Lady Nimue at her pond.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "|||dr_epic_druids_letter||",
+    "AdvanceText": "|||||",
+    "TargetName": "Lady Nimue;1|druid disenchanter;1|druid disenchanter;1|druid disenchanter;1|Lady Nimue;1|Sir Amren;10",
+    "TargetText": "It was druids, I am certain of it. Northeast of the great circle on Salisbury Plains stands a lone stone where three of their disenchanters gather. Strike one and the others will join. Bring me whatever they carry.|One disenchanter falls. Two remain.|Only one disenchanter remains.|The last disenchanter falls, and a sealed letter slips from its robes.|They mean to wake a menhir and turn it against Camelot. Tell Sir Amren at once.|",
+    "CollectItemTemplate": "||||dr_epic_druids_letter|",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46994",
+    "FinishText": "A menhir turned against us. Thank you for standing by Nimue, <Player>. Wear this with pride.",
+    "QuestDependency": "Defensive Measures",
+    "AllowedClasses": [
+     "Armsman"
+    ]
+   },
+   "unless": {
+    "Name": "A Friend in Need",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Armsman"
+    ]
+   },
+   "why": "A Friend in Need (city epic 4, level 20) for Armsman: reward lv46994"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A Friend in Need",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "friend",
+    "Description": "Someone has tried to take Lady Nimue's life, <Player>. She is a [friend] of the Defenders, and we must learn who did this.",
+    "SourceName": "",
+    "SourceText": "Go to Lady Nimue at her pond in Camelot Hills. She will tell you where to look.|||||",
+    "StepType": "4|0|0|0|2|5",
+    "StepText": "Speak with Lady Nimue at her pond in Camelot Hills.|Defeat the first of the three druid disenchanters at the lone stone northeast of Stonehenge on Salisbury Plains.|Defeat the second druid disenchanter at the lone stone.|Defeat the last druid disenchanter at the lone stone.|Bring the Druid's Letter to Lady Nimue at her pond.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "|||dr_epic_druids_letter||",
+    "AdvanceText": "|||||",
+    "TargetName": "Lady Nimue;1|druid disenchanter;1|druid disenchanter;1|druid disenchanter;1|Lady Nimue;1|Sir Amren;10",
+    "TargetText": "It was druids, I am certain of it. Northeast of the great circle on Salisbury Plains stands a lone stone where three of their disenchanters gather. Strike one and the others will join. Bring me whatever they carry.|One disenchanter falls. Two remain.|Only one disenchanter remains.|The last disenchanter falls, and a sealed letter slips from its robes.|They mean to wake a menhir and turn it against Camelot. Tell Sir Amren at once.|",
+    "CollectItemTemplate": "||||dr_epic_druids_letter|",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46962",
+    "FinishText": "A menhir turned against us. Thank you for standing by Nimue, <Player>. Wear this with pride.",
+    "QuestDependency": "Defensive Measures",
+    "AllowedClasses": [
+     "Scout"
+    ]
+   },
+   "unless": {
+    "Name": "A Friend in Need",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Scout"
+    ]
+   },
+   "why": "A Friend in Need (city epic 4, level 20) for Scout: reward lv46962"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A Friend in Need",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "friend",
+    "Description": "Someone has tried to take Lady Nimue's life, <Player>. She is a [friend] of the Defenders, and we must learn who did this.",
+    "SourceName": "",
+    "SourceText": "Go to Lady Nimue at her pond in Camelot Hills. She will tell you where to look.|||||",
+    "StepType": "4|0|0|0|2|5",
+    "StepText": "Speak with Lady Nimue at her pond in Camelot Hills.|Defeat the first of the three druid disenchanters at the lone stone northeast of Stonehenge on Salisbury Plains.|Defeat the second druid disenchanter at the lone stone.|Defeat the last druid disenchanter at the lone stone.|Bring the Druid's Letter to Lady Nimue at her pond.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "|||dr_epic_druids_letter||",
+    "AdvanceText": "|||||",
+    "TargetName": "Lady Nimue;1|druid disenchanter;1|druid disenchanter;1|druid disenchanter;1|Lady Nimue;1|Sir Amren;10",
+    "TargetText": "It was druids, I am certain of it. Northeast of the great circle on Salisbury Plains stands a lone stone where three of their disenchanters gather. Strike one and the others will join. Bring me whatever they carry.|One disenchanter falls. Two remain.|Only one disenchanter remains.|The last disenchanter falls, and a sealed letter slips from its robes.|They mean to wake a menhir and turn it against Camelot. Tell Sir Amren at once.|",
+    "CollectItemTemplate": "||||dr_epic_druids_letter|",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47010",
+    "FinishText": "A menhir turned against us. Thank you for standing by Nimue, <Player>. Wear this with pride.",
+    "QuestDependency": "Defensive Measures",
+    "AllowedClasses": [
+     "Friar"
+    ]
+   },
+   "unless": {
+    "Name": "A Friend in Need",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Friar"
+    ]
+   },
+   "why": "A Friend in Need (city epic 4, level 20) for Friar: reward lv47010"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A Friend in Need",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "friend",
+    "Description": "Someone has tried to take Lady Nimue's life, <Player>. She is a [friend] of the Defenders, and we must learn who did this.",
+    "SourceName": "",
+    "SourceText": "Go to Lady Nimue at her pond in Camelot Hills. She will tell you where to look.|||||",
+    "StepType": "4|0|0|0|2|5",
+    "StepText": "Speak with Lady Nimue at her pond in Camelot Hills.|Defeat the first of the three druid disenchanters at the lone stone northeast of Stonehenge on Salisbury Plains.|Defeat the second druid disenchanter at the lone stone.|Defeat the last druid disenchanter at the lone stone.|Bring the Druid's Letter to Lady Nimue at her pond.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "|||dr_epic_druids_letter||",
+    "AdvanceText": "|||||",
+    "TargetName": "Lady Nimue;1|druid disenchanter;1|druid disenchanter;1|druid disenchanter;1|Lady Nimue;1|Sir Amren;10",
+    "TargetText": "It was druids, I am certain of it. Northeast of the great circle on Salisbury Plains stands a lone stone where three of their disenchanters gather. Strike one and the others will join. Bring me whatever they carry.|One disenchanter falls. Two remain.|Only one disenchanter remains.|The last disenchanter falls, and a sealed letter slips from its robes.|They mean to wake a menhir and turn it against Camelot. Tell Sir Amren at once.|",
+    "CollectItemTemplate": "||||dr_epic_druids_letter|",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47050",
+    "FinishText": "A menhir turned against us. Thank you for standing by Nimue, <Player>. Wear this with pride.",
+    "QuestDependency": "Defensive Measures",
+    "AllowedClasses": [
+     "Theurgist"
+    ]
+   },
+   "unless": {
+    "Name": "A Friend in Need",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Theurgist"
+    ]
+   },
+   "why": "A Friend in Need (city epic 4, level 20) for Theurgist: reward lv47050"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Menhir Menace",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "menhir",
+    "Description": "The druids have found a second [menhir], <Player>, and Vaul's scouts say they are working it already. Lady Nimue knows more.",
+    "SourceName": "",
+    "SourceText": "Go to Lady Nimue. She has a letter for a friend of ours on the Isle of Glass.||||||",
+    "StepType": "4|2|0|0|0|4|5",
+    "StepText": "Speak with Lady Nimue at her pond in Camelot Hills.|Deliver Lady Nimue's letter to Laeryn on the hill east of Anniogel, Isle of Glass.|Defeat the first of the three drakoran disenchanters on the hill of dead trees, west past the forts and palisade.|Defeat the second drakoran disenchanter on the hill of dead trees.|Defeat the last drakoran disenchanter on the hill of dead trees.|Return to Lady Nimue and tell her the menhir is silent.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "dr_epic_nimues_letter||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lady Nimue;1|Laeryn;51|drakoran disenchanter;51|drakoran disenchanter;51|drakoran disenchanter;51|Lady Nimue;1|Sir Amren;10",
+    "TargetText": "Take this letter to Laeryn, a druid who still keeps faith with Albion. He lives on the hill east of Anniogel on the Isle of Glass.|Nimue writes that the menhir must be silenced. Drakoran disenchanters are working it on the hill of dead trees, west past the forts and the palisade. There are three of them, and all three must die or the menhir will wake.|One disenchanter falls. Two remain.|Only one disenchanter remains.|With the last disenchanter dead, the menhir falls silent.|Then Albion can breathe again, for now. Sir Amren is waiting for you.|",
+    "CollectItemTemplate": "|dr_epic_nimues_letter|||||",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46995",
+    "FinishText": "Two menhirs silenced. Vaul's name keeps coming up in all this, and I do not like it. For now, take this ring, <Player>.",
+    "QuestDependency": "A Friend in Need",
+    "AllowedClasses": [
+     "Armsman"
+    ]
+   },
+   "unless": {
+    "Name": "Menhir Menace",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Armsman"
+    ]
+   },
+   "why": "Menhir Menace (city epic 5, level 25) for Armsman: reward lv46995"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Menhir Menace",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "menhir",
+    "Description": "The druids have found a second [menhir], <Player>, and Vaul's scouts say they are working it already. Lady Nimue knows more.",
+    "SourceName": "",
+    "SourceText": "Go to Lady Nimue. She has a letter for a friend of ours on the Isle of Glass.||||||",
+    "StepType": "4|2|0|0|0|4|5",
+    "StepText": "Speak with Lady Nimue at her pond in Camelot Hills.|Deliver Lady Nimue's letter to Laeryn on the hill east of Anniogel, Isle of Glass.|Defeat the first of the three drakoran disenchanters on the hill of dead trees, west past the forts and palisade.|Defeat the second drakoran disenchanter on the hill of dead trees.|Defeat the last drakoran disenchanter on the hill of dead trees.|Return to Lady Nimue and tell her the menhir is silent.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "dr_epic_nimues_letter||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lady Nimue;1|Laeryn;51|drakoran disenchanter;51|drakoran disenchanter;51|drakoran disenchanter;51|Lady Nimue;1|Sir Amren;10",
+    "TargetText": "Take this letter to Laeryn, a druid who still keeps faith with Albion. He lives on the hill east of Anniogel on the Isle of Glass.|Nimue writes that the menhir must be silenced. Drakoran disenchanters are working it on the hill of dead trees, west past the forts and the palisade. There are three of them, and all three must die or the menhir will wake.|One disenchanter falls. Two remain.|Only one disenchanter remains.|With the last disenchanter dead, the menhir falls silent.|Then Albion can breathe again, for now. Sir Amren is waiting for you.|",
+    "CollectItemTemplate": "|dr_epic_nimues_letter|||||",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46963",
+    "FinishText": "Two menhirs silenced. Vaul's name keeps coming up in all this, and I do not like it. For now, take this ring, <Player>.",
+    "QuestDependency": "A Friend in Need",
+    "AllowedClasses": [
+     "Scout"
+    ]
+   },
+   "unless": {
+    "Name": "Menhir Menace",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Scout"
+    ]
+   },
+   "why": "Menhir Menace (city epic 5, level 25) for Scout: reward lv46963"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Menhir Menace",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "menhir",
+    "Description": "The druids have found a second [menhir], <Player>, and Vaul's scouts say they are working it already. Lady Nimue knows more.",
+    "SourceName": "",
+    "SourceText": "Go to Lady Nimue. She has a letter for a friend of ours on the Isle of Glass.||||||",
+    "StepType": "4|2|0|0|0|4|5",
+    "StepText": "Speak with Lady Nimue at her pond in Camelot Hills.|Deliver Lady Nimue's letter to Laeryn on the hill east of Anniogel, Isle of Glass.|Defeat the first of the three drakoran disenchanters on the hill of dead trees, west past the forts and palisade.|Defeat the second drakoran disenchanter on the hill of dead trees.|Defeat the last drakoran disenchanter on the hill of dead trees.|Return to Lady Nimue and tell her the menhir is silent.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "dr_epic_nimues_letter||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lady Nimue;1|Laeryn;51|drakoran disenchanter;51|drakoran disenchanter;51|drakoran disenchanter;51|Lady Nimue;1|Sir Amren;10",
+    "TargetText": "Take this letter to Laeryn, a druid who still keeps faith with Albion. He lives on the hill east of Anniogel on the Isle of Glass.|Nimue writes that the menhir must be silenced. Drakoran disenchanters are working it on the hill of dead trees, west past the forts and the palisade. There are three of them, and all three must die or the menhir will wake.|One disenchanter falls. Two remain.|Only one disenchanter remains.|With the last disenchanter dead, the menhir falls silent.|Then Albion can breathe again, for now. Sir Amren is waiting for you.|",
+    "CollectItemTemplate": "|dr_epic_nimues_letter|||||",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47011",
+    "FinishText": "Two menhirs silenced. Vaul's name keeps coming up in all this, and I do not like it. For now, take this ring, <Player>.",
+    "QuestDependency": "A Friend in Need",
+    "AllowedClasses": [
+     "Friar"
+    ]
+   },
+   "unless": {
+    "Name": "Menhir Menace",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Friar"
+    ]
+   },
+   "why": "Menhir Menace (city epic 5, level 25) for Friar: reward lv47011"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Menhir Menace",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "menhir",
+    "Description": "The druids have found a second [menhir], <Player>, and Vaul's scouts say they are working it already. Lady Nimue knows more.",
+    "SourceName": "",
+    "SourceText": "Go to Lady Nimue. She has a letter for a friend of ours on the Isle of Glass.||||||",
+    "StepType": "4|2|0|0|0|4|5",
+    "StepText": "Speak with Lady Nimue at her pond in Camelot Hills.|Deliver Lady Nimue's letter to Laeryn on the hill east of Anniogel, Isle of Glass.|Defeat the first of the three drakoran disenchanters on the hill of dead trees, west past the forts and palisade.|Defeat the second drakoran disenchanter on the hill of dead trees.|Defeat the last drakoran disenchanter on the hill of dead trees.|Return to Lady Nimue and tell her the menhir is silent.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "dr_epic_nimues_letter||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lady Nimue;1|Laeryn;51|drakoran disenchanter;51|drakoran disenchanter;51|drakoran disenchanter;51|Lady Nimue;1|Sir Amren;10",
+    "TargetText": "Take this letter to Laeryn, a druid who still keeps faith with Albion. He lives on the hill east of Anniogel on the Isle of Glass.|Nimue writes that the menhir must be silenced. Drakoran disenchanters are working it on the hill of dead trees, west past the forts and the palisade. There are three of them, and all three must die or the menhir will wake.|One disenchanter falls. Two remain.|Only one disenchanter remains.|With the last disenchanter dead, the menhir falls silent.|Then Albion can breathe again, for now. Sir Amren is waiting for you.|",
+    "CollectItemTemplate": "|dr_epic_nimues_letter|||||",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47051",
+    "FinishText": "Two menhirs silenced. Vaul's name keeps coming up in all this, and I do not like it. For now, take this ring, <Player>.",
+    "QuestDependency": "A Friend in Need",
+    "AllowedClasses": [
+     "Theurgist"
+    ]
+   },
+   "unless": {
+    "Name": "Menhir Menace",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Theurgist"
+    ]
+   },
+   "why": "Menhir Menace (city epic 5, level 25) for Theurgist: reward lv47051"
+  }
+ ]
+}
