@@ -136,13 +136,49 @@
    "level": 25,
    "at": [
     1,
-    525500,
+    525250,
     615500,
-    1790,
+    1686,
     0
    ],
-   "count": 3,
-   "spread": 250,
+   "set": {
+    "NPCTemplateID": -1,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "bandit henchman",
+   "name": "caravan ambusher",
+   "level": 25,
+   "at": [
+    1,
+    525500,
+    615500,
+    1712,
+    0
+   ],
+   "set": {
+    "NPCTemplateID": -1,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "bandit henchman",
+   "name": "caravan ambusher",
+   "level": 25,
+   "at": [
+    1,
+    525750,
+    615500,
+    1715,
+    0
+   ],
    "set": {
     "NPCTemplateID": -1,
     "AggroLevel": 100,

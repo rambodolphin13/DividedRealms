@@ -1,0 +1,1217 @@
+{
+ "about": "Albion city epics 1-5 on the church path: Fragile Alliance (Bishop Kustan for Paladin and Cleric, the Arawnite Envoy for Necromancer, Heretic and Reaver), Trouble at the Abbey (same split), The Search at Snowdonia, Lost Souls and Finding the Way (Bishop Kustan for all five). Bishop Kustan, the Arawnite Envoy and Kohr'Mos placed; Loteth, the Inconnu Ghost, the Wandering Bandit, three rogue spirits and Nohra'gar added; four quest items. Chapter 6 needs an instance and is not here. DR-659 / D8.",
+ "issue": "DR-659",
+ "edits": [
+  {
+   "recipe": "item",
+   "id": "dr_epic_loteth_skull",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Loteth's Skull"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_abbey_scroll",
+   "like": "cq_ajniollia_s_scrolls",
+   "name": "Vetusta Abbey Scroll"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_elam_report",
+   "like": "cq_aegan_s_letter",
+   "name": "Heretic Elam's Report"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_nohragar_tome",
+   "like": "cq_ajniollia_s_scrolls",
+   "name": "Nohra'gar's Tome"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Lady Winchell",
+   "name": "Bishop Kustan",
+   "at": [
+    10,
+    38481,
+    27696,
+    8318,
+    0
+   ],
+   "set": {
+    "NPCTemplateID": -1,
+    "Level": 60,
+    "Flags": 16,
+    "Guild": "Church of Albion"
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Tatia",
+   "name": "Arawnite Envoy",
+   "at": [
+    10,
+    40276,
+    26900,
+    8255,
+    0
+   ],
+   "set": {
+    "NPCTemplateID": -1,
+    "Level": 50,
+    "Flags": 16,
+    "Guild": "Arawn"
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "skeleton",
+   "name": "Loteth",
+   "level": 6,
+   "at": [
+    1,
+    565158,
+    528743,
+    2160,
+    0
+   ],
+   "set": {
+    "NPCTemplateID": -1,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "putrid zombie",
+   "name": "Inconnu Ghost",
+   "level": 7,
+   "at": [
+    1,
+    576753,
+    530715,
+    2890,
+    0
+   ],
+   "set": {
+    "NPCTemplateID": -1,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "poacher",
+   "name": "Wandering Bandit",
+   "level": 12,
+   "at": [
+    1,
+    486632,
+    484977,
+    1000,
+    0
+   ],
+   "set": {
+    "NPCTemplateID": -1,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "tomb raider",
+   "name": "rogue spirit",
+   "level": 22,
+   "at": [
+    1,
+    602571,
+    561460,
+    2558,
+    0
+   ],
+   "set": {
+    "NPCTemplateID": -1,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "tomb raider",
+   "name": "rogue spirit",
+   "level": 22,
+   "at": [
+    1,
+    602821,
+    561460,
+    2558,
+    0
+   ],
+   "set": {
+    "NPCTemplateID": -1,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "tomb raider",
+   "name": "rogue spirit",
+   "level": 22,
+   "at": [
+    1,
+    602321,
+    561460,
+    2558,
+    0
+   ],
+   "set": {
+    "NPCTemplateID": -1,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "gray ghost",
+   "name": "Nohra'gar",
+   "level": 27,
+   "at": [
+    51,
+    483587,
+    479935,
+    3070,
+    0
+   ],
+   "set": {
+    "NPCTemplateID": -1,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Radella Fletcher",
+   "name": "Kohr'Mos",
+   "at": [
+    1,
+    576561,
+    556885,
+    2187,
+    0
+   ],
+   "set": {
+    "NPCTemplateID": -1,
+    "Level": 40,
+    "Flags": 16,
+    "Guild": ""
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Fragile Alliance",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "alliance",
+    "Description": "<Player>, the Church has made an uneasy [alliance] with the followers of Arawn. Someone must keep it from breaking.",
+    "SourceName": "",
+    "SourceText": "Find the Arawnite Envoy near the North Gate, by the Catacombs entrance, and offer her the Church's help.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find the Arawnite Envoy near Camelot's North Gate.|Defeat Loteth behind the graveyard near Prydwen Keep and take the skull.|Bring the skull to the Arawnite Envoy near the North Gate.|Tell Bishop Kustan that you helped the Envoy.",
+    "StepItemTemplates": "|dr_epic_loteth_skull||",
+    "AdvanceText": "|||",
+    "TargetName": "Arawnite Envoy;10|Loteth;1|Arawnite Envoy;10|Bishop Kustan;10",
+    "TargetText": "The Church sends help? How novel. A dead thing named Loteth lurks behind the graveyard near Prydwen Keep. It carries a skull that belongs to us. Bring it here.|Loteth falls, and the skull rolls free.|You kept your word. Tell your bishop the alliance holds, for now.|",
+    "CollectItemTemplate": "||dr_epic_loteth_skull|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46975",
+    "FinishText": "The alliance holds, then. Well done, <Player>. Take this with the Church's blessing.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Paladin"
+    ]
+   },
+   "unless": {
+    "Name": "Fragile Alliance",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Paladin"
+    ]
+   },
+   "why": "Fragile Alliance (city epic 1, level 5) for Paladin: reward lv46975"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Fragile Alliance",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "alliance",
+    "Description": "<Player>, the Church has made an uneasy [alliance] with the followers of Arawn. Someone must keep it from breaking.",
+    "SourceName": "",
+    "SourceText": "Find the Arawnite Envoy near the North Gate, by the Catacombs entrance, and offer her the Church's help.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find the Arawnite Envoy near Camelot's North Gate.|Defeat Loteth behind the graveyard near Prydwen Keep and take the skull.|Bring the skull to the Arawnite Envoy near the North Gate.|Tell Bishop Kustan that you helped the Envoy.",
+    "StepItemTemplates": "|dr_epic_loteth_skull||",
+    "AdvanceText": "|||",
+    "TargetName": "Arawnite Envoy;10|Loteth;1|Arawnite Envoy;10|Bishop Kustan;10",
+    "TargetText": "The Church sends help? How novel. A dead thing named Loteth lurks behind the graveyard near Prydwen Keep. It carries a skull that belongs to us. Bring it here.|Loteth falls, and the skull rolls free.|You kept your word. Tell your bishop the alliance holds, for now.|",
+    "CollectItemTemplate": "||dr_epic_loteth_skull|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47015",
+    "FinishText": "The alliance holds, then. Well done, <Player>. Take this with the Church's blessing.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Cleric"
+    ]
+   },
+   "unless": {
+    "Name": "Fragile Alliance",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Cleric"
+    ]
+   },
+   "why": "Fragile Alliance (city epic 1, level 5) for Cleric: reward lv47015"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Fragile Alliance",
+    "StartType": 0,
+    "StartName": "Arawnite Envoy",
+    "StartRegionID": 10,
+    "AcceptText": "alliance",
+    "Description": "<Player>, Arawn's servants and the Church of Albion share an uneasy [alliance]. Prove to both of us that you can be trusted.",
+    "SourceName": "",
+    "SourceText": "Scryer Alice sits behind the bind stone in Prydwen Keep. She has seen a soul bound where it should not be.||",
+    "StepType": "4|0|5",
+    "StepText": "Find Scryer Alice behind the bind stone in Prydwen Keep.|Free the Inconnu Ghost east of Prydwen Keep by defeating it.|Return to the Arawnite Envoy near Camelot's North Gate.",
+    "StepItemTemplates": "||",
+    "AdvanceText": "||",
+    "TargetName": "Scryer Alice;1|Inconnu Ghost;1|Arawnite Envoy;10",
+    "TargetText": "The Envoy sent you. East of the keep, at its base, an Inconnu ghost is chained to this world. Free it.|The ghost fades with a sigh. Return to the Arawnite Envoy.|",
+    "CollectItemTemplate": "||",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47031",
+    "FinishText": "One soul freed, and freed properly. Arawn notices such things, <Player>. Take this.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Necromancer"
+    ]
+   },
+   "unless": {
+    "Name": "Fragile Alliance",
+    "StartName": "Arawnite Envoy",
+    "AllowedClasses": [
+     "Necromancer"
+    ]
+   },
+   "why": "Fragile Alliance (city epic 1, level 5) for Necromancer: reward lv47031"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Fragile Alliance",
+    "StartType": 0,
+    "StartName": "Arawnite Envoy",
+    "StartRegionID": 10,
+    "AcceptText": "alliance",
+    "Description": "<Player>, Arawn's servants and the Church of Albion share an uneasy [alliance]. Prove to both of us that you can be trusted.",
+    "SourceName": "",
+    "SourceText": "Scryer Alice sits behind the bind stone in Prydwen Keep. She has seen a soul bound where it should not be.||",
+    "StepType": "4|0|5",
+    "StepText": "Find Scryer Alice behind the bind stone in Prydwen Keep.|Free the Inconnu Ghost east of Prydwen Keep by defeating it.|Return to the Arawnite Envoy near Camelot's North Gate.",
+    "StepItemTemplates": "||",
+    "AdvanceText": "||",
+    "TargetName": "Scryer Alice;1|Inconnu Ghost;1|Arawnite Envoy;10",
+    "TargetText": "The Envoy sent you. East of the keep, at its base, an Inconnu ghost is chained to this world. Free it.|The ghost fades with a sigh. Return to the Arawnite Envoy.|",
+    "CollectItemTemplate": "||",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47039",
+    "FinishText": "One soul freed, and freed properly. Arawn notices such things, <Player>. Take this.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Heretic"
+    ]
+   },
+   "unless": {
+    "Name": "Fragile Alliance",
+    "StartName": "Arawnite Envoy",
+    "AllowedClasses": [
+     "Heretic"
+    ]
+   },
+   "why": "Fragile Alliance (city epic 1, level 5) for Heretic: reward lv47039"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Fragile Alliance",
+    "StartType": 0,
+    "StartName": "Arawnite Envoy",
+    "StartRegionID": 10,
+    "AcceptText": "alliance",
+    "Description": "<Player>, Arawn's servants and the Church of Albion share an uneasy [alliance]. Prove to both of us that you can be trusted.",
+    "SourceName": "",
+    "SourceText": "Scryer Alice sits behind the bind stone in Prydwen Keep. She has seen a soul bound where it should not be.||",
+    "StepType": "4|0|5",
+    "StepText": "Find Scryer Alice behind the bind stone in Prydwen Keep.|Free the Inconnu Ghost east of Prydwen Keep by defeating it.|Return to the Arawnite Envoy near Camelot's North Gate.",
+    "StepItemTemplates": "||",
+    "AdvanceText": "||",
+    "TargetName": "Scryer Alice;1|Inconnu Ghost;1|Arawnite Envoy;10",
+    "TargetText": "The Envoy sent you. East of the keep, at its base, an Inconnu ghost is chained to this world. Free it.|The ghost fades with a sigh. Return to the Arawnite Envoy.|",
+    "CollectItemTemplate": "||",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47023",
+    "FinishText": "One soul freed, and freed properly. Arawn notices such things, <Player>. Take this.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Reaver"
+    ]
+   },
+   "unless": {
+    "Name": "Fragile Alliance",
+    "StartName": "Arawnite Envoy",
+    "AllowedClasses": [
+     "Reaver"
+    ]
+   },
+   "why": "Fragile Alliance (city epic 1, level 5) for Reaver: reward lv47023"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Trouble at the Abbey",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "abbey",
+    "Description": "Holy relics have gone missing from Vetusta Abbey, <Player>. There is trouble at the [abbey], and the alliance needs it settled.",
+    "SourceName": "",
+    "SourceText": "Go to Vetusta Abbey in Black Mountains South. In the main building, whisper relics to Brother Don.|The relics, yes. A bandit wanders the valley west of the abbey; he was seen with one of our scrolls. Take it back, and bring it to Bishop Kustan in Camelot.||",
+    "StepType": "6|0|2|5",
+    "StepText": "Find Brother Don in the main building of Vetusta Abbey and /whisper relics to him.|Search the north-west corner of the valley west of Vetusta Abbey for the wandering bandit and take the scroll.|Bring the abbey's scroll to Bishop Kustan in Camelot's church.|Speak with Bishop Kustan again.",
+    "StepItemTemplates": "|dr_epic_abbey_scroll||",
+    "AdvanceText": "relics|||",
+    "TargetName": "Brother Don;1|Wandering Bandit;1|Bishop Kustan;10|Bishop Kustan;10",
+    "TargetText": "|The bandit falls, and a rolled scroll drops from his pack.|This is a list of relics, and some were not stolen but sold. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_abbey_scroll|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46976",
+    "FinishText": "Knowledge, <Player>, is worth more than any relic. Take this.",
+    "QuestDependency": "Fragile Alliance",
+    "AllowedClasses": [
+     "Paladin"
+    ]
+   },
+   "unless": {
+    "Name": "Trouble at the Abbey",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Paladin"
+    ]
+   },
+   "why": "Trouble at the Abbey (city epic 2, level 10) for Paladin: reward lv46976"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Trouble at the Abbey",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "abbey",
+    "Description": "Holy relics have gone missing from Vetusta Abbey, <Player>. There is trouble at the [abbey], and the alliance needs it settled.",
+    "SourceName": "",
+    "SourceText": "Go to Vetusta Abbey in Black Mountains South. In the main building, whisper relics to Brother Don.|The relics, yes. A bandit wanders the valley west of the abbey; he was seen with one of our scrolls. Take it back, and bring it to Bishop Kustan in Camelot.||",
+    "StepType": "6|0|2|5",
+    "StepText": "Find Brother Don in the main building of Vetusta Abbey and /whisper relics to him.|Search the north-west corner of the valley west of Vetusta Abbey for the wandering bandit and take the scroll.|Bring the abbey's scroll to Bishop Kustan in Camelot's church.|Speak with Bishop Kustan again.",
+    "StepItemTemplates": "|dr_epic_abbey_scroll||",
+    "AdvanceText": "relics|||",
+    "TargetName": "Brother Don;1|Wandering Bandit;1|Bishop Kustan;10|Bishop Kustan;10",
+    "TargetText": "|The bandit falls, and a rolled scroll drops from his pack.|This is a list of relics, and some were not stolen but sold. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_abbey_scroll|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47016",
+    "FinishText": "Knowledge, <Player>, is worth more than any relic. Take this.",
+    "QuestDependency": "Fragile Alliance",
+    "AllowedClasses": [
+     "Cleric"
+    ]
+   },
+   "unless": {
+    "Name": "Trouble at the Abbey",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Cleric"
+    ]
+   },
+   "why": "Trouble at the Abbey (city epic 2, level 10) for Cleric: reward lv47016"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Trouble at the Abbey",
+    "StartType": 0,
+    "StartName": "Arawnite Envoy",
+    "StartRegionID": 10,
+    "AcceptText": "abbey",
+    "Description": "Holy relics have gone missing from Vetusta Abbey, <Player>. There is trouble at the [abbey], and the alliance needs it settled.",
+    "SourceName": "",
+    "SourceText": "Go to Vetusta Abbey in Black Mountains South. In the main building, whisper relics to Brother Don.|The relics, yes. A bandit wanders the valley west of the abbey; he was seen with one of our scrolls. Take it back, and bring it to Bishop Kustan in Camelot.||",
+    "StepType": "6|0|2|5",
+    "StepText": "Find Brother Don in the main building of Vetusta Abbey and /whisper relics to him.|Search the north-west corner of the valley west of Vetusta Abbey for the wandering bandit and take the scroll.|Bring the abbey's scroll to Bishop Kustan in Camelot's church.|Speak with Bishop Kustan again.",
+    "StepItemTemplates": "|dr_epic_abbey_scroll||",
+    "AdvanceText": "relics|||",
+    "TargetName": "Brother Don;1|Wandering Bandit;1|Bishop Kustan;10|Bishop Kustan;10",
+    "TargetText": "|The bandit falls, and a rolled scroll drops from his pack.|This is a list of relics, and some were not stolen but sold. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_abbey_scroll|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47032",
+    "FinishText": "Knowledge, <Player>, is worth more than any relic. Take this.",
+    "QuestDependency": "Fragile Alliance",
+    "AllowedClasses": [
+     "Necromancer"
+    ]
+   },
+   "unless": {
+    "Name": "Trouble at the Abbey",
+    "StartName": "Arawnite Envoy",
+    "AllowedClasses": [
+     "Necromancer"
+    ]
+   },
+   "why": "Trouble at the Abbey (city epic 2, level 10) for Necromancer: reward lv47032"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Trouble at the Abbey",
+    "StartType": 0,
+    "StartName": "Arawnite Envoy",
+    "StartRegionID": 10,
+    "AcceptText": "abbey",
+    "Description": "Holy relics have gone missing from Vetusta Abbey, <Player>. There is trouble at the [abbey], and the alliance needs it settled.",
+    "SourceName": "",
+    "SourceText": "Go to Vetusta Abbey in Black Mountains South. In the main building, whisper relics to Brother Don.|The relics, yes. A bandit wanders the valley west of the abbey; he was seen with one of our scrolls. Take it back, and bring it to Bishop Kustan in Camelot.||",
+    "StepType": "6|0|2|5",
+    "StepText": "Find Brother Don in the main building of Vetusta Abbey and /whisper relics to him.|Search the north-west corner of the valley west of Vetusta Abbey for the wandering bandit and take the scroll.|Bring the abbey's scroll to Bishop Kustan in Camelot's church.|Speak with Bishop Kustan again.",
+    "StepItemTemplates": "|dr_epic_abbey_scroll||",
+    "AdvanceText": "relics|||",
+    "TargetName": "Brother Don;1|Wandering Bandit;1|Bishop Kustan;10|Bishop Kustan;10",
+    "TargetText": "|The bandit falls, and a rolled scroll drops from his pack.|This is a list of relics, and some were not stolen but sold. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_abbey_scroll|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47040",
+    "FinishText": "Knowledge, <Player>, is worth more than any relic. Take this.",
+    "QuestDependency": "Fragile Alliance",
+    "AllowedClasses": [
+     "Heretic"
+    ]
+   },
+   "unless": {
+    "Name": "Trouble at the Abbey",
+    "StartName": "Arawnite Envoy",
+    "AllowedClasses": [
+     "Heretic"
+    ]
+   },
+   "why": "Trouble at the Abbey (city epic 2, level 10) for Heretic: reward lv47040"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Trouble at the Abbey",
+    "StartType": 0,
+    "StartName": "Arawnite Envoy",
+    "StartRegionID": 10,
+    "AcceptText": "abbey",
+    "Description": "Holy relics have gone missing from Vetusta Abbey, <Player>. There is trouble at the [abbey], and the alliance needs it settled.",
+    "SourceName": "",
+    "SourceText": "Go to Vetusta Abbey in Black Mountains South. In the main building, whisper relics to Brother Don.|The relics, yes. A bandit wanders the valley west of the abbey; he was seen with one of our scrolls. Take it back, and bring it to Bishop Kustan in Camelot.||",
+    "StepType": "6|0|2|5",
+    "StepText": "Find Brother Don in the main building of Vetusta Abbey and /whisper relics to him.|Search the north-west corner of the valley west of Vetusta Abbey for the wandering bandit and take the scroll.|Bring the abbey's scroll to Bishop Kustan in Camelot's church.|Speak with Bishop Kustan again.",
+    "StepItemTemplates": "|dr_epic_abbey_scroll||",
+    "AdvanceText": "relics|||",
+    "TargetName": "Brother Don;1|Wandering Bandit;1|Bishop Kustan;10|Bishop Kustan;10",
+    "TargetText": "|The bandit falls, and a rolled scroll drops from his pack.|This is a list of relics, and some were not stolen but sold. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_abbey_scroll|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47024",
+    "FinishText": "Knowledge, <Player>, is worth more than any relic. Take this.",
+    "QuestDependency": "Fragile Alliance",
+    "AllowedClasses": [
+     "Reaver"
+    ]
+   },
+   "unless": {
+    "Name": "Trouble at the Abbey",
+    "StartName": "Arawnite Envoy",
+    "AllowedClasses": [
+     "Reaver"
+    ]
+   },
+   "why": "Trouble at the Abbey (city epic 2, level 10) for Reaver: reward lv47024"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Search at Snowdonia",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "Snowdonia",
+    "Description": "The relic list points north, <Player>, to Snowdonia Station. Will you lead the search at [Snowdonia]?",
+    "SourceName": "",
+    "SourceText": "Go upstairs at Snowdonia Station in Black Mountains North and ask Odaro Hengist about the missing relics.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Odaro Hengist upstairs at Snowdonia Station and ask about the relics.|Hunt Heretic Elam in the forest east of Snowdonia Station and take his report.|Bring Heretic Elam's report to Bishop Kustan.|Speak with Bishop Kustan again.",
+    "StepItemTemplates": "|dr_epic_elam_report||",
+    "AdvanceText": "|||",
+    "TargetName": "Odaro Hengist;1|Heretic Elam;1|Bishop Kustan;10|Bishop Kustan;10",
+    "TargetText": "Relics? A robed man has been buying them, a heretic named Elam. He camps in the forest to the east and calls up the dead to guard him.|Elam falls and his ghosts fade with him. You take his report.|Elam was buying relics for someone in the Deadlands. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_elam_report|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46977",
+    "FinishText": "We are getting closer, <Player>. Take this for your trouble.",
+    "QuestDependency": "Trouble at the Abbey",
+    "AllowedClasses": [
+     "Paladin"
+    ]
+   },
+   "unless": {
+    "Name": "The Search at Snowdonia",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Paladin"
+    ]
+   },
+   "why": "The Search at Snowdonia (city epic 3, level 15) for Paladin: reward lv46977"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Search at Snowdonia",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "Snowdonia",
+    "Description": "The relic list points north, <Player>, to Snowdonia Station. Will you lead the search at [Snowdonia]?",
+    "SourceName": "",
+    "SourceText": "Go upstairs at Snowdonia Station in Black Mountains North and ask Odaro Hengist about the missing relics.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Odaro Hengist upstairs at Snowdonia Station and ask about the relics.|Hunt Heretic Elam in the forest east of Snowdonia Station and take his report.|Bring Heretic Elam's report to Bishop Kustan.|Speak with Bishop Kustan again.",
+    "StepItemTemplates": "|dr_epic_elam_report||",
+    "AdvanceText": "|||",
+    "TargetName": "Odaro Hengist;1|Heretic Elam;1|Bishop Kustan;10|Bishop Kustan;10",
+    "TargetText": "Relics? A robed man has been buying them, a heretic named Elam. He camps in the forest to the east and calls up the dead to guard him.|Elam falls and his ghosts fade with him. You take his report.|Elam was buying relics for someone in the Deadlands. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_elam_report|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47017",
+    "FinishText": "We are getting closer, <Player>. Take this for your trouble.",
+    "QuestDependency": "Trouble at the Abbey",
+    "AllowedClasses": [
+     "Cleric"
+    ]
+   },
+   "unless": {
+    "Name": "The Search at Snowdonia",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Cleric"
+    ]
+   },
+   "why": "The Search at Snowdonia (city epic 3, level 15) for Cleric: reward lv47017"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Search at Snowdonia",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "Snowdonia",
+    "Description": "The relic list points north, <Player>, to Snowdonia Station. Will you lead the search at [Snowdonia]?",
+    "SourceName": "",
+    "SourceText": "Go upstairs at Snowdonia Station in Black Mountains North and ask Odaro Hengist about the missing relics.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Odaro Hengist upstairs at Snowdonia Station and ask about the relics.|Hunt Heretic Elam in the forest east of Snowdonia Station and take his report.|Bring Heretic Elam's report to Bishop Kustan.|Speak with Bishop Kustan again.",
+    "StepItemTemplates": "|dr_epic_elam_report||",
+    "AdvanceText": "|||",
+    "TargetName": "Odaro Hengist;1|Heretic Elam;1|Bishop Kustan;10|Bishop Kustan;10",
+    "TargetText": "Relics? A robed man has been buying them, a heretic named Elam. He camps in the forest to the east and calls up the dead to guard him.|Elam falls and his ghosts fade with him. You take his report.|Elam was buying relics for someone in the Deadlands. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_elam_report|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47033",
+    "FinishText": "We are getting closer, <Player>. Take this for your trouble.",
+    "QuestDependency": "Trouble at the Abbey",
+    "AllowedClasses": [
+     "Necromancer"
+    ]
+   },
+   "unless": {
+    "Name": "The Search at Snowdonia",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Necromancer"
+    ]
+   },
+   "why": "The Search at Snowdonia (city epic 3, level 15) for Necromancer: reward lv47033"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Search at Snowdonia",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "Snowdonia",
+    "Description": "The relic list points north, <Player>, to Snowdonia Station. Will you lead the search at [Snowdonia]?",
+    "SourceName": "",
+    "SourceText": "Go upstairs at Snowdonia Station in Black Mountains North and ask Odaro Hengist about the missing relics.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Odaro Hengist upstairs at Snowdonia Station and ask about the relics.|Hunt Heretic Elam in the forest east of Snowdonia Station and take his report.|Bring Heretic Elam's report to Bishop Kustan.|Speak with Bishop Kustan again.",
+    "StepItemTemplates": "|dr_epic_elam_report||",
+    "AdvanceText": "|||",
+    "TargetName": "Odaro Hengist;1|Heretic Elam;1|Bishop Kustan;10|Bishop Kustan;10",
+    "TargetText": "Relics? A robed man has been buying them, a heretic named Elam. He camps in the forest to the east and calls up the dead to guard him.|Elam falls and his ghosts fade with him. You take his report.|Elam was buying relics for someone in the Deadlands. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_elam_report|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47041",
+    "FinishText": "We are getting closer, <Player>. Take this for your trouble.",
+    "QuestDependency": "Trouble at the Abbey",
+    "AllowedClasses": [
+     "Heretic"
+    ]
+   },
+   "unless": {
+    "Name": "The Search at Snowdonia",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Heretic"
+    ]
+   },
+   "why": "The Search at Snowdonia (city epic 3, level 15) for Heretic: reward lv47041"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Search at Snowdonia",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "Snowdonia",
+    "Description": "The relic list points north, <Player>, to Snowdonia Station. Will you lead the search at [Snowdonia]?",
+    "SourceName": "",
+    "SourceText": "Go upstairs at Snowdonia Station in Black Mountains North and ask Odaro Hengist about the missing relics.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Odaro Hengist upstairs at Snowdonia Station and ask about the relics.|Hunt Heretic Elam in the forest east of Snowdonia Station and take his report.|Bring Heretic Elam's report to Bishop Kustan.|Speak with Bishop Kustan again.",
+    "StepItemTemplates": "|dr_epic_elam_report||",
+    "AdvanceText": "|||",
+    "TargetName": "Odaro Hengist;1|Heretic Elam;1|Bishop Kustan;10|Bishop Kustan;10",
+    "TargetText": "Relics? A robed man has been buying them, a heretic named Elam. He camps in the forest to the east and calls up the dead to guard him.|Elam falls and his ghosts fade with him. You take his report.|Elam was buying relics for someone in the Deadlands. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_elam_report|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47025",
+    "FinishText": "We are getting closer, <Player>. Take this for your trouble.",
+    "QuestDependency": "Trouble at the Abbey",
+    "AllowedClasses": [
+     "Reaver"
+    ]
+   },
+   "unless": {
+    "Name": "The Search at Snowdonia",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Reaver"
+    ]
+   },
+   "why": "The Search at Snowdonia (city epic 3, level 15) for Reaver: reward lv47025"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Lost Souls",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "lost souls",
+    "Description": "Souls are going missing from the Deadlands, <Player>. Arawn's people say they are being herded. Will you look for these [lost souls]?",
+    "SourceName": "",
+    "SourceText": "Kohr'Mos waits at West Downs on Salisbury Plains. He has a charm that can follow the lost.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Find Kohr'Mos at West Downs on Salisbury Plains.|Follow the charm's pull east of the stone circle and subdue the rogue spirits.|Subdue the rogue spirits.|Subdue the last rogue spirit.|Tell Kohr'Mos what the spirits said.|Report to Bishop Kustan in Camelot's church.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Kohr'Mos;1|rogue spirit;1|rogue spirit;1|rogue spirit;1|Kohr'Mos;1|Bishop Kustan;10",
+    "TargetText": "Kustan's messenger. The charm pulls south-east, past the stone ring and a copse, to a hill where three rogue spirits wait. Make them talk, even if you must break them first.|One rogue spirit breaks apart. Two remain.|Only one rogue spirit remains.|The last spirit wails a name as it fades: the soul shepherd.|A soul shepherd. Someone is herding them through a way that should not exist. Tell Kustan.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46978",
+    "FinishText": "A shepherd of souls, and a way between worlds. Wear this, <Player>.",
+    "QuestDependency": "The Search at Snowdonia",
+    "AllowedClasses": [
+     "Paladin"
+    ]
+   },
+   "unless": {
+    "Name": "Lost Souls",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Paladin"
+    ]
+   },
+   "why": "Lost Souls (city epic 4, level 20) for Paladin: reward lv46978"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Lost Souls",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "lost souls",
+    "Description": "Souls are going missing from the Deadlands, <Player>. Arawn's people say they are being herded. Will you look for these [lost souls]?",
+    "SourceName": "",
+    "SourceText": "Kohr'Mos waits at West Downs on Salisbury Plains. He has a charm that can follow the lost.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Find Kohr'Mos at West Downs on Salisbury Plains.|Follow the charm's pull east of the stone circle and subdue the rogue spirits.|Subdue the rogue spirits.|Subdue the last rogue spirit.|Tell Kohr'Mos what the spirits said.|Report to Bishop Kustan in Camelot's church.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Kohr'Mos;1|rogue spirit;1|rogue spirit;1|rogue spirit;1|Kohr'Mos;1|Bishop Kustan;10",
+    "TargetText": "Kustan's messenger. The charm pulls south-east, past the stone ring and a copse, to a hill where three rogue spirits wait. Make them talk, even if you must break them first.|One rogue spirit breaks apart. Two remain.|Only one rogue spirit remains.|The last spirit wails a name as it fades: the soul shepherd.|A soul shepherd. Someone is herding them through a way that should not exist. Tell Kustan.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47018",
+    "FinishText": "A shepherd of souls, and a way between worlds. Wear this, <Player>.",
+    "QuestDependency": "The Search at Snowdonia",
+    "AllowedClasses": [
+     "Cleric"
+    ]
+   },
+   "unless": {
+    "Name": "Lost Souls",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Cleric"
+    ]
+   },
+   "why": "Lost Souls (city epic 4, level 20) for Cleric: reward lv47018"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Lost Souls",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "lost souls",
+    "Description": "Souls are going missing from the Deadlands, <Player>. Arawn's people say they are being herded. Will you look for these [lost souls]?",
+    "SourceName": "",
+    "SourceText": "Kohr'Mos waits at West Downs on Salisbury Plains. He has a charm that can follow the lost.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Find Kohr'Mos at West Downs on Salisbury Plains.|Follow the charm's pull east of the stone circle and subdue the rogue spirits.|Subdue the rogue spirits.|Subdue the last rogue spirit.|Tell Kohr'Mos what the spirits said.|Report to Bishop Kustan in Camelot's church.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Kohr'Mos;1|rogue spirit;1|rogue spirit;1|rogue spirit;1|Kohr'Mos;1|Bishop Kustan;10",
+    "TargetText": "Kustan's messenger. The charm pulls south-east, past the stone ring and a copse, to a hill where three rogue spirits wait. Make them talk, even if you must break them first.|One rogue spirit breaks apart. Two remain.|Only one rogue spirit remains.|The last spirit wails a name as it fades: the soul shepherd.|A soul shepherd. Someone is herding them through a way that should not exist. Tell Kustan.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47034",
+    "FinishText": "A shepherd of souls, and a way between worlds. Wear this, <Player>.",
+    "QuestDependency": "The Search at Snowdonia",
+    "AllowedClasses": [
+     "Necromancer"
+    ]
+   },
+   "unless": {
+    "Name": "Lost Souls",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Necromancer"
+    ]
+   },
+   "why": "Lost Souls (city epic 4, level 20) for Necromancer: reward lv47034"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Lost Souls",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "lost souls",
+    "Description": "Souls are going missing from the Deadlands, <Player>. Arawn's people say they are being herded. Will you look for these [lost souls]?",
+    "SourceName": "",
+    "SourceText": "Kohr'Mos waits at West Downs on Salisbury Plains. He has a charm that can follow the lost.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Find Kohr'Mos at West Downs on Salisbury Plains.|Follow the charm's pull east of the stone circle and subdue the rogue spirits.|Subdue the rogue spirits.|Subdue the last rogue spirit.|Tell Kohr'Mos what the spirits said.|Report to Bishop Kustan in Camelot's church.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Kohr'Mos;1|rogue spirit;1|rogue spirit;1|rogue spirit;1|Kohr'Mos;1|Bishop Kustan;10",
+    "TargetText": "Kustan's messenger. The charm pulls south-east, past the stone ring and a copse, to a hill where three rogue spirits wait. Make them talk, even if you must break them first.|One rogue spirit breaks apart. Two remain.|Only one rogue spirit remains.|The last spirit wails a name as it fades: the soul shepherd.|A soul shepherd. Someone is herding them through a way that should not exist. Tell Kustan.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47042",
+    "FinishText": "A shepherd of souls, and a way between worlds. Wear this, <Player>.",
+    "QuestDependency": "The Search at Snowdonia",
+    "AllowedClasses": [
+     "Heretic"
+    ]
+   },
+   "unless": {
+    "Name": "Lost Souls",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Heretic"
+    ]
+   },
+   "why": "Lost Souls (city epic 4, level 20) for Heretic: reward lv47042"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Lost Souls",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "lost souls",
+    "Description": "Souls are going missing from the Deadlands, <Player>. Arawn's people say they are being herded. Will you look for these [lost souls]?",
+    "SourceName": "",
+    "SourceText": "Kohr'Mos waits at West Downs on Salisbury Plains. He has a charm that can follow the lost.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Find Kohr'Mos at West Downs on Salisbury Plains.|Follow the charm's pull east of the stone circle and subdue the rogue spirits.|Subdue the rogue spirits.|Subdue the last rogue spirit.|Tell Kohr'Mos what the spirits said.|Report to Bishop Kustan in Camelot's church.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Kohr'Mos;1|rogue spirit;1|rogue spirit;1|rogue spirit;1|Kohr'Mos;1|Bishop Kustan;10",
+    "TargetText": "Kustan's messenger. The charm pulls south-east, past the stone ring and a copse, to a hill where three rogue spirits wait. Make them talk, even if you must break them first.|One rogue spirit breaks apart. Two remain.|Only one rogue spirit remains.|The last spirit wails a name as it fades: the soul shepherd.|A soul shepherd. Someone is herding them through a way that should not exist. Tell Kustan.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47026",
+    "FinishText": "A shepherd of souls, and a way between worlds. Wear this, <Player>.",
+    "QuestDependency": "The Search at Snowdonia",
+    "AllowedClasses": [
+     "Reaver"
+    ]
+   },
+   "unless": {
+    "Name": "Lost Souls",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Reaver"
+    ]
+   },
+   "why": "Lost Souls (city epic 4, level 20) for Reaver: reward lv47026"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Finding the Way",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "way",
+    "Description": "If souls are being herded through a portal, <Player>, someone has written how. Help me find the [way].",
+    "SourceName": "",
+    "SourceText": "Go by the Isle of Glass to Avalon Isle and the abandoned town of Prios near the Haunted Appletrees. A scholar of portals, Nohra'gar, hides there with a tome.||",
+    "StepType": "0|2|5",
+    "StepText": "Find Nohra'gar in the far house of Prios on Avalon Isle and take his tome.|Bring Nohra'gar's tome to Bishop Kustan in Camelot.|Speak with Bishop Kustan again.",
+    "StepItemTemplates": "dr_epic_nohragar_tome||",
+    "AdvanceText": "||",
+    "TargetName": "Nohra'gar;51|Bishop Kustan;10|Bishop Kustan;10",
+    "TargetText": "Nohra'gar falls, and his tome of portals is yours.|Ansgar. The tome names him. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_nohragar_tome|",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46979",
+    "FinishText": "Now we know the way and the man who opened it, <Player>. Take this ring.",
+    "QuestDependency": "Lost Souls",
+    "AllowedClasses": [
+     "Paladin"
+    ]
+   },
+   "unless": {
+    "Name": "Finding the Way",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Paladin"
+    ]
+   },
+   "why": "Finding the Way (city epic 5, level 25) for Paladin: reward lv46979"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Finding the Way",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "way",
+    "Description": "If souls are being herded through a portal, <Player>, someone has written how. Help me find the [way].",
+    "SourceName": "",
+    "SourceText": "Go by the Isle of Glass to Avalon Isle and the abandoned town of Prios near the Haunted Appletrees. A scholar of portals, Nohra'gar, hides there with a tome.||",
+    "StepType": "0|2|5",
+    "StepText": "Find Nohra'gar in the far house of Prios on Avalon Isle and take his tome.|Bring Nohra'gar's tome to Bishop Kustan in Camelot.|Speak with Bishop Kustan again.",
+    "StepItemTemplates": "dr_epic_nohragar_tome||",
+    "AdvanceText": "||",
+    "TargetName": "Nohra'gar;51|Bishop Kustan;10|Bishop Kustan;10",
+    "TargetText": "Nohra'gar falls, and his tome of portals is yours.|Ansgar. The tome names him. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_nohragar_tome|",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47019",
+    "FinishText": "Now we know the way and the man who opened it, <Player>. Take this ring.",
+    "QuestDependency": "Lost Souls",
+    "AllowedClasses": [
+     "Cleric"
+    ]
+   },
+   "unless": {
+    "Name": "Finding the Way",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Cleric"
+    ]
+   },
+   "why": "Finding the Way (city epic 5, level 25) for Cleric: reward lv47019"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Finding the Way",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "way",
+    "Description": "If souls are being herded through a portal, <Player>, someone has written how. Help me find the [way].",
+    "SourceName": "",
+    "SourceText": "Go by the Isle of Glass to Avalon Isle and the abandoned town of Prios near the Haunted Appletrees. A scholar of portals, Nohra'gar, hides there with a tome.||",
+    "StepType": "0|2|5",
+    "StepText": "Find Nohra'gar in the far house of Prios on Avalon Isle and take his tome.|Bring Nohra'gar's tome to Bishop Kustan in Camelot.|Speak with Bishop Kustan again.",
+    "StepItemTemplates": "dr_epic_nohragar_tome||",
+    "AdvanceText": "||",
+    "TargetName": "Nohra'gar;51|Bishop Kustan;10|Bishop Kustan;10",
+    "TargetText": "Nohra'gar falls, and his tome of portals is yours.|Ansgar. The tome names him. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_nohragar_tome|",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47035",
+    "FinishText": "Now we know the way and the man who opened it, <Player>. Take this ring.",
+    "QuestDependency": "Lost Souls",
+    "AllowedClasses": [
+     "Necromancer"
+    ]
+   },
+   "unless": {
+    "Name": "Finding the Way",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Necromancer"
+    ]
+   },
+   "why": "Finding the Way (city epic 5, level 25) for Necromancer: reward lv47035"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Finding the Way",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "way",
+    "Description": "If souls are being herded through a portal, <Player>, someone has written how. Help me find the [way].",
+    "SourceName": "",
+    "SourceText": "Go by the Isle of Glass to Avalon Isle and the abandoned town of Prios near the Haunted Appletrees. A scholar of portals, Nohra'gar, hides there with a tome.||",
+    "StepType": "0|2|5",
+    "StepText": "Find Nohra'gar in the far house of Prios on Avalon Isle and take his tome.|Bring Nohra'gar's tome to Bishop Kustan in Camelot.|Speak with Bishop Kustan again.",
+    "StepItemTemplates": "dr_epic_nohragar_tome||",
+    "AdvanceText": "||",
+    "TargetName": "Nohra'gar;51|Bishop Kustan;10|Bishop Kustan;10",
+    "TargetText": "Nohra'gar falls, and his tome of portals is yours.|Ansgar. The tome names him. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_nohragar_tome|",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47043",
+    "FinishText": "Now we know the way and the man who opened it, <Player>. Take this ring.",
+    "QuestDependency": "Lost Souls",
+    "AllowedClasses": [
+     "Heretic"
+    ]
+   },
+   "unless": {
+    "Name": "Finding the Way",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Heretic"
+    ]
+   },
+   "why": "Finding the Way (city epic 5, level 25) for Heretic: reward lv47043"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Finding the Way",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "way",
+    "Description": "If souls are being herded through a portal, <Player>, someone has written how. Help me find the [way].",
+    "SourceName": "",
+    "SourceText": "Go by the Isle of Glass to Avalon Isle and the abandoned town of Prios near the Haunted Appletrees. A scholar of portals, Nohra'gar, hides there with a tome.||",
+    "StepType": "0|2|5",
+    "StepText": "Find Nohra'gar in the far house of Prios on Avalon Isle and take his tome.|Bring Nohra'gar's tome to Bishop Kustan in Camelot.|Speak with Bishop Kustan again.",
+    "StepItemTemplates": "dr_epic_nohragar_tome||",
+    "AdvanceText": "||",
+    "TargetName": "Nohra'gar;51|Bishop Kustan;10|Bishop Kustan;10",
+    "TargetText": "Nohra'gar falls, and his tome of portals is yours.|Ansgar. The tome names him. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_nohragar_tome|",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47027",
+    "FinishText": "Now we know the way and the man who opened it, <Player>. Take this ring.",
+    "QuestDependency": "Lost Souls",
+    "AllowedClasses": [
+     "Reaver"
+    ]
+   },
+   "unless": {
+    "Name": "Finding the Way",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Reaver"
+    ]
+   },
+   "why": "Finding the Way (city epic 5, level 25) for Reaver: reward lv47027"
+  }
+ ]
+}

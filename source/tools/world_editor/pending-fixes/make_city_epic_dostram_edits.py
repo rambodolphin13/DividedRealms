@@ -158,9 +158,11 @@ def edits():
     ]:
         out.append({"recipe": "spawn", "like": like, "name": name, "level": level, "at": at,
                     "set": dict({"NPCTemplateID": -1, "AggroLevel": 100, "AggroRange": 400, "RespawnInterval": 60}, **extra)})
-    out.append({"recipe": "spawn", "like": "bandit henchman", "name": "caravan ambusher", "level": 25,
-                "at": [1, 525500, 615500, 1790, 0], "count": 3, "spread": 250,
-                "set": {"NPCTemplateID": -1, "AggroLevel": 100, "AggroRange": 400, "RespawnInterval": 60}})
+    # three ambushers on the road east of Caer Ulfwych, each on its own floor height (sandbox trial fe0470d4)
+    for x, z in [(525250, 1686), (525500, 1712), (525750, 1715)]:
+        out.append({"recipe": "spawn", "like": "bandit henchman", "name": "caravan ambusher", "level": 25,
+                    "at": [1, x, 615500, z, 0],
+                    "set": {"NPCTemplateID": -1, "AggroLevel": 100, "AggroRange": 400, "RespawnInterval": 60}})
     for i, ch in enumerate(CHAPTERS):
         for cls, rewards in REWARDS.items():
             out.append({"table": "DataQuest", "insert": quest_row(ch, cls, rewards[i], GIVER, GIVER_REGION),

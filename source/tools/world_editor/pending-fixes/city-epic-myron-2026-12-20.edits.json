@@ -1,0 +1,773 @@
+{
+ "about": "Albion city epics 1-5 on the Academy path: Pledge to the Academy and The Ring (Myron Troilus), Imperiled Wizard, Help from Beyond and The Web and the Weaver (Master Narudos) for Wizard, Sorcerer and Minstrel. Master Narudos placed in the Academy; Ruug, two of Ardrya's zombies, a tomb raider commander and three of Ardrya's channelers added; three quest items. Chapter 6 needs an instance and is not here. DR-659 / D8.",
+ "issue": "DR-659",
+ "edits": [
+  {
+   "recipe": "item",
+   "id": "dr_epic_ruug_signet",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Academy Signet Ring"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_boulderling_dust",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Boulderling Dust"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_laius_journal",
+   "like": "cq_ajniollia_s_scrolls",
+   "name": "Laius's Journal"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Master Grundelth",
+   "name": "Master Narudos",
+   "at": [
+    10,
+    33700,
+    31300,
+    7967,
+    0
+   ],
+   "set": {
+    "NPCTemplateID": -1,
+    "Level": 60,
+    "Flags": 16,
+    "Guild": "Academy"
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "putrid zombie",
+   "name": "Ruug",
+   "level": 6,
+   "at": [
+    1,
+    567113,
+    528041,
+    2175,
+    0
+   ],
+   "set": {
+    "NPCTemplateID": -1,
+    "RespawnInterval": 60,
+    "AggroLevel": 100,
+    "AggroRange": 400
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "putrid zombie",
+   "name": "Ardrya's zombie",
+   "level": 16,
+   "at": [
+    1,
+    595600,
+    545300,
+    2622,
+    0
+   ],
+   "set": {
+    "NPCTemplateID": -1,
+    "RespawnInterval": 60,
+    "AggroLevel": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "putrid zombie",
+   "name": "Ardrya's zombie",
+   "level": 16,
+   "at": [
+    1,
+    596050,
+    545300,
+    2622,
+    0
+   ],
+   "set": {
+    "NPCTemplateID": -1,
+    "RespawnInterval": 60,
+    "AggroLevel": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "tomb raider",
+   "name": "tomb raider commander",
+   "level": 22,
+   "at": [
+    1,
+    593566,
+    606668,
+    2150,
+    0
+   ],
+   "set": {
+    "NPCTemplateID": -1,
+    "RespawnInterval": 60,
+    "AggroLevel": 100,
+    "AggroRange": 400
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "tomb raider",
+   "name": "Ardrya's channeler",
+   "level": 26,
+   "at": [
+    1,
+    557575,
+    606225,
+    2100,
+    0
+   ],
+   "set": {
+    "NPCTemplateID": -1,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "tomb raider",
+   "name": "Ardrya's channeler",
+   "level": 26,
+   "at": [
+    1,
+    557975,
+    606225,
+    2100,
+    0
+   ],
+   "set": {
+    "NPCTemplateID": -1,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "tomb raider",
+   "name": "Ardrya's channeler",
+   "level": 26,
+   "at": [
+    1,
+    557775,
+    606475,
+    2100,
+    0
+   ],
+   "set": {
+    "NPCTemplateID": -1,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Pledge to the Academy",
+    "StartType": 0,
+    "StartName": "Myron Troilus",
+    "StartRegionID": 1,
+    "AcceptText": "pledge",
+    "Description": "<Player>, the Academy takes only those who prove themselves. Will you make your [pledge]?",
+    "SourceName": "",
+    "SourceText": "Then prove it. A dead thing called Ruug walks outside the Prydwen Ossuary wall, wearing a signet ring that belongs to the Academy. Bring it to me.||",
+    "StepType": "0|2|5",
+    "StepText": "Defeat the zombie Ruug just outside the Prydwen Ossuary wall and take the signet ring.|Bring the signet ring to Myron Troilus upstairs in Prydwen Keep.|Speak with Myron Troilus again.",
+    "StepItemTemplates": "dr_epic_ruug_signet||",
+    "AdvanceText": "||",
+    "TargetName": "Ruug;1|Myron Troilus;1|Myron Troilus;1",
+    "TargetText": "Ruug falls, and the signet ring slides off his finger.|The Academy's seal, on a zombie's hand. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_ruug_signet|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|12800",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46935",
+    "FinishText": "Your pledge is accepted, <Player>. Wear this, and come back to me when you have grown.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Wizard"
+    ]
+   },
+   "unless": {
+    "Name": "Pledge to the Academy",
+    "StartName": "Myron Troilus",
+    "AllowedClasses": [
+     "Wizard"
+    ]
+   },
+   "why": "Pledge to the Academy (city epic 1, level 5) for Wizard: reward lv46935"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Pledge to the Academy",
+    "StartType": 0,
+    "StartName": "Myron Troilus",
+    "StartRegionID": 1,
+    "AcceptText": "pledge",
+    "Description": "<Player>, the Academy takes only those who prove themselves. Will you make your [pledge]?",
+    "SourceName": "",
+    "SourceText": "Then prove it. A dead thing called Ruug walks outside the Prydwen Ossuary wall, wearing a signet ring that belongs to the Academy. Bring it to me.||",
+    "StepType": "0|2|5",
+    "StepText": "Defeat the zombie Ruug just outside the Prydwen Ossuary wall and take the signet ring.|Bring the signet ring to Myron Troilus upstairs in Prydwen Keep.|Speak with Myron Troilus again.",
+    "StepItemTemplates": "dr_epic_ruug_signet||",
+    "AdvanceText": "||",
+    "TargetName": "Ruug;1|Myron Troilus;1|Myron Troilus;1",
+    "TargetText": "Ruug falls, and the signet ring slides off his finger.|The Academy's seal, on a zombie's hand. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_ruug_signet|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|12800",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46951",
+    "FinishText": "Your pledge is accepted, <Player>. Wear this, and come back to me when you have grown.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Sorcerer"
+    ]
+   },
+   "unless": {
+    "Name": "Pledge to the Academy",
+    "StartName": "Myron Troilus",
+    "AllowedClasses": [
+     "Sorcerer"
+    ]
+   },
+   "why": "Pledge to the Academy (city epic 1, level 5) for Sorcerer: reward lv46951"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Pledge to the Academy",
+    "StartType": 0,
+    "StartName": "Myron Troilus",
+    "StartRegionID": 1,
+    "AcceptText": "pledge",
+    "Description": "<Player>, the Academy takes only those who prove themselves. Will you make your [pledge]?",
+    "SourceName": "",
+    "SourceText": "Then prove it. A dead thing called Ruug walks outside the Prydwen Ossuary wall, wearing a signet ring that belongs to the Academy. Bring it to me.||",
+    "StepType": "0|2|5",
+    "StepText": "Defeat the zombie Ruug just outside the Prydwen Ossuary wall and take the signet ring.|Bring the signet ring to Myron Troilus upstairs in Prydwen Keep.|Speak with Myron Troilus again.",
+    "StepItemTemplates": "dr_epic_ruug_signet||",
+    "AdvanceText": "||",
+    "TargetName": "Ruug;1|Myron Troilus;1|Myron Troilus;1",
+    "TargetText": "Ruug falls, and the signet ring slides off his finger.|The Academy's seal, on a zombie's hand. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_ruug_signet|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|12800",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46999",
+    "FinishText": "Your pledge is accepted, <Player>. Wear this, and come back to me when you have grown.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Minstrel"
+    ]
+   },
+   "unless": {
+    "Name": "Pledge to the Academy",
+    "StartName": "Myron Troilus",
+    "AllowedClasses": [
+     "Minstrel"
+    ]
+   },
+   "why": "Pledge to the Academy (city epic 1, level 5) for Minstrel: reward lv46999"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Ring",
+    "StartType": 0,
+    "StartName": "Myron Troilus",
+    "StartRegionID": 1,
+    "AcceptText": "ring",
+    "Description": "That signet ring troubles me, <Player>. A wizard named Laius may know how it came to Ruug. Will you take him the [ring]?",
+    "SourceName": "",
+    "SourceText": "Take the signet to Laius. He camps by the river south-east of Prydwen Bridge.|||",
+    "StepType": "2|0|2|5",
+    "StepText": "Take the signet ring to Laius at his campfire south-east of Prydwen Bridge.|Gather dust from a boulderling in the hills north-west of Prydwen Bridge.|Bring the boulderling dust to Laius.|Speak with Laius again.",
+    "StepItemTemplates": "dr_epic_ruug_signet|dr_epic_boulderling_dust||",
+    "AdvanceText": "|||",
+    "TargetName": "Laius;1|boulderling;1|Laius;1|Laius;1",
+    "TargetText": "My old ring! To read what was done to it I need dust from a boulderling. They roam the hills north-west of the bridge.|The boulderling crumbles, leaving a handful of glittering dust.|The dust shows it plainly: a sorceress bound Ruug, and she wanted the Academy to know it. Speak with me again.|",
+    "CollectItemTemplate": "dr_epic_ruug_signet||dr_epic_boulderling_dust|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46936",
+    "FinishText": "Take this for your help, <Player>. Tell the Academy someone is hunting its wizards.",
+    "QuestDependency": "Pledge to the Academy",
+    "AllowedClasses": [
+     "Wizard"
+    ]
+   },
+   "unless": {
+    "Name": "The Ring",
+    "StartName": "Myron Troilus",
+    "AllowedClasses": [
+     "Wizard"
+    ]
+   },
+   "why": "The Ring (city epic 2, level 10) for Wizard: reward lv46936"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Ring",
+    "StartType": 0,
+    "StartName": "Myron Troilus",
+    "StartRegionID": 1,
+    "AcceptText": "ring",
+    "Description": "That signet ring troubles me, <Player>. A wizard named Laius may know how it came to Ruug. Will you take him the [ring]?",
+    "SourceName": "",
+    "SourceText": "Take the signet to Laius. He camps by the river south-east of Prydwen Bridge.|||",
+    "StepType": "2|0|2|5",
+    "StepText": "Take the signet ring to Laius at his campfire south-east of Prydwen Bridge.|Gather dust from a boulderling in the hills north-west of Prydwen Bridge.|Bring the boulderling dust to Laius.|Speak with Laius again.",
+    "StepItemTemplates": "dr_epic_ruug_signet|dr_epic_boulderling_dust||",
+    "AdvanceText": "|||",
+    "TargetName": "Laius;1|boulderling;1|Laius;1|Laius;1",
+    "TargetText": "My old ring! To read what was done to it I need dust from a boulderling. They roam the hills north-west of the bridge.|The boulderling crumbles, leaving a handful of glittering dust.|The dust shows it plainly: a sorceress bound Ruug, and she wanted the Academy to know it. Speak with me again.|",
+    "CollectItemTemplate": "dr_epic_ruug_signet||dr_epic_boulderling_dust|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46952",
+    "FinishText": "Take this for your help, <Player>. Tell the Academy someone is hunting its wizards.",
+    "QuestDependency": "Pledge to the Academy",
+    "AllowedClasses": [
+     "Sorcerer"
+    ]
+   },
+   "unless": {
+    "Name": "The Ring",
+    "StartName": "Myron Troilus",
+    "AllowedClasses": [
+     "Sorcerer"
+    ]
+   },
+   "why": "The Ring (city epic 2, level 10) for Sorcerer: reward lv46952"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Ring",
+    "StartType": 0,
+    "StartName": "Myron Troilus",
+    "StartRegionID": 1,
+    "AcceptText": "ring",
+    "Description": "That signet ring troubles me, <Player>. A wizard named Laius may know how it came to Ruug. Will you take him the [ring]?",
+    "SourceName": "",
+    "SourceText": "Take the signet to Laius. He camps by the river south-east of Prydwen Bridge.|||",
+    "StepType": "2|0|2|5",
+    "StepText": "Take the signet ring to Laius at his campfire south-east of Prydwen Bridge.|Gather dust from a boulderling in the hills north-west of Prydwen Bridge.|Bring the boulderling dust to Laius.|Speak with Laius again.",
+    "StepItemTemplates": "dr_epic_ruug_signet|dr_epic_boulderling_dust||",
+    "AdvanceText": "|||",
+    "TargetName": "Laius;1|boulderling;1|Laius;1|Laius;1",
+    "TargetText": "My old ring! To read what was done to it I need dust from a boulderling. They roam the hills north-west of the bridge.|The boulderling crumbles, leaving a handful of glittering dust.|The dust shows it plainly: a sorceress bound Ruug, and she wanted the Academy to know it. Speak with me again.|",
+    "CollectItemTemplate": "dr_epic_ruug_signet||dr_epic_boulderling_dust|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47000",
+    "FinishText": "Take this for your help, <Player>. Tell the Academy someone is hunting its wizards.",
+    "QuestDependency": "Pledge to the Academy",
+    "AllowedClasses": [
+     "Minstrel"
+    ]
+   },
+   "unless": {
+    "Name": "The Ring",
+    "StartName": "Myron Troilus",
+    "AllowedClasses": [
+     "Minstrel"
+    ]
+   },
+   "why": "The Ring (city epic 2, level 10) for Minstrel: reward lv47000"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Imperiled Wizard",
+    "StartType": 0,
+    "StartName": "Master Narudos",
+    "StartRegionID": 10,
+    "AcceptText": "imperiled",
+    "Description": "<Player>, Laius has sent word that he is in danger. One of our wizards [imperiled], and I cannot leave the Academy. Will you go?",
+    "SourceName": "",
+    "SourceText": "Laius camps by the river south-east of Prydwen Bridge. Find him and bring back his journal.||||",
+    "StepType": "4|0|0|2|5",
+    "StepText": "Find Laius at his campfire south-east of Prydwen Bridge.|Destroy the zombies sent against Laius.|Destroy the last zombie sent against Laius.|Bring Laius's journal to Master Narudos in the Academy.|Speak with Master Narudos again.",
+    "StepItemTemplates": "dr_epic_laius_journal||||",
+    "AdvanceText": "||||",
+    "TargetName": "Laius;1|Ardrya's zombie;1|Ardrya's zombie;1|Master Narudos;10|Master Narudos;10",
+    "TargetText": "Narudos sent you? Take my journal, quickly. She has sent her dead after me. There! Stop them!|One zombie falls. Another shambles out of the river.|The last zombie falls. Laius is pale and shaking. Take his journal to Master Narudos.|A sorceress, raising the dead against the Academy. Speak with me again.|",
+    "CollectItemTemplate": "|||dr_epic_laius_journal|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46937",
+    "FinishText": "You may well have saved Laius's life, <Player>. The Academy thanks you.",
+    "QuestDependency": "The Ring",
+    "AllowedClasses": [
+     "Wizard"
+    ]
+   },
+   "unless": {
+    "Name": "Imperiled Wizard",
+    "StartName": "Master Narudos",
+    "AllowedClasses": [
+     "Wizard"
+    ]
+   },
+   "why": "Imperiled Wizard (city epic 3, level 15) for Wizard: reward lv46937"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Imperiled Wizard",
+    "StartType": 0,
+    "StartName": "Master Narudos",
+    "StartRegionID": 10,
+    "AcceptText": "imperiled",
+    "Description": "<Player>, Laius has sent word that he is in danger. One of our wizards [imperiled], and I cannot leave the Academy. Will you go?",
+    "SourceName": "",
+    "SourceText": "Laius camps by the river south-east of Prydwen Bridge. Find him and bring back his journal.||||",
+    "StepType": "4|0|0|2|5",
+    "StepText": "Find Laius at his campfire south-east of Prydwen Bridge.|Destroy the zombies sent against Laius.|Destroy the last zombie sent against Laius.|Bring Laius's journal to Master Narudos in the Academy.|Speak with Master Narudos again.",
+    "StepItemTemplates": "dr_epic_laius_journal||||",
+    "AdvanceText": "||||",
+    "TargetName": "Laius;1|Ardrya's zombie;1|Ardrya's zombie;1|Master Narudos;10|Master Narudos;10",
+    "TargetText": "Narudos sent you? Take my journal, quickly. She has sent her dead after me. There! Stop them!|One zombie falls. Another shambles out of the river.|The last zombie falls. Laius is pale and shaking. Take his journal to Master Narudos.|A sorceress, raising the dead against the Academy. Speak with me again.|",
+    "CollectItemTemplate": "|||dr_epic_laius_journal|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46953",
+    "FinishText": "You may well have saved Laius's life, <Player>. The Academy thanks you.",
+    "QuestDependency": "The Ring",
+    "AllowedClasses": [
+     "Sorcerer"
+    ]
+   },
+   "unless": {
+    "Name": "Imperiled Wizard",
+    "StartName": "Master Narudos",
+    "AllowedClasses": [
+     "Sorcerer"
+    ]
+   },
+   "why": "Imperiled Wizard (city epic 3, level 15) for Sorcerer: reward lv46953"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Imperiled Wizard",
+    "StartType": 0,
+    "StartName": "Master Narudos",
+    "StartRegionID": 10,
+    "AcceptText": "imperiled",
+    "Description": "<Player>, Laius has sent word that he is in danger. One of our wizards [imperiled], and I cannot leave the Academy. Will you go?",
+    "SourceName": "",
+    "SourceText": "Laius camps by the river south-east of Prydwen Bridge. Find him and bring back his journal.||||",
+    "StepType": "4|0|0|2|5",
+    "StepText": "Find Laius at his campfire south-east of Prydwen Bridge.|Destroy the zombies sent against Laius.|Destroy the last zombie sent against Laius.|Bring Laius's journal to Master Narudos in the Academy.|Speak with Master Narudos again.",
+    "StepItemTemplates": "dr_epic_laius_journal||||",
+    "AdvanceText": "||||",
+    "TargetName": "Laius;1|Ardrya's zombie;1|Ardrya's zombie;1|Master Narudos;10|Master Narudos;10",
+    "TargetText": "Narudos sent you? Take my journal, quickly. She has sent her dead after me. There! Stop them!|One zombie falls. Another shambles out of the river.|The last zombie falls. Laius is pale and shaking. Take his journal to Master Narudos.|A sorceress, raising the dead against the Academy. Speak with me again.|",
+    "CollectItemTemplate": "|||dr_epic_laius_journal|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47001",
+    "FinishText": "You may well have saved Laius's life, <Player>. The Academy thanks you.",
+    "QuestDependency": "The Ring",
+    "AllowedClasses": [
+     "Minstrel"
+    ]
+   },
+   "unless": {
+    "Name": "Imperiled Wizard",
+    "StartName": "Master Narudos",
+    "AllowedClasses": [
+     "Minstrel"
+    ]
+   },
+   "why": "Imperiled Wizard (city epic 3, level 15) for Minstrel: reward lv47001"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Help from Beyond",
+    "StartType": 0,
+    "StartName": "Master Narudos",
+    "StartRegionID": 10,
+    "AcceptText": "beyond",
+    "Description": "Laius did not survive the sorceress's next attack, <Player>, but his spirit lingers on Salisbury Plains. He may help us yet, from [beyond].",
+    "SourceName": "",
+    "SourceText": "Find Laius' Spirit on the west bank north of the Fallen Tower on Salisbury Plains. Bring a friend or two.|||",
+    "StepType": "4|0|4|5",
+    "StepText": "Find Laius' Spirit north of the Fallen Tower on Salisbury Plains.|Defeat the tomb raider commander in his hut south of the Fallen Tower.|Return to Laius' Spirit.|Bring Ardrya's name to Master Narudos in the Academy.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Laius' Spirit;1|tomb raider commander;1|Laius' Spirit;1|Master Narudos;10",
+    "TargetText": "I cannot rest while the tomb raiders who sold me to her live. Their commander hides in a small hut to the south. End him.|The commander falls. Return to Laius' Spirit.|It is done, and I remember now. Her name is Ardrya. Tell Narudos.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46938",
+    "FinishText": "Ardrya. At last we know whom we fight, <Player>. Take this, with the Academy's gratitude.",
+    "QuestDependency": "Imperiled Wizard",
+    "AllowedClasses": [
+     "Wizard"
+    ]
+   },
+   "unless": {
+    "Name": "Help from Beyond",
+    "StartName": "Master Narudos",
+    "AllowedClasses": [
+     "Wizard"
+    ]
+   },
+   "why": "Help from Beyond (city epic 4, level 20) for Wizard: reward lv46938"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Help from Beyond",
+    "StartType": 0,
+    "StartName": "Master Narudos",
+    "StartRegionID": 10,
+    "AcceptText": "beyond",
+    "Description": "Laius did not survive the sorceress's next attack, <Player>, but his spirit lingers on Salisbury Plains. He may help us yet, from [beyond].",
+    "SourceName": "",
+    "SourceText": "Find Laius' Spirit on the west bank north of the Fallen Tower on Salisbury Plains. Bring a friend or two.|||",
+    "StepType": "4|0|4|5",
+    "StepText": "Find Laius' Spirit north of the Fallen Tower on Salisbury Plains.|Defeat the tomb raider commander in his hut south of the Fallen Tower.|Return to Laius' Spirit.|Bring Ardrya's name to Master Narudos in the Academy.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Laius' Spirit;1|tomb raider commander;1|Laius' Spirit;1|Master Narudos;10",
+    "TargetText": "I cannot rest while the tomb raiders who sold me to her live. Their commander hides in a small hut to the south. End him.|The commander falls. Return to Laius' Spirit.|It is done, and I remember now. Her name is Ardrya. Tell Narudos.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46954",
+    "FinishText": "Ardrya. At last we know whom we fight, <Player>. Take this, with the Academy's gratitude.",
+    "QuestDependency": "Imperiled Wizard",
+    "AllowedClasses": [
+     "Sorcerer"
+    ]
+   },
+   "unless": {
+    "Name": "Help from Beyond",
+    "StartName": "Master Narudos",
+    "AllowedClasses": [
+     "Sorcerer"
+    ]
+   },
+   "why": "Help from Beyond (city epic 4, level 20) for Sorcerer: reward lv46954"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Help from Beyond",
+    "StartType": 0,
+    "StartName": "Master Narudos",
+    "StartRegionID": 10,
+    "AcceptText": "beyond",
+    "Description": "Laius did not survive the sorceress's next attack, <Player>, but his spirit lingers on Salisbury Plains. He may help us yet, from [beyond].",
+    "SourceName": "",
+    "SourceText": "Find Laius' Spirit on the west bank north of the Fallen Tower on Salisbury Plains. Bring a friend or two.|||",
+    "StepType": "4|0|4|5",
+    "StepText": "Find Laius' Spirit north of the Fallen Tower on Salisbury Plains.|Defeat the tomb raider commander in his hut south of the Fallen Tower.|Return to Laius' Spirit.|Bring Ardrya's name to Master Narudos in the Academy.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Laius' Spirit;1|tomb raider commander;1|Laius' Spirit;1|Master Narudos;10",
+    "TargetText": "I cannot rest while the tomb raiders who sold me to her live. Their commander hides in a small hut to the south. End him.|The commander falls. Return to Laius' Spirit.|It is done, and I remember now. Her name is Ardrya. Tell Narudos.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47002",
+    "FinishText": "Ardrya. At last we know whom we fight, <Player>. Take this, with the Academy's gratitude.",
+    "QuestDependency": "Imperiled Wizard",
+    "AllowedClasses": [
+     "Minstrel"
+    ]
+   },
+   "unless": {
+    "Name": "Help from Beyond",
+    "StartName": "Master Narudos",
+    "AllowedClasses": [
+     "Minstrel"
+    ]
+   },
+   "why": "Help from Beyond (city epic 4, level 20) for Minstrel: reward lv47002"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Web and the Weaver",
+    "StartType": 0,
+    "StartName": "Master Narudos",
+    "StartRegionID": 10,
+    "AcceptText": "weaver",
+    "Description": "Ardrya is weaving a ritual on Salisbury Plains, <Player>. We must cut her web before we face the [weaver].",
+    "SourceName": "SEARCH;4;You feel the threads of Ardrya's ritual.;1;557775;606225;500;5",
+    "SourceText": "Her channelers work south of the south-west guard tower on Salisbury Plains. Kill every one of them, then stand at the centre of the ritual and /search for its heart to break it.||||",
+    "StepType": "0|0|0|8|5",
+    "StepText": "Kill Ardrya's channelers south of the south-west guard tower on Salisbury Plains.|Kill Ardrya's channelers south of the south-west guard tower on Salisbury Plains.|Kill the last of Ardrya's channelers.|Stand at the centre of the ritual and /search for its heart to break it.|The ritual's threads snap one by one. Ardrya's web is broken. Return to Master Narudos in the Academy.",
+    "StepItemTemplates": "||||",
+    "AdvanceText": "||||",
+    "TargetName": "Ardrya's channeler;1|Ardrya's channeler;1|Ardrya's channeler;1||Master Narudos;10",
+    "TargetText": "One channeler falls. Two remain.|Only one channeler remains.|The last channeler falls.||",
+    "CollectItemTemplate": "||||",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46939",
+    "FinishText": "Her web is broken, <Player>. Next we go after the weaver herself. Until then, take this ring.",
+    "QuestDependency": "Help from Beyond",
+    "AllowedClasses": [
+     "Wizard"
+    ]
+   },
+   "unless": {
+    "Name": "The Web and the Weaver",
+    "StartName": "Master Narudos",
+    "AllowedClasses": [
+     "Wizard"
+    ]
+   },
+   "why": "The Web and the Weaver (city epic 5, level 25) for Wizard: reward lv46939"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Web and the Weaver",
+    "StartType": 0,
+    "StartName": "Master Narudos",
+    "StartRegionID": 10,
+    "AcceptText": "weaver",
+    "Description": "Ardrya is weaving a ritual on Salisbury Plains, <Player>. We must cut her web before we face the [weaver].",
+    "SourceName": "SEARCH;4;You feel the threads of Ardrya's ritual.;1;557775;606225;500;5",
+    "SourceText": "Her channelers work south of the south-west guard tower on Salisbury Plains. Kill every one of them, then stand at the centre of the ritual and /search for its heart to break it.||||",
+    "StepType": "0|0|0|8|5",
+    "StepText": "Kill Ardrya's channelers south of the south-west guard tower on Salisbury Plains.|Kill Ardrya's channelers south of the south-west guard tower on Salisbury Plains.|Kill the last of Ardrya's channelers.|Stand at the centre of the ritual and /search for its heart to break it.|The ritual's threads snap one by one. Ardrya's web is broken. Return to Master Narudos in the Academy.",
+    "StepItemTemplates": "||||",
+    "AdvanceText": "||||",
+    "TargetName": "Ardrya's channeler;1|Ardrya's channeler;1|Ardrya's channeler;1||Master Narudos;10",
+    "TargetText": "One channeler falls. Two remain.|Only one channeler remains.|The last channeler falls.||",
+    "CollectItemTemplate": "||||",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46955",
+    "FinishText": "Her web is broken, <Player>. Next we go after the weaver herself. Until then, take this ring.",
+    "QuestDependency": "Help from Beyond",
+    "AllowedClasses": [
+     "Sorcerer"
+    ]
+   },
+   "unless": {
+    "Name": "The Web and the Weaver",
+    "StartName": "Master Narudos",
+    "AllowedClasses": [
+     "Sorcerer"
+    ]
+   },
+   "why": "The Web and the Weaver (city epic 5, level 25) for Sorcerer: reward lv46955"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Web and the Weaver",
+    "StartType": 0,
+    "StartName": "Master Narudos",
+    "StartRegionID": 10,
+    "AcceptText": "weaver",
+    "Description": "Ardrya is weaving a ritual on Salisbury Plains, <Player>. We must cut her web before we face the [weaver].",
+    "SourceName": "SEARCH;4;You feel the threads of Ardrya's ritual.;1;557775;606225;500;5",
+    "SourceText": "Her channelers work south of the south-west guard tower on Salisbury Plains. Kill every one of them, then stand at the centre of the ritual and /search for its heart to break it.||||",
+    "StepType": "0|0|0|8|5",
+    "StepText": "Kill Ardrya's channelers south of the south-west guard tower on Salisbury Plains.|Kill Ardrya's channelers south of the south-west guard tower on Salisbury Plains.|Kill the last of Ardrya's channelers.|Stand at the centre of the ritual and /search for its heart to break it.|The ritual's threads snap one by one. Ardrya's web is broken. Return to Master Narudos in the Academy.",
+    "StepItemTemplates": "||||",
+    "AdvanceText": "||||",
+    "TargetName": "Ardrya's channeler;1|Ardrya's channeler;1|Ardrya's channeler;1||Master Narudos;10",
+    "TargetText": "One channeler falls. Two remain.|Only one channeler remains.|The last channeler falls.||",
+    "CollectItemTemplate": "||||",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47003",
+    "FinishText": "Her web is broken, <Player>. Next we go after the weaver herself. Until then, take this ring.",
+    "QuestDependency": "Help from Beyond",
+    "AllowedClasses": [
+     "Minstrel"
+    ]
+   },
+   "unless": {
+    "Name": "The Web and the Weaver",
+    "StartName": "Master Narudos",
+    "AllowedClasses": [
+     "Minstrel"
+    ]
+   },
+   "why": "The Web and the Weaver (city epic 5, level 25) for Minstrel: reward lv47003"
+  }
+ ]
+}
