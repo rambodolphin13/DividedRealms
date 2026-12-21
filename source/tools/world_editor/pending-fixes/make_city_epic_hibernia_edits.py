@@ -153,11 +153,11 @@ DIANCECHT_PATH = {
               ("dr_epic_camlin_report", "cq_aegan_s_letter", "Overseer's Report"),
               ("dr_epic_forged_report", "cq_aegan_s_letter", "Forged Report")],
     "spawns": [
-        friendly("Greagoir", "Wounded Sentinel", (200, 340500, 490500, 5389), 30, Realm=3),
+        friendly("Greagoir", "Wounded Sentinel", (200, 340500, 490500, 5283), 30, Realm=3),
         foe("Champion Weaponsmith", "Goronwy", (200, 385854, 492486, 5200), 18),
         friendly("mist wraith", "Goronwy's ghost", (200, 385654, 492486, 5200), 18, Realm=3),
         foe("sheevra swordsman", "Sheevra slave guard", (200, 370339, 598752, 5201), 21),
-        foe("sheevra swordsman", "Sheevra slave guard", (200, 370539, 598752, 5201), 21),
+        foe("sheevra swordsman", "Sheevra slave guard", (200, 370439, 598752, 5220), 21),
         foe("sheevra chieftain", "Sheevra Slave Master", (200, 370439, 599052, 5201), 22),
         friendly("Kaylee", "Hibernian prisoner", (200, 370239, 599052, 5201), 15, Realm=3),
         friendly("siabra", "Siabra Messenger", (200, 372584, 582068, 5220), 25, Realm=3),
@@ -251,9 +251,9 @@ BRIGIT_PATH = {
               ("dr_epic_assassin_belongings", "cq_ebony_fellwood_heart", "Assassin's Belongings"),
               ("dr_epic_pure_water", "cq_ebony_fellwood_heart", "Vial of Pure Water")],
     "spawns": [
-        foe("fog phantom", "malicious spirit", (200, 327344, 443277, 5866), 11),
-        friendly("mist wraith", "spirit of Cuchulainn's man", (200, 326444, 443277, 5866), 15, Realm=3),
-        foe("fomorian militar", "Fomorian Sacrificer", (200, 275594, 447121, 5800), 21),
+        foe("fog phantom", "malicious spirit", (200, 327344, 443277, 5998), 11),
+        friendly("mist wraith", "spirit of Cuchulainn's man", (200, 326444, 443277, 6042), 15, Realm=3),
+        foe("fomorian militar", "Fomorian Sacrificer", (200, 275594, 447121, 5204), 21),
         foe("siog waylayer", "Fomorian assassin", (200, 391198, 538565, 5186), 23),
     ],
     "chapters": [
