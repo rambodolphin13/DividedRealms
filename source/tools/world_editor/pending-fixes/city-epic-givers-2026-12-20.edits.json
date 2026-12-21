@@ -1,0 +1,58 @@
+{
+ "about": "City epic quest givers placed on 12-20 as copies of other NPCs kept those NPCs' jobs: Bishop Kustan was a Cleric trainer, the Arawnite Envoy a Necromancer trainer, Master Narudos a Wizard trainer and Kohr'Mos a bolt merchant (found in game 12-20). Makes all four plain NPCs (DOL.GS.GameNPC) with no merchant list. DR-659 / D8.",
+ "issue": "DR-659",
+ "edits": [
+  {
+   "table": "Mob",
+   "where": {
+    "Name": "Bishop Kustan",
+    "Region": 10
+   },
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null
+   },
+   "expect": 1,
+   "why": "Bishop Kustan was placed as a copy of a trainer or merchant and kept its class type; it should be a plain quest NPC"
+  },
+  {
+   "table": "Mob",
+   "where": {
+    "Name": "Arawnite Envoy",
+    "Region": 10
+   },
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null
+   },
+   "expect": 1,
+   "why": "Arawnite Envoy was placed as a copy of a trainer or merchant and kept its class type; it should be a plain quest NPC"
+  },
+  {
+   "table": "Mob",
+   "where": {
+    "Name": "Master Narudos",
+    "Region": 10
+   },
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null
+   },
+   "expect": 1,
+   "why": "Master Narudos was placed as a copy of a trainer or merchant and kept its class type; it should be a plain quest NPC"
+  },
+  {
+   "table": "Mob",
+   "where": {
+    "Name": "Kohr'Mos",
+    "Region": 1
+   },
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null
+   },
+   "expect": 1,
+   "why": "Kohr'Mos was placed as a copy of a trainer or merchant and kept its class type; it should be a plain quest NPC"
+  }
+ ]
+}
