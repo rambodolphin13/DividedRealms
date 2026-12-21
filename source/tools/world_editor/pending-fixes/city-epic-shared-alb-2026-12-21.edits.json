@@ -1,0 +1,2223 @@
+{
+ "about": "Albion shared city epics at levels 35, 40 and 45 (A New Threat, Confronting Vortimer, Rest for the Dead) for the 15 classes with chapters 1-5, each from its own path contact; the encounters sit in region 356 (one wing per chapter), reached through the Handmaiden of the Lake beside Lady Nimue, with a Handmaiden of the Lake in each wing to go back. Chapter 7 waits for chapter 5 until the level 30 chapter exists. DR-659 / D8.",
+ "issue": "DR-659",
+ "edits": [
+  {
+   "recipe": "item",
+   "id": "dr_epic_vortimer_amulet",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Vortimer's Amulet"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Lady Nimue",
+   "name": "Handmaiden of the Lake",
+   "level": 50,
+   "at": [
+    1,
+    574247,
+    498308,
+    2427,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 1,
+    "Guild": "Handmaiden of the Lake",
+    "PackageID": "Where would you go? I can send you to any of these places:"
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Handmaiden of the Lake",
+    "TeleportID": "the meeting",
+    "Realm": 1,
+    "RegionID": 356,
+    "X": 29440,
+    "Y": 33088,
+    "Z": 4106,
+    "Heading": 0,
+    "Teleport_ID": "dr659_alb_epic_in_1"
+   },
+   "unless": {
+    "Type": "Handmaiden of the Lake",
+    "TeleportID": "the meeting"
+   },
+   "why": "Handmaiden of the Lake: [the meeting]"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Lady Nimue",
+   "name": "Handmaiden of the Lake",
+   "level": 50,
+   "at": [
+    356,
+    29560,
+    33088,
+    4106,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 1,
+    "Guild": "Lake's Return",
+    "PackageID": "Whenever you are ready, I can send you [back]."
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Handmaiden of the Lake",
+    "TeleportID": "Vortimer's hall",
+    "Realm": 1,
+    "RegionID": 356,
+    "X": 31872,
+    "Y": 41216,
+    "Z": 4137,
+    "Heading": 0,
+    "Teleport_ID": "dr659_alb_epic_in_2"
+   },
+   "unless": {
+    "Type": "Handmaiden of the Lake",
+    "TeleportID": "Vortimer's hall"
+   },
+   "why": "Handmaiden of the Lake: [Vortimer's hall]"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Lady Nimue",
+   "name": "Handmaiden of the Lake",
+   "level": 50,
+   "at": [
+    356,
+    31992,
+    41216,
+    4137,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 1,
+    "Guild": "Lake's Return",
+    "PackageID": "Whenever you are ready, I can send you [back]."
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Handmaiden of the Lake",
+    "TeleportID": "the burial chambers",
+    "Realm": 1,
+    "RegionID": 356,
+    "X": 36800,
+    "Y": 32896,
+    "Z": 5951,
+    "Heading": 0,
+    "Teleport_ID": "dr659_alb_epic_in_3"
+   },
+   "unless": {
+    "Type": "Handmaiden of the Lake",
+    "TeleportID": "the burial chambers"
+   },
+   "why": "Handmaiden of the Lake: [the burial chambers]"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Lady Nimue",
+   "name": "Handmaiden of the Lake",
+   "level": 50,
+   "at": [
+    356,
+    36920,
+    32896,
+    5951,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 1,
+    "Guild": "Lake's Return",
+    "PackageID": "Whenever you are ready, I can send you [back]."
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Lake's Return",
+    "TeleportID": "back",
+    "Realm": 1,
+    "RegionID": 1,
+    "X": 574097,
+    "Y": 498308,
+    "Z": 2427,
+    "Heading": 0,
+    "Teleport_ID": "dr659_alb_epic_out"
+   },
+   "unless": {
+    "Type": "Lake's Return",
+    "TeleportID": "back"
+   },
+   "why": "Lake's Return: [back]"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Legionnaire Commander",
+   "name": "General Promotus",
+   "level": 40,
+   "at": [
+    356,
+    34432,
+    35584,
+    3591,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "legionnaire",
+   "name": "barrow legionnaire",
+   "level": 36,
+   "at": [
+    356,
+    34368,
+    36352,
+    3658,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "legionnaire",
+   "name": "barrow legionnaire",
+   "level": 36,
+   "at": [
+    356,
+    30464,
+    35520,
+    3831,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "legionnaire",
+   "name": "barrow legionnaire",
+   "level": 42,
+   "at": [
+    356,
+    31872,
+    38912,
+    4135,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "legionnaire",
+   "name": "barrow legionnaire",
+   "level": 42,
+   "at": [
+    356,
+    31872,
+    37440,
+    4167,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "legionnaire",
+   "name": "barrow legionnaire",
+   "level": 42,
+   "at": [
+    356,
+    33024,
+    37440,
+    4166,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Legionnaire Commander",
+   "name": "Vortimer",
+   "level": 45,
+   "at": [
+    356,
+    34432,
+    37440,
+    4167,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "spectral wizard",
+   "name": "Chancellor Etham",
+   "level": 50,
+   "at": [
+    356,
+    38528,
+    35072,
+    5915,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 1
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "tomb wight",
+   "name": "Vortigern's Champion",
+   "level": 48,
+   "at": [
+    356,
+    37504,
+    37248,
+    6424,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "King's Wight",
+   "name": "King Vortigern",
+   "level": 50,
+   "at": [
+    356,
+    36800,
+    35008,
+    6416,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A New Threat",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "threat",
+    "Description": "<Player>, you have served this guild well. Lady Nimue has seen a new [threat] gathering beneath Salisbury.",
+    "SourceName": "SEARCH;2;You press close to the wall and listen.;356;32704;35072;500;5",
+    "SourceText": "Go to Lady Nimue at the pond north of Nob's stable in Camelot Hills. She will tell you what she has seen.|||",
+    "StepType": "4|8|0|5",
+    "StepText": "Speak with Lady Nimue at the pond north of Nob's stable in Camelot Hills.|Ask the Handmaiden of the Lake for [the meeting], then creep along the barrow's lower hall and listen to the council.|You hear Vortimer order Promotus to hold the barrow while he gathers the old legions. Promotus is alone with his guards now. Kill General Promotus in the far hall of the barrow.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Lady Nimue;1||General Promotus;356|Sir Amren;10",
+    "TargetText": "Vortimer has called his captains to a war council in the old barrow. My handmaiden can send you to [the meeting]. Listen first, then strike at his general, Promotus.||Promotus falls. Somewhere deeper in the barrow, Vortimer curses and flees.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46997",
+    "FinishText": "Promotus is dead and Vortimer is on the run. Wear this cloak; the guild will need you again soon.",
+    "QuestDependency": "Menhir Menace",
+    "AllowedClasses": [
+     "Armsman"
+    ]
+   },
+   "unless": {
+    "Name": "A New Threat",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Armsman"
+    ]
+   },
+   "why": "A New Threat (city epic 7, level 35) for Armsman from Sir Amren: reward lv46997"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Confronting Vortimer",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "Vortimer",
+    "Description": "<Player>, Vortimer has gone to ground with what is left of his legion. It is time to confront [Vortimer] himself.",
+    "SourceName": "",
+    "SourceText": "Laeryn on the Isle of Glass has watched the barrow for Lady Nimue. Speak to her east of Anniogel.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Laeryn east of Anniogel on the Isle of Glass.|Ask the Handmaiden of the Lake for [Vortimer's hall], fight through the legionnaires and kill Vortimer.|Bring Vortimer's amulet to Lady Nimue in Camelot Hills.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "|dr_epic_vortimer_amulet||",
+    "AdvanceText": "|||",
+    "TargetName": "Laeryn;51|Vortimer;356|Lady Nimue;1|Sir Amren;10",
+    "TargetText": "Vortimer hides past the barrow's legion hall. Ask Lady Nimue's handmaiden for [Vortimer's hall] and bring back whatever he carries; Nimue must see it.|Vortimer falls. Around his neck hangs an amulet carved with a king's face.|This is the seal of his father, King Vortigern. If the son wore it, the father is waking. Tell your guild what you found.|",
+    "CollectItemTemplate": "||dr_epic_vortimer_amulet|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46998",
+    "FinishText": "Vortimer is dead, and his father stirs. Take this belt, and be ready.",
+    "QuestDependency": "A New Threat",
+    "AllowedClasses": [
+     "Armsman"
+    ]
+   },
+   "unless": {
+    "Name": "Confronting Vortimer",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Armsman"
+    ]
+   },
+   "why": "Confronting Vortimer (city epic 8, level 40) for Armsman from Sir Amren: reward lv46998"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Rest for the Dead",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "rest",
+    "Description": "<Player>, King Vortigern rises in his burial chambers. Help us lay the dead to [rest] for good.",
+    "SourceName": "SEARCH;2;You step into the alcove nearest the hall.;356;38592;33920;500;5",
+    "SourceText": "Lady Nimue has found the way into Vortigern's burial chambers. Go to her in Camelot Hills.||||||",
+    "StepType": "4|8|4|0|0|4|5",
+    "StepText": "Speak with Lady Nimue in Camelot Hills.|Ask the Handmaiden of the Lake for [the burial chambers] and find the alcove that stills the whirlwind.|The wind drops as you step into the alcove. The passage to Chancellor Etham lies open. Speak with Chancellor Etham beyond the winds.|Kill Vortigern's Champion.|Kill King Vortigern.|Tell Lady Nimue that King Vortigern is dead.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lady Nimue;1||Chancellor Etham;356|Vortigern's Champion;356|King Vortigern;356|Lady Nimue;1|Sir Amren;10",
+    "TargetText": "My handmaiden can send you to [the burial chambers]. A whirlwind guards the passage: only the right alcove will still it. Beyond it waits Chancellor Etham, who served the king and does not love him.||The king will not rest while his champion stands. End them both and Albion is free of his line.|The champion falls. King Vortigern rises from his throne.|The king falls and his crown rolls into the dust. Lady Nimue will want to know.|Then the barrow is quiet at last. Go to Sir Amren; I have sent word ahead of you.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_armsman_vest|live_epic_armsman_arms|live_epic_armsman_legs|live_epic_armsman_helm|live_epic_armsman_gloves|live_epic_armsman_boots",
+    "FinishText": "Vortigern rests, and his line with him. This armor was made for the guild's champions. It is yours.",
+    "QuestDependency": "Confronting Vortimer",
+    "AllowedClasses": [
+     "Armsman"
+    ]
+   },
+   "unless": {
+    "Name": "Rest for the Dead",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Armsman"
+    ]
+   },
+   "why": "Rest for the Dead (city epic 9, level 45) for Armsman from Sir Amren: reward live_epic_armsman_vest|live_epic_armsman_arms|live_epic_armsman_legs|live_epic_armsman_helm|live_epic_armsman_gloves|live_epic_armsman_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A New Threat",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "threat",
+    "Description": "<Player>, you have served this guild well. Lady Nimue has seen a new [threat] gathering beneath Salisbury.",
+    "SourceName": "SEARCH;2;You press close to the wall and listen.;356;32704;35072;500;5",
+    "SourceText": "Go to Lady Nimue at the pond north of Nob's stable in Camelot Hills. She will tell you what she has seen.|||",
+    "StepType": "4|8|0|5",
+    "StepText": "Speak with Lady Nimue at the pond north of Nob's stable in Camelot Hills.|Ask the Handmaiden of the Lake for [the meeting], then creep along the barrow's lower hall and listen to the council.|You hear Vortimer order Promotus to hold the barrow while he gathers the old legions. Promotus is alone with his guards now. Kill General Promotus in the far hall of the barrow.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Lady Nimue;1||General Promotus;356|Sir Amren;10",
+    "TargetText": "Vortimer has called his captains to a war council in the old barrow. My handmaiden can send you to [the meeting]. Listen first, then strike at his general, Promotus.||Promotus falls. Somewhere deeper in the barrow, Vortimer curses and flees.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46965",
+    "FinishText": "Promotus is dead and Vortimer is on the run. Wear this cloak; the guild will need you again soon.",
+    "QuestDependency": "Menhir Menace",
+    "AllowedClasses": [
+     "Scout"
+    ]
+   },
+   "unless": {
+    "Name": "A New Threat",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Scout"
+    ]
+   },
+   "why": "A New Threat (city epic 7, level 35) for Scout from Sir Amren: reward lv46965"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Confronting Vortimer",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "Vortimer",
+    "Description": "<Player>, Vortimer has gone to ground with what is left of his legion. It is time to confront [Vortimer] himself.",
+    "SourceName": "",
+    "SourceText": "Laeryn on the Isle of Glass has watched the barrow for Lady Nimue. Speak to her east of Anniogel.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Laeryn east of Anniogel on the Isle of Glass.|Ask the Handmaiden of the Lake for [Vortimer's hall], fight through the legionnaires and kill Vortimer.|Bring Vortimer's amulet to Lady Nimue in Camelot Hills.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "|dr_epic_vortimer_amulet||",
+    "AdvanceText": "|||",
+    "TargetName": "Laeryn;51|Vortimer;356|Lady Nimue;1|Sir Amren;10",
+    "TargetText": "Vortimer hides past the barrow's legion hall. Ask Lady Nimue's handmaiden for [Vortimer's hall] and bring back whatever he carries; Nimue must see it.|Vortimer falls. Around his neck hangs an amulet carved with a king's face.|This is the seal of his father, King Vortigern. If the son wore it, the father is waking. Tell your guild what you found.|",
+    "CollectItemTemplate": "||dr_epic_vortimer_amulet|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46966",
+    "FinishText": "Vortimer is dead, and his father stirs. Take this belt, and be ready.",
+    "QuestDependency": "A New Threat",
+    "AllowedClasses": [
+     "Scout"
+    ]
+   },
+   "unless": {
+    "Name": "Confronting Vortimer",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Scout"
+    ]
+   },
+   "why": "Confronting Vortimer (city epic 8, level 40) for Scout from Sir Amren: reward lv46966"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Rest for the Dead",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "rest",
+    "Description": "<Player>, King Vortigern rises in his burial chambers. Help us lay the dead to [rest] for good.",
+    "SourceName": "SEARCH;2;You step into the alcove nearest the hall.;356;38592;33920;500;5",
+    "SourceText": "Lady Nimue has found the way into Vortigern's burial chambers. Go to her in Camelot Hills.||||||",
+    "StepType": "4|8|4|0|0|4|5",
+    "StepText": "Speak with Lady Nimue in Camelot Hills.|Ask the Handmaiden of the Lake for [the burial chambers] and find the alcove that stills the whirlwind.|The wind drops as you step into the alcove. The passage to Chancellor Etham lies open. Speak with Chancellor Etham beyond the winds.|Kill Vortigern's Champion.|Kill King Vortigern.|Tell Lady Nimue that King Vortigern is dead.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lady Nimue;1||Chancellor Etham;356|Vortigern's Champion;356|King Vortigern;356|Lady Nimue;1|Sir Amren;10",
+    "TargetText": "My handmaiden can send you to [the burial chambers]. A whirlwind guards the passage: only the right alcove will still it. Beyond it waits Chancellor Etham, who served the king and does not love him.||The king will not rest while his champion stands. End them both and Albion is free of his line.|The champion falls. King Vortigern rises from his throne.|The king falls and his crown rolls into the dust. Lady Nimue will want to know.|Then the barrow is quiet at last. Go to Sir Amren; I have sent word ahead of you.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_scout_vest|live_epic_scout_arms|live_epic_scout_legs|live_epic_scout_helm|live_epic_scout_gloves|live_epic_scout_boots",
+    "FinishText": "Vortigern rests, and his line with him. This armor was made for the guild's champions. It is yours.",
+    "QuestDependency": "Confronting Vortimer",
+    "AllowedClasses": [
+     "Scout"
+    ]
+   },
+   "unless": {
+    "Name": "Rest for the Dead",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Scout"
+    ]
+   },
+   "why": "Rest for the Dead (city epic 9, level 45) for Scout from Sir Amren: reward live_epic_scout_vest|live_epic_scout_arms|live_epic_scout_legs|live_epic_scout_helm|live_epic_scout_gloves|live_epic_scout_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A New Threat",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "threat",
+    "Description": "<Player>, you have served this guild well. Lady Nimue has seen a new [threat] gathering beneath Salisbury.",
+    "SourceName": "SEARCH;2;You press close to the wall and listen.;356;32704;35072;500;5",
+    "SourceText": "Go to Lady Nimue at the pond north of Nob's stable in Camelot Hills. She will tell you what she has seen.|||",
+    "StepType": "4|8|0|5",
+    "StepText": "Speak with Lady Nimue at the pond north of Nob's stable in Camelot Hills.|Ask the Handmaiden of the Lake for [the meeting], then creep along the barrow's lower hall and listen to the council.|You hear Vortimer order Promotus to hold the barrow while he gathers the old legions. Promotus is alone with his guards now. Kill General Promotus in the far hall of the barrow.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Lady Nimue;1||General Promotus;356|Sir Amren;10",
+    "TargetText": "Vortimer has called his captains to a war council in the old barrow. My handmaiden can send you to [the meeting]. Listen first, then strike at his general, Promotus.||Promotus falls. Somewhere deeper in the barrow, Vortimer curses and flees.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47013",
+    "FinishText": "Promotus is dead and Vortimer is on the run. Wear this cloak; the guild will need you again soon.",
+    "QuestDependency": "Menhir Menace",
+    "AllowedClasses": [
+     "Friar"
+    ]
+   },
+   "unless": {
+    "Name": "A New Threat",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Friar"
+    ]
+   },
+   "why": "A New Threat (city epic 7, level 35) for Friar from Sir Amren: reward lv47013"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Confronting Vortimer",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "Vortimer",
+    "Description": "<Player>, Vortimer has gone to ground with what is left of his legion. It is time to confront [Vortimer] himself.",
+    "SourceName": "",
+    "SourceText": "Laeryn on the Isle of Glass has watched the barrow for Lady Nimue. Speak to her east of Anniogel.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Laeryn east of Anniogel on the Isle of Glass.|Ask the Handmaiden of the Lake for [Vortimer's hall], fight through the legionnaires and kill Vortimer.|Bring Vortimer's amulet to Lady Nimue in Camelot Hills.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "|dr_epic_vortimer_amulet||",
+    "AdvanceText": "|||",
+    "TargetName": "Laeryn;51|Vortimer;356|Lady Nimue;1|Sir Amren;10",
+    "TargetText": "Vortimer hides past the barrow's legion hall. Ask Lady Nimue's handmaiden for [Vortimer's hall] and bring back whatever he carries; Nimue must see it.|Vortimer falls. Around his neck hangs an amulet carved with a king's face.|This is the seal of his father, King Vortigern. If the son wore it, the father is waking. Tell your guild what you found.|",
+    "CollectItemTemplate": "||dr_epic_vortimer_amulet|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47014",
+    "FinishText": "Vortimer is dead, and his father stirs. Take this belt, and be ready.",
+    "QuestDependency": "A New Threat",
+    "AllowedClasses": [
+     "Friar"
+    ]
+   },
+   "unless": {
+    "Name": "Confronting Vortimer",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Friar"
+    ]
+   },
+   "why": "Confronting Vortimer (city epic 8, level 40) for Friar from Sir Amren: reward lv47014"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Rest for the Dead",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "rest",
+    "Description": "<Player>, King Vortigern rises in his burial chambers. Help us lay the dead to [rest] for good.",
+    "SourceName": "SEARCH;2;You step into the alcove nearest the hall.;356;38592;33920;500;5",
+    "SourceText": "Lady Nimue has found the way into Vortigern's burial chambers. Go to her in Camelot Hills.||||||",
+    "StepType": "4|8|4|0|0|4|5",
+    "StepText": "Speak with Lady Nimue in Camelot Hills.|Ask the Handmaiden of the Lake for [the burial chambers] and find the alcove that stills the whirlwind.|The wind drops as you step into the alcove. The passage to Chancellor Etham lies open. Speak with Chancellor Etham beyond the winds.|Kill Vortigern's Champion.|Kill King Vortigern.|Tell Lady Nimue that King Vortigern is dead.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lady Nimue;1||Chancellor Etham;356|Vortigern's Champion;356|King Vortigern;356|Lady Nimue;1|Sir Amren;10",
+    "TargetText": "My handmaiden can send you to [the burial chambers]. A whirlwind guards the passage: only the right alcove will still it. Beyond it waits Chancellor Etham, who served the king and does not love him.||The king will not rest while his champion stands. End them both and Albion is free of his line.|The champion falls. King Vortigern rises from his throne.|The king falls and his crown rolls into the dust. Lady Nimue will want to know.|Then the barrow is quiet at last. Go to Sir Amren; I have sent word ahead of you.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_friar_vest|live_epic_friar_arms|live_epic_friar_legs|live_epic_friar_helm|live_epic_friar_gloves|live_epic_friar_boots",
+    "FinishText": "Vortigern rests, and his line with him. This armor was made for the guild's champions. It is yours.",
+    "QuestDependency": "Confronting Vortimer",
+    "AllowedClasses": [
+     "Friar"
+    ]
+   },
+   "unless": {
+    "Name": "Rest for the Dead",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Friar"
+    ]
+   },
+   "why": "Rest for the Dead (city epic 9, level 45) for Friar from Sir Amren: reward live_epic_friar_vest|live_epic_friar_arms|live_epic_friar_legs|live_epic_friar_helm|live_epic_friar_gloves|live_epic_friar_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A New Threat",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "threat",
+    "Description": "<Player>, you have served this guild well. Lady Nimue has seen a new [threat] gathering beneath Salisbury.",
+    "SourceName": "SEARCH;2;You press close to the wall and listen.;356;32704;35072;500;5",
+    "SourceText": "Go to Lady Nimue at the pond north of Nob's stable in Camelot Hills. She will tell you what she has seen.|||",
+    "StepType": "4|8|0|5",
+    "StepText": "Speak with Lady Nimue at the pond north of Nob's stable in Camelot Hills.|Ask the Handmaiden of the Lake for [the meeting], then creep along the barrow's lower hall and listen to the council.|You hear Vortimer order Promotus to hold the barrow while he gathers the old legions. Promotus is alone with his guards now. Kill General Promotus in the far hall of the barrow.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Lady Nimue;1||General Promotus;356|Sir Amren;10",
+    "TargetText": "Vortimer has called his captains to a war council in the old barrow. My handmaiden can send you to [the meeting]. Listen first, then strike at his general, Promotus.||Promotus falls. Somewhere deeper in the barrow, Vortimer curses and flees.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47053",
+    "FinishText": "Promotus is dead and Vortimer is on the run. Wear this cloak; the guild will need you again soon.",
+    "QuestDependency": "Menhir Menace",
+    "AllowedClasses": [
+     "Theurgist"
+    ]
+   },
+   "unless": {
+    "Name": "A New Threat",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Theurgist"
+    ]
+   },
+   "why": "A New Threat (city epic 7, level 35) for Theurgist from Sir Amren: reward lv47053"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Confronting Vortimer",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "Vortimer",
+    "Description": "<Player>, Vortimer has gone to ground with what is left of his legion. It is time to confront [Vortimer] himself.",
+    "SourceName": "",
+    "SourceText": "Laeryn on the Isle of Glass has watched the barrow for Lady Nimue. Speak to her east of Anniogel.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Laeryn east of Anniogel on the Isle of Glass.|Ask the Handmaiden of the Lake for [Vortimer's hall], fight through the legionnaires and kill Vortimer.|Bring Vortimer's amulet to Lady Nimue in Camelot Hills.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "|dr_epic_vortimer_amulet||",
+    "AdvanceText": "|||",
+    "TargetName": "Laeryn;51|Vortimer;356|Lady Nimue;1|Sir Amren;10",
+    "TargetText": "Vortimer hides past the barrow's legion hall. Ask Lady Nimue's handmaiden for [Vortimer's hall] and bring back whatever he carries; Nimue must see it.|Vortimer falls. Around his neck hangs an amulet carved with a king's face.|This is the seal of his father, King Vortigern. If the son wore it, the father is waking. Tell your guild what you found.|",
+    "CollectItemTemplate": "||dr_epic_vortimer_amulet|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47054",
+    "FinishText": "Vortimer is dead, and his father stirs. Take this belt, and be ready.",
+    "QuestDependency": "A New Threat",
+    "AllowedClasses": [
+     "Theurgist"
+    ]
+   },
+   "unless": {
+    "Name": "Confronting Vortimer",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Theurgist"
+    ]
+   },
+   "why": "Confronting Vortimer (city epic 8, level 40) for Theurgist from Sir Amren: reward lv47054"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Rest for the Dead",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "rest",
+    "Description": "<Player>, King Vortigern rises in his burial chambers. Help us lay the dead to [rest] for good.",
+    "SourceName": "SEARCH;2;You step into the alcove nearest the hall.;356;38592;33920;500;5",
+    "SourceText": "Lady Nimue has found the way into Vortigern's burial chambers. Go to her in Camelot Hills.||||||",
+    "StepType": "4|8|4|0|0|4|5",
+    "StepText": "Speak with Lady Nimue in Camelot Hills.|Ask the Handmaiden of the Lake for [the burial chambers] and find the alcove that stills the whirlwind.|The wind drops as you step into the alcove. The passage to Chancellor Etham lies open. Speak with Chancellor Etham beyond the winds.|Kill Vortigern's Champion.|Kill King Vortigern.|Tell Lady Nimue that King Vortigern is dead.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lady Nimue;1||Chancellor Etham;356|Vortigern's Champion;356|King Vortigern;356|Lady Nimue;1|Sir Amren;10",
+    "TargetText": "My handmaiden can send you to [the burial chambers]. A whirlwind guards the passage: only the right alcove will still it. Beyond it waits Chancellor Etham, who served the king and does not love him.||The king will not rest while his champion stands. End them both and Albion is free of his line.|The champion falls. King Vortigern rises from his throne.|The king falls and his crown rolls into the dust. Lady Nimue will want to know.|Then the barrow is quiet at last. Go to Sir Amren; I have sent word ahead of you.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_theurgist_vest|live_epic_theurgist_arms|live_epic_theurgist_legs|live_epic_theurgist_helm|live_epic_theurgist_gloves|live_epic_theurgist_boots",
+    "FinishText": "Vortigern rests, and his line with him. This armor was made for the guild's champions. It is yours.",
+    "QuestDependency": "Confronting Vortimer",
+    "AllowedClasses": [
+     "Theurgist"
+    ]
+   },
+   "unless": {
+    "Name": "Rest for the Dead",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Theurgist"
+    ]
+   },
+   "why": "Rest for the Dead (city epic 9, level 45) for Theurgist from Sir Amren: reward live_epic_theurgist_vest|live_epic_theurgist_arms|live_epic_theurgist_legs|live_epic_theurgist_helm|live_epic_theurgist_gloves|live_epic_theurgist_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A New Threat",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "threat",
+    "Description": "<Player>, you have served this guild well. Lady Nimue has seen a new [threat] gathering beneath Salisbury.",
+    "SourceName": "SEARCH;2;You press close to the wall and listen.;356;32704;35072;500;5",
+    "SourceText": "Go to Lady Nimue at the pond north of Nob's stable in Camelot Hills. She will tell you what she has seen.|||",
+    "StepType": "4|8|0|5",
+    "StepText": "Speak with Lady Nimue at the pond north of Nob's stable in Camelot Hills.|Ask the Handmaiden of the Lake for [the meeting], then creep along the barrow's lower hall and listen to the council.|You hear Vortimer order Promotus to hold the barrow while he gathers the old legions. Promotus is alone with his guards now. Kill General Promotus in the far hall of the barrow.|Return to Dostram in Camelot.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Lady Nimue;1||General Promotus;356|Dostram;10",
+    "TargetText": "Vortimer has called his captains to a war council in the old barrow. My handmaiden can send you to [the meeting]. Listen first, then strike at his general, Promotus.||Promotus falls. Somewhere deeper in the barrow, Vortimer curses and flees.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46989",
+    "FinishText": "Promotus is dead and Vortimer is on the run. Wear this cloak; the guild will need you again soon.",
+    "QuestDependency": "Bait for a Bandit",
+    "AllowedClasses": [
+     "Mercenary"
+    ]
+   },
+   "unless": {
+    "Name": "A New Threat",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Mercenary"
+    ]
+   },
+   "why": "A New Threat (city epic 7, level 35) for Mercenary from Dostram: reward lv46989"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Confronting Vortimer",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "Vortimer",
+    "Description": "<Player>, Vortimer has gone to ground with what is left of his legion. It is time to confront [Vortimer] himself.",
+    "SourceName": "",
+    "SourceText": "Laeryn on the Isle of Glass has watched the barrow for Lady Nimue. Speak to her east of Anniogel.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Laeryn east of Anniogel on the Isle of Glass.|Ask the Handmaiden of the Lake for [Vortimer's hall], fight through the legionnaires and kill Vortimer.|Bring Vortimer's amulet to Lady Nimue in Camelot Hills.|Return to Dostram in Camelot.",
+    "StepItemTemplates": "|dr_epic_vortimer_amulet||",
+    "AdvanceText": "|||",
+    "TargetName": "Laeryn;51|Vortimer;356|Lady Nimue;1|Dostram;10",
+    "TargetText": "Vortimer hides past the barrow's legion hall. Ask Lady Nimue's handmaiden for [Vortimer's hall] and bring back whatever he carries; Nimue must see it.|Vortimer falls. Around his neck hangs an amulet carved with a king's face.|This is the seal of his father, King Vortigern. If the son wore it, the father is waking. Tell your guild what you found.|",
+    "CollectItemTemplate": "||dr_epic_vortimer_amulet|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46990",
+    "FinishText": "Vortimer is dead, and his father stirs. Take this belt, and be ready.",
+    "QuestDependency": "A New Threat",
+    "AllowedClasses": [
+     "Mercenary"
+    ]
+   },
+   "unless": {
+    "Name": "Confronting Vortimer",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Mercenary"
+    ]
+   },
+   "why": "Confronting Vortimer (city epic 8, level 40) for Mercenary from Dostram: reward lv46990"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Rest for the Dead",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "rest",
+    "Description": "<Player>, King Vortigern rises in his burial chambers. Help us lay the dead to [rest] for good.",
+    "SourceName": "SEARCH;2;You step into the alcove nearest the hall.;356;38592;33920;500;5",
+    "SourceText": "Lady Nimue has found the way into Vortigern's burial chambers. Go to her in Camelot Hills.||||||",
+    "StepType": "4|8|4|0|0|4|5",
+    "StepText": "Speak with Lady Nimue in Camelot Hills.|Ask the Handmaiden of the Lake for [the burial chambers] and find the alcove that stills the whirlwind.|The wind drops as you step into the alcove. The passage to Chancellor Etham lies open. Speak with Chancellor Etham beyond the winds.|Kill Vortigern's Champion.|Kill King Vortigern.|Tell Lady Nimue that King Vortigern is dead.|Return to Dostram in Camelot.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lady Nimue;1||Chancellor Etham;356|Vortigern's Champion;356|King Vortigern;356|Lady Nimue;1|Dostram;10",
+    "TargetText": "My handmaiden can send you to [the burial chambers]. A whirlwind guards the passage: only the right alcove will still it. Beyond it waits Chancellor Etham, who served the king and does not love him.||The king will not rest while his champion stands. End them both and Albion is free of his line.|The champion falls. King Vortigern rises from his throne.|The king falls and his crown rolls into the dust. Lady Nimue will want to know.|Then the barrow is quiet at last. Go to Dostram; I have sent word ahead of you.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_mercenary_vest|live_epic_mercenary_arms|live_epic_mercenary_legs|live_epic_mercenary_helm|live_epic_mercenary_gloves|live_epic_mercenary_boots",
+    "FinishText": "Vortigern rests, and his line with him. This armor was made for the guild's champions. It is yours.",
+    "QuestDependency": "Confronting Vortimer",
+    "AllowedClasses": [
+     "Mercenary"
+    ]
+   },
+   "unless": {
+    "Name": "Rest for the Dead",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Mercenary"
+    ]
+   },
+   "why": "Rest for the Dead (city epic 9, level 45) for Mercenary from Dostram: reward live_epic_mercenary_vest|live_epic_mercenary_arms|live_epic_mercenary_legs|live_epic_mercenary_helm|live_epic_mercenary_gloves|live_epic_mercenary_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A New Threat",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "threat",
+    "Description": "<Player>, you have served this guild well. Lady Nimue has seen a new [threat] gathering beneath Salisbury.",
+    "SourceName": "SEARCH;2;You press close to the wall and listen.;356;32704;35072;500;5",
+    "SourceText": "Go to Lady Nimue at the pond north of Nob's stable in Camelot Hills. She will tell you what she has seen.|||",
+    "StepType": "4|8|0|5",
+    "StepText": "Speak with Lady Nimue at the pond north of Nob's stable in Camelot Hills.|Ask the Handmaiden of the Lake for [the meeting], then creep along the barrow's lower hall and listen to the council.|You hear Vortimer order Promotus to hold the barrow while he gathers the old legions. Promotus is alone with his guards now. Kill General Promotus in the far hall of the barrow.|Return to Dostram in Camelot.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Lady Nimue;1||General Promotus;356|Dostram;10",
+    "TargetText": "Vortimer has called his captains to a war council in the old barrow. My handmaiden can send you to [the meeting]. Listen first, then strike at his general, Promotus.||Promotus falls. Somewhere deeper in the barrow, Vortimer curses and flees.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46949",
+    "FinishText": "Promotus is dead and Vortimer is on the run. Wear this cloak; the guild will need you again soon.",
+    "QuestDependency": "Bait for a Bandit",
+    "AllowedClasses": [
+     "Cabalist"
+    ]
+   },
+   "unless": {
+    "Name": "A New Threat",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Cabalist"
+    ]
+   },
+   "why": "A New Threat (city epic 7, level 35) for Cabalist from Dostram: reward lv46949"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Confronting Vortimer",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "Vortimer",
+    "Description": "<Player>, Vortimer has gone to ground with what is left of his legion. It is time to confront [Vortimer] himself.",
+    "SourceName": "",
+    "SourceText": "Laeryn on the Isle of Glass has watched the barrow for Lady Nimue. Speak to her east of Anniogel.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Laeryn east of Anniogel on the Isle of Glass.|Ask the Handmaiden of the Lake for [Vortimer's hall], fight through the legionnaires and kill Vortimer.|Bring Vortimer's amulet to Lady Nimue in Camelot Hills.|Return to Dostram in Camelot.",
+    "StepItemTemplates": "|dr_epic_vortimer_amulet||",
+    "AdvanceText": "|||",
+    "TargetName": "Laeryn;51|Vortimer;356|Lady Nimue;1|Dostram;10",
+    "TargetText": "Vortimer hides past the barrow's legion hall. Ask Lady Nimue's handmaiden for [Vortimer's hall] and bring back whatever he carries; Nimue must see it.|Vortimer falls. Around his neck hangs an amulet carved with a king's face.|This is the seal of his father, King Vortigern. If the son wore it, the father is waking. Tell your guild what you found.|",
+    "CollectItemTemplate": "||dr_epic_vortimer_amulet|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46950",
+    "FinishText": "Vortimer is dead, and his father stirs. Take this belt, and be ready.",
+    "QuestDependency": "A New Threat",
+    "AllowedClasses": [
+     "Cabalist"
+    ]
+   },
+   "unless": {
+    "Name": "Confronting Vortimer",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Cabalist"
+    ]
+   },
+   "why": "Confronting Vortimer (city epic 8, level 40) for Cabalist from Dostram: reward lv46950"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Rest for the Dead",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "rest",
+    "Description": "<Player>, King Vortigern rises in his burial chambers. Help us lay the dead to [rest] for good.",
+    "SourceName": "SEARCH;2;You step into the alcove nearest the hall.;356;38592;33920;500;5",
+    "SourceText": "Lady Nimue has found the way into Vortigern's burial chambers. Go to her in Camelot Hills.||||||",
+    "StepType": "4|8|4|0|0|4|5",
+    "StepText": "Speak with Lady Nimue in Camelot Hills.|Ask the Handmaiden of the Lake for [the burial chambers] and find the alcove that stills the whirlwind.|The wind drops as you step into the alcove. The passage to Chancellor Etham lies open. Speak with Chancellor Etham beyond the winds.|Kill Vortigern's Champion.|Kill King Vortigern.|Tell Lady Nimue that King Vortigern is dead.|Return to Dostram in Camelot.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lady Nimue;1||Chancellor Etham;356|Vortigern's Champion;356|King Vortigern;356|Lady Nimue;1|Dostram;10",
+    "TargetText": "My handmaiden can send you to [the burial chambers]. A whirlwind guards the passage: only the right alcove will still it. Beyond it waits Chancellor Etham, who served the king and does not love him.||The king will not rest while his champion stands. End them both and Albion is free of his line.|The champion falls. King Vortigern rises from his throne.|The king falls and his crown rolls into the dust. Lady Nimue will want to know.|Then the barrow is quiet at last. Go to Dostram; I have sent word ahead of you.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_cabalist_vest|live_epic_cabalist_arms|live_epic_cabalist_legs|live_epic_cabalist_helm|live_epic_cabalist_gloves|live_epic_cabalist_boots",
+    "FinishText": "Vortigern rests, and his line with him. This armor was made for the guild's champions. It is yours.",
+    "QuestDependency": "Confronting Vortimer",
+    "AllowedClasses": [
+     "Cabalist"
+    ]
+   },
+   "unless": {
+    "Name": "Rest for the Dead",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Cabalist"
+    ]
+   },
+   "why": "Rest for the Dead (city epic 9, level 45) for Cabalist from Dostram: reward live_epic_cabalist_vest|live_epic_cabalist_arms|live_epic_cabalist_legs|live_epic_cabalist_helm|live_epic_cabalist_gloves|live_epic_cabalist_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A New Threat",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "threat",
+    "Description": "<Player>, you have served this guild well. Lady Nimue has seen a new [threat] gathering beneath Salisbury.",
+    "SourceName": "SEARCH;2;You press close to the wall and listen.;356;32704;35072;500;5",
+    "SourceText": "Go to Lady Nimue at the pond north of Nob's stable in Camelot Hills. She will tell you what she has seen.|||",
+    "StepType": "4|8|0|5",
+    "StepText": "Speak with Lady Nimue at the pond north of Nob's stable in Camelot Hills.|Ask the Handmaiden of the Lake for [the meeting], then creep along the barrow's lower hall and listen to the council.|You hear Vortimer order Promotus to hold the barrow while he gathers the old legions. Promotus is alone with his guards now. Kill General Promotus in the far hall of the barrow.|Return to Dostram in Camelot.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Lady Nimue;1||General Promotus;356|Dostram;10",
+    "TargetText": "Vortimer has called his captains to a war council in the old barrow. My handmaiden can send you to [the meeting]. Listen first, then strike at his general, Promotus.||Promotus falls. Somewhere deeper in the barrow, Vortimer curses and flees.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46973",
+    "FinishText": "Promotus is dead and Vortimer is on the run. Wear this cloak; the guild will need you again soon.",
+    "QuestDependency": "Bait for a Bandit",
+    "AllowedClasses": [
+     "Infiltrator"
+    ]
+   },
+   "unless": {
+    "Name": "A New Threat",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Infiltrator"
+    ]
+   },
+   "why": "A New Threat (city epic 7, level 35) for Infiltrator from Dostram: reward lv46973"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Confronting Vortimer",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "Vortimer",
+    "Description": "<Player>, Vortimer has gone to ground with what is left of his legion. It is time to confront [Vortimer] himself.",
+    "SourceName": "",
+    "SourceText": "Laeryn on the Isle of Glass has watched the barrow for Lady Nimue. Speak to her east of Anniogel.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Laeryn east of Anniogel on the Isle of Glass.|Ask the Handmaiden of the Lake for [Vortimer's hall], fight through the legionnaires and kill Vortimer.|Bring Vortimer's amulet to Lady Nimue in Camelot Hills.|Return to Dostram in Camelot.",
+    "StepItemTemplates": "|dr_epic_vortimer_amulet||",
+    "AdvanceText": "|||",
+    "TargetName": "Laeryn;51|Vortimer;356|Lady Nimue;1|Dostram;10",
+    "TargetText": "Vortimer hides past the barrow's legion hall. Ask Lady Nimue's handmaiden for [Vortimer's hall] and bring back whatever he carries; Nimue must see it.|Vortimer falls. Around his neck hangs an amulet carved with a king's face.|This is the seal of his father, King Vortigern. If the son wore it, the father is waking. Tell your guild what you found.|",
+    "CollectItemTemplate": "||dr_epic_vortimer_amulet|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46974",
+    "FinishText": "Vortimer is dead, and his father stirs. Take this belt, and be ready.",
+    "QuestDependency": "A New Threat",
+    "AllowedClasses": [
+     "Infiltrator"
+    ]
+   },
+   "unless": {
+    "Name": "Confronting Vortimer",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Infiltrator"
+    ]
+   },
+   "why": "Confronting Vortimer (city epic 8, level 40) for Infiltrator from Dostram: reward lv46974"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Rest for the Dead",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "rest",
+    "Description": "<Player>, King Vortigern rises in his burial chambers. Help us lay the dead to [rest] for good.",
+    "SourceName": "SEARCH;2;You step into the alcove nearest the hall.;356;38592;33920;500;5",
+    "SourceText": "Lady Nimue has found the way into Vortigern's burial chambers. Go to her in Camelot Hills.||||||",
+    "StepType": "4|8|4|0|0|4|5",
+    "StepText": "Speak with Lady Nimue in Camelot Hills.|Ask the Handmaiden of the Lake for [the burial chambers] and find the alcove that stills the whirlwind.|The wind drops as you step into the alcove. The passage to Chancellor Etham lies open. Speak with Chancellor Etham beyond the winds.|Kill Vortigern's Champion.|Kill King Vortigern.|Tell Lady Nimue that King Vortigern is dead.|Return to Dostram in Camelot.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lady Nimue;1||Chancellor Etham;356|Vortigern's Champion;356|King Vortigern;356|Lady Nimue;1|Dostram;10",
+    "TargetText": "My handmaiden can send you to [the burial chambers]. A whirlwind guards the passage: only the right alcove will still it. Beyond it waits Chancellor Etham, who served the king and does not love him.||The king will not rest while his champion stands. End them both and Albion is free of his line.|The champion falls. King Vortigern rises from his throne.|The king falls and his crown rolls into the dust. Lady Nimue will want to know.|Then the barrow is quiet at last. Go to Dostram; I have sent word ahead of you.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_infiltrator_vest|live_epic_infiltrator_arms|live_epic_infiltrator_legs|live_epic_infiltrator_helm|live_epic_infiltrator_gloves|live_epic_infiltrator_boots",
+    "FinishText": "Vortigern rests, and his line with him. This armor was made for the guild's champions. It is yours.",
+    "QuestDependency": "Confronting Vortimer",
+    "AllowedClasses": [
+     "Infiltrator"
+    ]
+   },
+   "unless": {
+    "Name": "Rest for the Dead",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Infiltrator"
+    ]
+   },
+   "why": "Rest for the Dead (city epic 9, level 45) for Infiltrator from Dostram: reward live_epic_infiltrator_vest|live_epic_infiltrator_arms|live_epic_infiltrator_legs|live_epic_infiltrator_helm|live_epic_infiltrator_gloves|live_epic_infiltrator_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A New Threat",
+    "StartType": 0,
+    "StartName": "Master Narudos",
+    "StartRegionID": 10,
+    "AcceptText": "threat",
+    "Description": "<Player>, you have served this guild well. Lady Nimue has seen a new [threat] gathering beneath Salisbury.",
+    "SourceName": "SEARCH;2;You press close to the wall and listen.;356;32704;35072;500;5",
+    "SourceText": "Go to Lady Nimue at the pond north of Nob's stable in Camelot Hills. She will tell you what she has seen.|||",
+    "StepType": "4|8|0|5",
+    "StepText": "Speak with Lady Nimue at the pond north of Nob's stable in Camelot Hills.|Ask the Handmaiden of the Lake for [the meeting], then creep along the barrow's lower hall and listen to the council.|You hear Vortimer order Promotus to hold the barrow while he gathers the old legions. Promotus is alone with his guards now. Kill General Promotus in the far hall of the barrow.|Return to Master Narudos in Camelot.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Lady Nimue;1||General Promotus;356|Master Narudos;10",
+    "TargetText": "Vortimer has called his captains to a war council in the old barrow. My handmaiden can send you to [the meeting]. Listen first, then strike at his general, Promotus.||Promotus falls. Somewhere deeper in the barrow, Vortimer curses and flees.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46941",
+    "FinishText": "Promotus is dead and Vortimer is on the run. Wear this cloak; the guild will need you again soon.",
+    "QuestDependency": "The Web and the Weaver",
+    "AllowedClasses": [
+     "Wizard"
+    ]
+   },
+   "unless": {
+    "Name": "A New Threat",
+    "StartName": "Master Narudos",
+    "AllowedClasses": [
+     "Wizard"
+    ]
+   },
+   "why": "A New Threat (city epic 7, level 35) for Wizard from Master Narudos: reward lv46941"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Confronting Vortimer",
+    "StartType": 0,
+    "StartName": "Master Narudos",
+    "StartRegionID": 10,
+    "AcceptText": "Vortimer",
+    "Description": "<Player>, Vortimer has gone to ground with what is left of his legion. It is time to confront [Vortimer] himself.",
+    "SourceName": "",
+    "SourceText": "Laeryn on the Isle of Glass has watched the barrow for Lady Nimue. Speak to her east of Anniogel.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Laeryn east of Anniogel on the Isle of Glass.|Ask the Handmaiden of the Lake for [Vortimer's hall], fight through the legionnaires and kill Vortimer.|Bring Vortimer's amulet to Lady Nimue in Camelot Hills.|Return to Master Narudos in Camelot.",
+    "StepItemTemplates": "|dr_epic_vortimer_amulet||",
+    "AdvanceText": "|||",
+    "TargetName": "Laeryn;51|Vortimer;356|Lady Nimue;1|Master Narudos;10",
+    "TargetText": "Vortimer hides past the barrow's legion hall. Ask Lady Nimue's handmaiden for [Vortimer's hall] and bring back whatever he carries; Nimue must see it.|Vortimer falls. Around his neck hangs an amulet carved with a king's face.|This is the seal of his father, King Vortigern. If the son wore it, the father is waking. Tell your guild what you found.|",
+    "CollectItemTemplate": "||dr_epic_vortimer_amulet|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46942",
+    "FinishText": "Vortimer is dead, and his father stirs. Take this belt, and be ready.",
+    "QuestDependency": "A New Threat",
+    "AllowedClasses": [
+     "Wizard"
+    ]
+   },
+   "unless": {
+    "Name": "Confronting Vortimer",
+    "StartName": "Master Narudos",
+    "AllowedClasses": [
+     "Wizard"
+    ]
+   },
+   "why": "Confronting Vortimer (city epic 8, level 40) for Wizard from Master Narudos: reward lv46942"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Rest for the Dead",
+    "StartType": 0,
+    "StartName": "Master Narudos",
+    "StartRegionID": 10,
+    "AcceptText": "rest",
+    "Description": "<Player>, King Vortigern rises in his burial chambers. Help us lay the dead to [rest] for good.",
+    "SourceName": "SEARCH;2;You step into the alcove nearest the hall.;356;38592;33920;500;5",
+    "SourceText": "Lady Nimue has found the way into Vortigern's burial chambers. Go to her in Camelot Hills.||||||",
+    "StepType": "4|8|4|0|0|4|5",
+    "StepText": "Speak with Lady Nimue in Camelot Hills.|Ask the Handmaiden of the Lake for [the burial chambers] and find the alcove that stills the whirlwind.|The wind drops as you step into the alcove. The passage to Chancellor Etham lies open. Speak with Chancellor Etham beyond the winds.|Kill Vortigern's Champion.|Kill King Vortigern.|Tell Lady Nimue that King Vortigern is dead.|Return to Master Narudos in Camelot.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lady Nimue;1||Chancellor Etham;356|Vortigern's Champion;356|King Vortigern;356|Lady Nimue;1|Master Narudos;10",
+    "TargetText": "My handmaiden can send you to [the burial chambers]. A whirlwind guards the passage: only the right alcove will still it. Beyond it waits Chancellor Etham, who served the king and does not love him.||The king will not rest while his champion stands. End them both and Albion is free of his line.|The champion falls. King Vortigern rises from his throne.|The king falls and his crown rolls into the dust. Lady Nimue will want to know.|Then the barrow is quiet at last. Go to Master Narudos; I have sent word ahead of you.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_wizard_vest|live_epic_wizard_arms|live_epic_wizard_legs|live_epic_wizard_helm|live_epic_wizard_gloves|live_epic_wizard_boots",
+    "FinishText": "Vortigern rests, and his line with him. This armor was made for the guild's champions. It is yours.",
+    "QuestDependency": "Confronting Vortimer",
+    "AllowedClasses": [
+     "Wizard"
+    ]
+   },
+   "unless": {
+    "Name": "Rest for the Dead",
+    "StartName": "Master Narudos",
+    "AllowedClasses": [
+     "Wizard"
+    ]
+   },
+   "why": "Rest for the Dead (city epic 9, level 45) for Wizard from Master Narudos: reward live_epic_wizard_vest|live_epic_wizard_arms|live_epic_wizard_legs|live_epic_wizard_helm|live_epic_wizard_gloves|live_epic_wizard_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A New Threat",
+    "StartType": 0,
+    "StartName": "Master Narudos",
+    "StartRegionID": 10,
+    "AcceptText": "threat",
+    "Description": "<Player>, you have served this guild well. Lady Nimue has seen a new [threat] gathering beneath Salisbury.",
+    "SourceName": "SEARCH;2;You press close to the wall and listen.;356;32704;35072;500;5",
+    "SourceText": "Go to Lady Nimue at the pond north of Nob's stable in Camelot Hills. She will tell you what she has seen.|||",
+    "StepType": "4|8|0|5",
+    "StepText": "Speak with Lady Nimue at the pond north of Nob's stable in Camelot Hills.|Ask the Handmaiden of the Lake for [the meeting], then creep along the barrow's lower hall and listen to the council.|You hear Vortimer order Promotus to hold the barrow while he gathers the old legions. Promotus is alone with his guards now. Kill General Promotus in the far hall of the barrow.|Return to Master Narudos in Camelot.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Lady Nimue;1||General Promotus;356|Master Narudos;10",
+    "TargetText": "Vortimer has called his captains to a war council in the old barrow. My handmaiden can send you to [the meeting]. Listen first, then strike at his general, Promotus.||Promotus falls. Somewhere deeper in the barrow, Vortimer curses and flees.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46957",
+    "FinishText": "Promotus is dead and Vortimer is on the run. Wear this cloak; the guild will need you again soon.",
+    "QuestDependency": "The Web and the Weaver",
+    "AllowedClasses": [
+     "Sorcerer"
+    ]
+   },
+   "unless": {
+    "Name": "A New Threat",
+    "StartName": "Master Narudos",
+    "AllowedClasses": [
+     "Sorcerer"
+    ]
+   },
+   "why": "A New Threat (city epic 7, level 35) for Sorcerer from Master Narudos: reward lv46957"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Confronting Vortimer",
+    "StartType": 0,
+    "StartName": "Master Narudos",
+    "StartRegionID": 10,
+    "AcceptText": "Vortimer",
+    "Description": "<Player>, Vortimer has gone to ground with what is left of his legion. It is time to confront [Vortimer] himself.",
+    "SourceName": "",
+    "SourceText": "Laeryn on the Isle of Glass has watched the barrow for Lady Nimue. Speak to her east of Anniogel.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Laeryn east of Anniogel on the Isle of Glass.|Ask the Handmaiden of the Lake for [Vortimer's hall], fight through the legionnaires and kill Vortimer.|Bring Vortimer's amulet to Lady Nimue in Camelot Hills.|Return to Master Narudos in Camelot.",
+    "StepItemTemplates": "|dr_epic_vortimer_amulet||",
+    "AdvanceText": "|||",
+    "TargetName": "Laeryn;51|Vortimer;356|Lady Nimue;1|Master Narudos;10",
+    "TargetText": "Vortimer hides past the barrow's legion hall. Ask Lady Nimue's handmaiden for [Vortimer's hall] and bring back whatever he carries; Nimue must see it.|Vortimer falls. Around his neck hangs an amulet carved with a king's face.|This is the seal of his father, King Vortigern. If the son wore it, the father is waking. Tell your guild what you found.|",
+    "CollectItemTemplate": "||dr_epic_vortimer_amulet|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46958",
+    "FinishText": "Vortimer is dead, and his father stirs. Take this belt, and be ready.",
+    "QuestDependency": "A New Threat",
+    "AllowedClasses": [
+     "Sorcerer"
+    ]
+   },
+   "unless": {
+    "Name": "Confronting Vortimer",
+    "StartName": "Master Narudos",
+    "AllowedClasses": [
+     "Sorcerer"
+    ]
+   },
+   "why": "Confronting Vortimer (city epic 8, level 40) for Sorcerer from Master Narudos: reward lv46958"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Rest for the Dead",
+    "StartType": 0,
+    "StartName": "Master Narudos",
+    "StartRegionID": 10,
+    "AcceptText": "rest",
+    "Description": "<Player>, King Vortigern rises in his burial chambers. Help us lay the dead to [rest] for good.",
+    "SourceName": "SEARCH;2;You step into the alcove nearest the hall.;356;38592;33920;500;5",
+    "SourceText": "Lady Nimue has found the way into Vortigern's burial chambers. Go to her in Camelot Hills.||||||",
+    "StepType": "4|8|4|0|0|4|5",
+    "StepText": "Speak with Lady Nimue in Camelot Hills.|Ask the Handmaiden of the Lake for [the burial chambers] and find the alcove that stills the whirlwind.|The wind drops as you step into the alcove. The passage to Chancellor Etham lies open. Speak with Chancellor Etham beyond the winds.|Kill Vortigern's Champion.|Kill King Vortigern.|Tell Lady Nimue that King Vortigern is dead.|Return to Master Narudos in Camelot.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lady Nimue;1||Chancellor Etham;356|Vortigern's Champion;356|King Vortigern;356|Lady Nimue;1|Master Narudos;10",
+    "TargetText": "My handmaiden can send you to [the burial chambers]. A whirlwind guards the passage: only the right alcove will still it. Beyond it waits Chancellor Etham, who served the king and does not love him.||The king will not rest while his champion stands. End them both and Albion is free of his line.|The champion falls. King Vortigern rises from his throne.|The king falls and his crown rolls into the dust. Lady Nimue will want to know.|Then the barrow is quiet at last. Go to Master Narudos; I have sent word ahead of you.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_sorcerer_vest|live_epic_sorcerer_arms|live_epic_sorcerer_legs|live_epic_sorcerer_helm|live_epic_sorcerer_gloves|live_epic_sorcerer_boots",
+    "FinishText": "Vortigern rests, and his line with him. This armor was made for the guild's champions. It is yours.",
+    "QuestDependency": "Confronting Vortimer",
+    "AllowedClasses": [
+     "Sorcerer"
+    ]
+   },
+   "unless": {
+    "Name": "Rest for the Dead",
+    "StartName": "Master Narudos",
+    "AllowedClasses": [
+     "Sorcerer"
+    ]
+   },
+   "why": "Rest for the Dead (city epic 9, level 45) for Sorcerer from Master Narudos: reward live_epic_sorcerer_vest|live_epic_sorcerer_arms|live_epic_sorcerer_legs|live_epic_sorcerer_helm|live_epic_sorcerer_gloves|live_epic_sorcerer_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A New Threat",
+    "StartType": 0,
+    "StartName": "Master Narudos",
+    "StartRegionID": 10,
+    "AcceptText": "threat",
+    "Description": "<Player>, you have served this guild well. Lady Nimue has seen a new [threat] gathering beneath Salisbury.",
+    "SourceName": "SEARCH;2;You press close to the wall and listen.;356;32704;35072;500;5",
+    "SourceText": "Go to Lady Nimue at the pond north of Nob's stable in Camelot Hills. She will tell you what she has seen.|||",
+    "StepType": "4|8|0|5",
+    "StepText": "Speak with Lady Nimue at the pond north of Nob's stable in Camelot Hills.|Ask the Handmaiden of the Lake for [the meeting], then creep along the barrow's lower hall and listen to the council.|You hear Vortimer order Promotus to hold the barrow while he gathers the old legions. Promotus is alone with his guards now. Kill General Promotus in the far hall of the barrow.|Return to Master Narudos in Camelot.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Lady Nimue;1||General Promotus;356|Master Narudos;10",
+    "TargetText": "Vortimer has called his captains to a war council in the old barrow. My handmaiden can send you to [the meeting]. Listen first, then strike at his general, Promotus.||Promotus falls. Somewhere deeper in the barrow, Vortimer curses and flees.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47005",
+    "FinishText": "Promotus is dead and Vortimer is on the run. Wear this cloak; the guild will need you again soon.",
+    "QuestDependency": "The Web and the Weaver",
+    "AllowedClasses": [
+     "Minstrel"
+    ]
+   },
+   "unless": {
+    "Name": "A New Threat",
+    "StartName": "Master Narudos",
+    "AllowedClasses": [
+     "Minstrel"
+    ]
+   },
+   "why": "A New Threat (city epic 7, level 35) for Minstrel from Master Narudos: reward lv47005"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Confronting Vortimer",
+    "StartType": 0,
+    "StartName": "Master Narudos",
+    "StartRegionID": 10,
+    "AcceptText": "Vortimer",
+    "Description": "<Player>, Vortimer has gone to ground with what is left of his legion. It is time to confront [Vortimer] himself.",
+    "SourceName": "",
+    "SourceText": "Laeryn on the Isle of Glass has watched the barrow for Lady Nimue. Speak to her east of Anniogel.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Laeryn east of Anniogel on the Isle of Glass.|Ask the Handmaiden of the Lake for [Vortimer's hall], fight through the legionnaires and kill Vortimer.|Bring Vortimer's amulet to Lady Nimue in Camelot Hills.|Return to Master Narudos in Camelot.",
+    "StepItemTemplates": "|dr_epic_vortimer_amulet||",
+    "AdvanceText": "|||",
+    "TargetName": "Laeryn;51|Vortimer;356|Lady Nimue;1|Master Narudos;10",
+    "TargetText": "Vortimer hides past the barrow's legion hall. Ask Lady Nimue's handmaiden for [Vortimer's hall] and bring back whatever he carries; Nimue must see it.|Vortimer falls. Around his neck hangs an amulet carved with a king's face.|This is the seal of his father, King Vortigern. If the son wore it, the father is waking. Tell your guild what you found.|",
+    "CollectItemTemplate": "||dr_epic_vortimer_amulet|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47006",
+    "FinishText": "Vortimer is dead, and his father stirs. Take this belt, and be ready.",
+    "QuestDependency": "A New Threat",
+    "AllowedClasses": [
+     "Minstrel"
+    ]
+   },
+   "unless": {
+    "Name": "Confronting Vortimer",
+    "StartName": "Master Narudos",
+    "AllowedClasses": [
+     "Minstrel"
+    ]
+   },
+   "why": "Confronting Vortimer (city epic 8, level 40) for Minstrel from Master Narudos: reward lv47006"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Rest for the Dead",
+    "StartType": 0,
+    "StartName": "Master Narudos",
+    "StartRegionID": 10,
+    "AcceptText": "rest",
+    "Description": "<Player>, King Vortigern rises in his burial chambers. Help us lay the dead to [rest] for good.",
+    "SourceName": "SEARCH;2;You step into the alcove nearest the hall.;356;38592;33920;500;5",
+    "SourceText": "Lady Nimue has found the way into Vortigern's burial chambers. Go to her in Camelot Hills.||||||",
+    "StepType": "4|8|4|0|0|4|5",
+    "StepText": "Speak with Lady Nimue in Camelot Hills.|Ask the Handmaiden of the Lake for [the burial chambers] and find the alcove that stills the whirlwind.|The wind drops as you step into the alcove. The passage to Chancellor Etham lies open. Speak with Chancellor Etham beyond the winds.|Kill Vortigern's Champion.|Kill King Vortigern.|Tell Lady Nimue that King Vortigern is dead.|Return to Master Narudos in Camelot.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lady Nimue;1||Chancellor Etham;356|Vortigern's Champion;356|King Vortigern;356|Lady Nimue;1|Master Narudos;10",
+    "TargetText": "My handmaiden can send you to [the burial chambers]. A whirlwind guards the passage: only the right alcove will still it. Beyond it waits Chancellor Etham, who served the king and does not love him.||The king will not rest while his champion stands. End them both and Albion is free of his line.|The champion falls. King Vortigern rises from his throne.|The king falls and his crown rolls into the dust. Lady Nimue will want to know.|Then the barrow is quiet at last. Go to Master Narudos; I have sent word ahead of you.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_minstrel_vest|live_epic_minstrel_arms|live_epic_minstrel_legs|live_epic_minstrel_helm|live_epic_minstrel_gloves|live_epic_minstrel_boots",
+    "FinishText": "Vortigern rests, and his line with him. This armor was made for the guild's champions. It is yours.",
+    "QuestDependency": "Confronting Vortimer",
+    "AllowedClasses": [
+     "Minstrel"
+    ]
+   },
+   "unless": {
+    "Name": "Rest for the Dead",
+    "StartName": "Master Narudos",
+    "AllowedClasses": [
+     "Minstrel"
+    ]
+   },
+   "why": "Rest for the Dead (city epic 9, level 45) for Minstrel from Master Narudos: reward live_epic_minstrel_vest|live_epic_minstrel_arms|live_epic_minstrel_legs|live_epic_minstrel_helm|live_epic_minstrel_gloves|live_epic_minstrel_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A New Threat",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "threat",
+    "Description": "<Player>, you have served this guild well. Lady Nimue has seen a new [threat] gathering beneath Salisbury.",
+    "SourceName": "SEARCH;2;You press close to the wall and listen.;356;32704;35072;500;5",
+    "SourceText": "Go to Lady Nimue at the pond north of Nob's stable in Camelot Hills. She will tell you what she has seen.|||",
+    "StepType": "4|8|0|5",
+    "StepText": "Speak with Lady Nimue at the pond north of Nob's stable in Camelot Hills.|Ask the Handmaiden of the Lake for [the meeting], then creep along the barrow's lower hall and listen to the council.|You hear Vortimer order Promotus to hold the barrow while he gathers the old legions. Promotus is alone with his guards now. Kill General Promotus in the far hall of the barrow.|Return to Bishop Kustan in Camelot.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Lady Nimue;1||General Promotus;356|Bishop Kustan;10",
+    "TargetText": "Vortimer has called his captains to a war council in the old barrow. My handmaiden can send you to [the meeting]. Listen first, then strike at his general, Promotus.||Promotus falls. Somewhere deeper in the barrow, Vortimer curses and flees.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46981",
+    "FinishText": "Promotus is dead and Vortimer is on the run. Wear this cloak; the guild will need you again soon.",
+    "QuestDependency": "Finding the Way",
+    "AllowedClasses": [
+     "Paladin"
+    ]
+   },
+   "unless": {
+    "Name": "A New Threat",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Paladin"
+    ]
+   },
+   "why": "A New Threat (city epic 7, level 35) for Paladin from Bishop Kustan: reward lv46981"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Confronting Vortimer",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "Vortimer",
+    "Description": "<Player>, Vortimer has gone to ground with what is left of his legion. It is time to confront [Vortimer] himself.",
+    "SourceName": "",
+    "SourceText": "Laeryn on the Isle of Glass has watched the barrow for Lady Nimue. Speak to her east of Anniogel.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Laeryn east of Anniogel on the Isle of Glass.|Ask the Handmaiden of the Lake for [Vortimer's hall], fight through the legionnaires and kill Vortimer.|Bring Vortimer's amulet to Lady Nimue in Camelot Hills.|Return to Bishop Kustan in Camelot.",
+    "StepItemTemplates": "|dr_epic_vortimer_amulet||",
+    "AdvanceText": "|||",
+    "TargetName": "Laeryn;51|Vortimer;356|Lady Nimue;1|Bishop Kustan;10",
+    "TargetText": "Vortimer hides past the barrow's legion hall. Ask Lady Nimue's handmaiden for [Vortimer's hall] and bring back whatever he carries; Nimue must see it.|Vortimer falls. Around his neck hangs an amulet carved with a king's face.|This is the seal of his father, King Vortigern. If the son wore it, the father is waking. Tell your guild what you found.|",
+    "CollectItemTemplate": "||dr_epic_vortimer_amulet|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46982",
+    "FinishText": "Vortimer is dead, and his father stirs. Take this belt, and be ready.",
+    "QuestDependency": "A New Threat",
+    "AllowedClasses": [
+     "Paladin"
+    ]
+   },
+   "unless": {
+    "Name": "Confronting Vortimer",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Paladin"
+    ]
+   },
+   "why": "Confronting Vortimer (city epic 8, level 40) for Paladin from Bishop Kustan: reward lv46982"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Rest for the Dead",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "rest",
+    "Description": "<Player>, King Vortigern rises in his burial chambers. Help us lay the dead to [rest] for good.",
+    "SourceName": "SEARCH;2;You step into the alcove nearest the hall.;356;38592;33920;500;5",
+    "SourceText": "Lady Nimue has found the way into Vortigern's burial chambers. Go to her in Camelot Hills.||||||",
+    "StepType": "4|8|4|0|0|4|5",
+    "StepText": "Speak with Lady Nimue in Camelot Hills.|Ask the Handmaiden of the Lake for [the burial chambers] and find the alcove that stills the whirlwind.|The wind drops as you step into the alcove. The passage to Chancellor Etham lies open. Speak with Chancellor Etham beyond the winds.|Kill Vortigern's Champion.|Kill King Vortigern.|Tell Lady Nimue that King Vortigern is dead.|Return to Bishop Kustan in Camelot.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lady Nimue;1||Chancellor Etham;356|Vortigern's Champion;356|King Vortigern;356|Lady Nimue;1|Bishop Kustan;10",
+    "TargetText": "My handmaiden can send you to [the burial chambers]. A whirlwind guards the passage: only the right alcove will still it. Beyond it waits Chancellor Etham, who served the king and does not love him.||The king will not rest while his champion stands. End them both and Albion is free of his line.|The champion falls. King Vortigern rises from his throne.|The king falls and his crown rolls into the dust. Lady Nimue will want to know.|Then the barrow is quiet at last. Go to Bishop Kustan; I have sent word ahead of you.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_paladin_vest|live_epic_paladin_arms|live_epic_paladin_legs|live_epic_paladin_helm|live_epic_paladin_gloves|live_epic_paladin_boots",
+    "FinishText": "Vortigern rests, and his line with him. This armor was made for the guild's champions. It is yours.",
+    "QuestDependency": "Confronting Vortimer",
+    "AllowedClasses": [
+     "Paladin"
+    ]
+   },
+   "unless": {
+    "Name": "Rest for the Dead",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Paladin"
+    ]
+   },
+   "why": "Rest for the Dead (city epic 9, level 45) for Paladin from Bishop Kustan: reward live_epic_paladin_vest|live_epic_paladin_arms|live_epic_paladin_legs|live_epic_paladin_helm|live_epic_paladin_gloves|live_epic_paladin_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A New Threat",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "threat",
+    "Description": "<Player>, you have served this guild well. Lady Nimue has seen a new [threat] gathering beneath Salisbury.",
+    "SourceName": "SEARCH;2;You press close to the wall and listen.;356;32704;35072;500;5",
+    "SourceText": "Go to Lady Nimue at the pond north of Nob's stable in Camelot Hills. She will tell you what she has seen.|||",
+    "StepType": "4|8|0|5",
+    "StepText": "Speak with Lady Nimue at the pond north of Nob's stable in Camelot Hills.|Ask the Handmaiden of the Lake for [the meeting], then creep along the barrow's lower hall and listen to the council.|You hear Vortimer order Promotus to hold the barrow while he gathers the old legions. Promotus is alone with his guards now. Kill General Promotus in the far hall of the barrow.|Return to Bishop Kustan in Camelot.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Lady Nimue;1||General Promotus;356|Bishop Kustan;10",
+    "TargetText": "Vortimer has called his captains to a war council in the old barrow. My handmaiden can send you to [the meeting]. Listen first, then strike at his general, Promotus.||Promotus falls. Somewhere deeper in the barrow, Vortimer curses and flees.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47021",
+    "FinishText": "Promotus is dead and Vortimer is on the run. Wear this cloak; the guild will need you again soon.",
+    "QuestDependency": "Finding the Way",
+    "AllowedClasses": [
+     "Cleric"
+    ]
+   },
+   "unless": {
+    "Name": "A New Threat",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Cleric"
+    ]
+   },
+   "why": "A New Threat (city epic 7, level 35) for Cleric from Bishop Kustan: reward lv47021"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Confronting Vortimer",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "Vortimer",
+    "Description": "<Player>, Vortimer has gone to ground with what is left of his legion. It is time to confront [Vortimer] himself.",
+    "SourceName": "",
+    "SourceText": "Laeryn on the Isle of Glass has watched the barrow for Lady Nimue. Speak to her east of Anniogel.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Laeryn east of Anniogel on the Isle of Glass.|Ask the Handmaiden of the Lake for [Vortimer's hall], fight through the legionnaires and kill Vortimer.|Bring Vortimer's amulet to Lady Nimue in Camelot Hills.|Return to Bishop Kustan in Camelot.",
+    "StepItemTemplates": "|dr_epic_vortimer_amulet||",
+    "AdvanceText": "|||",
+    "TargetName": "Laeryn;51|Vortimer;356|Lady Nimue;1|Bishop Kustan;10",
+    "TargetText": "Vortimer hides past the barrow's legion hall. Ask Lady Nimue's handmaiden for [Vortimer's hall] and bring back whatever he carries; Nimue must see it.|Vortimer falls. Around his neck hangs an amulet carved with a king's face.|This is the seal of his father, King Vortigern. If the son wore it, the father is waking. Tell your guild what you found.|",
+    "CollectItemTemplate": "||dr_epic_vortimer_amulet|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47022",
+    "FinishText": "Vortimer is dead, and his father stirs. Take this belt, and be ready.",
+    "QuestDependency": "A New Threat",
+    "AllowedClasses": [
+     "Cleric"
+    ]
+   },
+   "unless": {
+    "Name": "Confronting Vortimer",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Cleric"
+    ]
+   },
+   "why": "Confronting Vortimer (city epic 8, level 40) for Cleric from Bishop Kustan: reward lv47022"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Rest for the Dead",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "rest",
+    "Description": "<Player>, King Vortigern rises in his burial chambers. Help us lay the dead to [rest] for good.",
+    "SourceName": "SEARCH;2;You step into the alcove nearest the hall.;356;38592;33920;500;5",
+    "SourceText": "Lady Nimue has found the way into Vortigern's burial chambers. Go to her in Camelot Hills.||||||",
+    "StepType": "4|8|4|0|0|4|5",
+    "StepText": "Speak with Lady Nimue in Camelot Hills.|Ask the Handmaiden of the Lake for [the burial chambers] and find the alcove that stills the whirlwind.|The wind drops as you step into the alcove. The passage to Chancellor Etham lies open. Speak with Chancellor Etham beyond the winds.|Kill Vortigern's Champion.|Kill King Vortigern.|Tell Lady Nimue that King Vortigern is dead.|Return to Bishop Kustan in Camelot.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lady Nimue;1||Chancellor Etham;356|Vortigern's Champion;356|King Vortigern;356|Lady Nimue;1|Bishop Kustan;10",
+    "TargetText": "My handmaiden can send you to [the burial chambers]. A whirlwind guards the passage: only the right alcove will still it. Beyond it waits Chancellor Etham, who served the king and does not love him.||The king will not rest while his champion stands. End them both and Albion is free of his line.|The champion falls. King Vortigern rises from his throne.|The king falls and his crown rolls into the dust. Lady Nimue will want to know.|Then the barrow is quiet at last. Go to Bishop Kustan; I have sent word ahead of you.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_cleric_vest|live_epic_cleric_arms|live_epic_cleric_legs|CliericEpicHelm|live_epic_cleric_gloves|live_epic_cleric_boots",
+    "FinishText": "Vortigern rests, and his line with him. This armor was made for the guild's champions. It is yours.",
+    "QuestDependency": "Confronting Vortimer",
+    "AllowedClasses": [
+     "Cleric"
+    ]
+   },
+   "unless": {
+    "Name": "Rest for the Dead",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Cleric"
+    ]
+   },
+   "why": "Rest for the Dead (city epic 9, level 45) for Cleric from Bishop Kustan: reward live_epic_cleric_vest|live_epic_cleric_arms|live_epic_cleric_legs|CliericEpicHelm|live_epic_cleric_gloves|live_epic_cleric_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A New Threat",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "threat",
+    "Description": "<Player>, you have served this guild well. Lady Nimue has seen a new [threat] gathering beneath Salisbury.",
+    "SourceName": "SEARCH;2;You press close to the wall and listen.;356;32704;35072;500;5",
+    "SourceText": "Go to Lady Nimue at the pond north of Nob's stable in Camelot Hills. She will tell you what she has seen.|||",
+    "StepType": "4|8|0|5",
+    "StepText": "Speak with Lady Nimue at the pond north of Nob's stable in Camelot Hills.|Ask the Handmaiden of the Lake for [the meeting], then creep along the barrow's lower hall and listen to the council.|You hear Vortimer order Promotus to hold the barrow while he gathers the old legions. Promotus is alone with his guards now. Kill General Promotus in the far hall of the barrow.|Return to Bishop Kustan in Camelot.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Lady Nimue;1||General Promotus;356|Bishop Kustan;10",
+    "TargetText": "Vortimer has called his captains to a war council in the old barrow. My handmaiden can send you to [the meeting]. Listen first, then strike at his general, Promotus.||Promotus falls. Somewhere deeper in the barrow, Vortimer curses and flees.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47037",
+    "FinishText": "Promotus is dead and Vortimer is on the run. Wear this cloak; the guild will need you again soon.",
+    "QuestDependency": "Finding the Way",
+    "AllowedClasses": [
+     "Necromancer"
+    ]
+   },
+   "unless": {
+    "Name": "A New Threat",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Necromancer"
+    ]
+   },
+   "why": "A New Threat (city epic 7, level 35) for Necromancer from Bishop Kustan: reward lv47037"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Confronting Vortimer",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "Vortimer",
+    "Description": "<Player>, Vortimer has gone to ground with what is left of his legion. It is time to confront [Vortimer] himself.",
+    "SourceName": "",
+    "SourceText": "Laeryn on the Isle of Glass has watched the barrow for Lady Nimue. Speak to her east of Anniogel.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Laeryn east of Anniogel on the Isle of Glass.|Ask the Handmaiden of the Lake for [Vortimer's hall], fight through the legionnaires and kill Vortimer.|Bring Vortimer's amulet to Lady Nimue in Camelot Hills.|Return to Bishop Kustan in Camelot.",
+    "StepItemTemplates": "|dr_epic_vortimer_amulet||",
+    "AdvanceText": "|||",
+    "TargetName": "Laeryn;51|Vortimer;356|Lady Nimue;1|Bishop Kustan;10",
+    "TargetText": "Vortimer hides past the barrow's legion hall. Ask Lady Nimue's handmaiden for [Vortimer's hall] and bring back whatever he carries; Nimue must see it.|Vortimer falls. Around his neck hangs an amulet carved with a king's face.|This is the seal of his father, King Vortigern. If the son wore it, the father is waking. Tell your guild what you found.|",
+    "CollectItemTemplate": "||dr_epic_vortimer_amulet|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47038",
+    "FinishText": "Vortimer is dead, and his father stirs. Take this belt, and be ready.",
+    "QuestDependency": "A New Threat",
+    "AllowedClasses": [
+     "Necromancer"
+    ]
+   },
+   "unless": {
+    "Name": "Confronting Vortimer",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Necromancer"
+    ]
+   },
+   "why": "Confronting Vortimer (city epic 8, level 40) for Necromancer from Bishop Kustan: reward lv47038"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Rest for the Dead",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "rest",
+    "Description": "<Player>, King Vortigern rises in his burial chambers. Help us lay the dead to [rest] for good.",
+    "SourceName": "SEARCH;2;You step into the alcove nearest the hall.;356;38592;33920;500;5",
+    "SourceText": "Lady Nimue has found the way into Vortigern's burial chambers. Go to her in Camelot Hills.||||||",
+    "StepType": "4|8|4|0|0|4|5",
+    "StepText": "Speak with Lady Nimue in Camelot Hills.|Ask the Handmaiden of the Lake for [the burial chambers] and find the alcove that stills the whirlwind.|The wind drops as you step into the alcove. The passage to Chancellor Etham lies open. Speak with Chancellor Etham beyond the winds.|Kill Vortigern's Champion.|Kill King Vortigern.|Tell Lady Nimue that King Vortigern is dead.|Return to Bishop Kustan in Camelot.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lady Nimue;1||Chancellor Etham;356|Vortigern's Champion;356|King Vortigern;356|Lady Nimue;1|Bishop Kustan;10",
+    "TargetText": "My handmaiden can send you to [the burial chambers]. A whirlwind guards the passage: only the right alcove will still it. Beyond it waits Chancellor Etham, who served the king and does not love him.||The king will not rest while his champion stands. End them both and Albion is free of his line.|The champion falls. King Vortigern rises from his throne.|The king falls and his crown rolls into the dust. Lady Nimue will want to know.|Then the barrow is quiet at last. Go to Bishop Kustan; I have sent word ahead of you.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_necromancer_vest|live_epic_necromancer_arms|live_epic_necromancer_legs|live_epic_necromancer_helm|live_epic_necromancer_gloves|live_epic_necromancer_boots",
+    "FinishText": "Vortigern rests, and his line with him. This armor was made for the guild's champions. It is yours.",
+    "QuestDependency": "Confronting Vortimer",
+    "AllowedClasses": [
+     "Necromancer"
+    ]
+   },
+   "unless": {
+    "Name": "Rest for the Dead",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Necromancer"
+    ]
+   },
+   "why": "Rest for the Dead (city epic 9, level 45) for Necromancer from Bishop Kustan: reward live_epic_necromancer_vest|live_epic_necromancer_arms|live_epic_necromancer_legs|live_epic_necromancer_helm|live_epic_necromancer_gloves|live_epic_necromancer_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A New Threat",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "threat",
+    "Description": "<Player>, you have served this guild well. Lady Nimue has seen a new [threat] gathering beneath Salisbury.",
+    "SourceName": "SEARCH;2;You press close to the wall and listen.;356;32704;35072;500;5",
+    "SourceText": "Go to Lady Nimue at the pond north of Nob's stable in Camelot Hills. She will tell you what she has seen.|||",
+    "StepType": "4|8|0|5",
+    "StepText": "Speak with Lady Nimue at the pond north of Nob's stable in Camelot Hills.|Ask the Handmaiden of the Lake for [the meeting], then creep along the barrow's lower hall and listen to the council.|You hear Vortimer order Promotus to hold the barrow while he gathers the old legions. Promotus is alone with his guards now. Kill General Promotus in the far hall of the barrow.|Return to Bishop Kustan in Camelot.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Lady Nimue;1||General Promotus;356|Bishop Kustan;10",
+    "TargetText": "Vortimer has called his captains to a war council in the old barrow. My handmaiden can send you to [the meeting]. Listen first, then strike at his general, Promotus.||Promotus falls. Somewhere deeper in the barrow, Vortimer curses and flees.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47045",
+    "FinishText": "Promotus is dead and Vortimer is on the run. Wear this cloak; the guild will need you again soon.",
+    "QuestDependency": "Finding the Way",
+    "AllowedClasses": [
+     "Heretic"
+    ]
+   },
+   "unless": {
+    "Name": "A New Threat",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Heretic"
+    ]
+   },
+   "why": "A New Threat (city epic 7, level 35) for Heretic from Bishop Kustan: reward lv47045"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Confronting Vortimer",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "Vortimer",
+    "Description": "<Player>, Vortimer has gone to ground with what is left of his legion. It is time to confront [Vortimer] himself.",
+    "SourceName": "",
+    "SourceText": "Laeryn on the Isle of Glass has watched the barrow for Lady Nimue. Speak to her east of Anniogel.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Laeryn east of Anniogel on the Isle of Glass.|Ask the Handmaiden of the Lake for [Vortimer's hall], fight through the legionnaires and kill Vortimer.|Bring Vortimer's amulet to Lady Nimue in Camelot Hills.|Return to Bishop Kustan in Camelot.",
+    "StepItemTemplates": "|dr_epic_vortimer_amulet||",
+    "AdvanceText": "|||",
+    "TargetName": "Laeryn;51|Vortimer;356|Lady Nimue;1|Bishop Kustan;10",
+    "TargetText": "Vortimer hides past the barrow's legion hall. Ask Lady Nimue's handmaiden for [Vortimer's hall] and bring back whatever he carries; Nimue must see it.|Vortimer falls. Around his neck hangs an amulet carved with a king's face.|This is the seal of his father, King Vortigern. If the son wore it, the father is waking. Tell your guild what you found.|",
+    "CollectItemTemplate": "||dr_epic_vortimer_amulet|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47046",
+    "FinishText": "Vortimer is dead, and his father stirs. Take this belt, and be ready.",
+    "QuestDependency": "A New Threat",
+    "AllowedClasses": [
+     "Heretic"
+    ]
+   },
+   "unless": {
+    "Name": "Confronting Vortimer",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Heretic"
+    ]
+   },
+   "why": "Confronting Vortimer (city epic 8, level 40) for Heretic from Bishop Kustan: reward lv47046"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Rest for the Dead",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "rest",
+    "Description": "<Player>, King Vortigern rises in his burial chambers. Help us lay the dead to [rest] for good.",
+    "SourceName": "SEARCH;2;You step into the alcove nearest the hall.;356;38592;33920;500;5",
+    "SourceText": "Lady Nimue has found the way into Vortigern's burial chambers. Go to her in Camelot Hills.||||||",
+    "StepType": "4|8|4|0|0|4|5",
+    "StepText": "Speak with Lady Nimue in Camelot Hills.|Ask the Handmaiden of the Lake for [the burial chambers] and find the alcove that stills the whirlwind.|The wind drops as you step into the alcove. The passage to Chancellor Etham lies open. Speak with Chancellor Etham beyond the winds.|Kill Vortigern's Champion.|Kill King Vortigern.|Tell Lady Nimue that King Vortigern is dead.|Return to Bishop Kustan in Camelot.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lady Nimue;1||Chancellor Etham;356|Vortigern's Champion;356|King Vortigern;356|Lady Nimue;1|Bishop Kustan;10",
+    "TargetText": "My handmaiden can send you to [the burial chambers]. A whirlwind guards the passage: only the right alcove will still it. Beyond it waits Chancellor Etham, who served the king and does not love him.||The king will not rest while his champion stands. End them both and Albion is free of his line.|The champion falls. King Vortigern rises from his throne.|The king falls and his crown rolls into the dust. Lady Nimue will want to know.|Then the barrow is quiet at last. Go to Bishop Kustan; I have sent word ahead of you.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_heretic_vest|live_epic_heretic_arms|live_epic_heretic_legs|live_epic_heretic_helm|live_epic_heretic_gloves|live_epic_heretic_boots",
+    "FinishText": "Vortigern rests, and his line with him. This armor was made for the guild's champions. It is yours.",
+    "QuestDependency": "Confronting Vortimer",
+    "AllowedClasses": [
+     "Heretic"
+    ]
+   },
+   "unless": {
+    "Name": "Rest for the Dead",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Heretic"
+    ]
+   },
+   "why": "Rest for the Dead (city epic 9, level 45) for Heretic from Bishop Kustan: reward live_epic_heretic_vest|live_epic_heretic_arms|live_epic_heretic_legs|live_epic_heretic_helm|live_epic_heretic_gloves|live_epic_heretic_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A New Threat",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "threat",
+    "Description": "<Player>, you have served this guild well. Lady Nimue has seen a new [threat] gathering beneath Salisbury.",
+    "SourceName": "SEARCH;2;You press close to the wall and listen.;356;32704;35072;500;5",
+    "SourceText": "Go to Lady Nimue at the pond north of Nob's stable in Camelot Hills. She will tell you what she has seen.|||",
+    "StepType": "4|8|0|5",
+    "StepText": "Speak with Lady Nimue at the pond north of Nob's stable in Camelot Hills.|Ask the Handmaiden of the Lake for [the meeting], then creep along the barrow's lower hall and listen to the council.|You hear Vortimer order Promotus to hold the barrow while he gathers the old legions. Promotus is alone with his guards now. Kill General Promotus in the far hall of the barrow.|Return to Bishop Kustan in Camelot.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Lady Nimue;1||General Promotus;356|Bishop Kustan;10",
+    "TargetText": "Vortimer has called his captains to a war council in the old barrow. My handmaiden can send you to [the meeting]. Listen first, then strike at his general, Promotus.||Promotus falls. Somewhere deeper in the barrow, Vortimer curses and flees.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47029",
+    "FinishText": "Promotus is dead and Vortimer is on the run. Wear this cloak; the guild will need you again soon.",
+    "QuestDependency": "Finding the Way",
+    "AllowedClasses": [
+     "Reaver"
+    ]
+   },
+   "unless": {
+    "Name": "A New Threat",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Reaver"
+    ]
+   },
+   "why": "A New Threat (city epic 7, level 35) for Reaver from Bishop Kustan: reward lv47029"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Confronting Vortimer",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "Vortimer",
+    "Description": "<Player>, Vortimer has gone to ground with what is left of his legion. It is time to confront [Vortimer] himself.",
+    "SourceName": "",
+    "SourceText": "Laeryn on the Isle of Glass has watched the barrow for Lady Nimue. Speak to her east of Anniogel.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Laeryn east of Anniogel on the Isle of Glass.|Ask the Handmaiden of the Lake for [Vortimer's hall], fight through the legionnaires and kill Vortimer.|Bring Vortimer's amulet to Lady Nimue in Camelot Hills.|Return to Bishop Kustan in Camelot.",
+    "StepItemTemplates": "|dr_epic_vortimer_amulet||",
+    "AdvanceText": "|||",
+    "TargetName": "Laeryn;51|Vortimer;356|Lady Nimue;1|Bishop Kustan;10",
+    "TargetText": "Vortimer hides past the barrow's legion hall. Ask Lady Nimue's handmaiden for [Vortimer's hall] and bring back whatever he carries; Nimue must see it.|Vortimer falls. Around his neck hangs an amulet carved with a king's face.|This is the seal of his father, King Vortigern. If the son wore it, the father is waking. Tell your guild what you found.|",
+    "CollectItemTemplate": "||dr_epic_vortimer_amulet|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47030",
+    "FinishText": "Vortimer is dead, and his father stirs. Take this belt, and be ready.",
+    "QuestDependency": "A New Threat",
+    "AllowedClasses": [
+     "Reaver"
+    ]
+   },
+   "unless": {
+    "Name": "Confronting Vortimer",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Reaver"
+    ]
+   },
+   "why": "Confronting Vortimer (city epic 8, level 40) for Reaver from Bishop Kustan: reward lv47030"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Rest for the Dead",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "rest",
+    "Description": "<Player>, King Vortigern rises in his burial chambers. Help us lay the dead to [rest] for good.",
+    "SourceName": "SEARCH;2;You step into the alcove nearest the hall.;356;38592;33920;500;5",
+    "SourceText": "Lady Nimue has found the way into Vortigern's burial chambers. Go to her in Camelot Hills.||||||",
+    "StepType": "4|8|4|0|0|4|5",
+    "StepText": "Speak with Lady Nimue in Camelot Hills.|Ask the Handmaiden of the Lake for [the burial chambers] and find the alcove that stills the whirlwind.|The wind drops as you step into the alcove. The passage to Chancellor Etham lies open. Speak with Chancellor Etham beyond the winds.|Kill Vortigern's Champion.|Kill King Vortigern.|Tell Lady Nimue that King Vortigern is dead.|Return to Bishop Kustan in Camelot.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lady Nimue;1||Chancellor Etham;356|Vortigern's Champion;356|King Vortigern;356|Lady Nimue;1|Bishop Kustan;10",
+    "TargetText": "My handmaiden can send you to [the burial chambers]. A whirlwind guards the passage: only the right alcove will still it. Beyond it waits Chancellor Etham, who served the king and does not love him.||The king will not rest while his champion stands. End them both and Albion is free of his line.|The champion falls. King Vortigern rises from his throne.|The king falls and his crown rolls into the dust. Lady Nimue will want to know.|Then the barrow is quiet at last. Go to Bishop Kustan; I have sent word ahead of you.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_reaver_vest|live_epic_reaver_arms|live_epic_reaver_legs|live_epic_reaver_helm|live_epic_reaver_gloves|live_epic_reaver_boots",
+    "FinishText": "Vortigern rests, and his line with him. This armor was made for the guild's champions. It is yours.",
+    "QuestDependency": "Confronting Vortimer",
+    "AllowedClasses": [
+     "Reaver"
+    ]
+   },
+   "unless": {
+    "Name": "Rest for the Dead",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Reaver"
+    ]
+   },
+   "why": "Rest for the Dead (city epic 9, level 45) for Reaver from Bishop Kustan: reward live_epic_reaver_vest|live_epic_reaver_arms|live_epic_reaver_legs|live_epic_reaver_helm|live_epic_reaver_gloves|live_epic_reaver_boots"
+  }
+ ]
+}

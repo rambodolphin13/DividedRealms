@@ -1,0 +1,2321 @@
+{
+ "about": "Hibernia shared city epics at levels 35, 40 and 45 (A Foot in the Door, Shattering the Alliance, The Final Strike) for the 15 classes with chapters 1-5, each from its own path contact; the encounters sit in region 355 (one wing per chapter), reached through the Nightshade Scout beside Nightshade Commander, with a Nightshade Scout in each wing to go back. Chapter 7 waits for chapter 5 until the level 30 chapter exists. DR-659 / D8.",
+ "issue": "DR-659",
+ "edits": [
+  {
+   "recipe": "item",
+   "id": "dr_epic_haelad_key",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Haelad's Key"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_haelad_logbook",
+   "like": "cq_aegan_s_letter",
+   "name": "Haelad's Logbook"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Nightshade Commander",
+   "name": "Nightshade Scout",
+   "level": 50,
+   "at": [
+    200,
+    343381,
+    706329,
+    6336,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 3,
+    "Guild": "Nightshade Scout",
+    "PackageID": "Where would you go? I can send you to any of these places:"
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Nightshade Scout",
+    "TeleportID": "the fortress",
+    "Realm": 3,
+    "RegionID": 355,
+    "X": 23744,
+    "Y": 26816,
+    "Z": 3890,
+    "Heading": 0,
+    "Teleport_ID": "dr659_hib_epic_in_1"
+   },
+   "unless": {
+    "Type": "Nightshade Scout",
+    "TeleportID": "the fortress"
+   },
+   "why": "Nightshade Scout: [the fortress]"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Nightshade Commander",
+   "name": "Nightshade Scout",
+   "level": 50,
+   "at": [
+    355,
+    23864,
+    26816,
+    3890,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 3,
+    "Guild": "Nightshade Return",
+    "PackageID": "Whenever you are ready, I can send you [back]."
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Nightshade Scout",
+    "TeleportID": "the inner chamber",
+    "Realm": 3,
+    "RegionID": 355,
+    "X": 29376,
+    "Y": 26304,
+    "Z": 4163,
+    "Heading": 0,
+    "Teleport_ID": "dr659_hib_epic_in_2"
+   },
+   "unless": {
+    "Type": "Nightshade Scout",
+    "TeleportID": "the inner chamber"
+   },
+   "why": "Nightshade Scout: [the inner chamber]"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Nightshade Commander",
+   "name": "Nightshade Scout",
+   "level": 50,
+   "at": [
+    355,
+    29496,
+    26304,
+    4163,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 3,
+    "Guild": "Nightshade Return",
+    "PackageID": "Whenever you are ready, I can send you [back]."
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Nightshade Scout",
+    "TeleportID": "the king's floor",
+    "Realm": 3,
+    "RegionID": 355,
+    "X": 31872,
+    "Y": 26304,
+    "Z": 4708,
+    "Heading": 0,
+    "Teleport_ID": "dr659_hib_epic_in_3"
+   },
+   "unless": {
+    "Type": "Nightshade Scout",
+    "TeleportID": "the king's floor"
+   },
+   "why": "Nightshade Scout: [the king's floor]"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Nightshade Commander",
+   "name": "Nightshade Scout",
+   "level": 50,
+   "at": [
+    355,
+    31992,
+    26304,
+    4708,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 3,
+    "Guild": "Nightshade Return",
+    "PackageID": "Whenever you are ready, I can send you [back]."
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Nightshade Return",
+    "TeleportID": "back",
+    "Realm": 3,
+    "RegionID": 200,
+    "X": 343231,
+    "Y": 706329,
+    "Z": 6336,
+    "Heading": 0,
+    "Teleport_ID": "dr659_hib_epic_out"
+   },
+   "unless": {
+    "Type": "Nightshade Return",
+    "TeleportID": "back"
+   },
+   "why": "Nightshade Return: [back]"
+  },
+  {
+   "recipe": "spawn",
+   "like": "fomorian condler",
+   "name": "Gatekeeper Haelad",
+   "level": 40,
+   "at": [
+    355,
+    25024,
+    24064,
+    4488,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "fomorian slylore",
+   "name": "Fomorian trodach",
+   "level": 36,
+   "at": [
+    355,
+    25024,
+    25216,
+    4181,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "fomorian slylore",
+   "name": "Fomorian trodach",
+   "level": 36,
+   "at": [
+    355,
+    25408,
+    23168,
+    4160,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "dragonsworn druid",
+   "name": "follower of Gweoran",
+   "level": 42,
+   "at": [
+    355,
+    30080,
+    28672,
+    3987,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "dragonsworn druid",
+   "name": "follower of Gweoran",
+   "level": 42,
+   "at": [
+    355,
+    30016,
+    27968,
+    3987,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "dragonsworn druid",
+   "name": "follower of Gweoran",
+   "level": 42,
+   "at": [
+    355,
+    30912,
+    27968,
+    3987,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "dragonsworn druid",
+   "name": "follower of Gweoran",
+   "level": 42,
+   "at": [
+    355,
+    31616,
+    27904,
+    3987,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "dragonsworn druid",
+   "name": "Great Druid Gweoran",
+   "level": 45,
+   "at": [
+    355,
+    31104,
+    31552,
+    3719,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "siabra venator",
+   "name": "Prince Sephius",
+   "level": 48,
+   "at": [
+    355,
+    33280,
+    26240,
+    4731,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "siabra wayguard",
+   "name": "Siabra delegate",
+   "level": 46,
+   "at": [
+    355,
+    32900,
+    25811,
+    4723,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "siabra wayguard",
+   "name": "Siabra delegate",
+   "level": 46,
+   "at": [
+    355,
+    32900,
+    26700,
+    4723,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "siabra lookout",
+   "name": "King's Herald",
+   "level": 50,
+   "at": [
+    355,
+    34500,
+    26240,
+    4744,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 3
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "fomorian viln",
+   "name": "Champion of Tethra",
+   "level": 48,
+   "at": [
+    355,
+    31936,
+    24256,
+    4951,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "fomorian gristler",
+   "name": "King Tethra",
+   "level": 50,
+   "at": [
+    355,
+    35200,
+    26240,
+    4789,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A Foot in the Door",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "invasion",
+    "Description": "<Player>, the Fomorians are gathering for an [invasion]. Brigit has asked every guild for help.",
+    "SourceName": "SEARCH;4;You kneel at the trunk and try Haelad's key.;355;24621;23075;500;5",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||||",
+    "StepType": "4|4|0|8|2|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Find the Nightshade Commander by the Parthanan stables in Lough Gur.|Ask the Nightshade Scout for [the fortress] and kill Gatekeeper Haelad.|Find the storage trunk down the long hall and unlock it with Haelad's key.|The trunk opens. Under a pile of furs lies Haelad's logbook. Bring Haelad's logbook to Brigit in Tir na Nog.|Return to Druid Torrance.",
+    "StepItemTemplates": "||dr_epic_haelad_key|dr_epic_haelad_logbook||",
+    "AdvanceText": "|||||",
+    "TargetName": "Brigit;201|Nightshade Commander;200|Gatekeeper Haelad;355||Brigit;201|Druid Torrance;201",
+    "TargetText": "Our Nightshades have watched the Fomorian fortress for weeks. Their commander waits by the Parthanan stables north of Innis Carthaig in Lough Gur.|My scout can take you to [the fortress]. Kill Haelad, their gatekeeper, and take his key: his logbook is locked in a trunk down the long hall.|Haelad falls. A heavy iron key hangs from his belt.||Great Druid Gweoran has been letting them through. One of our own.|",
+    "CollectItemTemplate": "||||dr_epic_haelad_logbook|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46755",
+    "FinishText": "Now we know who opened the door. Wear this cloak; the guild will call on you again.",
+    "QuestDependency": "Breaking the Seal",
+    "AllowedClasses": [
+     "Blademaster"
+    ]
+   },
+   "unless": {
+    "Name": "A Foot in the Door",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Blademaster"
+    ]
+   },
+   "why": "A Foot in the Door (city epic 7, level 35) for Blademaster from Druid Torrance: reward lv46755"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Shattering the Alliance",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "Gweoran",
+    "Description": "<Player>, Great Druid [Gweoran] has sold us to the Fomorians. Brigit wants him stopped.",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||",
+    "StepType": "4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Ask the Nightshade Scout for [the inner chamber] and kill Great Druid Gweoran.|Tell Brigit that Gweoran is dead.|Return to Druid Torrance.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Brigit;201|Great Druid Gweoran;355|Brigit;201|Druid Torrance;201",
+    "TargetText": "Gweoran hides in the fortress's inner chamber with four followers. Ask the Nightshade Scout in Lough Gur for [the inner chamber].|Gweoran falls. The stair to the floor above stays sealed.|Then Prince Sephius and King Tethra are still above us. Their alliance is broken, but not their army.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46756",
+    "FinishText": "The traitor is dead. Take this belt.",
+    "QuestDependency": "A Foot in the Door",
+    "AllowedClasses": [
+     "Blademaster"
+    ]
+   },
+   "unless": {
+    "Name": "Shattering the Alliance",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Blademaster"
+    ]
+   },
+   "why": "Shattering the Alliance (city epic 8, level 40) for Blademaster from Druid Torrance: reward lv46756"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Final Strike",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "strike",
+    "Description": "<Player>, the Fomorian king sits in the fortress above us. Brigit is ready for the final [strike].",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.||||||",
+    "StepType": "4|4|0|4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Speak with Lobais in Tir na Nog.|Ask the Nightshade Scout for [the king's floor] and kill Prince Sephius.|Show the prince's letter to the King's Herald.|Kill King Tethra in the throne room.|Tell Brigit that King Tethra is dead.|Return to Druid Torrance.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Brigit;201|Lobais;201|Prince Sephius;355|King's Herald;355|King Tethra;355|Brigit;201|Druid Torrance;201",
+    "TargetText": "Lobais has found a way up to the king's floor. Go to him.|The Nightshade Scout can now send you to [the king's floor]. Prince Sephius holds the hall; the King's Herald guards the barrier before the throne.|Sephius falls. A letter slips from his belt: the herald answers only to the prince's seal.|The prince is dead? Then I serve no one. The barrier is down; the king is yours.|King Tethra falls. The fortress shudders.|Hibernia is safe. Go to Druid Torrance; you have earned your reward.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_blademaster_vest|live_epic_blademaster_arms|live_epic_blademaster_legs|live_epic_blademaster_helm|live_epic_blademaster_gloves|live_epic_blademaster_boots",
+    "FinishText": "The Fomorian king is dead. This armor was made for Hibernia's champions. Wear it well.",
+    "QuestDependency": "Shattering the Alliance",
+    "AllowedClasses": [
+     "Blademaster"
+    ]
+   },
+   "unless": {
+    "Name": "The Final Strike",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Blademaster"
+    ]
+   },
+   "why": "The Final Strike (city epic 9, level 45) for Blademaster from Druid Torrance: reward live_epic_blademaster_vest|live_epic_blademaster_arms|live_epic_blademaster_legs|live_epic_blademaster_helm|live_epic_blademaster_gloves|live_epic_blademaster_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A Foot in the Door",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "invasion",
+    "Description": "<Player>, the Fomorians are gathering for an [invasion]. Brigit has asked every guild for help.",
+    "SourceName": "SEARCH;4;You kneel at the trunk and try Haelad's key.;355;24621;23075;500;5",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||||",
+    "StepType": "4|4|0|8|2|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Find the Nightshade Commander by the Parthanan stables in Lough Gur.|Ask the Nightshade Scout for [the fortress] and kill Gatekeeper Haelad.|Find the storage trunk down the long hall and unlock it with Haelad's key.|The trunk opens. Under a pile of furs lies Haelad's logbook. Bring Haelad's logbook to Brigit in Tir na Nog.|Return to Druid Torrance.",
+    "StepItemTemplates": "||dr_epic_haelad_key|dr_epic_haelad_logbook||",
+    "AdvanceText": "|||||",
+    "TargetName": "Brigit;201|Nightshade Commander;200|Gatekeeper Haelad;355||Brigit;201|Druid Torrance;201",
+    "TargetText": "Our Nightshades have watched the Fomorian fortress for weeks. Their commander waits by the Parthanan stables north of Innis Carthaig in Lough Gur.|My scout can take you to [the fortress]. Kill Haelad, their gatekeeper, and take his key: his logbook is locked in a trunk down the long hall.|Haelad falls. A heavy iron key hangs from his belt.||Great Druid Gweoran has been letting them through. One of our own.|",
+    "CollectItemTemplate": "||||dr_epic_haelad_logbook|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46787",
+    "FinishText": "Now we know who opened the door. Wear this cloak; the guild will call on you again.",
+    "QuestDependency": "Breaking the Seal",
+    "AllowedClasses": [
+     "Druid"
+    ]
+   },
+   "unless": {
+    "Name": "A Foot in the Door",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Druid"
+    ]
+   },
+   "why": "A Foot in the Door (city epic 7, level 35) for Druid from Druid Torrance: reward lv46787"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Shattering the Alliance",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "Gweoran",
+    "Description": "<Player>, Great Druid [Gweoran] has sold us to the Fomorians. Brigit wants him stopped.",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||",
+    "StepType": "4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Ask the Nightshade Scout for [the inner chamber] and kill Great Druid Gweoran.|Tell Brigit that Gweoran is dead.|Return to Druid Torrance.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Brigit;201|Great Druid Gweoran;355|Brigit;201|Druid Torrance;201",
+    "TargetText": "Gweoran hides in the fortress's inner chamber with four followers. Ask the Nightshade Scout in Lough Gur for [the inner chamber].|Gweoran falls. The stair to the floor above stays sealed.|Then Prince Sephius and King Tethra are still above us. Their alliance is broken, but not their army.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46788",
+    "FinishText": "The traitor is dead. Take this belt.",
+    "QuestDependency": "A Foot in the Door",
+    "AllowedClasses": [
+     "Druid"
+    ]
+   },
+   "unless": {
+    "Name": "Shattering the Alliance",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Druid"
+    ]
+   },
+   "why": "Shattering the Alliance (city epic 8, level 40) for Druid from Druid Torrance: reward lv46788"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Final Strike",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "strike",
+    "Description": "<Player>, the Fomorian king sits in the fortress above us. Brigit is ready for the final [strike].",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.||||||",
+    "StepType": "4|4|0|4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Speak with Lobais in Tir na Nog.|Ask the Nightshade Scout for [the king's floor] and kill Prince Sephius.|Show the prince's letter to the King's Herald.|Kill King Tethra in the throne room.|Tell Brigit that King Tethra is dead.|Return to Druid Torrance.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Brigit;201|Lobais;201|Prince Sephius;355|King's Herald;355|King Tethra;355|Brigit;201|Druid Torrance;201",
+    "TargetText": "Lobais has found a way up to the king's floor. Go to him.|The Nightshade Scout can now send you to [the king's floor]. Prince Sephius holds the hall; the King's Herald guards the barrier before the throne.|Sephius falls. A letter slips from his belt: the herald answers only to the prince's seal.|The prince is dead? Then I serve no one. The barrier is down; the king is yours.|King Tethra falls. The fortress shudders.|Hibernia is safe. Go to Druid Torrance; you have earned your reward.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_druid_vest|live_epic_druid_arms|live_epic_druid_legs|live_epic_druid_helm|live_epic_druid_gloves|live_epic_druid_boots",
+    "FinishText": "The Fomorian king is dead. This armor was made for Hibernia's champions. Wear it well.",
+    "QuestDependency": "Shattering the Alliance",
+    "AllowedClasses": [
+     "Druid"
+    ]
+   },
+   "unless": {
+    "Name": "The Final Strike",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Druid"
+    ]
+   },
+   "why": "The Final Strike (city epic 9, level 45) for Druid from Druid Torrance: reward live_epic_druid_vest|live_epic_druid_arms|live_epic_druid_legs|live_epic_druid_helm|live_epic_druid_gloves|live_epic_druid_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A Foot in the Door",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "invasion",
+    "Description": "<Player>, the Fomorians are gathering for an [invasion]. Brigit has asked every guild for help.",
+    "SourceName": "SEARCH;4;You kneel at the trunk and try Haelad's key.;355;24621;23075;500;5",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||||",
+    "StepType": "4|4|0|8|2|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Find the Nightshade Commander by the Parthanan stables in Lough Gur.|Ask the Nightshade Scout for [the fortress] and kill Gatekeeper Haelad.|Find the storage trunk down the long hall and unlock it with Haelad's key.|The trunk opens. Under a pile of furs lies Haelad's logbook. Bring Haelad's logbook to Brigit in Tir na Nog.|Return to Druid Torrance.",
+    "StepItemTemplates": "||dr_epic_haelad_key|dr_epic_haelad_logbook||",
+    "AdvanceText": "|||||",
+    "TargetName": "Brigit;201|Nightshade Commander;200|Gatekeeper Haelad;355||Brigit;201|Druid Torrance;201",
+    "TargetText": "Our Nightshades have watched the Fomorian fortress for weeks. Their commander waits by the Parthanan stables north of Innis Carthaig in Lough Gur.|My scout can take you to [the fortress]. Kill Haelad, their gatekeeper, and take his key: his logbook is locked in a trunk down the long hall.|Haelad falls. A heavy iron key hangs from his belt.||Great Druid Gweoran has been letting them through. One of our own.|",
+    "CollectItemTemplate": "||||dr_epic_haelad_logbook|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46707",
+    "FinishText": "Now we know who opened the door. Wear this cloak; the guild will call on you again.",
+    "QuestDependency": "Breaking the Seal",
+    "AllowedClasses": [
+     "Mentalist"
+    ]
+   },
+   "unless": {
+    "Name": "A Foot in the Door",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Mentalist"
+    ]
+   },
+   "why": "A Foot in the Door (city epic 7, level 35) for Mentalist from Druid Torrance: reward lv46707"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Shattering the Alliance",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "Gweoran",
+    "Description": "<Player>, Great Druid [Gweoran] has sold us to the Fomorians. Brigit wants him stopped.",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||",
+    "StepType": "4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Ask the Nightshade Scout for [the inner chamber] and kill Great Druid Gweoran.|Tell Brigit that Gweoran is dead.|Return to Druid Torrance.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Brigit;201|Great Druid Gweoran;355|Brigit;201|Druid Torrance;201",
+    "TargetText": "Gweoran hides in the fortress's inner chamber with four followers. Ask the Nightshade Scout in Lough Gur for [the inner chamber].|Gweoran falls. The stair to the floor above stays sealed.|Then Prince Sephius and King Tethra are still above us. Their alliance is broken, but not their army.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46708",
+    "FinishText": "The traitor is dead. Take this belt.",
+    "QuestDependency": "A Foot in the Door",
+    "AllowedClasses": [
+     "Mentalist"
+    ]
+   },
+   "unless": {
+    "Name": "Shattering the Alliance",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Mentalist"
+    ]
+   },
+   "why": "Shattering the Alliance (city epic 8, level 40) for Mentalist from Druid Torrance: reward lv46708"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Final Strike",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "strike",
+    "Description": "<Player>, the Fomorian king sits in the fortress above us. Brigit is ready for the final [strike].",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.||||||",
+    "StepType": "4|4|0|4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Speak with Lobais in Tir na Nog.|Ask the Nightshade Scout for [the king's floor] and kill Prince Sephius.|Show the prince's letter to the King's Herald.|Kill King Tethra in the throne room.|Tell Brigit that King Tethra is dead.|Return to Druid Torrance.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Brigit;201|Lobais;201|Prince Sephius;355|King's Herald;355|King Tethra;355|Brigit;201|Druid Torrance;201",
+    "TargetText": "Lobais has found a way up to the king's floor. Go to him.|The Nightshade Scout can now send you to [the king's floor]. Prince Sephius holds the hall; the King's Herald guards the barrier before the throne.|Sephius falls. A letter slips from his belt: the herald answers only to the prince's seal.|The prince is dead? Then I serve no one. The barrier is down; the king is yours.|King Tethra falls. The fortress shudders.|Hibernia is safe. Go to Druid Torrance; you have earned your reward.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_mentalist_vest|live_epic_mentalist_arms|live_epic_mentalist_legs|live_epic_mentalist_helm|live_epic_mentalist_gloves|live_epic_mentalist_boots",
+    "FinishText": "The Fomorian king is dead. This armor was made for Hibernia's champions. Wear it well.",
+    "QuestDependency": "Shattering the Alliance",
+    "AllowedClasses": [
+     "Mentalist"
+    ]
+   },
+   "unless": {
+    "Name": "The Final Strike",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Mentalist"
+    ]
+   },
+   "why": "The Final Strike (city epic 9, level 45) for Mentalist from Druid Torrance: reward live_epic_mentalist_vest|live_epic_mentalist_arms|live_epic_mentalist_legs|live_epic_mentalist_helm|live_epic_mentalist_gloves|live_epic_mentalist_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A Foot in the Door",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "invasion",
+    "Description": "<Player>, the Fomorians are gathering for an [invasion]. Brigit has asked every guild for help.",
+    "SourceName": "SEARCH;4;You kneel at the trunk and try Haelad's key.;355;24621;23075;500;5",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||||",
+    "StepType": "4|4|0|8|2|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Find the Nightshade Commander by the Parthanan stables in Lough Gur.|Ask the Nightshade Scout for [the fortress] and kill Gatekeeper Haelad.|Find the storage trunk down the long hall and unlock it with Haelad's key.|The trunk opens. Under a pile of furs lies Haelad's logbook. Bring Haelad's logbook to Brigit in Tir na Nog.|Return to Dian Cecht.",
+    "StepItemTemplates": "||dr_epic_haelad_key|dr_epic_haelad_logbook||",
+    "AdvanceText": "|||||",
+    "TargetName": "Brigit;201|Nightshade Commander;200|Gatekeeper Haelad;355||Brigit;201|Dian Cecht;200",
+    "TargetText": "Our Nightshades have watched the Fomorian fortress for weeks. Their commander waits by the Parthanan stables north of Innis Carthaig in Lough Gur.|My scout can take you to [the fortress]. Kill Haelad, their gatekeeper, and take his key: his logbook is locked in a trunk down the long hall.|Haelad falls. A heavy iron key hangs from his belt.||Great Druid Gweoran has been letting them through. One of our own.|",
+    "CollectItemTemplate": "||||dr_epic_haelad_logbook|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46763",
+    "FinishText": "Now we know who opened the door. Wear this cloak; the guild will call on you again.",
+    "QuestDependency": "Mining for Information",
+    "AllowedClasses": [
+     "Hero"
+    ]
+   },
+   "unless": {
+    "Name": "A Foot in the Door",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Hero"
+    ]
+   },
+   "why": "A Foot in the Door (city epic 7, level 35) for Hero from Dian Cecht: reward lv46763"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Shattering the Alliance",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "Gweoran",
+    "Description": "<Player>, Great Druid [Gweoran] has sold us to the Fomorians. Brigit wants him stopped.",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||",
+    "StepType": "4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Ask the Nightshade Scout for [the inner chamber] and kill Great Druid Gweoran.|Tell Brigit that Gweoran is dead.|Return to Dian Cecht.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Brigit;201|Great Druid Gweoran;355|Brigit;201|Dian Cecht;200",
+    "TargetText": "Gweoran hides in the fortress's inner chamber with four followers. Ask the Nightshade Scout in Lough Gur for [the inner chamber].|Gweoran falls. The stair to the floor above stays sealed.|Then Prince Sephius and King Tethra are still above us. Their alliance is broken, but not their army.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46764",
+    "FinishText": "The traitor is dead. Take this belt.",
+    "QuestDependency": "A Foot in the Door",
+    "AllowedClasses": [
+     "Hero"
+    ]
+   },
+   "unless": {
+    "Name": "Shattering the Alliance",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Hero"
+    ]
+   },
+   "why": "Shattering the Alliance (city epic 8, level 40) for Hero from Dian Cecht: reward lv46764"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Final Strike",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "strike",
+    "Description": "<Player>, the Fomorian king sits in the fortress above us. Brigit is ready for the final [strike].",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.||||||",
+    "StepType": "4|4|0|4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Speak with Lobais in Tir na Nog.|Ask the Nightshade Scout for [the king's floor] and kill Prince Sephius.|Show the prince's letter to the King's Herald.|Kill King Tethra in the throne room.|Tell Brigit that King Tethra is dead.|Return to Dian Cecht.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Brigit;201|Lobais;201|Prince Sephius;355|King's Herald;355|King Tethra;355|Brigit;201|Dian Cecht;200",
+    "TargetText": "Lobais has found a way up to the king's floor. Go to him.|The Nightshade Scout can now send you to [the king's floor]. Prince Sephius holds the hall; the King's Herald guards the barrier before the throne.|Sephius falls. A letter slips from his belt: the herald answers only to the prince's seal.|The prince is dead? Then I serve no one. The barrier is down; the king is yours.|King Tethra falls. The fortress shudders.|Hibernia is safe. Go to Dian Cecht; you have earned your reward.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_hero_vest|live_epic_hero_arms|live_epic_hero_legs|live_epic_hero_helm|live_epic_hero_gloves|live_epic_hero_boots",
+    "FinishText": "The Fomorian king is dead. This armor was made for Hibernia's champions. Wear it well.",
+    "QuestDependency": "Shattering the Alliance",
+    "AllowedClasses": [
+     "Hero"
+    ]
+   },
+   "unless": {
+    "Name": "The Final Strike",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Hero"
+    ]
+   },
+   "why": "The Final Strike (city epic 9, level 45) for Hero from Dian Cecht: reward live_epic_hero_vest|live_epic_hero_arms|live_epic_hero_legs|live_epic_hero_helm|live_epic_hero_gloves|live_epic_hero_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A Foot in the Door",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "invasion",
+    "Description": "<Player>, the Fomorians are gathering for an [invasion]. Brigit has asked every guild for help.",
+    "SourceName": "SEARCH;4;You kneel at the trunk and try Haelad's key.;355;24621;23075;500;5",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||||",
+    "StepType": "4|4|0|8|2|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Find the Nightshade Commander by the Parthanan stables in Lough Gur.|Ask the Nightshade Scout for [the fortress] and kill Gatekeeper Haelad.|Find the storage trunk down the long hall and unlock it with Haelad's key.|The trunk opens. Under a pile of furs lies Haelad's logbook. Bring Haelad's logbook to Brigit in Tir na Nog.|Return to Dian Cecht.",
+    "StepItemTemplates": "||dr_epic_haelad_key|dr_epic_haelad_logbook||",
+    "AdvanceText": "|||||",
+    "TargetName": "Brigit;201|Nightshade Commander;200|Gatekeeper Haelad;355||Brigit;201|Dian Cecht;200",
+    "TargetText": "Our Nightshades have watched the Fomorian fortress for weeks. Their commander waits by the Parthanan stables north of Innis Carthaig in Lough Gur.|My scout can take you to [the fortress]. Kill Haelad, their gatekeeper, and take his key: his logbook is locked in a trunk down the long hall.|Haelad falls. A heavy iron key hangs from his belt.||Great Druid Gweoran has been letting them through. One of our own.|",
+    "CollectItemTemplate": "||||dr_epic_haelad_logbook|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46731",
+    "FinishText": "Now we know who opened the door. Wear this cloak; the guild will call on you again.",
+    "QuestDependency": "Mining for Information",
+    "AllowedClasses": [
+     "Ranger"
+    ]
+   },
+   "unless": {
+    "Name": "A Foot in the Door",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Ranger"
+    ]
+   },
+   "why": "A Foot in the Door (city epic 7, level 35) for Ranger from Dian Cecht: reward lv46731"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Shattering the Alliance",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "Gweoran",
+    "Description": "<Player>, Great Druid [Gweoran] has sold us to the Fomorians. Brigit wants him stopped.",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||",
+    "StepType": "4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Ask the Nightshade Scout for [the inner chamber] and kill Great Druid Gweoran.|Tell Brigit that Gweoran is dead.|Return to Dian Cecht.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Brigit;201|Great Druid Gweoran;355|Brigit;201|Dian Cecht;200",
+    "TargetText": "Gweoran hides in the fortress's inner chamber with four followers. Ask the Nightshade Scout in Lough Gur for [the inner chamber].|Gweoran falls. The stair to the floor above stays sealed.|Then Prince Sephius and King Tethra are still above us. Their alliance is broken, but not their army.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46732",
+    "FinishText": "The traitor is dead. Take this belt.",
+    "QuestDependency": "A Foot in the Door",
+    "AllowedClasses": [
+     "Ranger"
+    ]
+   },
+   "unless": {
+    "Name": "Shattering the Alliance",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Ranger"
+    ]
+   },
+   "why": "Shattering the Alliance (city epic 8, level 40) for Ranger from Dian Cecht: reward lv46732"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Final Strike",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "strike",
+    "Description": "<Player>, the Fomorian king sits in the fortress above us. Brigit is ready for the final [strike].",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.||||||",
+    "StepType": "4|4|0|4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Speak with Lobais in Tir na Nog.|Ask the Nightshade Scout for [the king's floor] and kill Prince Sephius.|Show the prince's letter to the King's Herald.|Kill King Tethra in the throne room.|Tell Brigit that King Tethra is dead.|Return to Dian Cecht.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Brigit;201|Lobais;201|Prince Sephius;355|King's Herald;355|King Tethra;355|Brigit;201|Dian Cecht;200",
+    "TargetText": "Lobais has found a way up to the king's floor. Go to him.|The Nightshade Scout can now send you to [the king's floor]. Prince Sephius holds the hall; the King's Herald guards the barrier before the throne.|Sephius falls. A letter slips from his belt: the herald answers only to the prince's seal.|The prince is dead? Then I serve no one. The barrier is down; the king is yours.|King Tethra falls. The fortress shudders.|Hibernia is safe. Go to Dian Cecht; you have earned your reward.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_ranger_vest|live_epic_ranger_arms|live_epic_ranger_legs|live_epic_ranger_helm|live_epic_ranger_gloves|live_epic_ranger_boots",
+    "FinishText": "The Fomorian king is dead. This armor was made for Hibernia's champions. Wear it well.",
+    "QuestDependency": "Shattering the Alliance",
+    "AllowedClasses": [
+     "Ranger"
+    ]
+   },
+   "unless": {
+    "Name": "The Final Strike",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Ranger"
+    ]
+   },
+   "why": "The Final Strike (city epic 9, level 45) for Ranger from Dian Cecht: reward live_epic_ranger_vest|live_epic_ranger_arms|live_epic_ranger_legs|live_epic_ranger_helm|live_epic_ranger_gloves|live_epic_ranger_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A Foot in the Door",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "invasion",
+    "Description": "<Player>, the Fomorians are gathering for an [invasion]. Brigit has asked every guild for help.",
+    "SourceName": "SEARCH;4;You kneel at the trunk and try Haelad's key.;355;24621;23075;500;5",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||||",
+    "StepType": "4|4|0|8|2|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Find the Nightshade Commander by the Parthanan stables in Lough Gur.|Ask the Nightshade Scout for [the fortress] and kill Gatekeeper Haelad.|Find the storage trunk down the long hall and unlock it with Haelad's key.|The trunk opens. Under a pile of furs lies Haelad's logbook. Bring Haelad's logbook to Brigit in Tir na Nog.|Return to Dian Cecht.",
+    "StepItemTemplates": "||dr_epic_haelad_key|dr_epic_haelad_logbook||",
+    "AdvanceText": "|||||",
+    "TargetName": "Brigit;201|Nightshade Commander;200|Gatekeeper Haelad;355||Brigit;201|Dian Cecht;200",
+    "TargetText": "Our Nightshades have watched the Fomorian fortress for weeks. Their commander waits by the Parthanan stables north of Innis Carthaig in Lough Gur.|My scout can take you to [the fortress]. Kill Haelad, their gatekeeper, and take his key: his logbook is locked in a trunk down the long hall.|Haelad falls. A heavy iron key hangs from his belt.||Great Druid Gweoran has been letting them through. One of our own.|",
+    "CollectItemTemplate": "||||dr_epic_haelad_logbook|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46779",
+    "FinishText": "Now we know who opened the door. Wear this cloak; the guild will call on you again.",
+    "QuestDependency": "Mining for Information",
+    "AllowedClasses": [
+     "Warden"
+    ]
+   },
+   "unless": {
+    "Name": "A Foot in the Door",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Warden"
+    ]
+   },
+   "why": "A Foot in the Door (city epic 7, level 35) for Warden from Dian Cecht: reward lv46779"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Shattering the Alliance",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "Gweoran",
+    "Description": "<Player>, Great Druid [Gweoran] has sold us to the Fomorians. Brigit wants him stopped.",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||",
+    "StepType": "4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Ask the Nightshade Scout for [the inner chamber] and kill Great Druid Gweoran.|Tell Brigit that Gweoran is dead.|Return to Dian Cecht.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Brigit;201|Great Druid Gweoran;355|Brigit;201|Dian Cecht;200",
+    "TargetText": "Gweoran hides in the fortress's inner chamber with four followers. Ask the Nightshade Scout in Lough Gur for [the inner chamber].|Gweoran falls. The stair to the floor above stays sealed.|Then Prince Sephius and King Tethra are still above us. Their alliance is broken, but not their army.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46780",
+    "FinishText": "The traitor is dead. Take this belt.",
+    "QuestDependency": "A Foot in the Door",
+    "AllowedClasses": [
+     "Warden"
+    ]
+   },
+   "unless": {
+    "Name": "Shattering the Alliance",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Warden"
+    ]
+   },
+   "why": "Shattering the Alliance (city epic 8, level 40) for Warden from Dian Cecht: reward lv46780"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Final Strike",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "strike",
+    "Description": "<Player>, the Fomorian king sits in the fortress above us. Brigit is ready for the final [strike].",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.||||||",
+    "StepType": "4|4|0|4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Speak with Lobais in Tir na Nog.|Ask the Nightshade Scout for [the king's floor] and kill Prince Sephius.|Show the prince's letter to the King's Herald.|Kill King Tethra in the throne room.|Tell Brigit that King Tethra is dead.|Return to Dian Cecht.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Brigit;201|Lobais;201|Prince Sephius;355|King's Herald;355|King Tethra;355|Brigit;201|Dian Cecht;200",
+    "TargetText": "Lobais has found a way up to the king's floor. Go to him.|The Nightshade Scout can now send you to [the king's floor]. Prince Sephius holds the hall; the King's Herald guards the barrier before the throne.|Sephius falls. A letter slips from his belt: the herald answers only to the prince's seal.|The prince is dead? Then I serve no one. The barrier is down; the king is yours.|King Tethra falls. The fortress shudders.|Hibernia is safe. Go to Dian Cecht; you have earned your reward.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_warden_vest|live_epic_warden_arms|live_epic_warden_legs|live_epic_warden_helm|live_epic_warden_gloves|live_epic_warden_boots",
+    "FinishText": "The Fomorian king is dead. This armor was made for Hibernia's champions. Wear it well.",
+    "QuestDependency": "Shattering the Alliance",
+    "AllowedClasses": [
+     "Warden"
+    ]
+   },
+   "unless": {
+    "Name": "The Final Strike",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Warden"
+    ]
+   },
+   "why": "The Final Strike (city epic 9, level 45) for Warden from Dian Cecht: reward live_epic_warden_vest|live_epic_warden_arms|live_epic_warden_legs|live_epic_warden_helm|live_epic_warden_gloves|live_epic_warden_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A Foot in the Door",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "invasion",
+    "Description": "<Player>, the Fomorians are gathering for an [invasion]. Brigit has asked every guild for help.",
+    "SourceName": "SEARCH;4;You kneel at the trunk and try Haelad's key.;355;24621;23075;500;5",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||||",
+    "StepType": "4|4|0|8|2|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Find the Nightshade Commander by the Parthanan stables in Lough Gur.|Ask the Nightshade Scout for [the fortress] and kill Gatekeeper Haelad.|Find the storage trunk down the long hall and unlock it with Haelad's key.|The trunk opens. Under a pile of furs lies Haelad's logbook. Bring Haelad's logbook to Brigit in Tir na Nog.|Return to Dian Cecht.",
+    "StepItemTemplates": "||dr_epic_haelad_key|dr_epic_haelad_logbook||",
+    "AdvanceText": "|||||",
+    "TargetName": "Brigit;201|Nightshade Commander;200|Gatekeeper Haelad;355||Brigit;201|Dian Cecht;200",
+    "TargetText": "Our Nightshades have watched the Fomorian fortress for weeks. Their commander waits by the Parthanan stables north of Innis Carthaig in Lough Gur.|My scout can take you to [the fortress]. Kill Haelad, their gatekeeper, and take his key: his logbook is locked in a trunk down the long hall.|Haelad falls. A heavy iron key hangs from his belt.||Great Druid Gweoran has been letting them through. One of our own.|",
+    "CollectItemTemplate": "||||dr_epic_haelad_logbook|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46723",
+    "FinishText": "Now we know who opened the door. Wear this cloak; the guild will call on you again.",
+    "QuestDependency": "Mining for Information",
+    "AllowedClasses": [
+     "Eldritch"
+    ]
+   },
+   "unless": {
+    "Name": "A Foot in the Door",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Eldritch"
+    ]
+   },
+   "why": "A Foot in the Door (city epic 7, level 35) for Eldritch from Dian Cecht: reward lv46723"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Shattering the Alliance",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "Gweoran",
+    "Description": "<Player>, Great Druid [Gweoran] has sold us to the Fomorians. Brigit wants him stopped.",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||",
+    "StepType": "4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Ask the Nightshade Scout for [the inner chamber] and kill Great Druid Gweoran.|Tell Brigit that Gweoran is dead.|Return to Dian Cecht.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Brigit;201|Great Druid Gweoran;355|Brigit;201|Dian Cecht;200",
+    "TargetText": "Gweoran hides in the fortress's inner chamber with four followers. Ask the Nightshade Scout in Lough Gur for [the inner chamber].|Gweoran falls. The stair to the floor above stays sealed.|Then Prince Sephius and King Tethra are still above us. Their alliance is broken, but not their army.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46724",
+    "FinishText": "The traitor is dead. Take this belt.",
+    "QuestDependency": "A Foot in the Door",
+    "AllowedClasses": [
+     "Eldritch"
+    ]
+   },
+   "unless": {
+    "Name": "Shattering the Alliance",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Eldritch"
+    ]
+   },
+   "why": "Shattering the Alliance (city epic 8, level 40) for Eldritch from Dian Cecht: reward lv46724"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Final Strike",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "strike",
+    "Description": "<Player>, the Fomorian king sits in the fortress above us. Brigit is ready for the final [strike].",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.||||||",
+    "StepType": "4|4|0|4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Speak with Lobais in Tir na Nog.|Ask the Nightshade Scout for [the king's floor] and kill Prince Sephius.|Show the prince's letter to the King's Herald.|Kill King Tethra in the throne room.|Tell Brigit that King Tethra is dead.|Return to Dian Cecht.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Brigit;201|Lobais;201|Prince Sephius;355|King's Herald;355|King Tethra;355|Brigit;201|Dian Cecht;200",
+    "TargetText": "Lobais has found a way up to the king's floor. Go to him.|The Nightshade Scout can now send you to [the king's floor]. Prince Sephius holds the hall; the King's Herald guards the barrier before the throne.|Sephius falls. A letter slips from his belt: the herald answers only to the prince's seal.|The prince is dead? Then I serve no one. The barrier is down; the king is yours.|King Tethra falls. The fortress shudders.|Hibernia is safe. Go to Dian Cecht; you have earned your reward.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_eldritch_vest|live_epic_eldritch_arms|live_epic_eldritch_legs|live_epic_eldritch_helm|live_epic_eldritch_gloves|live_epic_eldritch_boots",
+    "FinishText": "The Fomorian king is dead. This armor was made for Hibernia's champions. Wear it well.",
+    "QuestDependency": "Shattering the Alliance",
+    "AllowedClasses": [
+     "Eldritch"
+    ]
+   },
+   "unless": {
+    "Name": "The Final Strike",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Eldritch"
+    ]
+   },
+   "why": "The Final Strike (city epic 9, level 45) for Eldritch from Dian Cecht: reward live_epic_eldritch_vest|live_epic_eldritch_arms|live_epic_eldritch_legs|live_epic_eldritch_helm|live_epic_eldritch_gloves|live_epic_eldritch_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A Foot in the Door",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "invasion",
+    "Description": "<Player>, the Fomorians are gathering for an [invasion]. Brigit has asked every guild for help.",
+    "SourceName": "SEARCH;4;You kneel at the trunk and try Haelad's key.;355;24621;23075;500;5",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||||",
+    "StepType": "4|4|0|8|2|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Find the Nightshade Commander by the Parthanan stables in Lough Gur.|Ask the Nightshade Scout for [the fortress] and kill Gatekeeper Haelad.|Find the storage trunk down the long hall and unlock it with Haelad's key.|The trunk opens. Under a pile of furs lies Haelad's logbook. Bring Haelad's logbook to Brigit in Tir na Nog.|Return to Brigit.",
+    "StepItemTemplates": "||dr_epic_haelad_key|dr_epic_haelad_logbook||",
+    "AdvanceText": "|||||",
+    "TargetName": "Brigit;201|Nightshade Commander;200|Gatekeeper Haelad;355||Brigit;201|Brigit;201",
+    "TargetText": "Our Nightshades have watched the Fomorian fortress for weeks. Their commander waits by the Parthanan stables north of Innis Carthaig in Lough Gur.|My scout can take you to [the fortress]. Kill Haelad, their gatekeeper, and take his key: his logbook is locked in a trunk down the long hall.|Haelad falls. A heavy iron key hangs from his belt.||Great Druid Gweoran has been letting them through. One of our own.|",
+    "CollectItemTemplate": "||||dr_epic_haelad_logbook|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46803",
+    "FinishText": "Now we know who opened the door. Wear this cloak; the guild will call on you again.",
+    "QuestDependency": "Reprisal",
+    "AllowedClasses": [
+     "Animist"
+    ]
+   },
+   "unless": {
+    "Name": "A Foot in the Door",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Animist"
+    ]
+   },
+   "why": "A Foot in the Door (city epic 7, level 35) for Animist from Brigit: reward lv46803"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Shattering the Alliance",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "Gweoran",
+    "Description": "<Player>, Great Druid [Gweoran] has sold us to the Fomorians. Brigit wants him stopped.",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||",
+    "StepType": "4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Ask the Nightshade Scout for [the inner chamber] and kill Great Druid Gweoran.|Tell Brigit that Gweoran is dead.|Return to Brigit.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Brigit;201|Great Druid Gweoran;355|Brigit;201|Brigit;201",
+    "TargetText": "Gweoran hides in the fortress's inner chamber with four followers. Ask the Nightshade Scout in Lough Gur for [the inner chamber].|Gweoran falls. The stair to the floor above stays sealed.|Then Prince Sephius and King Tethra are still above us. Their alliance is broken, but not their army.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46804",
+    "FinishText": "The traitor is dead. Take this belt.",
+    "QuestDependency": "A Foot in the Door",
+    "AllowedClasses": [
+     "Animist"
+    ]
+   },
+   "unless": {
+    "Name": "Shattering the Alliance",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Animist"
+    ]
+   },
+   "why": "Shattering the Alliance (city epic 8, level 40) for Animist from Brigit: reward lv46804"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Final Strike",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "strike",
+    "Description": "<Player>, the Fomorian king sits in the fortress above us. Brigit is ready for the final [strike].",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.||||||",
+    "StepType": "4|4|0|4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Speak with Lobais in Tir na Nog.|Ask the Nightshade Scout for [the king's floor] and kill Prince Sephius.|Show the prince's letter to the King's Herald.|Kill King Tethra in the throne room.|Tell Brigit that King Tethra is dead.|Return to Brigit.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Brigit;201|Lobais;201|Prince Sephius;355|King's Herald;355|King Tethra;355|Brigit;201|Brigit;201",
+    "TargetText": "Lobais has found a way up to the king's floor. Go to him.|The Nightshade Scout can now send you to [the king's floor]. Prince Sephius holds the hall; the King's Herald guards the barrier before the throne.|Sephius falls. A letter slips from his belt: the herald answers only to the prince's seal.|The prince is dead? Then I serve no one. The barrier is down; the king is yours.|King Tethra falls. The fortress shudders.|Hibernia is safe. Go to Brigit; you have earned your reward.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_animist_vest|live_epic_animist_arms|live_epic_animist_legs|live_epic_animist_helm|live_epic_animist_gloves|live_epic_animist_boots",
+    "FinishText": "The Fomorian king is dead. This armor was made for Hibernia's champions. Wear it well.",
+    "QuestDependency": "Shattering the Alliance",
+    "AllowedClasses": [
+     "Animist"
+    ]
+   },
+   "unless": {
+    "Name": "The Final Strike",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Animist"
+    ]
+   },
+   "why": "The Final Strike (city epic 9, level 45) for Animist from Brigit: reward live_epic_animist_vest|live_epic_animist_arms|live_epic_animist_legs|live_epic_animist_helm|live_epic_animist_gloves|live_epic_animist_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A Foot in the Door",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "invasion",
+    "Description": "<Player>, the Fomorians are gathering for an [invasion]. Brigit has asked every guild for help.",
+    "SourceName": "SEARCH;4;You kneel at the trunk and try Haelad's key.;355;24621;23075;500;5",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||||",
+    "StepType": "4|4|0|8|2|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Find the Nightshade Commander by the Parthanan stables in Lough Gur.|Ask the Nightshade Scout for [the fortress] and kill Gatekeeper Haelad.|Find the storage trunk down the long hall and unlock it with Haelad's key.|The trunk opens. Under a pile of furs lies Haelad's logbook. Bring Haelad's logbook to Brigit in Tir na Nog.|Return to Brigit.",
+    "StepItemTemplates": "||dr_epic_haelad_key|dr_epic_haelad_logbook||",
+    "AdvanceText": "|||||",
+    "TargetName": "Brigit;201|Nightshade Commander;200|Gatekeeper Haelad;355||Brigit;201|Brigit;201",
+    "TargetText": "Our Nightshades have watched the Fomorian fortress for weeks. Their commander waits by the Parthanan stables north of Innis Carthaig in Lough Gur.|My scout can take you to [the fortress]. Kill Haelad, their gatekeeper, and take his key: his logbook is locked in a trunk down the long hall.|Haelad falls. A heavy iron key hangs from his belt.||Great Druid Gweoran has been letting them through. One of our own.|",
+    "CollectItemTemplate": "||||dr_epic_haelad_logbook|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46819",
+    "FinishText": "Now we know who opened the door. Wear this cloak; the guild will call on you again.",
+    "QuestDependency": "Reprisal",
+    "AllowedClasses": [
+     "Bainshee"
+    ]
+   },
+   "unless": {
+    "Name": "A Foot in the Door",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Bainshee"
+    ]
+   },
+   "why": "A Foot in the Door (city epic 7, level 35) for Bainshee from Brigit: reward lv46819"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Shattering the Alliance",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "Gweoran",
+    "Description": "<Player>, Great Druid [Gweoran] has sold us to the Fomorians. Brigit wants him stopped.",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||",
+    "StepType": "4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Ask the Nightshade Scout for [the inner chamber] and kill Great Druid Gweoran.|Tell Brigit that Gweoran is dead.|Return to Brigit.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Brigit;201|Great Druid Gweoran;355|Brigit;201|Brigit;201",
+    "TargetText": "Gweoran hides in the fortress's inner chamber with four followers. Ask the Nightshade Scout in Lough Gur for [the inner chamber].|Gweoran falls. The stair to the floor above stays sealed.|Then Prince Sephius and King Tethra are still above us. Their alliance is broken, but not their army.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46820",
+    "FinishText": "The traitor is dead. Take this belt.",
+    "QuestDependency": "A Foot in the Door",
+    "AllowedClasses": [
+     "Bainshee"
+    ]
+   },
+   "unless": {
+    "Name": "Shattering the Alliance",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Bainshee"
+    ]
+   },
+   "why": "Shattering the Alliance (city epic 8, level 40) for Bainshee from Brigit: reward lv46820"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Final Strike",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "strike",
+    "Description": "<Player>, the Fomorian king sits in the fortress above us. Brigit is ready for the final [strike].",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.||||||",
+    "StepType": "4|4|0|4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Speak with Lobais in Tir na Nog.|Ask the Nightshade Scout for [the king's floor] and kill Prince Sephius.|Show the prince's letter to the King's Herald.|Kill King Tethra in the throne room.|Tell Brigit that King Tethra is dead.|Return to Brigit.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Brigit;201|Lobais;201|Prince Sephius;355|King's Herald;355|King Tethra;355|Brigit;201|Brigit;201",
+    "TargetText": "Lobais has found a way up to the king's floor. Go to him.|The Nightshade Scout can now send you to [the king's floor]. Prince Sephius holds the hall; the King's Herald guards the barrier before the throne.|Sephius falls. A letter slips from his belt: the herald answers only to the prince's seal.|The prince is dead? Then I serve no one. The barrier is down; the king is yours.|King Tethra falls. The fortress shudders.|Hibernia is safe. Go to Brigit; you have earned your reward.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "BainsheeEpicVest|BainsheeEpicArms|BainsheeEpicLegs|BainsheeEpicHelm|BainsheeEpicGloves|BainsheeEpicBoots",
+    "FinishText": "The Fomorian king is dead. This armor was made for Hibernia's champions. Wear it well.",
+    "QuestDependency": "Shattering the Alliance",
+    "AllowedClasses": [
+     "Bainshee"
+    ]
+   },
+   "unless": {
+    "Name": "The Final Strike",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Bainshee"
+    ]
+   },
+   "why": "The Final Strike (city epic 9, level 45) for Bainshee from Brigit: reward BainsheeEpicVest|BainsheeEpicArms|BainsheeEpicLegs|BainsheeEpicHelm|BainsheeEpicGloves|BainsheeEpicBoots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A Foot in the Door",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "invasion",
+    "Description": "<Player>, the Fomorians are gathering for an [invasion]. Brigit has asked every guild for help.",
+    "SourceName": "SEARCH;4;You kneel at the trunk and try Haelad's key.;355;24621;23075;500;5",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||||",
+    "StepType": "4|4|0|8|2|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Find the Nightshade Commander by the Parthanan stables in Lough Gur.|Ask the Nightshade Scout for [the fortress] and kill Gatekeeper Haelad.|Find the storage trunk down the long hall and unlock it with Haelad's key.|The trunk opens. Under a pile of furs lies Haelad's logbook. Bring Haelad's logbook to Brigit in Tir na Nog.|Return to Brigit.",
+    "StepItemTemplates": "||dr_epic_haelad_key|dr_epic_haelad_logbook||",
+    "AdvanceText": "|||||",
+    "TargetName": "Brigit;201|Nightshade Commander;200|Gatekeeper Haelad;355||Brigit;201|Brigit;201",
+    "TargetText": "Our Nightshades have watched the Fomorian fortress for weeks. Their commander waits by the Parthanan stables north of Innis Carthaig in Lough Gur.|My scout can take you to [the fortress]. Kill Haelad, their gatekeeper, and take his key: his logbook is locked in a trunk down the long hall.|Haelad falls. A heavy iron key hangs from his belt.||Great Druid Gweoran has been letting them through. One of our own.|",
+    "CollectItemTemplate": "||||dr_epic_haelad_logbook|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46795",
+    "FinishText": "Now we know who opened the door. Wear this cloak; the guild will call on you again.",
+    "QuestDependency": "Reprisal",
+    "AllowedClasses": [
+     "Valewalker"
+    ]
+   },
+   "unless": {
+    "Name": "A Foot in the Door",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Valewalker"
+    ]
+   },
+   "why": "A Foot in the Door (city epic 7, level 35) for Valewalker from Brigit: reward lv46795"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Shattering the Alliance",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "Gweoran",
+    "Description": "<Player>, Great Druid [Gweoran] has sold us to the Fomorians. Brigit wants him stopped.",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||",
+    "StepType": "4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Ask the Nightshade Scout for [the inner chamber] and kill Great Druid Gweoran.|Tell Brigit that Gweoran is dead.|Return to Brigit.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Brigit;201|Great Druid Gweoran;355|Brigit;201|Brigit;201",
+    "TargetText": "Gweoran hides in the fortress's inner chamber with four followers. Ask the Nightshade Scout in Lough Gur for [the inner chamber].|Gweoran falls. The stair to the floor above stays sealed.|Then Prince Sephius and King Tethra are still above us. Their alliance is broken, but not their army.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46796",
+    "FinishText": "The traitor is dead. Take this belt.",
+    "QuestDependency": "A Foot in the Door",
+    "AllowedClasses": [
+     "Valewalker"
+    ]
+   },
+   "unless": {
+    "Name": "Shattering the Alliance",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Valewalker"
+    ]
+   },
+   "why": "Shattering the Alliance (city epic 8, level 40) for Valewalker from Brigit: reward lv46796"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Final Strike",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "strike",
+    "Description": "<Player>, the Fomorian king sits in the fortress above us. Brigit is ready for the final [strike].",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.||||||",
+    "StepType": "4|4|0|4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Speak with Lobais in Tir na Nog.|Ask the Nightshade Scout for [the king's floor] and kill Prince Sephius.|Show the prince's letter to the King's Herald.|Kill King Tethra in the throne room.|Tell Brigit that King Tethra is dead.|Return to Brigit.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Brigit;201|Lobais;201|Prince Sephius;355|King's Herald;355|King Tethra;355|Brigit;201|Brigit;201",
+    "TargetText": "Lobais has found a way up to the king's floor. Go to him.|The Nightshade Scout can now send you to [the king's floor]. Prince Sephius holds the hall; the King's Herald guards the barrier before the throne.|Sephius falls. A letter slips from his belt: the herald answers only to the prince's seal.|The prince is dead? Then I serve no one. The barrier is down; the king is yours.|King Tethra falls. The fortress shudders.|Hibernia is safe. Go to Brigit; you have earned your reward.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_valewalker_vest|live_epic_valewalker_arms|live_epic_valewalker_legs|live_epic_valewalker_helm|live_epic_valewalker_gloves|live_epic_valewalker_boots",
+    "FinishText": "The Fomorian king is dead. This armor was made for Hibernia's champions. Wear it well.",
+    "QuestDependency": "Shattering the Alliance",
+    "AllowedClasses": [
+     "Valewalker"
+    ]
+   },
+   "unless": {
+    "Name": "The Final Strike",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Valewalker"
+    ]
+   },
+   "why": "The Final Strike (city epic 9, level 45) for Valewalker from Brigit: reward live_epic_valewalker_vest|live_epic_valewalker_arms|live_epic_valewalker_legs|live_epic_valewalker_helm|live_epic_valewalker_gloves|live_epic_valewalker_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A Foot in the Door",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "invasion",
+    "Description": "<Player>, the Fomorians are gathering for an [invasion]. Brigit has asked every guild for help.",
+    "SourceName": "SEARCH;4;You kneel at the trunk and try Haelad's key.;355;24621;23075;500;5",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||||",
+    "StepType": "4|4|0|8|2|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Find the Nightshade Commander by the Parthanan stables in Lough Gur.|Ask the Nightshade Scout for [the fortress] and kill Gatekeeper Haelad.|Find the storage trunk down the long hall and unlock it with Haelad's key.|The trunk opens. Under a pile of furs lies Haelad's logbook. Bring Haelad's logbook to Brigit in Tir na Nog.|Return to Brigit.",
+    "StepItemTemplates": "||dr_epic_haelad_key|dr_epic_haelad_logbook||",
+    "AdvanceText": "|||||",
+    "TargetName": "Brigit;201|Nightshade Commander;200|Gatekeeper Haelad;355||Brigit;201|Brigit;201",
+    "TargetText": "Our Nightshades have watched the Fomorian fortress for weeks. Their commander waits by the Parthanan stables north of Innis Carthaig in Lough Gur.|My scout can take you to [the fortress]. Kill Haelad, their gatekeeper, and take his key: his logbook is locked in a trunk down the long hall.|Haelad falls. A heavy iron key hangs from his belt.||Great Druid Gweoran has been letting them through. One of our own.|",
+    "CollectItemTemplate": "||||dr_epic_haelad_logbook|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46811",
+    "FinishText": "Now we know who opened the door. Wear this cloak; the guild will call on you again.",
+    "QuestDependency": "Reprisal",
+    "AllowedClasses": [
+     "Vampiir"
+    ]
+   },
+   "unless": {
+    "Name": "A Foot in the Door",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Vampiir"
+    ]
+   },
+   "why": "A Foot in the Door (city epic 7, level 35) for Vampiir from Brigit: reward lv46811"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Shattering the Alliance",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "Gweoran",
+    "Description": "<Player>, Great Druid [Gweoran] has sold us to the Fomorians. Brigit wants him stopped.",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||",
+    "StepType": "4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Ask the Nightshade Scout for [the inner chamber] and kill Great Druid Gweoran.|Tell Brigit that Gweoran is dead.|Return to Brigit.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Brigit;201|Great Druid Gweoran;355|Brigit;201|Brigit;201",
+    "TargetText": "Gweoran hides in the fortress's inner chamber with four followers. Ask the Nightshade Scout in Lough Gur for [the inner chamber].|Gweoran falls. The stair to the floor above stays sealed.|Then Prince Sephius and King Tethra are still above us. Their alliance is broken, but not their army.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46812",
+    "FinishText": "The traitor is dead. Take this belt.",
+    "QuestDependency": "A Foot in the Door",
+    "AllowedClasses": [
+     "Vampiir"
+    ]
+   },
+   "unless": {
+    "Name": "Shattering the Alliance",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Vampiir"
+    ]
+   },
+   "why": "Shattering the Alliance (city epic 8, level 40) for Vampiir from Brigit: reward lv46812"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Final Strike",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "strike",
+    "Description": "<Player>, the Fomorian king sits in the fortress above us. Brigit is ready for the final [strike].",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.||||||",
+    "StepType": "4|4|0|4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Speak with Lobais in Tir na Nog.|Ask the Nightshade Scout for [the king's floor] and kill Prince Sephius.|Show the prince's letter to the King's Herald.|Kill King Tethra in the throne room.|Tell Brigit that King Tethra is dead.|Return to Brigit.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Brigit;201|Lobais;201|Prince Sephius;355|King's Herald;355|King Tethra;355|Brigit;201|Brigit;201",
+    "TargetText": "Lobais has found a way up to the king's floor. Go to him.|The Nightshade Scout can now send you to [the king's floor]. Prince Sephius holds the hall; the King's Herald guards the barrier before the throne.|Sephius falls. A letter slips from his belt: the herald answers only to the prince's seal.|The prince is dead? Then I serve no one. The barrier is down; the king is yours.|King Tethra falls. The fortress shudders.|Hibernia is safe. Go to Brigit; you have earned your reward.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_vampiir_vest|live_epic_vampiir_arms|live_epic_vampiir_legs|live_epic_vampiir_helm|live_epic_vampiir_gloves|live_epic_vampiir_boots",
+    "FinishText": "The Fomorian king is dead. This armor was made for Hibernia's champions. Wear it well.",
+    "QuestDependency": "Shattering the Alliance",
+    "AllowedClasses": [
+     "Vampiir"
+    ]
+   },
+   "unless": {
+    "Name": "The Final Strike",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Vampiir"
+    ]
+   },
+   "why": "The Final Strike (city epic 9, level 45) for Vampiir from Brigit: reward live_epic_vampiir_vest|live_epic_vampiir_arms|live_epic_vampiir_legs|live_epic_vampiir_helm|live_epic_vampiir_gloves|live_epic_vampiir_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A Foot in the Door",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "invasion",
+    "Description": "<Player>, the Fomorians are gathering for an [invasion]. Brigit has asked every guild for help.",
+    "SourceName": "SEARCH;4;You kneel at the trunk and try Haelad's key.;355;24621;23075;500;5",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||||",
+    "StepType": "4|4|0|8|2|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Find the Nightshade Commander by the Parthanan stables in Lough Gur.|Ask the Nightshade Scout for [the fortress] and kill Gatekeeper Haelad.|Find the storage trunk down the long hall and unlock it with Haelad's key.|The trunk opens. Under a pile of furs lies Haelad's logbook. Bring Haelad's logbook to Brigit in Tir na Nog.|Return to Fagan.",
+    "StepItemTemplates": "||dr_epic_haelad_key|dr_epic_haelad_logbook||",
+    "AdvanceText": "|||||",
+    "TargetName": "Brigit;201|Nightshade Commander;200|Gatekeeper Haelad;355||Brigit;201|Fagan;200",
+    "TargetText": "Our Nightshades have watched the Fomorian fortress for weeks. Their commander waits by the Parthanan stables north of Innis Carthaig in Lough Gur.|My scout can take you to [the fortress]. Kill Haelad, their gatekeeper, and take his key: his logbook is locked in a trunk down the long hall.|Haelad falls. A heavy iron key hangs from his belt.||Great Druid Gweoran has been letting them through. One of our own.|",
+    "CollectItemTemplate": "||||dr_epic_haelad_logbook|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46771",
+    "FinishText": "Now we know who opened the door. Wear this cloak; the guild will call on you again.",
+    "QuestDependency": "The Elf Lord's Vengeance",
+    "AllowedClasses": [
+     "Bard"
+    ]
+   },
+   "unless": {
+    "Name": "A Foot in the Door",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Bard"
+    ]
+   },
+   "why": "A Foot in the Door (city epic 7, level 35) for Bard from Fagan: reward lv46771"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Shattering the Alliance",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "Gweoran",
+    "Description": "<Player>, Great Druid [Gweoran] has sold us to the Fomorians. Brigit wants him stopped.",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||",
+    "StepType": "4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Ask the Nightshade Scout for [the inner chamber] and kill Great Druid Gweoran.|Tell Brigit that Gweoran is dead.|Return to Fagan.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Brigit;201|Great Druid Gweoran;355|Brigit;201|Fagan;200",
+    "TargetText": "Gweoran hides in the fortress's inner chamber with four followers. Ask the Nightshade Scout in Lough Gur for [the inner chamber].|Gweoran falls. The stair to the floor above stays sealed.|Then Prince Sephius and King Tethra are still above us. Their alliance is broken, but not their army.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46772",
+    "FinishText": "The traitor is dead. Take this belt.",
+    "QuestDependency": "A Foot in the Door",
+    "AllowedClasses": [
+     "Bard"
+    ]
+   },
+   "unless": {
+    "Name": "Shattering the Alliance",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Bard"
+    ]
+   },
+   "why": "Shattering the Alliance (city epic 8, level 40) for Bard from Fagan: reward lv46772"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Final Strike",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "strike",
+    "Description": "<Player>, the Fomorian king sits in the fortress above us. Brigit is ready for the final [strike].",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.||||||",
+    "StepType": "4|4|0|4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Speak with Lobais in Tir na Nog.|Ask the Nightshade Scout for [the king's floor] and kill Prince Sephius.|Show the prince's letter to the King's Herald.|Kill King Tethra in the throne room.|Tell Brigit that King Tethra is dead.|Return to Fagan.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Brigit;201|Lobais;201|Prince Sephius;355|King's Herald;355|King Tethra;355|Brigit;201|Fagan;200",
+    "TargetText": "Lobais has found a way up to the king's floor. Go to him.|The Nightshade Scout can now send you to [the king's floor]. Prince Sephius holds the hall; the King's Herald guards the barrier before the throne.|Sephius falls. A letter slips from his belt: the herald answers only to the prince's seal.|The prince is dead? Then I serve no one. The barrier is down; the king is yours.|King Tethra falls. The fortress shudders.|Hibernia is safe. Go to Fagan; you have earned your reward.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_bard_vest|live_epic_bard_arms|live_epic_bard_legs|live_epic_bard_helm|live_epic_bard_gloves|live_epic_bard_boots",
+    "FinishText": "The Fomorian king is dead. This armor was made for Hibernia's champions. Wear it well.",
+    "QuestDependency": "Shattering the Alliance",
+    "AllowedClasses": [
+     "Bard"
+    ]
+   },
+   "unless": {
+    "Name": "The Final Strike",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Bard"
+    ]
+   },
+   "why": "The Final Strike (city epic 9, level 45) for Bard from Fagan: reward live_epic_bard_vest|live_epic_bard_arms|live_epic_bard_legs|live_epic_bard_helm|live_epic_bard_gloves|live_epic_bard_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A Foot in the Door",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "invasion",
+    "Description": "<Player>, the Fomorians are gathering for an [invasion]. Brigit has asked every guild for help.",
+    "SourceName": "SEARCH;4;You kneel at the trunk and try Haelad's key.;355;24621;23075;500;5",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||||",
+    "StepType": "4|4|0|8|2|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Find the Nightshade Commander by the Parthanan stables in Lough Gur.|Ask the Nightshade Scout for [the fortress] and kill Gatekeeper Haelad.|Find the storage trunk down the long hall and unlock it with Haelad's key.|The trunk opens. Under a pile of furs lies Haelad's logbook. Bring Haelad's logbook to Brigit in Tir na Nog.|Return to Fagan.",
+    "StepItemTemplates": "||dr_epic_haelad_key|dr_epic_haelad_logbook||",
+    "AdvanceText": "|||||",
+    "TargetName": "Brigit;201|Nightshade Commander;200|Gatekeeper Haelad;355||Brigit;201|Fagan;200",
+    "TargetText": "Our Nightshades have watched the Fomorian fortress for weeks. Their commander waits by the Parthanan stables north of Innis Carthaig in Lough Gur.|My scout can take you to [the fortress]. Kill Haelad, their gatekeeper, and take his key: his logbook is locked in a trunk down the long hall.|Haelad falls. A heavy iron key hangs from his belt.||Great Druid Gweoran has been letting them through. One of our own.|",
+    "CollectItemTemplate": "||||dr_epic_haelad_logbook|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46747",
+    "FinishText": "Now we know who opened the door. Wear this cloak; the guild will call on you again.",
+    "QuestDependency": "The Elf Lord's Vengeance",
+    "AllowedClasses": [
+     "Champion"
+    ]
+   },
+   "unless": {
+    "Name": "A Foot in the Door",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Champion"
+    ]
+   },
+   "why": "A Foot in the Door (city epic 7, level 35) for Champion from Fagan: reward lv46747"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Shattering the Alliance",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "Gweoran",
+    "Description": "<Player>, Great Druid [Gweoran] has sold us to the Fomorians. Brigit wants him stopped.",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||",
+    "StepType": "4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Ask the Nightshade Scout for [the inner chamber] and kill Great Druid Gweoran.|Tell Brigit that Gweoran is dead.|Return to Fagan.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Brigit;201|Great Druid Gweoran;355|Brigit;201|Fagan;200",
+    "TargetText": "Gweoran hides in the fortress's inner chamber with four followers. Ask the Nightshade Scout in Lough Gur for [the inner chamber].|Gweoran falls. The stair to the floor above stays sealed.|Then Prince Sephius and King Tethra are still above us. Their alliance is broken, but not their army.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46748",
+    "FinishText": "The traitor is dead. Take this belt.",
+    "QuestDependency": "A Foot in the Door",
+    "AllowedClasses": [
+     "Champion"
+    ]
+   },
+   "unless": {
+    "Name": "Shattering the Alliance",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Champion"
+    ]
+   },
+   "why": "Shattering the Alliance (city epic 8, level 40) for Champion from Fagan: reward lv46748"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Final Strike",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "strike",
+    "Description": "<Player>, the Fomorian king sits in the fortress above us. Brigit is ready for the final [strike].",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.||||||",
+    "StepType": "4|4|0|4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Speak with Lobais in Tir na Nog.|Ask the Nightshade Scout for [the king's floor] and kill Prince Sephius.|Show the prince's letter to the King's Herald.|Kill King Tethra in the throne room.|Tell Brigit that King Tethra is dead.|Return to Fagan.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Brigit;201|Lobais;201|Prince Sephius;355|King's Herald;355|King Tethra;355|Brigit;201|Fagan;200",
+    "TargetText": "Lobais has found a way up to the king's floor. Go to him.|The Nightshade Scout can now send you to [the king's floor]. Prince Sephius holds the hall; the King's Herald guards the barrier before the throne.|Sephius falls. A letter slips from his belt: the herald answers only to the prince's seal.|The prince is dead? Then I serve no one. The barrier is down; the king is yours.|King Tethra falls. The fortress shudders.|Hibernia is safe. Go to Fagan; you have earned your reward.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_champion_vest|live_epic_champion_arms|live_epic_champion_legs|live_epic_champion_helm|live_epic_champion_gloves|live_epic_champion_boots",
+    "FinishText": "The Fomorian king is dead. This armor was made for Hibernia's champions. Wear it well.",
+    "QuestDependency": "Shattering the Alliance",
+    "AllowedClasses": [
+     "Champion"
+    ]
+   },
+   "unless": {
+    "Name": "The Final Strike",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Champion"
+    ]
+   },
+   "why": "The Final Strike (city epic 9, level 45) for Champion from Fagan: reward live_epic_champion_vest|live_epic_champion_arms|live_epic_champion_legs|live_epic_champion_helm|live_epic_champion_gloves|live_epic_champion_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A Foot in the Door",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "invasion",
+    "Description": "<Player>, the Fomorians are gathering for an [invasion]. Brigit has asked every guild for help.",
+    "SourceName": "SEARCH;4;You kneel at the trunk and try Haelad's key.;355;24621;23075;500;5",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||||",
+    "StepType": "4|4|0|8|2|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Find the Nightshade Commander by the Parthanan stables in Lough Gur.|Ask the Nightshade Scout for [the fortress] and kill Gatekeeper Haelad.|Find the storage trunk down the long hall and unlock it with Haelad's key.|The trunk opens. Under a pile of furs lies Haelad's logbook. Bring Haelad's logbook to Brigit in Tir na Nog.|Return to Fagan.",
+    "StepItemTemplates": "||dr_epic_haelad_key|dr_epic_haelad_logbook||",
+    "AdvanceText": "|||||",
+    "TargetName": "Brigit;201|Nightshade Commander;200|Gatekeeper Haelad;355||Brigit;201|Fagan;200",
+    "TargetText": "Our Nightshades have watched the Fomorian fortress for weeks. Their commander waits by the Parthanan stables north of Innis Carthaig in Lough Gur.|My scout can take you to [the fortress]. Kill Haelad, their gatekeeper, and take his key: his logbook is locked in a trunk down the long hall.|Haelad falls. A heavy iron key hangs from his belt.||Great Druid Gweoran has been letting them through. One of our own.|",
+    "CollectItemTemplate": "||||dr_epic_haelad_logbook|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46715",
+    "FinishText": "Now we know who opened the door. Wear this cloak; the guild will call on you again.",
+    "QuestDependency": "The Elf Lord's Vengeance",
+    "AllowedClasses": [
+     "Enchanter"
+    ]
+   },
+   "unless": {
+    "Name": "A Foot in the Door",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Enchanter"
+    ]
+   },
+   "why": "A Foot in the Door (city epic 7, level 35) for Enchanter from Fagan: reward lv46715"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Shattering the Alliance",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "Gweoran",
+    "Description": "<Player>, Great Druid [Gweoran] has sold us to the Fomorians. Brigit wants him stopped.",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||",
+    "StepType": "4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Ask the Nightshade Scout for [the inner chamber] and kill Great Druid Gweoran.|Tell Brigit that Gweoran is dead.|Return to Fagan.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Brigit;201|Great Druid Gweoran;355|Brigit;201|Fagan;200",
+    "TargetText": "Gweoran hides in the fortress's inner chamber with four followers. Ask the Nightshade Scout in Lough Gur for [the inner chamber].|Gweoran falls. The stair to the floor above stays sealed.|Then Prince Sephius and King Tethra are still above us. Their alliance is broken, but not their army.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46716",
+    "FinishText": "The traitor is dead. Take this belt.",
+    "QuestDependency": "A Foot in the Door",
+    "AllowedClasses": [
+     "Enchanter"
+    ]
+   },
+   "unless": {
+    "Name": "Shattering the Alliance",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Enchanter"
+    ]
+   },
+   "why": "Shattering the Alliance (city epic 8, level 40) for Enchanter from Fagan: reward lv46716"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Final Strike",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "strike",
+    "Description": "<Player>, the Fomorian king sits in the fortress above us. Brigit is ready for the final [strike].",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.||||||",
+    "StepType": "4|4|0|4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Speak with Lobais in Tir na Nog.|Ask the Nightshade Scout for [the king's floor] and kill Prince Sephius.|Show the prince's letter to the King's Herald.|Kill King Tethra in the throne room.|Tell Brigit that King Tethra is dead.|Return to Fagan.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Brigit;201|Lobais;201|Prince Sephius;355|King's Herald;355|King Tethra;355|Brigit;201|Fagan;200",
+    "TargetText": "Lobais has found a way up to the king's floor. Go to him.|The Nightshade Scout can now send you to [the king's floor]. Prince Sephius holds the hall; the King's Herald guards the barrier before the throne.|Sephius falls. A letter slips from his belt: the herald answers only to the prince's seal.|The prince is dead? Then I serve no one. The barrier is down; the king is yours.|King Tethra falls. The fortress shudders.|Hibernia is safe. Go to Fagan; you have earned your reward.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_enchanter_vest|live_epic_enchanter_arms|live_epic_enchanter_legs|live_epic_enchanter_helm|live_epic_enchanter_gloves|live_epic_enchanter_boots",
+    "FinishText": "The Fomorian king is dead. This armor was made for Hibernia's champions. Wear it well.",
+    "QuestDependency": "Shattering the Alliance",
+    "AllowedClasses": [
+     "Enchanter"
+    ]
+   },
+   "unless": {
+    "Name": "The Final Strike",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Enchanter"
+    ]
+   },
+   "why": "The Final Strike (city epic 9, level 45) for Enchanter from Fagan: reward live_epic_enchanter_vest|live_epic_enchanter_arms|live_epic_enchanter_legs|live_epic_enchanter_helm|live_epic_enchanter_gloves|live_epic_enchanter_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A Foot in the Door",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "invasion",
+    "Description": "<Player>, the Fomorians are gathering for an [invasion]. Brigit has asked every guild for help.",
+    "SourceName": "SEARCH;4;You kneel at the trunk and try Haelad's key.;355;24621;23075;500;5",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||||",
+    "StepType": "4|4|0|8|2|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Find the Nightshade Commander by the Parthanan stables in Lough Gur.|Ask the Nightshade Scout for [the fortress] and kill Gatekeeper Haelad.|Find the storage trunk down the long hall and unlock it with Haelad's key.|The trunk opens. Under a pile of furs lies Haelad's logbook. Bring Haelad's logbook to Brigit in Tir na Nog.|Return to Fagan.",
+    "StepItemTemplates": "||dr_epic_haelad_key|dr_epic_haelad_logbook||",
+    "AdvanceText": "|||||",
+    "TargetName": "Brigit;201|Nightshade Commander;200|Gatekeeper Haelad;355||Brigit;201|Fagan;200",
+    "TargetText": "Our Nightshades have watched the Fomorian fortress for weeks. Their commander waits by the Parthanan stables north of Innis Carthaig in Lough Gur.|My scout can take you to [the fortress]. Kill Haelad, their gatekeeper, and take his key: his logbook is locked in a trunk down the long hall.|Haelad falls. A heavy iron key hangs from his belt.||Great Druid Gweoran has been letting them through. One of our own.|",
+    "CollectItemTemplate": "||||dr_epic_haelad_logbook|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46739",
+    "FinishText": "Now we know who opened the door. Wear this cloak; the guild will call on you again.",
+    "QuestDependency": "The Elf Lord's Vengeance",
+    "AllowedClasses": [
+     "Nightshade"
+    ]
+   },
+   "unless": {
+    "Name": "A Foot in the Door",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Nightshade"
+    ]
+   },
+   "why": "A Foot in the Door (city epic 7, level 35) for Nightshade from Fagan: reward lv46739"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Shattering the Alliance",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "Gweoran",
+    "Description": "<Player>, Great Druid [Gweoran] has sold us to the Fomorians. Brigit wants him stopped.",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||",
+    "StepType": "4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Ask the Nightshade Scout for [the inner chamber] and kill Great Druid Gweoran.|Tell Brigit that Gweoran is dead.|Return to Fagan.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Brigit;201|Great Druid Gweoran;355|Brigit;201|Fagan;200",
+    "TargetText": "Gweoran hides in the fortress's inner chamber with four followers. Ask the Nightshade Scout in Lough Gur for [the inner chamber].|Gweoran falls. The stair to the floor above stays sealed.|Then Prince Sephius and King Tethra are still above us. Their alliance is broken, but not their army.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46740",
+    "FinishText": "The traitor is dead. Take this belt.",
+    "QuestDependency": "A Foot in the Door",
+    "AllowedClasses": [
+     "Nightshade"
+    ]
+   },
+   "unless": {
+    "Name": "Shattering the Alliance",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Nightshade"
+    ]
+   },
+   "why": "Shattering the Alliance (city epic 8, level 40) for Nightshade from Fagan: reward lv46740"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Final Strike",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "strike",
+    "Description": "<Player>, the Fomorian king sits in the fortress above us. Brigit is ready for the final [strike].",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.||||||",
+    "StepType": "4|4|0|4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Speak with Lobais in Tir na Nog.|Ask the Nightshade Scout for [the king's floor] and kill Prince Sephius.|Show the prince's letter to the King's Herald.|Kill King Tethra in the throne room.|Tell Brigit that King Tethra is dead.|Return to Fagan.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Brigit;201|Lobais;201|Prince Sephius;355|King's Herald;355|King Tethra;355|Brigit;201|Fagan;200",
+    "TargetText": "Lobais has found a way up to the king's floor. Go to him.|The Nightshade Scout can now send you to [the king's floor]. Prince Sephius holds the hall; the King's Herald guards the barrier before the throne.|Sephius falls. A letter slips from his belt: the herald answers only to the prince's seal.|The prince is dead? Then I serve no one. The barrier is down; the king is yours.|King Tethra falls. The fortress shudders.|Hibernia is safe. Go to Fagan; you have earned your reward.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_nightshade_vest|live_epic_nightshade_arms|live_epic_nightshade_legs|live_epic_nightshade_helm|live_epic_nightshade_gloves|live_epic_nightshade_boots",
+    "FinishText": "The Fomorian king is dead. This armor was made for Hibernia's champions. Wear it well.",
+    "QuestDependency": "Shattering the Alliance",
+    "AllowedClasses": [
+     "Nightshade"
+    ]
+   },
+   "unless": {
+    "Name": "The Final Strike",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Nightshade"
+    ]
+   },
+   "why": "The Final Strike (city epic 9, level 45) for Nightshade from Fagan: reward live_epic_nightshade_vest|live_epic_nightshade_arms|live_epic_nightshade_legs|live_epic_nightshade_helm|live_epic_nightshade_gloves|live_epic_nightshade_boots"
+  }
+ ]
+}

@@ -1,0 +1,2203 @@
+{
+ "about": "Midgard shared city epics at levels 35, 40 and 45 (Visions of Red, Ragnarok Now, Let Sleeping Serpents Lie) for the 14 classes with chapters 1-5, each from its own path contact; the encounters sit in region 359 (one wing per chapter), reached through the Seer of the Isle beside Lynnleigh, with a Seer of the Isle in each wing to go back. Chapter 7 waits for chapter 5 until the level 30 chapter exists. DR-659 / D8.",
+ "issue": "DR-659",
+ "edits": [
+  {
+   "recipe": "item",
+   "id": "dr_epic_samdal_orders",
+   "like": "cq_aegan_s_letter",
+   "name": "Samdal's Orders"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_stolen_books",
+   "like": "cq_aegan_s_letter",
+   "name": "Stolen Books"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Lynnleigh",
+   "name": "Seer of the Isle",
+   "level": 50,
+   "at": [
+    100,
+    760268,
+    758453,
+    4737,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 2,
+    "Guild": "Seer of the Isle",
+    "PackageID": "Where would you go? I can send you to any of these places:"
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Seer of the Isle",
+    "TeleportID": "the training hall",
+    "Realm": 2,
+    "RegionID": 359,
+    "X": 24704,
+    "Y": 27584,
+    "Z": 4541,
+    "Heading": 0,
+    "Teleport_ID": "dr659_mid_epic_in_1"
+   },
+   "unless": {
+    "Type": "Seer of the Isle",
+    "TeleportID": "the training hall"
+   },
+   "why": "Seer of the Isle: [the training hall]"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Lynnleigh",
+   "name": "Seer of the Isle",
+   "level": 50,
+   "at": [
+    359,
+    24824,
+    27584,
+    4541,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 2,
+    "Guild": "Seer's Return",
+    "PackageID": "Whenever you are ready, I can send you [back]."
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Seer of the Isle",
+    "TeleportID": "the hideout",
+    "Realm": 2,
+    "RegionID": 359,
+    "X": 29760,
+    "Y": 21248,
+    "Z": 6094,
+    "Heading": 0,
+    "Teleport_ID": "dr659_mid_epic_in_2"
+   },
+   "unless": {
+    "Type": "Seer of the Isle",
+    "TeleportID": "the hideout"
+   },
+   "why": "Seer of the Isle: [the hideout]"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Lynnleigh",
+   "name": "Seer of the Isle",
+   "level": 50,
+   "at": [
+    359,
+    29880,
+    21248,
+    6094,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 2,
+    "Guild": "Seer's Return",
+    "PackageID": "Whenever you are ready, I can send you [back]."
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Seer of the Isle",
+    "TeleportID": "the serpent's den",
+    "Realm": 2,
+    "RegionID": 359,
+    "X": 34688,
+    "Y": 26560,
+    "Z": 9633,
+    "Heading": 0,
+    "Teleport_ID": "dr659_mid_epic_in_3"
+   },
+   "unless": {
+    "Type": "Seer of the Isle",
+    "TeleportID": "the serpent's den"
+   },
+   "why": "Seer of the Isle: [the serpent's den]"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Lynnleigh",
+   "name": "Seer of the Isle",
+   "level": 50,
+   "at": [
+    359,
+    34808,
+    26560,
+    9633,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 2,
+    "Guild": "Seer's Return",
+    "PackageID": "Whenever you are ready, I can send you [back]."
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Seer's Return",
+    "TeleportID": "back",
+    "Realm": 2,
+    "RegionID": 100,
+    "X": 760118,
+    "Y": 758453,
+    "Z": 4737,
+    "Heading": 0,
+    "Teleport_ID": "dr659_mid_epic_out"
+   },
+   "unless": {
+    "Type": "Seer's Return",
+    "TeleportID": "back"
+   },
+   "why": "Seer's Return: [back]"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Red Dagger",
+   "name": "Armsmaster Samdal",
+   "level": 40,
+   "at": [
+    359,
+    21504,
+    25536,
+    4961,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Red Dagger",
+   "name": "Red Dagger guard",
+   "level": 36,
+   "at": [
+    359,
+    22400,
+    25408,
+    5001,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Red Dagger",
+   "name": "Red Dagger guard",
+   "level": 36,
+   "at": [
+    359,
+    28736,
+    26112,
+    3940,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Lynnleigh",
+   "name": "Finn",
+   "level": 30,
+   "at": [
+    359,
+    32768,
+    22784,
+    6187,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 2
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Lynnleigh",
+   "name": "Ornolf",
+   "level": 30,
+   "at": [
+    359,
+    32580,
+    22942,
+    6195,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 2
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Lynnleigh",
+   "name": "Saehild",
+   "level": 30,
+   "at": [
+    359,
+    32568,
+    22784,
+    6220,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 2
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Red Dagger",
+   "name": "Red Dagger guard",
+   "level": 42,
+   "at": [
+    359,
+    28160,
+    22912,
+    6077,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Red Dagger",
+   "name": "Red Dagger guard",
+   "level": 42,
+   "at": [
+    359,
+    29248,
+    22912,
+    5962,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Hagall the Red Dagger",
+   "name": "Aermir",
+   "level": 45,
+   "at": [
+    359,
+    27904,
+    20160,
+    6470,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "dark seithkona",
+   "name": "Fronda",
+   "level": 48,
+   "at": [
+    359,
+    35712,
+    28544,
+    9643,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "dark seithkona",
+   "name": "Red Dagger seithkona",
+   "level": 46,
+   "at": [
+    359,
+    34688,
+    28480,
+    9643,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "dark seithkona",
+   "name": "Red Dagger seithkona",
+   "level": 46,
+   "at": [
+    359,
+    33920,
+    25536,
+    9890,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Red Dagger",
+   "name": "Champion of Hagall",
+   "level": 48,
+   "at": [
+    359,
+    34688,
+    30144,
+    9888,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Hagall the Red Dagger",
+   "name": "Hagall",
+   "level": 50,
+   "at": [
+    359,
+    36800,
+    30592,
+    9614,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Visions of Red",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "red",
+    "Description": "<Player>, our scouts took papers from a Red Dagger courier. My visions are full of [red] since I read them.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh keeps watch from the island southwest of Vasudheim. Take the papers to her.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Lynnleigh by the standing stone on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the training hall] and kill Armsmaster Samdal.|Bring Samdal's orders to Lynnleigh.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "|dr_epic_samdal_orders||",
+    "AdvanceText": "|||",
+    "TargetName": "Lynnleigh;100|Armsmaster Samdal;359|Lynnleigh;100|Visindakona Siv;101",
+    "TargetText": "These are drill orders. The Red Daggers train fighters in a hidden hall. My seer can send you to [the training hall]; their armsmaster, Samdal, will carry the real orders.|Samdal falls with his orders still in his fist. Take them before the guards come running.|They mean to march when the serpent wakes. Take this word to your Visindakona.|",
+    "CollectItemTemplate": "||dr_epic_samdal_orders|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46884",
+    "FinishText": "So the Red Daggers prepare for war. Wear this cloak; we will need you.",
+    "QuestDependency": "Blodfelag Brouhaha",
+    "AllowedClasses": [
+     "Warrior"
+    ]
+   },
+   "unless": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Warrior"
+    ]
+   },
+   "why": "Visions of Red (city epic 7, level 35) for Warrior from Visindakona Siv: reward lv46884"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Ragnarok Now",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "Ragnarok",
+    "Description": "<Player>, the Red Daggers have taken scholars and the books they guard. They talk of [Ragnarok] now.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh has found the hideout. Go to her island southwest of Vasudheim.||||",
+    "StepType": "4|4|0|2|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the hideout] and find the captive scholar Finn.|Kill Aermir in the hideout's high hall.|Bring the stolen books to Lynnleigh.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "|dr_epic_stolen_books|||",
+    "AdvanceText": "||||",
+    "TargetName": "Lynnleigh;100|Finn;359|Aermir;359|Lynnleigh;100|Visindakona Siv;101",
+    "TargetText": "The scholars are held in their hideout with the stolen books. My seer can send you to [the hideout]. Free Finn first; he will know where the books are.|They made us read the books aloud to them. Take the books! Aermir, their leader, waits in the high hall.|Aermir falls. The scholars slip away toward the exit.|Every one of them is here. Tell your Visindakona the scholars are free.|",
+    "CollectItemTemplate": "|||dr_epic_stolen_books|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46885",
+    "FinishText": "The books are safe and Aermir is dead. Take this belt.",
+    "QuestDependency": "Visions of Red",
+    "AllowedClasses": [
+     "Warrior"
+    ]
+   },
+   "unless": {
+    "Name": "Ragnarok Now",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Warrior"
+    ]
+   },
+   "why": "Ragnarok Now (city epic 8, level 40) for Warrior from Visindakona Siv: reward lv46885"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "serpents",
+    "Description": "<Player>, Hagall leads the Red Daggers now, and his seithkonas are waking the serpent. Some [serpents] must be left to sleep.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh can send you to Hagall's den. Go to her island southwest of Vasudheim.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the serpent's den] and kill the seithkona Fronda.|Kill the Champion of Hagall.|Kill Hagall in the deepest chamber of the den.|Tell Lynnleigh that Hagall is dead.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Lynnleigh;100|Fronda;359|Champion of Hagall;359|Hagall;359|Lynnleigh;100|Visindakona Siv;101",
+    "TargetText": "My seer can send you to [the serpent's den]. Silence Fronda and her seithkonas first, then Hagall's champion, then Hagall himself.|Fronda's chant breaks off. The den shakes, then falls still.|The champion falls. Hagall roars from the deepest chamber.|Hagall is dead, and the serpent sleeps on.|Then Midgard can breathe again. Go to Visindakona Siv; your reward is waiting.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_warrior_vest|live_epic_warrior_arms|live_epic_warrior_legs|live_epic_warrior_helm|live_epic_warrior_gloves|live_epic_warrior_boots",
+    "FinishText": "The serpent sleeps and the Red Daggers are broken. This armor is yours.",
+    "QuestDependency": "Ragnarok Now",
+    "AllowedClasses": [
+     "Warrior"
+    ]
+   },
+   "unless": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Warrior"
+    ]
+   },
+   "why": "Let Sleeping Serpents Lie (city epic 9, level 45) for Warrior from Visindakona Siv: reward live_epic_warrior_vest|live_epic_warrior_arms|live_epic_warrior_legs|live_epic_warrior_helm|live_epic_warrior_gloves|live_epic_warrior_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Visions of Red",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "red",
+    "Description": "<Player>, our scouts took papers from a Red Dagger courier. My visions are full of [red] since I read them.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh keeps watch from the island southwest of Vasudheim. Take the papers to her.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Lynnleigh by the standing stone on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the training hall] and kill Armsmaster Samdal.|Bring Samdal's orders to Lynnleigh.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "|dr_epic_samdal_orders||",
+    "AdvanceText": "|||",
+    "TargetName": "Lynnleigh;100|Armsmaster Samdal;359|Lynnleigh;100|Visindakona Siv;101",
+    "TargetText": "These are drill orders. The Red Daggers train fighters in a hidden hall. My seer can send you to [the training hall]; their armsmaster, Samdal, will carry the real orders.|Samdal falls with his orders still in his fist. Take them before the guards come running.|They mean to march when the serpent wakes. Take this word to your Visindakona.|",
+    "CollectItemTemplate": "||dr_epic_samdal_orders|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46876",
+    "FinishText": "So the Red Daggers prepare for war. Wear this cloak; we will need you.",
+    "QuestDependency": "Blodfelag Brouhaha",
+    "AllowedClasses": [
+     "Berserker"
+    ]
+   },
+   "unless": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Berserker"
+    ]
+   },
+   "why": "Visions of Red (city epic 7, level 35) for Berserker from Visindakona Siv: reward lv46876"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Ragnarok Now",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "Ragnarok",
+    "Description": "<Player>, the Red Daggers have taken scholars and the books they guard. They talk of [Ragnarok] now.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh has found the hideout. Go to her island southwest of Vasudheim.||||",
+    "StepType": "4|4|0|2|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the hideout] and find the captive scholar Finn.|Kill Aermir in the hideout's high hall.|Bring the stolen books to Lynnleigh.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "|dr_epic_stolen_books|||",
+    "AdvanceText": "||||",
+    "TargetName": "Lynnleigh;100|Finn;359|Aermir;359|Lynnleigh;100|Visindakona Siv;101",
+    "TargetText": "The scholars are held in their hideout with the stolen books. My seer can send you to [the hideout]. Free Finn first; he will know where the books are.|They made us read the books aloud to them. Take the books! Aermir, their leader, waits in the high hall.|Aermir falls. The scholars slip away toward the exit.|Every one of them is here. Tell your Visindakona the scholars are free.|",
+    "CollectItemTemplate": "|||dr_epic_stolen_books|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46877",
+    "FinishText": "The books are safe and Aermir is dead. Take this belt.",
+    "QuestDependency": "Visions of Red",
+    "AllowedClasses": [
+     "Berserker"
+    ]
+   },
+   "unless": {
+    "Name": "Ragnarok Now",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Berserker"
+    ]
+   },
+   "why": "Ragnarok Now (city epic 8, level 40) for Berserker from Visindakona Siv: reward lv46877"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "serpents",
+    "Description": "<Player>, Hagall leads the Red Daggers now, and his seithkonas are waking the serpent. Some [serpents] must be left to sleep.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh can send you to Hagall's den. Go to her island southwest of Vasudheim.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the serpent's den] and kill the seithkona Fronda.|Kill the Champion of Hagall.|Kill Hagall in the deepest chamber of the den.|Tell Lynnleigh that Hagall is dead.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Lynnleigh;100|Fronda;359|Champion of Hagall;359|Hagall;359|Lynnleigh;100|Visindakona Siv;101",
+    "TargetText": "My seer can send you to [the serpent's den]. Silence Fronda and her seithkonas first, then Hagall's champion, then Hagall himself.|Fronda's chant breaks off. The den shakes, then falls still.|The champion falls. Hagall roars from the deepest chamber.|Hagall is dead, and the serpent sleeps on.|Then Midgard can breathe again. Go to Visindakona Siv; your reward is waiting.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_berserker_vest|live_epic_berserker_arms|live_epic_berserker_legs|live_epic_berserker_helm|live_epic_berserker_gloves|live_epic_berserker_boots",
+    "FinishText": "The serpent sleeps and the Red Daggers are broken. This armor is yours.",
+    "QuestDependency": "Ragnarok Now",
+    "AllowedClasses": [
+     "Berserker"
+    ]
+   },
+   "unless": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Berserker"
+    ]
+   },
+   "why": "Let Sleeping Serpents Lie (city epic 9, level 45) for Berserker from Visindakona Siv: reward live_epic_berserker_vest|live_epic_berserker_arms|live_epic_berserker_legs|live_epic_berserker_helm|live_epic_berserker_gloves|live_epic_berserker_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Visions of Red",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "red",
+    "Description": "<Player>, our scouts took papers from a Red Dagger courier. My visions are full of [red] since I read them.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh keeps watch from the island southwest of Vasudheim. Take the papers to her.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Lynnleigh by the standing stone on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the training hall] and kill Armsmaster Samdal.|Bring Samdal's orders to Lynnleigh.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "|dr_epic_samdal_orders||",
+    "AdvanceText": "|||",
+    "TargetName": "Lynnleigh;100|Armsmaster Samdal;359|Lynnleigh;100|Visindakona Siv;101",
+    "TargetText": "These are drill orders. The Red Daggers train fighters in a hidden hall. My seer can send you to [the training hall]; their armsmaster, Samdal, will carry the real orders.|Samdal falls with his orders still in his fist. Take them before the guards come running.|They mean to march when the serpent wakes. Take this word to your Visindakona.|",
+    "CollectItemTemplate": "||dr_epic_samdal_orders|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46852",
+    "FinishText": "So the Red Daggers prepare for war. Wear this cloak; we will need you.",
+    "QuestDependency": "Blodfelag Brouhaha",
+    "AllowedClasses": [
+     "Hunter"
+    ]
+   },
+   "unless": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Hunter"
+    ]
+   },
+   "why": "Visions of Red (city epic 7, level 35) for Hunter from Visindakona Siv: reward lv46852"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Ragnarok Now",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "Ragnarok",
+    "Description": "<Player>, the Red Daggers have taken scholars and the books they guard. They talk of [Ragnarok] now.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh has found the hideout. Go to her island southwest of Vasudheim.||||",
+    "StepType": "4|4|0|2|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the hideout] and find the captive scholar Finn.|Kill Aermir in the hideout's high hall.|Bring the stolen books to Lynnleigh.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "|dr_epic_stolen_books|||",
+    "AdvanceText": "||||",
+    "TargetName": "Lynnleigh;100|Finn;359|Aermir;359|Lynnleigh;100|Visindakona Siv;101",
+    "TargetText": "The scholars are held in their hideout with the stolen books. My seer can send you to [the hideout]. Free Finn first; he will know where the books are.|They made us read the books aloud to them. Take the books! Aermir, their leader, waits in the high hall.|Aermir falls. The scholars slip away toward the exit.|Every one of them is here. Tell your Visindakona the scholars are free.|",
+    "CollectItemTemplate": "|||dr_epic_stolen_books|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46853",
+    "FinishText": "The books are safe and Aermir is dead. Take this belt.",
+    "QuestDependency": "Visions of Red",
+    "AllowedClasses": [
+     "Hunter"
+    ]
+   },
+   "unless": {
+    "Name": "Ragnarok Now",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Hunter"
+    ]
+   },
+   "why": "Ragnarok Now (city epic 8, level 40) for Hunter from Visindakona Siv: reward lv46853"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "serpents",
+    "Description": "<Player>, Hagall leads the Red Daggers now, and his seithkonas are waking the serpent. Some [serpents] must be left to sleep.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh can send you to Hagall's den. Go to her island southwest of Vasudheim.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the serpent's den] and kill the seithkona Fronda.|Kill the Champion of Hagall.|Kill Hagall in the deepest chamber of the den.|Tell Lynnleigh that Hagall is dead.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Lynnleigh;100|Fronda;359|Champion of Hagall;359|Hagall;359|Lynnleigh;100|Visindakona Siv;101",
+    "TargetText": "My seer can send you to [the serpent's den]. Silence Fronda and her seithkonas first, then Hagall's champion, then Hagall himself.|Fronda's chant breaks off. The den shakes, then falls still.|The champion falls. Hagall roars from the deepest chamber.|Hagall is dead, and the serpent sleeps on.|Then Midgard can breathe again. Go to Visindakona Siv; your reward is waiting.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_hunter_vest|live_epic_hunter_arms|live_epic_hunter_legs|live_epic_hunter_helm|live_epic_hunter_gloves|live_epic_hunter_boots",
+    "FinishText": "The serpent sleeps and the Red Daggers are broken. This armor is yours.",
+    "QuestDependency": "Ragnarok Now",
+    "AllowedClasses": [
+     "Hunter"
+    ]
+   },
+   "unless": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Hunter"
+    ]
+   },
+   "why": "Let Sleeping Serpents Lie (city epic 9, level 45) for Hunter from Visindakona Siv: reward live_epic_hunter_vest|live_epic_hunter_arms|live_epic_hunter_legs|live_epic_hunter_helm|live_epic_hunter_gloves|live_epic_hunter_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Visions of Red",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "red",
+    "Description": "<Player>, our scouts took papers from a Red Dagger courier. My visions are full of [red] since I read them.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh keeps watch from the island southwest of Vasudheim. Take the papers to her.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Lynnleigh by the standing stone on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the training hall] and kill Armsmaster Samdal.|Bring Samdal's orders to Lynnleigh.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "|dr_epic_samdal_orders||",
+    "AdvanceText": "|||",
+    "TargetName": "Lynnleigh;100|Armsmaster Samdal;359|Lynnleigh;100|Visindakona Siv;101",
+    "TargetText": "These are drill orders. The Red Daggers train fighters in a hidden hall. My seer can send you to [the training hall]; their armsmaster, Samdal, will carry the real orders.|Samdal falls with his orders still in his fist. Take them before the guards come running.|They mean to march when the serpent wakes. Take this word to your Visindakona.|",
+    "CollectItemTemplate": "||dr_epic_samdal_orders|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46916",
+    "FinishText": "So the Red Daggers prepare for war. Wear this cloak; we will need you.",
+    "QuestDependency": "Blodfelag Brouhaha",
+    "AllowedClasses": [
+     "Savage"
+    ]
+   },
+   "unless": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Savage"
+    ]
+   },
+   "why": "Visions of Red (city epic 7, level 35) for Savage from Visindakona Siv: reward lv46916"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Ragnarok Now",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "Ragnarok",
+    "Description": "<Player>, the Red Daggers have taken scholars and the books they guard. They talk of [Ragnarok] now.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh has found the hideout. Go to her island southwest of Vasudheim.||||",
+    "StepType": "4|4|0|2|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the hideout] and find the captive scholar Finn.|Kill Aermir in the hideout's high hall.|Bring the stolen books to Lynnleigh.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "|dr_epic_stolen_books|||",
+    "AdvanceText": "||||",
+    "TargetName": "Lynnleigh;100|Finn;359|Aermir;359|Lynnleigh;100|Visindakona Siv;101",
+    "TargetText": "The scholars are held in their hideout with the stolen books. My seer can send you to [the hideout]. Free Finn first; he will know where the books are.|They made us read the books aloud to them. Take the books! Aermir, their leader, waits in the high hall.|Aermir falls. The scholars slip away toward the exit.|Every one of them is here. Tell your Visindakona the scholars are free.|",
+    "CollectItemTemplate": "|||dr_epic_stolen_books|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46917",
+    "FinishText": "The books are safe and Aermir is dead. Take this belt.",
+    "QuestDependency": "Visions of Red",
+    "AllowedClasses": [
+     "Savage"
+    ]
+   },
+   "unless": {
+    "Name": "Ragnarok Now",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Savage"
+    ]
+   },
+   "why": "Ragnarok Now (city epic 8, level 40) for Savage from Visindakona Siv: reward lv46917"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "serpents",
+    "Description": "<Player>, Hagall leads the Red Daggers now, and his seithkonas are waking the serpent. Some [serpents] must be left to sleep.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh can send you to Hagall's den. Go to her island southwest of Vasudheim.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the serpent's den] and kill the seithkona Fronda.|Kill the Champion of Hagall.|Kill Hagall in the deepest chamber of the den.|Tell Lynnleigh that Hagall is dead.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Lynnleigh;100|Fronda;359|Champion of Hagall;359|Hagall;359|Lynnleigh;100|Visindakona Siv;101",
+    "TargetText": "My seer can send you to [the serpent's den]. Silence Fronda and her seithkonas first, then Hagall's champion, then Hagall himself.|Fronda's chant breaks off. The den shakes, then falls still.|The champion falls. Hagall roars from the deepest chamber.|Hagall is dead, and the serpent sleeps on.|Then Midgard can breathe again. Go to Visindakona Siv; your reward is waiting.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_savage_vest|live_epic_savage_arms|live_epic_savage_legs|live_epic_savage_helm|live_epic_savage_gloves|live_epic_savage_boots",
+    "FinishText": "The serpent sleeps and the Red Daggers are broken. This armor is yours.",
+    "QuestDependency": "Ragnarok Now",
+    "AllowedClasses": [
+     "Savage"
+    ]
+   },
+   "unless": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Savage"
+    ]
+   },
+   "why": "Let Sleeping Serpents Lie (city epic 9, level 45) for Savage from Visindakona Siv: reward live_epic_savage_vest|live_epic_savage_arms|live_epic_savage_legs|live_epic_savage_helm|live_epic_savage_gloves|live_epic_savage_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Visions of Red",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "red",
+    "Description": "<Player>, our scouts took papers from a Red Dagger courier. My visions are full of [red] since I read them.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh keeps watch from the island southwest of Vasudheim. Take the papers to her.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Lynnleigh by the standing stone on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the training hall] and kill Armsmaster Samdal.|Bring Samdal's orders to Lynnleigh.|Return to Visindakona Magna in Jordheim.",
+    "StepItemTemplates": "|dr_epic_samdal_orders||",
+    "AdvanceText": "|||",
+    "TargetName": "Lynnleigh;100|Armsmaster Samdal;359|Lynnleigh;100|Visindakona Magna;101",
+    "TargetText": "These are drill orders. The Red Daggers train fighters in a hidden hall. My seer can send you to [the training hall]; their armsmaster, Samdal, will carry the real orders.|Samdal falls with his orders still in his fist. Take them before the guards come running.|They mean to march when the serpent wakes. Take this word to your Visindakona.|",
+    "CollectItemTemplate": "||dr_epic_samdal_orders|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46868",
+    "FinishText": "So the Red Daggers prepare for war. Wear this cloak; we will need you.",
+    "QuestDependency": "Tomte Tumult",
+    "AllowedClasses": [
+     "Thane"
+    ]
+   },
+   "unless": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Thane"
+    ]
+   },
+   "why": "Visions of Red (city epic 7, level 35) for Thane from Visindakona Magna: reward lv46868"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Ragnarok Now",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "Ragnarok",
+    "Description": "<Player>, the Red Daggers have taken scholars and the books they guard. They talk of [Ragnarok] now.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh has found the hideout. Go to her island southwest of Vasudheim.||||",
+    "StepType": "4|4|0|2|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the hideout] and find the captive scholar Finn.|Kill Aermir in the hideout's high hall.|Bring the stolen books to Lynnleigh.|Return to Visindakona Magna in Jordheim.",
+    "StepItemTemplates": "|dr_epic_stolen_books|||",
+    "AdvanceText": "||||",
+    "TargetName": "Lynnleigh;100|Finn;359|Aermir;359|Lynnleigh;100|Visindakona Magna;101",
+    "TargetText": "The scholars are held in their hideout with the stolen books. My seer can send you to [the hideout]. Free Finn first; he will know where the books are.|They made us read the books aloud to them. Take the books! Aermir, their leader, waits in the high hall.|Aermir falls. The scholars slip away toward the exit.|Every one of them is here. Tell your Visindakona the scholars are free.|",
+    "CollectItemTemplate": "|||dr_epic_stolen_books|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46869",
+    "FinishText": "The books are safe and Aermir is dead. Take this belt.",
+    "QuestDependency": "Visions of Red",
+    "AllowedClasses": [
+     "Thane"
+    ]
+   },
+   "unless": {
+    "Name": "Ragnarok Now",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Thane"
+    ]
+   },
+   "why": "Ragnarok Now (city epic 8, level 40) for Thane from Visindakona Magna: reward lv46869"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "serpents",
+    "Description": "<Player>, Hagall leads the Red Daggers now, and his seithkonas are waking the serpent. Some [serpents] must be left to sleep.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh can send you to Hagall's den. Go to her island southwest of Vasudheim.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the serpent's den] and kill the seithkona Fronda.|Kill the Champion of Hagall.|Kill Hagall in the deepest chamber of the den.|Tell Lynnleigh that Hagall is dead.|Return to Visindakona Magna in Jordheim.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Lynnleigh;100|Fronda;359|Champion of Hagall;359|Hagall;359|Lynnleigh;100|Visindakona Magna;101",
+    "TargetText": "My seer can send you to [the serpent's den]. Silence Fronda and her seithkonas first, then Hagall's champion, then Hagall himself.|Fronda's chant breaks off. The den shakes, then falls still.|The champion falls. Hagall roars from the deepest chamber.|Hagall is dead, and the serpent sleeps on.|Then Midgard can breathe again. Go to Visindakona Magna; your reward is waiting.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_thane_vest|live_epic_thane_arms|live_epic_thane_legs|live_epic_thane_helm|live_epic_thane_gloves|live_epic_thane_boots",
+    "FinishText": "The serpent sleeps and the Red Daggers are broken. This armor is yours.",
+    "QuestDependency": "Ragnarok Now",
+    "AllowedClasses": [
+     "Thane"
+    ]
+   },
+   "unless": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Thane"
+    ]
+   },
+   "why": "Let Sleeping Serpents Lie (city epic 9, level 45) for Thane from Visindakona Magna: reward live_epic_thane_vest|live_epic_thane_arms|live_epic_thane_legs|live_epic_thane_helm|live_epic_thane_gloves|live_epic_thane_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Visions of Red",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "red",
+    "Description": "<Player>, our scouts took papers from a Red Dagger courier. My visions are full of [red] since I read them.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh keeps watch from the island southwest of Vasudheim. Take the papers to her.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Lynnleigh by the standing stone on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the training hall] and kill Armsmaster Samdal.|Bring Samdal's orders to Lynnleigh.|Return to Visindakona Magna in Jordheim.",
+    "StepItemTemplates": "|dr_epic_samdal_orders||",
+    "AdvanceText": "|||",
+    "TargetName": "Lynnleigh;100|Armsmaster Samdal;359|Lynnleigh;100|Visindakona Magna;101",
+    "TargetText": "These are drill orders. The Red Daggers train fighters in a hidden hall. My seer can send you to [the training hall]; their armsmaster, Samdal, will carry the real orders.|Samdal falls with his orders still in his fist. Take them before the guards come running.|They mean to march when the serpent wakes. Take this word to your Visindakona.|",
+    "CollectItemTemplate": "||dr_epic_samdal_orders|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46828",
+    "FinishText": "So the Red Daggers prepare for war. Wear this cloak; we will need you.",
+    "QuestDependency": "Tomte Tumult",
+    "AllowedClasses": [
+     "Runemaster"
+    ]
+   },
+   "unless": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Runemaster"
+    ]
+   },
+   "why": "Visions of Red (city epic 7, level 35) for Runemaster from Visindakona Magna: reward lv46828"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Ragnarok Now",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "Ragnarok",
+    "Description": "<Player>, the Red Daggers have taken scholars and the books they guard. They talk of [Ragnarok] now.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh has found the hideout. Go to her island southwest of Vasudheim.||||",
+    "StepType": "4|4|0|2|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the hideout] and find the captive scholar Finn.|Kill Aermir in the hideout's high hall.|Bring the stolen books to Lynnleigh.|Return to Visindakona Magna in Jordheim.",
+    "StepItemTemplates": "|dr_epic_stolen_books|||",
+    "AdvanceText": "||||",
+    "TargetName": "Lynnleigh;100|Finn;359|Aermir;359|Lynnleigh;100|Visindakona Magna;101",
+    "TargetText": "The scholars are held in their hideout with the stolen books. My seer can send you to [the hideout]. Free Finn first; he will know where the books are.|They made us read the books aloud to them. Take the books! Aermir, their leader, waits in the high hall.|Aermir falls. The scholars slip away toward the exit.|Every one of them is here. Tell your Visindakona the scholars are free.|",
+    "CollectItemTemplate": "|||dr_epic_stolen_books|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46829",
+    "FinishText": "The books are safe and Aermir is dead. Take this belt.",
+    "QuestDependency": "Visions of Red",
+    "AllowedClasses": [
+     "Runemaster"
+    ]
+   },
+   "unless": {
+    "Name": "Ragnarok Now",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Runemaster"
+    ]
+   },
+   "why": "Ragnarok Now (city epic 8, level 40) for Runemaster from Visindakona Magna: reward lv46829"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "serpents",
+    "Description": "<Player>, Hagall leads the Red Daggers now, and his seithkonas are waking the serpent. Some [serpents] must be left to sleep.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh can send you to Hagall's den. Go to her island southwest of Vasudheim.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the serpent's den] and kill the seithkona Fronda.|Kill the Champion of Hagall.|Kill Hagall in the deepest chamber of the den.|Tell Lynnleigh that Hagall is dead.|Return to Visindakona Magna in Jordheim.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Lynnleigh;100|Fronda;359|Champion of Hagall;359|Hagall;359|Lynnleigh;100|Visindakona Magna;101",
+    "TargetText": "My seer can send you to [the serpent's den]. Silence Fronda and her seithkonas first, then Hagall's champion, then Hagall himself.|Fronda's chant breaks off. The den shakes, then falls still.|The champion falls. Hagall roars from the deepest chamber.|Hagall is dead, and the serpent sleeps on.|Then Midgard can breathe again. Go to Visindakona Magna; your reward is waiting.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_runemaster_vest|live_epic_runemaster_arms|live_epic_runemaster_legs|live_epic_runemaster_helm|live_epic_runemaster_gloves|live_epic_runemaster_boots",
+    "FinishText": "The serpent sleeps and the Red Daggers are broken. This armor is yours.",
+    "QuestDependency": "Ragnarok Now",
+    "AllowedClasses": [
+     "Runemaster"
+    ]
+   },
+   "unless": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Runemaster"
+    ]
+   },
+   "why": "Let Sleeping Serpents Lie (city epic 9, level 45) for Runemaster from Visindakona Magna: reward live_epic_runemaster_vest|live_epic_runemaster_arms|live_epic_runemaster_legs|live_epic_runemaster_helm|live_epic_runemaster_gloves|live_epic_runemaster_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Visions of Red",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "red",
+    "Description": "<Player>, our scouts took papers from a Red Dagger courier. My visions are full of [red] since I read them.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh keeps watch from the island southwest of Vasudheim. Take the papers to her.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Lynnleigh by the standing stone on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the training hall] and kill Armsmaster Samdal.|Bring Samdal's orders to Lynnleigh.|Return to Visindakona Magna in Jordheim.",
+    "StepItemTemplates": "|dr_epic_samdal_orders||",
+    "AdvanceText": "|||",
+    "TargetName": "Lynnleigh;100|Armsmaster Samdal;359|Lynnleigh;100|Visindakona Magna;101",
+    "TargetText": "These are drill orders. The Red Daggers train fighters in a hidden hall. My seer can send you to [the training hall]; their armsmaster, Samdal, will carry the real orders.|Samdal falls with his orders still in his fist. Take them before the guards come running.|They mean to march when the serpent wakes. Take this word to your Visindakona.|",
+    "CollectItemTemplate": "||dr_epic_samdal_orders|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46900",
+    "FinishText": "So the Red Daggers prepare for war. Wear this cloak; we will need you.",
+    "QuestDependency": "Tomte Tumult",
+    "AllowedClasses": [
+     "Valkyrie"
+    ]
+   },
+   "unless": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Valkyrie"
+    ]
+   },
+   "why": "Visions of Red (city epic 7, level 35) for Valkyrie from Visindakona Magna: reward lv46900"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Ragnarok Now",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "Ragnarok",
+    "Description": "<Player>, the Red Daggers have taken scholars and the books they guard. They talk of [Ragnarok] now.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh has found the hideout. Go to her island southwest of Vasudheim.||||",
+    "StepType": "4|4|0|2|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the hideout] and find the captive scholar Finn.|Kill Aermir in the hideout's high hall.|Bring the stolen books to Lynnleigh.|Return to Visindakona Magna in Jordheim.",
+    "StepItemTemplates": "|dr_epic_stolen_books|||",
+    "AdvanceText": "||||",
+    "TargetName": "Lynnleigh;100|Finn;359|Aermir;359|Lynnleigh;100|Visindakona Magna;101",
+    "TargetText": "The scholars are held in their hideout with the stolen books. My seer can send you to [the hideout]. Free Finn first; he will know where the books are.|They made us read the books aloud to them. Take the books! Aermir, their leader, waits in the high hall.|Aermir falls. The scholars slip away toward the exit.|Every one of them is here. Tell your Visindakona the scholars are free.|",
+    "CollectItemTemplate": "|||dr_epic_stolen_books|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46901",
+    "FinishText": "The books are safe and Aermir is dead. Take this belt.",
+    "QuestDependency": "Visions of Red",
+    "AllowedClasses": [
+     "Valkyrie"
+    ]
+   },
+   "unless": {
+    "Name": "Ragnarok Now",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Valkyrie"
+    ]
+   },
+   "why": "Ragnarok Now (city epic 8, level 40) for Valkyrie from Visindakona Magna: reward lv46901"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "serpents",
+    "Description": "<Player>, Hagall leads the Red Daggers now, and his seithkonas are waking the serpent. Some [serpents] must be left to sleep.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh can send you to Hagall's den. Go to her island southwest of Vasudheim.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the serpent's den] and kill the seithkona Fronda.|Kill the Champion of Hagall.|Kill Hagall in the deepest chamber of the den.|Tell Lynnleigh that Hagall is dead.|Return to Visindakona Magna in Jordheim.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Lynnleigh;100|Fronda;359|Champion of Hagall;359|Hagall;359|Lynnleigh;100|Visindakona Magna;101",
+    "TargetText": "My seer can send you to [the serpent's den]. Silence Fronda and her seithkonas first, then Hagall's champion, then Hagall himself.|Fronda's chant breaks off. The den shakes, then falls still.|The champion falls. Hagall roars from the deepest chamber.|Hagall is dead, and the serpent sleeps on.|Then Midgard can breathe again. Go to Visindakona Magna; your reward is waiting.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_valkyrie_vest|live_epic_valkyrie_arms|live_epic_valkyrie_legs|live_epic_valkyrie_helm|live_epic_valkyrie_gloves|live_epic_valkyrie_boots",
+    "FinishText": "The serpent sleeps and the Red Daggers are broken. This armor is yours.",
+    "QuestDependency": "Ragnarok Now",
+    "AllowedClasses": [
+     "Valkyrie"
+    ]
+   },
+   "unless": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Valkyrie"
+    ]
+   },
+   "why": "Let Sleeping Serpents Lie (city epic 9, level 45) for Valkyrie from Visindakona Magna: reward live_epic_valkyrie_vest|live_epic_valkyrie_arms|live_epic_valkyrie_legs|live_epic_valkyrie_helm|live_epic_valkyrie_gloves|live_epic_valkyrie_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Visions of Red",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "red",
+    "Description": "<Player>, our scouts took papers from a Red Dagger courier. My visions are full of [red] since I read them.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh keeps watch from the island southwest of Vasudheim. Take the papers to her.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Lynnleigh by the standing stone on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the training hall] and kill Armsmaster Samdal.|Bring Samdal's orders to Lynnleigh.|Return to Visindakona Sigyn in Jordheim.",
+    "StepItemTemplates": "|dr_epic_samdal_orders||",
+    "AdvanceText": "|||",
+    "TargetName": "Lynnleigh;100|Armsmaster Samdal;359|Lynnleigh;100|Visindakona Sigyn;101",
+    "TargetText": "These are drill orders. The Red Daggers train fighters in a hidden hall. My seer can send you to [the training hall]; their armsmaster, Samdal, will carry the real orders.|Samdal falls with his orders still in his fist. Take them before the guards come running.|They mean to march when the serpent wakes. Take this word to your Visindakona.|",
+    "CollectItemTemplate": "||dr_epic_samdal_orders|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46836",
+    "FinishText": "So the Red Daggers prepare for war. Wear this cloak; we will need you.",
+    "QuestDependency": "Svartalf Suppression",
+    "AllowedClasses": [
+     "Spiritmaster"
+    ]
+   },
+   "unless": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Spiritmaster"
+    ]
+   },
+   "why": "Visions of Red (city epic 7, level 35) for Spiritmaster from Visindakona Sigyn: reward lv46836"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Ragnarok Now",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "Ragnarok",
+    "Description": "<Player>, the Red Daggers have taken scholars and the books they guard. They talk of [Ragnarok] now.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh has found the hideout. Go to her island southwest of Vasudheim.||||",
+    "StepType": "4|4|0|2|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the hideout] and find the captive scholar Finn.|Kill Aermir in the hideout's high hall.|Bring the stolen books to Lynnleigh.|Return to Visindakona Sigyn in Jordheim.",
+    "StepItemTemplates": "|dr_epic_stolen_books|||",
+    "AdvanceText": "||||",
+    "TargetName": "Lynnleigh;100|Finn;359|Aermir;359|Lynnleigh;100|Visindakona Sigyn;101",
+    "TargetText": "The scholars are held in their hideout with the stolen books. My seer can send you to [the hideout]. Free Finn first; he will know where the books are.|They made us read the books aloud to them. Take the books! Aermir, their leader, waits in the high hall.|Aermir falls. The scholars slip away toward the exit.|Every one of them is here. Tell your Visindakona the scholars are free.|",
+    "CollectItemTemplate": "|||dr_epic_stolen_books|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46837",
+    "FinishText": "The books are safe and Aermir is dead. Take this belt.",
+    "QuestDependency": "Visions of Red",
+    "AllowedClasses": [
+     "Spiritmaster"
+    ]
+   },
+   "unless": {
+    "Name": "Ragnarok Now",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Spiritmaster"
+    ]
+   },
+   "why": "Ragnarok Now (city epic 8, level 40) for Spiritmaster from Visindakona Sigyn: reward lv46837"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "serpents",
+    "Description": "<Player>, Hagall leads the Red Daggers now, and his seithkonas are waking the serpent. Some [serpents] must be left to sleep.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh can send you to Hagall's den. Go to her island southwest of Vasudheim.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the serpent's den] and kill the seithkona Fronda.|Kill the Champion of Hagall.|Kill Hagall in the deepest chamber of the den.|Tell Lynnleigh that Hagall is dead.|Return to Visindakona Sigyn in Jordheim.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Lynnleigh;100|Fronda;359|Champion of Hagall;359|Hagall;359|Lynnleigh;100|Visindakona Sigyn;101",
+    "TargetText": "My seer can send you to [the serpent's den]. Silence Fronda and her seithkonas first, then Hagall's champion, then Hagall himself.|Fronda's chant breaks off. The den shakes, then falls still.|The champion falls. Hagall roars from the deepest chamber.|Hagall is dead, and the serpent sleeps on.|Then Midgard can breathe again. Go to Visindakona Sigyn; your reward is waiting.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_spiritmaster_vest|live_epic_spiritmaster_arms|live_epic_spiritmaster_legs|live_epic_spiritmaster_helm|live_epic_spiritmaster_gloves|live_epic_spiritmaster_boots",
+    "FinishText": "The serpent sleeps and the Red Daggers are broken. This armor is yours.",
+    "QuestDependency": "Ragnarok Now",
+    "AllowedClasses": [
+     "Spiritmaster"
+    ]
+   },
+   "unless": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Spiritmaster"
+    ]
+   },
+   "why": "Let Sleeping Serpents Lie (city epic 9, level 45) for Spiritmaster from Visindakona Sigyn: reward live_epic_spiritmaster_vest|live_epic_spiritmaster_arms|live_epic_spiritmaster_legs|live_epic_spiritmaster_helm|live_epic_spiritmaster_gloves|live_epic_spiritmaster_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Visions of Red",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "red",
+    "Description": "<Player>, our scouts took papers from a Red Dagger courier. My visions are full of [red] since I read them.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh keeps watch from the island southwest of Vasudheim. Take the papers to her.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Lynnleigh by the standing stone on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the training hall] and kill Armsmaster Samdal.|Bring Samdal's orders to Lynnleigh.|Return to Visindakona Sigyn in Jordheim.",
+    "StepItemTemplates": "|dr_epic_samdal_orders||",
+    "AdvanceText": "|||",
+    "TargetName": "Lynnleigh;100|Armsmaster Samdal;359|Lynnleigh;100|Visindakona Sigyn;101",
+    "TargetText": "These are drill orders. The Red Daggers train fighters in a hidden hall. My seer can send you to [the training hall]; their armsmaster, Samdal, will carry the real orders.|Samdal falls with his orders still in his fist. Take them before the guards come running.|They mean to march when the serpent wakes. Take this word to your Visindakona.|",
+    "CollectItemTemplate": "||dr_epic_samdal_orders|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46844",
+    "FinishText": "So the Red Daggers prepare for war. Wear this cloak; we will need you.",
+    "QuestDependency": "Svartalf Suppression",
+    "AllowedClasses": [
+     "Bonedancer"
+    ]
+   },
+   "unless": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Bonedancer"
+    ]
+   },
+   "why": "Visions of Red (city epic 7, level 35) for Bonedancer from Visindakona Sigyn: reward lv46844"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Ragnarok Now",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "Ragnarok",
+    "Description": "<Player>, the Red Daggers have taken scholars and the books they guard. They talk of [Ragnarok] now.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh has found the hideout. Go to her island southwest of Vasudheim.||||",
+    "StepType": "4|4|0|2|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the hideout] and find the captive scholar Finn.|Kill Aermir in the hideout's high hall.|Bring the stolen books to Lynnleigh.|Return to Visindakona Sigyn in Jordheim.",
+    "StepItemTemplates": "|dr_epic_stolen_books|||",
+    "AdvanceText": "||||",
+    "TargetName": "Lynnleigh;100|Finn;359|Aermir;359|Lynnleigh;100|Visindakona Sigyn;101",
+    "TargetText": "The scholars are held in their hideout with the stolen books. My seer can send you to [the hideout]. Free Finn first; he will know where the books are.|They made us read the books aloud to them. Take the books! Aermir, their leader, waits in the high hall.|Aermir falls. The scholars slip away toward the exit.|Every one of them is here. Tell your Visindakona the scholars are free.|",
+    "CollectItemTemplate": "|||dr_epic_stolen_books|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46845",
+    "FinishText": "The books are safe and Aermir is dead. Take this belt.",
+    "QuestDependency": "Visions of Red",
+    "AllowedClasses": [
+     "Bonedancer"
+    ]
+   },
+   "unless": {
+    "Name": "Ragnarok Now",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Bonedancer"
+    ]
+   },
+   "why": "Ragnarok Now (city epic 8, level 40) for Bonedancer from Visindakona Sigyn: reward lv46845"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "serpents",
+    "Description": "<Player>, Hagall leads the Red Daggers now, and his seithkonas are waking the serpent. Some [serpents] must be left to sleep.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh can send you to Hagall's den. Go to her island southwest of Vasudheim.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the serpent's den] and kill the seithkona Fronda.|Kill the Champion of Hagall.|Kill Hagall in the deepest chamber of the den.|Tell Lynnleigh that Hagall is dead.|Return to Visindakona Sigyn in Jordheim.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Lynnleigh;100|Fronda;359|Champion of Hagall;359|Hagall;359|Lynnleigh;100|Visindakona Sigyn;101",
+    "TargetText": "My seer can send you to [the serpent's den]. Silence Fronda and her seithkonas first, then Hagall's champion, then Hagall himself.|Fronda's chant breaks off. The den shakes, then falls still.|The champion falls. Hagall roars from the deepest chamber.|Hagall is dead, and the serpent sleeps on.|Then Midgard can breathe again. Go to Visindakona Sigyn; your reward is waiting.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_bonedancer_vest|live_epic_bonedancer_arms|live_epic_bonedancer_legs|live_epic_bonedancer_helm|live_epic_bonedancer_gloves|live_epic_bonedancer_boots",
+    "FinishText": "The serpent sleeps and the Red Daggers are broken. This armor is yours.",
+    "QuestDependency": "Ragnarok Now",
+    "AllowedClasses": [
+     "Bonedancer"
+    ]
+   },
+   "unless": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Bonedancer"
+    ]
+   },
+   "why": "Let Sleeping Serpents Lie (city epic 9, level 45) for Bonedancer from Visindakona Sigyn: reward live_epic_bonedancer_vest|live_epic_bonedancer_arms|live_epic_bonedancer_legs|live_epic_bonedancer_helm|live_epic_bonedancer_gloves|live_epic_bonedancer_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Visions of Red",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "red",
+    "Description": "<Player>, our scouts took papers from a Red Dagger courier. My visions are full of [red] since I read them.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh keeps watch from the island southwest of Vasudheim. Take the papers to her.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Lynnleigh by the standing stone on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the training hall] and kill Armsmaster Samdal.|Bring Samdal's orders to Lynnleigh.|Return to Visindakona Sigyn in Jordheim.",
+    "StepItemTemplates": "|dr_epic_samdal_orders||",
+    "AdvanceText": "|||",
+    "TargetName": "Lynnleigh;100|Armsmaster Samdal;359|Lynnleigh;100|Visindakona Sigyn;101",
+    "TargetText": "These are drill orders. The Red Daggers train fighters in a hidden hall. My seer can send you to [the training hall]; their armsmaster, Samdal, will carry the real orders.|Samdal falls with his orders still in his fist. Take them before the guards come running.|They mean to march when the serpent wakes. Take this word to your Visindakona.|",
+    "CollectItemTemplate": "||dr_epic_samdal_orders|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46924",
+    "FinishText": "So the Red Daggers prepare for war. Wear this cloak; we will need you.",
+    "QuestDependency": "Svartalf Suppression",
+    "AllowedClasses": [
+     "Warlock"
+    ]
+   },
+   "unless": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Warlock"
+    ]
+   },
+   "why": "Visions of Red (city epic 7, level 35) for Warlock from Visindakona Sigyn: reward lv46924"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Ragnarok Now",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "Ragnarok",
+    "Description": "<Player>, the Red Daggers have taken scholars and the books they guard. They talk of [Ragnarok] now.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh has found the hideout. Go to her island southwest of Vasudheim.||||",
+    "StepType": "4|4|0|2|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the hideout] and find the captive scholar Finn.|Kill Aermir in the hideout's high hall.|Bring the stolen books to Lynnleigh.|Return to Visindakona Sigyn in Jordheim.",
+    "StepItemTemplates": "|dr_epic_stolen_books|||",
+    "AdvanceText": "||||",
+    "TargetName": "Lynnleigh;100|Finn;359|Aermir;359|Lynnleigh;100|Visindakona Sigyn;101",
+    "TargetText": "The scholars are held in their hideout with the stolen books. My seer can send you to [the hideout]. Free Finn first; he will know where the books are.|They made us read the books aloud to them. Take the books! Aermir, their leader, waits in the high hall.|Aermir falls. The scholars slip away toward the exit.|Every one of them is here. Tell your Visindakona the scholars are free.|",
+    "CollectItemTemplate": "|||dr_epic_stolen_books|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46925",
+    "FinishText": "The books are safe and Aermir is dead. Take this belt.",
+    "QuestDependency": "Visions of Red",
+    "AllowedClasses": [
+     "Warlock"
+    ]
+   },
+   "unless": {
+    "Name": "Ragnarok Now",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Warlock"
+    ]
+   },
+   "why": "Ragnarok Now (city epic 8, level 40) for Warlock from Visindakona Sigyn: reward lv46925"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "serpents",
+    "Description": "<Player>, Hagall leads the Red Daggers now, and his seithkonas are waking the serpent. Some [serpents] must be left to sleep.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh can send you to Hagall's den. Go to her island southwest of Vasudheim.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the serpent's den] and kill the seithkona Fronda.|Kill the Champion of Hagall.|Kill Hagall in the deepest chamber of the den.|Tell Lynnleigh that Hagall is dead.|Return to Visindakona Sigyn in Jordheim.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Lynnleigh;100|Fronda;359|Champion of Hagall;359|Hagall;359|Lynnleigh;100|Visindakona Sigyn;101",
+    "TargetText": "My seer can send you to [the serpent's den]. Silence Fronda and her seithkonas first, then Hagall's champion, then Hagall himself.|Fronda's chant breaks off. The den shakes, then falls still.|The champion falls. Hagall roars from the deepest chamber.|Hagall is dead, and the serpent sleeps on.|Then Midgard can breathe again. Go to Visindakona Sigyn; your reward is waiting.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_warlock_vest|live_epic_warlock_arms|live_epic_warlock_legs|live_epic_warlock_helm|live_epic_warlock_gloves|live_epic_warlock_boots",
+    "FinishText": "The serpent sleeps and the Red Daggers are broken. This armor is yours.",
+    "QuestDependency": "Ragnarok Now",
+    "AllowedClasses": [
+     "Warlock"
+    ]
+   },
+   "unless": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Warlock"
+    ]
+   },
+   "why": "Let Sleeping Serpents Lie (city epic 9, level 45) for Warlock from Visindakona Sigyn: reward live_epic_warlock_vest|live_epic_warlock_arms|live_epic_warlock_legs|live_epic_warlock_helm|live_epic_warlock_gloves|live_epic_warlock_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Visions of Red",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "red",
+    "Description": "<Player>, our scouts took papers from a Red Dagger courier. My visions are full of [red] since I read them.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh keeps watch from the island southwest of Vasudheim. Take the papers to her.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Lynnleigh by the standing stone on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the training hall] and kill Armsmaster Samdal.|Bring Samdal's orders to Lynnleigh.|Return to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|dr_epic_samdal_orders||",
+    "AdvanceText": "|||",
+    "TargetName": "Lynnleigh;100|Armsmaster Samdal;359|Lynnleigh;100|Visindakona Guri;101",
+    "TargetText": "These are drill orders. The Red Daggers train fighters in a hidden hall. My seer can send you to [the training hall]; their armsmaster, Samdal, will carry the real orders.|Samdal falls with his orders still in his fist. Take them before the guards come running.|They mean to march when the serpent wakes. Take this word to your Visindakona.|",
+    "CollectItemTemplate": "||dr_epic_samdal_orders|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46892",
+    "FinishText": "So the Red Daggers prepare for war. Wear this cloak; we will need you.",
+    "QuestDependency": "Vendo Vengeance",
+    "AllowedClasses": [
+     "Skald"
+    ]
+   },
+   "unless": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Skald"
+    ]
+   },
+   "why": "Visions of Red (city epic 7, level 35) for Skald from Visindakona Guri: reward lv46892"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Ragnarok Now",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "Ragnarok",
+    "Description": "<Player>, the Red Daggers have taken scholars and the books they guard. They talk of [Ragnarok] now.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh has found the hideout. Go to her island southwest of Vasudheim.||||",
+    "StepType": "4|4|0|2|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the hideout] and find the captive scholar Finn.|Kill Aermir in the hideout's high hall.|Bring the stolen books to Lynnleigh.|Return to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|dr_epic_stolen_books|||",
+    "AdvanceText": "||||",
+    "TargetName": "Lynnleigh;100|Finn;359|Aermir;359|Lynnleigh;100|Visindakona Guri;101",
+    "TargetText": "The scholars are held in their hideout with the stolen books. My seer can send you to [the hideout]. Free Finn first; he will know where the books are.|They made us read the books aloud to them. Take the books! Aermir, their leader, waits in the high hall.|Aermir falls. The scholars slip away toward the exit.|Every one of them is here. Tell your Visindakona the scholars are free.|",
+    "CollectItemTemplate": "|||dr_epic_stolen_books|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46893",
+    "FinishText": "The books are safe and Aermir is dead. Take this belt.",
+    "QuestDependency": "Visions of Red",
+    "AllowedClasses": [
+     "Skald"
+    ]
+   },
+   "unless": {
+    "Name": "Ragnarok Now",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Skald"
+    ]
+   },
+   "why": "Ragnarok Now (city epic 8, level 40) for Skald from Visindakona Guri: reward lv46893"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "serpents",
+    "Description": "<Player>, Hagall leads the Red Daggers now, and his seithkonas are waking the serpent. Some [serpents] must be left to sleep.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh can send you to Hagall's den. Go to her island southwest of Vasudheim.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the serpent's den] and kill the seithkona Fronda.|Kill the Champion of Hagall.|Kill Hagall in the deepest chamber of the den.|Tell Lynnleigh that Hagall is dead.|Return to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Lynnleigh;100|Fronda;359|Champion of Hagall;359|Hagall;359|Lynnleigh;100|Visindakona Guri;101",
+    "TargetText": "My seer can send you to [the serpent's den]. Silence Fronda and her seithkonas first, then Hagall's champion, then Hagall himself.|Fronda's chant breaks off. The den shakes, then falls still.|The champion falls. Hagall roars from the deepest chamber.|Hagall is dead, and the serpent sleeps on.|Then Midgard can breathe again. Go to Visindakona Guri; your reward is waiting.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_skald_vest|live_epic_skald_arms|live_epic_skald_legs|live_epic_skald_helm|live_epic_skald_gloves|live_epic_skald_boots",
+    "FinishText": "The serpent sleeps and the Red Daggers are broken. This armor is yours.",
+    "QuestDependency": "Ragnarok Now",
+    "AllowedClasses": [
+     "Skald"
+    ]
+   },
+   "unless": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Skald"
+    ]
+   },
+   "why": "Let Sleeping Serpents Lie (city epic 9, level 45) for Skald from Visindakona Guri: reward live_epic_skald_vest|live_epic_skald_arms|live_epic_skald_legs|live_epic_skald_helm|live_epic_skald_gloves|live_epic_skald_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Visions of Red",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "red",
+    "Description": "<Player>, our scouts took papers from a Red Dagger courier. My visions are full of [red] since I read them.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh keeps watch from the island southwest of Vasudheim. Take the papers to her.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Lynnleigh by the standing stone on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the training hall] and kill Armsmaster Samdal.|Bring Samdal's orders to Lynnleigh.|Return to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|dr_epic_samdal_orders||",
+    "AdvanceText": "|||",
+    "TargetName": "Lynnleigh;100|Armsmaster Samdal;359|Lynnleigh;100|Visindakona Guri;101",
+    "TargetText": "These are drill orders. The Red Daggers train fighters in a hidden hall. My seer can send you to [the training hall]; their armsmaster, Samdal, will carry the real orders.|Samdal falls with his orders still in his fist. Take them before the guards come running.|They mean to march when the serpent wakes. Take this word to your Visindakona.|",
+    "CollectItemTemplate": "||dr_epic_samdal_orders|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46860",
+    "FinishText": "So the Red Daggers prepare for war. Wear this cloak; we will need you.",
+    "QuestDependency": "Vendo Vengeance",
+    "AllowedClasses": [
+     "Shadowblade"
+    ]
+   },
+   "unless": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Shadowblade"
+    ]
+   },
+   "why": "Visions of Red (city epic 7, level 35) for Shadowblade from Visindakona Guri: reward lv46860"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Ragnarok Now",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "Ragnarok",
+    "Description": "<Player>, the Red Daggers have taken scholars and the books they guard. They talk of [Ragnarok] now.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh has found the hideout. Go to her island southwest of Vasudheim.||||",
+    "StepType": "4|4|0|2|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the hideout] and find the captive scholar Finn.|Kill Aermir in the hideout's high hall.|Bring the stolen books to Lynnleigh.|Return to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|dr_epic_stolen_books|||",
+    "AdvanceText": "||||",
+    "TargetName": "Lynnleigh;100|Finn;359|Aermir;359|Lynnleigh;100|Visindakona Guri;101",
+    "TargetText": "The scholars are held in their hideout with the stolen books. My seer can send you to [the hideout]. Free Finn first; he will know where the books are.|They made us read the books aloud to them. Take the books! Aermir, their leader, waits in the high hall.|Aermir falls. The scholars slip away toward the exit.|Every one of them is here. Tell your Visindakona the scholars are free.|",
+    "CollectItemTemplate": "|||dr_epic_stolen_books|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46861",
+    "FinishText": "The books are safe and Aermir is dead. Take this belt.",
+    "QuestDependency": "Visions of Red",
+    "AllowedClasses": [
+     "Shadowblade"
+    ]
+   },
+   "unless": {
+    "Name": "Ragnarok Now",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Shadowblade"
+    ]
+   },
+   "why": "Ragnarok Now (city epic 8, level 40) for Shadowblade from Visindakona Guri: reward lv46861"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "serpents",
+    "Description": "<Player>, Hagall leads the Red Daggers now, and his seithkonas are waking the serpent. Some [serpents] must be left to sleep.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh can send you to Hagall's den. Go to her island southwest of Vasudheim.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the serpent's den] and kill the seithkona Fronda.|Kill the Champion of Hagall.|Kill Hagall in the deepest chamber of the den.|Tell Lynnleigh that Hagall is dead.|Return to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Lynnleigh;100|Fronda;359|Champion of Hagall;359|Hagall;359|Lynnleigh;100|Visindakona Guri;101",
+    "TargetText": "My seer can send you to [the serpent's den]. Silence Fronda and her seithkonas first, then Hagall's champion, then Hagall himself.|Fronda's chant breaks off. The den shakes, then falls still.|The champion falls. Hagall roars from the deepest chamber.|Hagall is dead, and the serpent sleeps on.|Then Midgard can breathe again. Go to Visindakona Guri; your reward is waiting.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_shadowblade_vest|live_epic_shadowblade_arms|live_epic_shadowblade_legs|live_epic_shadowblade_helm|live_epic_shadowblade_gloves|live_epic_shadowblade_boots",
+    "FinishText": "The serpent sleeps and the Red Daggers are broken. This armor is yours.",
+    "QuestDependency": "Ragnarok Now",
+    "AllowedClasses": [
+     "Shadowblade"
+    ]
+   },
+   "unless": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Shadowblade"
+    ]
+   },
+   "why": "Let Sleeping Serpents Lie (city epic 9, level 45) for Shadowblade from Visindakona Guri: reward live_epic_shadowblade_vest|live_epic_shadowblade_arms|live_epic_shadowblade_legs|live_epic_shadowblade_helm|live_epic_shadowblade_gloves|live_epic_shadowblade_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Visions of Red",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "red",
+    "Description": "<Player>, our scouts took papers from a Red Dagger courier. My visions are full of [red] since I read them.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh keeps watch from the island southwest of Vasudheim. Take the papers to her.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Lynnleigh by the standing stone on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the training hall] and kill Armsmaster Samdal.|Bring Samdal's orders to Lynnleigh.|Return to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|dr_epic_samdal_orders||",
+    "AdvanceText": "|||",
+    "TargetName": "Lynnleigh;100|Armsmaster Samdal;359|Lynnleigh;100|Visindakona Guri;101",
+    "TargetText": "These are drill orders. The Red Daggers train fighters in a hidden hall. My seer can send you to [the training hall]; their armsmaster, Samdal, will carry the real orders.|Samdal falls with his orders still in his fist. Take them before the guards come running.|They mean to march when the serpent wakes. Take this word to your Visindakona.|",
+    "CollectItemTemplate": "||dr_epic_samdal_orders|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46908",
+    "FinishText": "So the Red Daggers prepare for war. Wear this cloak; we will need you.",
+    "QuestDependency": "Vendo Vengeance",
+    "AllowedClasses": [
+     "Healer"
+    ]
+   },
+   "unless": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Healer"
+    ]
+   },
+   "why": "Visions of Red (city epic 7, level 35) for Healer from Visindakona Guri: reward lv46908"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Ragnarok Now",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "Ragnarok",
+    "Description": "<Player>, the Red Daggers have taken scholars and the books they guard. They talk of [Ragnarok] now.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh has found the hideout. Go to her island southwest of Vasudheim.||||",
+    "StepType": "4|4|0|2|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the hideout] and find the captive scholar Finn.|Kill Aermir in the hideout's high hall.|Bring the stolen books to Lynnleigh.|Return to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|dr_epic_stolen_books|||",
+    "AdvanceText": "||||",
+    "TargetName": "Lynnleigh;100|Finn;359|Aermir;359|Lynnleigh;100|Visindakona Guri;101",
+    "TargetText": "The scholars are held in their hideout with the stolen books. My seer can send you to [the hideout]. Free Finn first; he will know where the books are.|They made us read the books aloud to them. Take the books! Aermir, their leader, waits in the high hall.|Aermir falls. The scholars slip away toward the exit.|Every one of them is here. Tell your Visindakona the scholars are free.|",
+    "CollectItemTemplate": "|||dr_epic_stolen_books|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46909",
+    "FinishText": "The books are safe and Aermir is dead. Take this belt.",
+    "QuestDependency": "Visions of Red",
+    "AllowedClasses": [
+     "Healer"
+    ]
+   },
+   "unless": {
+    "Name": "Ragnarok Now",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Healer"
+    ]
+   },
+   "why": "Ragnarok Now (city epic 8, level 40) for Healer from Visindakona Guri: reward lv46909"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "serpents",
+    "Description": "<Player>, Hagall leads the Red Daggers now, and his seithkonas are waking the serpent. Some [serpents] must be left to sleep.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh can send you to Hagall's den. Go to her island southwest of Vasudheim.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the serpent's den] and kill the seithkona Fronda.|Kill the Champion of Hagall.|Kill Hagall in the deepest chamber of the den.|Tell Lynnleigh that Hagall is dead.|Return to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Lynnleigh;100|Fronda;359|Champion of Hagall;359|Hagall;359|Lynnleigh;100|Visindakona Guri;101",
+    "TargetText": "My seer can send you to [the serpent's den]. Silence Fronda and her seithkonas first, then Hagall's champion, then Hagall himself.|Fronda's chant breaks off. The den shakes, then falls still.|The champion falls. Hagall roars from the deepest chamber.|Hagall is dead, and the serpent sleeps on.|Then Midgard can breathe again. Go to Visindakona Guri; your reward is waiting.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_healer_vest|live_epic_healer_arms|live_epic_healer_legs|live_epic_healer_helm|live_epic_healer_gloves|live_epic_healer_boots",
+    "FinishText": "The serpent sleeps and the Red Daggers are broken. This armor is yours.",
+    "QuestDependency": "Ragnarok Now",
+    "AllowedClasses": [
+     "Healer"
+    ]
+   },
+   "unless": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Healer"
+    ]
+   },
+   "why": "Let Sleeping Serpents Lie (city epic 9, level 45) for Healer from Visindakona Guri: reward live_epic_healer_vest|live_epic_healer_arms|live_epic_healer_legs|live_epic_healer_helm|live_epic_healer_gloves|live_epic_healer_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Visions of Red",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "red",
+    "Description": "<Player>, our scouts took papers from a Red Dagger courier. My visions are full of [red] since I read them.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh keeps watch from the island southwest of Vasudheim. Take the papers to her.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Lynnleigh by the standing stone on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the training hall] and kill Armsmaster Samdal.|Bring Samdal's orders to Lynnleigh.|Return to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|dr_epic_samdal_orders||",
+    "AdvanceText": "|||",
+    "TargetName": "Lynnleigh;100|Armsmaster Samdal;359|Lynnleigh;100|Visindakona Guri;101",
+    "TargetText": "These are drill orders. The Red Daggers train fighters in a hidden hall. My seer can send you to [the training hall]; their armsmaster, Samdal, will carry the real orders.|Samdal falls with his orders still in his fist. Take them before the guards come running.|They mean to march when the serpent wakes. Take this word to your Visindakona.|",
+    "CollectItemTemplate": "||dr_epic_samdal_orders|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46932",
+    "FinishText": "So the Red Daggers prepare for war. Wear this cloak; we will need you.",
+    "QuestDependency": "Vendo Vengeance",
+    "AllowedClasses": [
+     "Shaman"
+    ]
+   },
+   "unless": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Shaman"
+    ]
+   },
+   "why": "Visions of Red (city epic 7, level 35) for Shaman from Visindakona Guri: reward lv46932"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Ragnarok Now",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "Ragnarok",
+    "Description": "<Player>, the Red Daggers have taken scholars and the books they guard. They talk of [Ragnarok] now.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh has found the hideout. Go to her island southwest of Vasudheim.||||",
+    "StepType": "4|4|0|2|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the hideout] and find the captive scholar Finn.|Kill Aermir in the hideout's high hall.|Bring the stolen books to Lynnleigh.|Return to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|dr_epic_stolen_books|||",
+    "AdvanceText": "||||",
+    "TargetName": "Lynnleigh;100|Finn;359|Aermir;359|Lynnleigh;100|Visindakona Guri;101",
+    "TargetText": "The scholars are held in their hideout with the stolen books. My seer can send you to [the hideout]. Free Finn first; he will know where the books are.|They made us read the books aloud to them. Take the books! Aermir, their leader, waits in the high hall.|Aermir falls. The scholars slip away toward the exit.|Every one of them is here. Tell your Visindakona the scholars are free.|",
+    "CollectItemTemplate": "|||dr_epic_stolen_books|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46933",
+    "FinishText": "The books are safe and Aermir is dead. Take this belt.",
+    "QuestDependency": "Visions of Red",
+    "AllowedClasses": [
+     "Shaman"
+    ]
+   },
+   "unless": {
+    "Name": "Ragnarok Now",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Shaman"
+    ]
+   },
+   "why": "Ragnarok Now (city epic 8, level 40) for Shaman from Visindakona Guri: reward lv46933"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "serpents",
+    "Description": "<Player>, Hagall leads the Red Daggers now, and his seithkonas are waking the serpent. Some [serpents] must be left to sleep.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh can send you to Hagall's den. Go to her island southwest of Vasudheim.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the serpent's den] and kill the seithkona Fronda.|Kill the Champion of Hagall.|Kill Hagall in the deepest chamber of the den.|Tell Lynnleigh that Hagall is dead.|Return to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Lynnleigh;100|Fronda;359|Champion of Hagall;359|Hagall;359|Lynnleigh;100|Visindakona Guri;101",
+    "TargetText": "My seer can send you to [the serpent's den]. Silence Fronda and her seithkonas first, then Hagall's champion, then Hagall himself.|Fronda's chant breaks off. The den shakes, then falls still.|The champion falls. Hagall roars from the deepest chamber.|Hagall is dead, and the serpent sleeps on.|Then Midgard can breathe again. Go to Visindakona Guri; your reward is waiting.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_shaman_vest|live_epic_shaman_arms|live_epic_shaman_legs|live_epic_shaman_helm|live_epic_shaman_gloves|live_epic_shaman_boots",
+    "FinishText": "The serpent sleeps and the Red Daggers are broken. This armor is yours.",
+    "QuestDependency": "Ragnarok Now",
+    "AllowedClasses": [
+     "Shaman"
+    ]
+   },
+   "unless": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Shaman"
+    ]
+   },
+   "why": "Let Sleeping Serpents Lie (city epic 9, level 45) for Shaman from Visindakona Guri: reward live_epic_shaman_vest|live_epic_shaman_arms|live_epic_shaman_legs|live_epic_shaman_helm|live_epic_shaman_gloves|live_epic_shaman_boots"
+  }
+ ]
+}
