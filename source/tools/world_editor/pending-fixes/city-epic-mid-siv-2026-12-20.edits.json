@@ -1,0 +1,1100 @@
+{
+ "about": "Midgard city epics 1-5 from Visindakona Siv for Warrior, Berserker, Hunter, Savage, MaulerMid: Whispers of Conflict, The Shadow of War, Armed and Dangerous, Blodfelag Jailbreak, Blodfelag Brouhaha. Visindakona Siv placed in Jordheim's Temple of the Aesir; the missing contacts and foes placed as plain NPCs; quest items added. Chapter 6 needs an instance and is not here. DR-659 / D8.",
+ "issue": "DR-659",
+ "edits": [
+  {
+   "recipe": "item",
+   "id": "dr_epic_merchant_vest",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Merchant Vest"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_hound_message",
+   "like": "cq_aegan_s_letter",
+   "name": "Hound's Message"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_loki_phial",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Phial of Loki Sight"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Gythja of Eir",
+   "name": "Visindakona Siv",
+   "level": 60,
+   "at": [
+    101,
+    31853,
+    34674,
+    8031,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 16,
+    "AggroLevel": 0,
+    "Guild": "Temple of the Aesir"
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "blodfelag svard",
+   "name": "Fjolg",
+   "level": 6,
+   "at": [
+    100,
+    795500,
+    708300,
+    4761,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "blodfelag svard",
+   "name": "Svardfel",
+   "level": 6,
+   "at": [
+    100,
+    795700,
+    708300,
+    4761,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "blodfelag svard",
+   "name": "Muspel",
+   "level": 6,
+   "at": [
+    100,
+    795600,
+    708500,
+    4761,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "rabid wolfhound",
+   "name": "messenger hound",
+   "level": 10,
+   "at": [
+    100,
+    742914,
+    750744,
+    4610,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "blodfelag dreng",
+   "name": "Bjorgnerfell",
+   "level": 12,
+   "at": [
+    100,
+    760140,
+    751569,
+    4623,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Garon",
+   "name": "Siegloden",
+   "level": 40,
+   "at": [
+    100,
+    724900,
+    761731,
+    4584,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 16,
+    "AggroLevel": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Olgara",
+   "name": "Varn",
+   "level": 45,
+   "at": [
+    100,
+    710083,
+    781606,
+    4713,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 16,
+    "AggroLevel": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "blodfelag dreng",
+   "name": "Banished Blodfelag",
+   "level": 18,
+   "at": [
+    100,
+    691308,
+    770527,
+    5696,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 16,
+    "AggroLevel": 0,
+    "Realm": 2
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "blodfelag wolfwarrior",
+   "name": "Blodvakt",
+   "level": 26,
+   "at": [
+    100,
+    847600,
+    651684,
+    9262,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "blodfelag wolfwarrior",
+   "name": "Blodvakt",
+   "level": 26,
+   "at": [
+    100,
+    847900,
+    651684,
+    9262,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Whispers of Conflict",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "vision",
+    "Description": "<Player>, the gods have sent me a [vision] of blood on the road to Haggerfel. Will you look into it?",
+    "SourceName": "",
+    "SourceText": "Oslin waits by the bind stone in Mularn. He will dress you as a merchant; walk the road and see who comes.|||||",
+    "StepType": "4|0|0|0|2|5",
+    "StepText": "Find Oslin by the Mularn bind stone.|Walk the road toward Haggerfel in the merchant vest and kill the ambushers.|Kill Svardfel.|Kill Muspel, who shoots from the side of the road.|Return the merchant vest to Oslin in Mularn.|Report the ambush to Visindakona Siv in Jordheim's temple.",
+    "StepItemTemplates": "dr_epic_merchant_vest|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Oslin;100|Fjolg;100|Svardfel;100|Muspel;100|Oslin;100|Visindakona Siv;101",
+    "TargetText": "Siv sent you. Put on this vest and walk the road toward Haggerfel like a merchant. Three of them have been robbing travelers there: Fjolg, Svardfel and Muspel.|Fjolg falls. Svardfel charges!|Svardfel falls. Arrows fly from the side: Muspel!|The last ambusher falls. Return the vest to Oslin.|Those three wore the colors of no clan, but they fought like soldiers. Tell Siv.|",
+    "CollectItemTemplate": "||||dr_epic_merchant_vest|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46878",
+    "FinishText": "Soldiers playing at banditry. My vision was true, <Player>. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Warrior"
+    ]
+   },
+   "unless": {
+    "Name": "Whispers of Conflict",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Warrior"
+    ]
+   },
+   "why": "Whispers of Conflict (city epic 1, level 5) for Warrior: reward lv46878"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Whispers of Conflict",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "vision",
+    "Description": "<Player>, the gods have sent me a [vision] of blood on the road to Haggerfel. Will you look into it?",
+    "SourceName": "",
+    "SourceText": "Oslin waits by the bind stone in Mularn. He will dress you as a merchant; walk the road and see who comes.|||||",
+    "StepType": "4|0|0|0|2|5",
+    "StepText": "Find Oslin by the Mularn bind stone.|Walk the road toward Haggerfel in the merchant vest and kill the ambushers.|Kill Svardfel.|Kill Muspel, who shoots from the side of the road.|Return the merchant vest to Oslin in Mularn.|Report the ambush to Visindakona Siv in Jordheim's temple.",
+    "StepItemTemplates": "dr_epic_merchant_vest|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Oslin;100|Fjolg;100|Svardfel;100|Muspel;100|Oslin;100|Visindakona Siv;101",
+    "TargetText": "Siv sent you. Put on this vest and walk the road toward Haggerfel like a merchant. Three of them have been robbing travelers there: Fjolg, Svardfel and Muspel.|Fjolg falls. Svardfel charges!|Svardfel falls. Arrows fly from the side: Muspel!|The last ambusher falls. Return the vest to Oslin.|Those three wore the colors of no clan, but they fought like soldiers. Tell Siv.|",
+    "CollectItemTemplate": "||||dr_epic_merchant_vest|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46870",
+    "FinishText": "Soldiers playing at banditry. My vision was true, <Player>. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Berserker"
+    ]
+   },
+   "unless": {
+    "Name": "Whispers of Conflict",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Berserker"
+    ]
+   },
+   "why": "Whispers of Conflict (city epic 1, level 5) for Berserker: reward lv46870"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Whispers of Conflict",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "vision",
+    "Description": "<Player>, the gods have sent me a [vision] of blood on the road to Haggerfel. Will you look into it?",
+    "SourceName": "",
+    "SourceText": "Oslin waits by the bind stone in Mularn. He will dress you as a merchant; walk the road and see who comes.|||||",
+    "StepType": "4|0|0|0|2|5",
+    "StepText": "Find Oslin by the Mularn bind stone.|Walk the road toward Haggerfel in the merchant vest and kill the ambushers.|Kill Svardfel.|Kill Muspel, who shoots from the side of the road.|Return the merchant vest to Oslin in Mularn.|Report the ambush to Visindakona Siv in Jordheim's temple.",
+    "StepItemTemplates": "dr_epic_merchant_vest|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Oslin;100|Fjolg;100|Svardfel;100|Muspel;100|Oslin;100|Visindakona Siv;101",
+    "TargetText": "Siv sent you. Put on this vest and walk the road toward Haggerfel like a merchant. Three of them have been robbing travelers there: Fjolg, Svardfel and Muspel.|Fjolg falls. Svardfel charges!|Svardfel falls. Arrows fly from the side: Muspel!|The last ambusher falls. Return the vest to Oslin.|Those three wore the colors of no clan, but they fought like soldiers. Tell Siv.|",
+    "CollectItemTemplate": "||||dr_epic_merchant_vest|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46846",
+    "FinishText": "Soldiers playing at banditry. My vision was true, <Player>. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Hunter"
+    ]
+   },
+   "unless": {
+    "Name": "Whispers of Conflict",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Hunter"
+    ]
+   },
+   "why": "Whispers of Conflict (city epic 1, level 5) for Hunter: reward lv46846"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Whispers of Conflict",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "vision",
+    "Description": "<Player>, the gods have sent me a [vision] of blood on the road to Haggerfel. Will you look into it?",
+    "SourceName": "",
+    "SourceText": "Oslin waits by the bind stone in Mularn. He will dress you as a merchant; walk the road and see who comes.|||||",
+    "StepType": "4|0|0|0|2|5",
+    "StepText": "Find Oslin by the Mularn bind stone.|Walk the road toward Haggerfel in the merchant vest and kill the ambushers.|Kill Svardfel.|Kill Muspel, who shoots from the side of the road.|Return the merchant vest to Oslin in Mularn.|Report the ambush to Visindakona Siv in Jordheim's temple.",
+    "StepItemTemplates": "dr_epic_merchant_vest|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Oslin;100|Fjolg;100|Svardfel;100|Muspel;100|Oslin;100|Visindakona Siv;101",
+    "TargetText": "Siv sent you. Put on this vest and walk the road toward Haggerfel like a merchant. Three of them have been robbing travelers there: Fjolg, Svardfel and Muspel.|Fjolg falls. Svardfel charges!|Svardfel falls. Arrows fly from the side: Muspel!|The last ambusher falls. Return the vest to Oslin.|Those three wore the colors of no clan, but they fought like soldiers. Tell Siv.|",
+    "CollectItemTemplate": "||||dr_epic_merchant_vest|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46910",
+    "FinishText": "Soldiers playing at banditry. My vision was true, <Player>. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Savage"
+    ]
+   },
+   "unless": {
+    "Name": "Whispers of Conflict",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Savage"
+    ]
+   },
+   "why": "Whispers of Conflict (city epic 1, level 5) for Savage: reward lv46910"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Whispers of Conflict",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "vision",
+    "Description": "<Player>, the gods have sent me a [vision] of blood on the road to Haggerfel. Will you look into it?",
+    "SourceName": "",
+    "SourceText": "Oslin waits by the bind stone in Mularn. He will dress you as a merchant; walk the road and see who comes.|||||",
+    "StepType": "4|0|0|0|2|5",
+    "StepText": "Find Oslin by the Mularn bind stone.|Walk the road toward Haggerfel in the merchant vest and kill the ambushers.|Kill Svardfel.|Kill Muspel, who shoots from the side of the road.|Return the merchant vest to Oslin in Mularn.|Report the ambush to Visindakona Siv in Jordheim's temple.",
+    "StepItemTemplates": "dr_epic_merchant_vest|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Oslin;100|Fjolg;100|Svardfel;100|Muspel;100|Oslin;100|Visindakona Siv;101",
+    "TargetText": "Siv sent you. Put on this vest and walk the road toward Haggerfel like a merchant. Three of them have been robbing travelers there: Fjolg, Svardfel and Muspel.|Fjolg falls. Svardfel charges!|Svardfel falls. Arrows fly from the side: Muspel!|The last ambusher falls. Return the vest to Oslin.|Those three wore the colors of no clan, but they fought like soldiers. Tell Siv.|",
+    "CollectItemTemplate": "||||dr_epic_merchant_vest|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv57879",
+    "FinishText": "Soldiers playing at banditry. My vision was true, <Player>. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "MaulerMid"
+    ]
+   },
+   "unless": {
+    "Name": "Whispers of Conflict",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "MaulerMid"
+    ]
+   },
+   "why": "Whispers of Conflict (city epic 1, level 5) for MaulerMid: reward lv57879"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Shadow of War",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "war",
+    "Description": "Someone is recruiting for a [war], <Player>, right under our noses in Svealand.",
+    "SourceName": "",
+    "SourceText": "Silvertone at the tavern in Vasudheim hears much. Ask him what troubles him.||||",
+    "StepType": "4|0|2|0|5",
+    "StepText": "Find Silvertone in Vasudheim and ask what troubles him.|Intercept a messenger hound on the road west of Vasudheim.|Bring the hound's message to Silvertone.|Defeat Bjorgnerfell at the isolated house west of Vasudheim.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "|dr_epic_hound_message|||",
+    "AdvanceText": "||||",
+    "TargetName": "Silvertone;100|messenger hound;100|Silvertone;100|Bjorgnerfell;100|Visindakona Siv;101",
+    "TargetText": "Hounds run messages along the road west to Audliten. Catch one coming back and bring me what it carries.|The hound falls, a message tied to its collar.|Bjorgnerfell! The recruiter hides in the lone house west of Vasudheim. End him.|The recruiter falls. Tell Siv.|",
+    "CollectItemTemplate": "||dr_epic_hound_message||",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46879",
+    "FinishText": "One recruiter fewer. Well done, <Player>.",
+    "QuestDependency": "Whispers of Conflict",
+    "AllowedClasses": [
+     "Warrior"
+    ]
+   },
+   "unless": {
+    "Name": "The Shadow of War",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Warrior"
+    ]
+   },
+   "why": "The Shadow of War (city epic 2, level 10) for Warrior: reward lv46879"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Shadow of War",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "war",
+    "Description": "Someone is recruiting for a [war], <Player>, right under our noses in Svealand.",
+    "SourceName": "",
+    "SourceText": "Silvertone at the tavern in Vasudheim hears much. Ask him what troubles him.||||",
+    "StepType": "4|0|2|0|5",
+    "StepText": "Find Silvertone in Vasudheim and ask what troubles him.|Intercept a messenger hound on the road west of Vasudheim.|Bring the hound's message to Silvertone.|Defeat Bjorgnerfell at the isolated house west of Vasudheim.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "|dr_epic_hound_message|||",
+    "AdvanceText": "||||",
+    "TargetName": "Silvertone;100|messenger hound;100|Silvertone;100|Bjorgnerfell;100|Visindakona Siv;101",
+    "TargetText": "Hounds run messages along the road west to Audliten. Catch one coming back and bring me what it carries.|The hound falls, a message tied to its collar.|Bjorgnerfell! The recruiter hides in the lone house west of Vasudheim. End him.|The recruiter falls. Tell Siv.|",
+    "CollectItemTemplate": "||dr_epic_hound_message||",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46871",
+    "FinishText": "One recruiter fewer. Well done, <Player>.",
+    "QuestDependency": "Whispers of Conflict",
+    "AllowedClasses": [
+     "Berserker"
+    ]
+   },
+   "unless": {
+    "Name": "The Shadow of War",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Berserker"
+    ]
+   },
+   "why": "The Shadow of War (city epic 2, level 10) for Berserker: reward lv46871"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Shadow of War",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "war",
+    "Description": "Someone is recruiting for a [war], <Player>, right under our noses in Svealand.",
+    "SourceName": "",
+    "SourceText": "Silvertone at the tavern in Vasudheim hears much. Ask him what troubles him.||||",
+    "StepType": "4|0|2|0|5",
+    "StepText": "Find Silvertone in Vasudheim and ask what troubles him.|Intercept a messenger hound on the road west of Vasudheim.|Bring the hound's message to Silvertone.|Defeat Bjorgnerfell at the isolated house west of Vasudheim.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "|dr_epic_hound_message|||",
+    "AdvanceText": "||||",
+    "TargetName": "Silvertone;100|messenger hound;100|Silvertone;100|Bjorgnerfell;100|Visindakona Siv;101",
+    "TargetText": "Hounds run messages along the road west to Audliten. Catch one coming back and bring me what it carries.|The hound falls, a message tied to its collar.|Bjorgnerfell! The recruiter hides in the lone house west of Vasudheim. End him.|The recruiter falls. Tell Siv.|",
+    "CollectItemTemplate": "||dr_epic_hound_message||",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46847",
+    "FinishText": "One recruiter fewer. Well done, <Player>.",
+    "QuestDependency": "Whispers of Conflict",
+    "AllowedClasses": [
+     "Hunter"
+    ]
+   },
+   "unless": {
+    "Name": "The Shadow of War",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Hunter"
+    ]
+   },
+   "why": "The Shadow of War (city epic 2, level 10) for Hunter: reward lv46847"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Shadow of War",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "war",
+    "Description": "Someone is recruiting for a [war], <Player>, right under our noses in Svealand.",
+    "SourceName": "",
+    "SourceText": "Silvertone at the tavern in Vasudheim hears much. Ask him what troubles him.||||",
+    "StepType": "4|0|2|0|5",
+    "StepText": "Find Silvertone in Vasudheim and ask what troubles him.|Intercept a messenger hound on the road west of Vasudheim.|Bring the hound's message to Silvertone.|Defeat Bjorgnerfell at the isolated house west of Vasudheim.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "|dr_epic_hound_message|||",
+    "AdvanceText": "||||",
+    "TargetName": "Silvertone;100|messenger hound;100|Silvertone;100|Bjorgnerfell;100|Visindakona Siv;101",
+    "TargetText": "Hounds run messages along the road west to Audliten. Catch one coming back and bring me what it carries.|The hound falls, a message tied to its collar.|Bjorgnerfell! The recruiter hides in the lone house west of Vasudheim. End him.|The recruiter falls. Tell Siv.|",
+    "CollectItemTemplate": "||dr_epic_hound_message||",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46911",
+    "FinishText": "One recruiter fewer. Well done, <Player>.",
+    "QuestDependency": "Whispers of Conflict",
+    "AllowedClasses": [
+     "Savage"
+    ]
+   },
+   "unless": {
+    "Name": "The Shadow of War",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Savage"
+    ]
+   },
+   "why": "The Shadow of War (city epic 2, level 10) for Savage: reward lv46911"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Armed and Dangerous",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "armed",
+    "Description": "The recruits are being [armed], <Player>, and the weapons come from our own merchants.",
+    "SourceName": "",
+    "SourceText": "Armond sells weapons by the tents in Audliten. Whisper buyers to him and learn who has been buying.|Buyers? Ask Josli beside me. She keeps the ledger, if she will speak.|I cannot say. Siegloden sanctioned those sales. Speak to him first.||||",
+    "StepType": "6|6|4|0|0|0|5",
+    "StepText": "Find Armond by the tents in Audliten and /whisper buyers to him.|/whisper ledger to Josli beside Armond.|Confront Siegloden in Audliten.|Find the arms buyers on the road north-west of Audliten. Kill Skalheng first.|Kill Henrek.|Kill Thorsgir.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "buyers|ledger|||||",
+    "TargetName": "Armond;100|Josli;100|Siegloden;100|Skalheng;100|Henrek;100|Thorsgir;100|Visindakona Siv;101",
+    "TargetText": "||Sanctioned? Not to bandits. The trade stops now. The buyers left north with a pack horse: Thorsgir, Henrek and Skalheng.|Skalheng falls. Henrek is next.|Henrek falls. Thorsgir remains.|The arms buyers are dead. Return to Siv.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46880",
+    "FinishText": "No more weapons for the Blodfelag from our own stalls. Take this, <Player>.",
+    "QuestDependency": "The Shadow of War",
+    "AllowedClasses": [
+     "Warrior"
+    ]
+   },
+   "unless": {
+    "Name": "Armed and Dangerous",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Warrior"
+    ]
+   },
+   "why": "Armed and Dangerous (city epic 3, level 15) for Warrior: reward lv46880"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Armed and Dangerous",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "armed",
+    "Description": "The recruits are being [armed], <Player>, and the weapons come from our own merchants.",
+    "SourceName": "",
+    "SourceText": "Armond sells weapons by the tents in Audliten. Whisper buyers to him and learn who has been buying.|Buyers? Ask Josli beside me. She keeps the ledger, if she will speak.|I cannot say. Siegloden sanctioned those sales. Speak to him first.||||",
+    "StepType": "6|6|4|0|0|0|5",
+    "StepText": "Find Armond by the tents in Audliten and /whisper buyers to him.|/whisper ledger to Josli beside Armond.|Confront Siegloden in Audliten.|Find the arms buyers on the road north-west of Audliten. Kill Skalheng first.|Kill Henrek.|Kill Thorsgir.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "buyers|ledger|||||",
+    "TargetName": "Armond;100|Josli;100|Siegloden;100|Skalheng;100|Henrek;100|Thorsgir;100|Visindakona Siv;101",
+    "TargetText": "||Sanctioned? Not to bandits. The trade stops now. The buyers left north with a pack horse: Thorsgir, Henrek and Skalheng.|Skalheng falls. Henrek is next.|Henrek falls. Thorsgir remains.|The arms buyers are dead. Return to Siv.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46872",
+    "FinishText": "No more weapons for the Blodfelag from our own stalls. Take this, <Player>.",
+    "QuestDependency": "The Shadow of War",
+    "AllowedClasses": [
+     "Berserker"
+    ]
+   },
+   "unless": {
+    "Name": "Armed and Dangerous",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Berserker"
+    ]
+   },
+   "why": "Armed and Dangerous (city epic 3, level 15) for Berserker: reward lv46872"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Armed and Dangerous",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "armed",
+    "Description": "The recruits are being [armed], <Player>, and the weapons come from our own merchants.",
+    "SourceName": "",
+    "SourceText": "Armond sells weapons by the tents in Audliten. Whisper buyers to him and learn who has been buying.|Buyers? Ask Josli beside me. She keeps the ledger, if she will speak.|I cannot say. Siegloden sanctioned those sales. Speak to him first.||||",
+    "StepType": "6|6|4|0|0|0|5",
+    "StepText": "Find Armond by the tents in Audliten and /whisper buyers to him.|/whisper ledger to Josli beside Armond.|Confront Siegloden in Audliten.|Find the arms buyers on the road north-west of Audliten. Kill Skalheng first.|Kill Henrek.|Kill Thorsgir.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "buyers|ledger|||||",
+    "TargetName": "Armond;100|Josli;100|Siegloden;100|Skalheng;100|Henrek;100|Thorsgir;100|Visindakona Siv;101",
+    "TargetText": "||Sanctioned? Not to bandits. The trade stops now. The buyers left north with a pack horse: Thorsgir, Henrek and Skalheng.|Skalheng falls. Henrek is next.|Henrek falls. Thorsgir remains.|The arms buyers are dead. Return to Siv.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46848",
+    "FinishText": "No more weapons for the Blodfelag from our own stalls. Take this, <Player>.",
+    "QuestDependency": "The Shadow of War",
+    "AllowedClasses": [
+     "Hunter"
+    ]
+   },
+   "unless": {
+    "Name": "Armed and Dangerous",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Hunter"
+    ]
+   },
+   "why": "Armed and Dangerous (city epic 3, level 15) for Hunter: reward lv46848"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Armed and Dangerous",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "armed",
+    "Description": "The recruits are being [armed], <Player>, and the weapons come from our own merchants.",
+    "SourceName": "",
+    "SourceText": "Armond sells weapons by the tents in Audliten. Whisper buyers to him and learn who has been buying.|Buyers? Ask Josli beside me. She keeps the ledger, if she will speak.|I cannot say. Siegloden sanctioned those sales. Speak to him first.||||",
+    "StepType": "6|6|4|0|0|0|5",
+    "StepText": "Find Armond by the tents in Audliten and /whisper buyers to him.|/whisper ledger to Josli beside Armond.|Confront Siegloden in Audliten.|Find the arms buyers on the road north-west of Audliten. Kill Skalheng first.|Kill Henrek.|Kill Thorsgir.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "buyers|ledger|||||",
+    "TargetName": "Armond;100|Josli;100|Siegloden;100|Skalheng;100|Henrek;100|Thorsgir;100|Visindakona Siv;101",
+    "TargetText": "||Sanctioned? Not to bandits. The trade stops now. The buyers left north with a pack horse: Thorsgir, Henrek and Skalheng.|Skalheng falls. Henrek is next.|Henrek falls. Thorsgir remains.|The arms buyers are dead. Return to Siv.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46912",
+    "FinishText": "No more weapons for the Blodfelag from our own stalls. Take this, <Player>.",
+    "QuestDependency": "The Shadow of War",
+    "AllowedClasses": [
+     "Savage"
+    ]
+   },
+   "unless": {
+    "Name": "Armed and Dangerous",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Savage"
+    ]
+   },
+   "why": "Armed and Dangerous (city epic 3, level 15) for Savage: reward lv46912"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Blodfelag Jailbreak",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "jailbreak",
+    "Description": "The Blodfelag keep one of their own captive, <Player>, and he may talk to us. Will you plan a [jailbreak]?",
+    "SourceName": "SEARCH;2;You raise the phial to your lips.;100;691360;770146;500;5",
+    "SourceText": "Varn in northern Huginfel has a phial that lets you pass unseen. Go to him.||||",
+    "StepType": "4|8|4|4|5",
+    "StepText": "Find Varn in northern Huginfel.|Walk to the end of the path into the Blodfelag camp and /search to drink the Phial of Loki Sight.|The phial's taste is bitter; the camp's guards look straight through you. Speak to the banished Blodfelag captive in the camp.|Return to Varn in Huginfel.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "dr_epic_loki_phial||||",
+    "AdvanceText": "||||",
+    "TargetName": "Varn;100||Banished Blodfelag;100|Varn;100|Visindakona Siv;101",
+    "TargetText": "Drink this phial at the end of the path into the Blodfelag camp, and they will not see you. Then find the banished one.||You are not one of them. Good. Their Konung, Botolf Redhands, plans to march on Jordheim. Tell Varn.|Botolf Redhands himself. Siv must hear this.|",
+    "CollectItemTemplate": "||||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46881",
+    "FinishText": "Botolf Redhands. Then we know where to strike, <Player>. Wear this.",
+    "QuestDependency": "Armed and Dangerous",
+    "AllowedClasses": [
+     "Warrior"
+    ]
+   },
+   "unless": {
+    "Name": "Blodfelag Jailbreak",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Warrior"
+    ]
+   },
+   "why": "Blodfelag Jailbreak (city epic 4, level 20) for Warrior: reward lv46881"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Blodfelag Jailbreak",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "jailbreak",
+    "Description": "The Blodfelag keep one of their own captive, <Player>, and he may talk to us. Will you plan a [jailbreak]?",
+    "SourceName": "SEARCH;2;You raise the phial to your lips.;100;691360;770146;500;5",
+    "SourceText": "Varn in northern Huginfel has a phial that lets you pass unseen. Go to him.||||",
+    "StepType": "4|8|4|4|5",
+    "StepText": "Find Varn in northern Huginfel.|Walk to the end of the path into the Blodfelag camp and /search to drink the Phial of Loki Sight.|The phial's taste is bitter; the camp's guards look straight through you. Speak to the banished Blodfelag captive in the camp.|Return to Varn in Huginfel.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "dr_epic_loki_phial||||",
+    "AdvanceText": "||||",
+    "TargetName": "Varn;100||Banished Blodfelag;100|Varn;100|Visindakona Siv;101",
+    "TargetText": "Drink this phial at the end of the path into the Blodfelag camp, and they will not see you. Then find the banished one.||You are not one of them. Good. Their Konung, Botolf Redhands, plans to march on Jordheim. Tell Varn.|Botolf Redhands himself. Siv must hear this.|",
+    "CollectItemTemplate": "||||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46873",
+    "FinishText": "Botolf Redhands. Then we know where to strike, <Player>. Wear this.",
+    "QuestDependency": "Armed and Dangerous",
+    "AllowedClasses": [
+     "Berserker"
+    ]
+   },
+   "unless": {
+    "Name": "Blodfelag Jailbreak",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Berserker"
+    ]
+   },
+   "why": "Blodfelag Jailbreak (city epic 4, level 20) for Berserker: reward lv46873"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Blodfelag Jailbreak",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "jailbreak",
+    "Description": "The Blodfelag keep one of their own captive, <Player>, and he may talk to us. Will you plan a [jailbreak]?",
+    "SourceName": "SEARCH;2;You raise the phial to your lips.;100;691360;770146;500;5",
+    "SourceText": "Varn in northern Huginfel has a phial that lets you pass unseen. Go to him.||||",
+    "StepType": "4|8|4|4|5",
+    "StepText": "Find Varn in northern Huginfel.|Walk to the end of the path into the Blodfelag camp and /search to drink the Phial of Loki Sight.|The phial's taste is bitter; the camp's guards look straight through you. Speak to the banished Blodfelag captive in the camp.|Return to Varn in Huginfel.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "dr_epic_loki_phial||||",
+    "AdvanceText": "||||",
+    "TargetName": "Varn;100||Banished Blodfelag;100|Varn;100|Visindakona Siv;101",
+    "TargetText": "Drink this phial at the end of the path into the Blodfelag camp, and they will not see you. Then find the banished one.||You are not one of them. Good. Their Konung, Botolf Redhands, plans to march on Jordheim. Tell Varn.|Botolf Redhands himself. Siv must hear this.|",
+    "CollectItemTemplate": "||||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46849",
+    "FinishText": "Botolf Redhands. Then we know where to strike, <Player>. Wear this.",
+    "QuestDependency": "Armed and Dangerous",
+    "AllowedClasses": [
+     "Hunter"
+    ]
+   },
+   "unless": {
+    "Name": "Blodfelag Jailbreak",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Hunter"
+    ]
+   },
+   "why": "Blodfelag Jailbreak (city epic 4, level 20) for Hunter: reward lv46849"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Blodfelag Jailbreak",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "jailbreak",
+    "Description": "The Blodfelag keep one of their own captive, <Player>, and he may talk to us. Will you plan a [jailbreak]?",
+    "SourceName": "SEARCH;2;You raise the phial to your lips.;100;691360;770146;500;5",
+    "SourceText": "Varn in northern Huginfel has a phial that lets you pass unseen. Go to him.||||",
+    "StepType": "4|8|4|4|5",
+    "StepText": "Find Varn in northern Huginfel.|Walk to the end of the path into the Blodfelag camp and /search to drink the Phial of Loki Sight.|The phial's taste is bitter; the camp's guards look straight through you. Speak to the banished Blodfelag captive in the camp.|Return to Varn in Huginfel.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "dr_epic_loki_phial||||",
+    "AdvanceText": "||||",
+    "TargetName": "Varn;100||Banished Blodfelag;100|Varn;100|Visindakona Siv;101",
+    "TargetText": "Drink this phial at the end of the path into the Blodfelag camp, and they will not see you. Then find the banished one.||You are not one of them. Good. Their Konung, Botolf Redhands, plans to march on Jordheim. Tell Varn.|Botolf Redhands himself. Siv must hear this.|",
+    "CollectItemTemplate": "||||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46913",
+    "FinishText": "Botolf Redhands. Then we know where to strike, <Player>. Wear this.",
+    "QuestDependency": "Armed and Dangerous",
+    "AllowedClasses": [
+     "Savage"
+    ]
+   },
+   "unless": {
+    "Name": "Blodfelag Jailbreak",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Savage"
+    ]
+   },
+   "why": "Blodfelag Jailbreak (city epic 4, level 20) for Savage: reward lv46913"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Blodfelag Brouhaha",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "Botolf",
+    "Description": "It is time to deal with Konung [Botolf] Redhands, <Player>. Bring friends.",
+    "SourceName": "",
+    "SourceText": "Botolf holds the back of the Blodfelag fortress with two of his Blodvakt. Kill them all.|||",
+    "StepType": "0|0|0|5",
+    "StepText": "Assault the back of the Blodfelag fortress and kill Botolf's Blodvakt.|Kill the second Blodvakt.|Kill Konung Botolf Redhands.|Bring Botolf's dying words to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Blodvakt;100|Blodvakt;100|Konung Botolf Redhands;100|Visindakona Siv;101",
+    "TargetText": "One Blodvakt falls.|The second Blodvakt falls. Botolf roars.|Botolf gasps as he falls: 'My son... will finish this.'|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46882",
+    "FinishText": "His son. So this is not over, <Player>, but you have done all I asked. Take this ring.",
+    "QuestDependency": "Blodfelag Jailbreak",
+    "AllowedClasses": [
+     "Warrior"
+    ]
+   },
+   "unless": {
+    "Name": "Blodfelag Brouhaha",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Warrior"
+    ]
+   },
+   "why": "Blodfelag Brouhaha (city epic 5, level 25) for Warrior: reward lv46882"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Blodfelag Brouhaha",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "Botolf",
+    "Description": "It is time to deal with Konung [Botolf] Redhands, <Player>. Bring friends.",
+    "SourceName": "",
+    "SourceText": "Botolf holds the back of the Blodfelag fortress with two of his Blodvakt. Kill them all.|||",
+    "StepType": "0|0|0|5",
+    "StepText": "Assault the back of the Blodfelag fortress and kill Botolf's Blodvakt.|Kill the second Blodvakt.|Kill Konung Botolf Redhands.|Bring Botolf's dying words to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Blodvakt;100|Blodvakt;100|Konung Botolf Redhands;100|Visindakona Siv;101",
+    "TargetText": "One Blodvakt falls.|The second Blodvakt falls. Botolf roars.|Botolf gasps as he falls: 'My son... will finish this.'|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46874",
+    "FinishText": "His son. So this is not over, <Player>, but you have done all I asked. Take this ring.",
+    "QuestDependency": "Blodfelag Jailbreak",
+    "AllowedClasses": [
+     "Berserker"
+    ]
+   },
+   "unless": {
+    "Name": "Blodfelag Brouhaha",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Berserker"
+    ]
+   },
+   "why": "Blodfelag Brouhaha (city epic 5, level 25) for Berserker: reward lv46874"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Blodfelag Brouhaha",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "Botolf",
+    "Description": "It is time to deal with Konung [Botolf] Redhands, <Player>. Bring friends.",
+    "SourceName": "",
+    "SourceText": "Botolf holds the back of the Blodfelag fortress with two of his Blodvakt. Kill them all.|||",
+    "StepType": "0|0|0|5",
+    "StepText": "Assault the back of the Blodfelag fortress and kill Botolf's Blodvakt.|Kill the second Blodvakt.|Kill Konung Botolf Redhands.|Bring Botolf's dying words to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Blodvakt;100|Blodvakt;100|Konung Botolf Redhands;100|Visindakona Siv;101",
+    "TargetText": "One Blodvakt falls.|The second Blodvakt falls. Botolf roars.|Botolf gasps as he falls: 'My son... will finish this.'|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46850",
+    "FinishText": "His son. So this is not over, <Player>, but you have done all I asked. Take this ring.",
+    "QuestDependency": "Blodfelag Jailbreak",
+    "AllowedClasses": [
+     "Hunter"
+    ]
+   },
+   "unless": {
+    "Name": "Blodfelag Brouhaha",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Hunter"
+    ]
+   },
+   "why": "Blodfelag Brouhaha (city epic 5, level 25) for Hunter: reward lv46850"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Blodfelag Brouhaha",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "Botolf",
+    "Description": "It is time to deal with Konung [Botolf] Redhands, <Player>. Bring friends.",
+    "SourceName": "",
+    "SourceText": "Botolf holds the back of the Blodfelag fortress with two of his Blodvakt. Kill them all.|||",
+    "StepType": "0|0|0|5",
+    "StepText": "Assault the back of the Blodfelag fortress and kill Botolf's Blodvakt.|Kill the second Blodvakt.|Kill Konung Botolf Redhands.|Bring Botolf's dying words to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Blodvakt;100|Blodvakt;100|Konung Botolf Redhands;100|Visindakona Siv;101",
+    "TargetText": "One Blodvakt falls.|The second Blodvakt falls. Botolf roars.|Botolf gasps as he falls: 'My son... will finish this.'|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46914",
+    "FinishText": "His son. So this is not over, <Player>, but you have done all I asked. Take this ring.",
+    "QuestDependency": "Blodfelag Jailbreak",
+    "AllowedClasses": [
+     "Savage"
+    ]
+   },
+   "unless": {
+    "Name": "Blodfelag Brouhaha",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Savage"
+    ]
+   },
+   "why": "Blodfelag Brouhaha (city epic 5, level 25) for Savage: reward lv46914"
+  }
+ ]
+}

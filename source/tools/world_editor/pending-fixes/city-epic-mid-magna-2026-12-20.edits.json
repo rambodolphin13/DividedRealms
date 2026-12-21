@@ -1,0 +1,869 @@
+{
+ "about": "Midgard city epics 1-5 from Visindakona Magna for Thane, Runemaster, Valkyrie: Vision of the Visindakona, Hammering the Tomte, Tomte Dawn, Tomte Tide, Tomte Tumult. Visindakona Magna placed in Jordheim's Temple of the Aesir; the missing contacts and foes placed as plain NPCs; quest items added. Chapter 6 needs an instance and is not here. DR-659 / D8.",
+ "issue": "DR-659",
+ "edits": [
+  {
+   "recipe": "item",
+   "id": "dr_epic_bothe_lantern",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Bothe's Lantern"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_vidarl_payment",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Pouch of Coins"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_burl_hammer",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Burl's Hammer"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_windjammer_draught",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Draught of Unseelie Dread"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Gythja of Eir",
+   "name": "Visindakona Magna",
+   "level": 60,
+   "at": [
+    101,
+    31943,
+    34836,
+    8031,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 16,
+    "AggroLevel": 0,
+    "Guild": "Temple of the Aesir"
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "tomte thug",
+   "name": "The Shadow",
+   "level": 6,
+   "at": [
+    100,
+    770600,
+    756050,
+    4600,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "tomte pillager",
+   "name": "tomte invader",
+   "level": 11,
+   "at": [
+    100,
+    722200,
+    758289,
+    4544,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "tomte pillager",
+   "name": "tomte invader",
+   "level": 11,
+   "at": [
+    100,
+    722450,
+    758289,
+    4544,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "tomte pillager",
+   "name": "tomte invader",
+   "level": 11,
+   "at": [
+    100,
+    722325,
+    758500,
+    4544,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "tomte skirmisher",
+   "name": "Tomte Sergeant",
+   "level": 16,
+   "at": [
+    100,
+    755810,
+    792500,
+    4649,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Val",
+   "name": "Viking Windjammer",
+   "level": 45,
+   "at": [
+    100,
+    736167,
+    790930,
+    4767,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 16,
+    "AggroLevel": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "tomte aggressor",
+   "name": "Admiral Maeto",
+   "level": 22,
+   "at": [
+    100,
+    742270,
+    784500,
+    4600,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "tomte aggressor",
+   "name": "potentate guard",
+   "level": 26,
+   "at": [
+    100,
+    779100,
+    787618,
+    4614,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "tomte aggressor",
+   "name": "potentate guard",
+   "level": 26,
+   "at": [
+    100,
+    779400,
+    787618,
+    4614,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "tomte aggressor",
+   "name": "Potentate Matillo",
+   "level": 27,
+   "at": [
+    100,
+    779256,
+    787800,
+    4614,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Vision of the Visindakona",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "services",
+    "Description": "<Player>, I have seen a shadow stealing along the shore at Vasudheim. Will you offer your [services]?",
+    "SourceName": "SEARCH;2;You raise Bothe's lantern over the shore.;100;770491;755867;500;5",
+    "SourceText": "Bothe sells shields on a porch by the water in Vasudheim. His lantern shows what hides in shadow.||||",
+    "StepType": "4|8|0|2|5",
+    "StepText": "Find Bothe on his porch by the water in Vasudheim.|Search the shore behind Bothe's porch with his lantern (/search).|The lantern's light catches a small figure: a tomte, the Shadow! Kill the Shadow, the tomte thief.|Return the lantern to Bothe.|Report the thief's defeat to Visindakona Magna in Jordheim.",
+    "StepItemTemplates": "dr_epic_bothe_lantern||||",
+    "AdvanceText": "||||",
+    "TargetName": "Bothe;100||The Shadow;100|Bothe;100|Visindakona Magna;101",
+    "TargetText": "A thief who melts into shadow? Take my lantern and search the shore behind me.||The Shadow falls. Return Bothe's lantern.|Light beats shadow every time. Tell Magna.|",
+    "CollectItemTemplate": "|||dr_epic_bothe_lantern|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46862",
+    "FinishText": "A tomte. They grow bold. Take this jewel, <Player>.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Thane"
+    ]
+   },
+   "unless": {
+    "Name": "Vision of the Visindakona",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Thane"
+    ]
+   },
+   "why": "Vision of the Visindakona (city epic 1, level 5) for Thane: reward lv46862"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Vision of the Visindakona",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "services",
+    "Description": "<Player>, I have seen a shadow stealing along the shore at Vasudheim. Will you offer your [services]?",
+    "SourceName": "SEARCH;2;You raise Bothe's lantern over the shore.;100;770491;755867;500;5",
+    "SourceText": "Bothe sells shields on a porch by the water in Vasudheim. His lantern shows what hides in shadow.||||",
+    "StepType": "4|8|0|2|5",
+    "StepText": "Find Bothe on his porch by the water in Vasudheim.|Search the shore behind Bothe's porch with his lantern (/search).|The lantern's light catches a small figure: a tomte, the Shadow! Kill the Shadow, the tomte thief.|Return the lantern to Bothe.|Report the thief's defeat to Visindakona Magna in Jordheim.",
+    "StepItemTemplates": "dr_epic_bothe_lantern||||",
+    "AdvanceText": "||||",
+    "TargetName": "Bothe;100||The Shadow;100|Bothe;100|Visindakona Magna;101",
+    "TargetText": "A thief who melts into shadow? Take my lantern and search the shore behind me.||The Shadow falls. Return Bothe's lantern.|Light beats shadow every time. Tell Magna.|",
+    "CollectItemTemplate": "|||dr_epic_bothe_lantern|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46822",
+    "FinishText": "A tomte. They grow bold. Take this jewel, <Player>.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Runemaster"
+    ]
+   },
+   "unless": {
+    "Name": "Vision of the Visindakona",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Runemaster"
+    ]
+   },
+   "why": "Vision of the Visindakona (city epic 1, level 5) for Runemaster: reward lv46822"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Vision of the Visindakona",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "services",
+    "Description": "<Player>, I have seen a shadow stealing along the shore at Vasudheim. Will you offer your [services]?",
+    "SourceName": "SEARCH;2;You raise Bothe's lantern over the shore.;100;770491;755867;500;5",
+    "SourceText": "Bothe sells shields on a porch by the water in Vasudheim. His lantern shows what hides in shadow.||||",
+    "StepType": "4|8|0|2|5",
+    "StepText": "Find Bothe on his porch by the water in Vasudheim.|Search the shore behind Bothe's porch with his lantern (/search).|The lantern's light catches a small figure: a tomte, the Shadow! Kill the Shadow, the tomte thief.|Return the lantern to Bothe.|Report the thief's defeat to Visindakona Magna in Jordheim.",
+    "StepItemTemplates": "dr_epic_bothe_lantern||||",
+    "AdvanceText": "||||",
+    "TargetName": "Bothe;100||The Shadow;100|Bothe;100|Visindakona Magna;101",
+    "TargetText": "A thief who melts into shadow? Take my lantern and search the shore behind me.||The Shadow falls. Return Bothe's lantern.|Light beats shadow every time. Tell Magna.|",
+    "CollectItemTemplate": "|||dr_epic_bothe_lantern|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46894",
+    "FinishText": "A tomte. They grow bold. Take this jewel, <Player>.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Valkyrie"
+    ]
+   },
+   "unless": {
+    "Name": "Vision of the Visindakona",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Valkyrie"
+    ]
+   },
+   "why": "Vision of the Visindakona (city epic 1, level 5) for Valkyrie: reward lv46894"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Hammering the Tomte",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "tomte",
+    "Description": "The [tomte] are planning something, <Player>, and an informant knows what.",
+    "SourceName": "",
+    "SourceText": "Burl in Vasudheim pays the informant. Get the payment from him and take it to Vidarl by the bridge east of Audliten.||||||",
+    "StepType": "4|2|4|0|0|0|5",
+    "StepText": "Find Burl in Vasudheim and collect the informant's payment.|Give the payment to Vidarl at the bridge east of Audliten.|Return to Burl in Vasudheim for the hammer.|Go to the tall pole west of Audliten and drive off the tomte invaders.|Drive off the tomte invaders.|Drive off the last tomte invader.|Return to Visindakona Magna in Jordheim.",
+    "StepItemTemplates": "dr_epic_vidarl_payment||dr_epic_burl_hammer||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Burl;100|Vidarl;100|Burl;100|tomte invader;100|tomte invader;100|tomte invader;100|Visindakona Magna;101",
+    "TargetText": "Here, take this to Vidarl by the bridge east of Audliten. He talks only when paid.|The tomte gather at the tall pole west of Audliten. Burl has a hammer for such pests.|Take my hammer and teach them manners.|One invader falls.|Another invader falls.|The last invader flees. Return to Magna.|",
+    "CollectItemTemplate": "|dr_epic_vidarl_payment|||||",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46863",
+    "FinishText": "Hammered indeed. Take this, <Player>.",
+    "QuestDependency": "Vision of the Visindakona",
+    "AllowedClasses": [
+     "Thane"
+    ]
+   },
+   "unless": {
+    "Name": "Hammering the Tomte",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Thane"
+    ]
+   },
+   "why": "Hammering the Tomte (city epic 2, level 10) for Thane: reward lv46863"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Hammering the Tomte",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "tomte",
+    "Description": "The [tomte] are planning something, <Player>, and an informant knows what.",
+    "SourceName": "",
+    "SourceText": "Burl in Vasudheim pays the informant. Get the payment from him and take it to Vidarl by the bridge east of Audliten.||||||",
+    "StepType": "4|2|4|0|0|0|5",
+    "StepText": "Find Burl in Vasudheim and collect the informant's payment.|Give the payment to Vidarl at the bridge east of Audliten.|Return to Burl in Vasudheim for the hammer.|Go to the tall pole west of Audliten and drive off the tomte invaders.|Drive off the tomte invaders.|Drive off the last tomte invader.|Return to Visindakona Magna in Jordheim.",
+    "StepItemTemplates": "dr_epic_vidarl_payment||dr_epic_burl_hammer||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Burl;100|Vidarl;100|Burl;100|tomte invader;100|tomte invader;100|tomte invader;100|Visindakona Magna;101",
+    "TargetText": "Here, take this to Vidarl by the bridge east of Audliten. He talks only when paid.|The tomte gather at the tall pole west of Audliten. Burl has a hammer for such pests.|Take my hammer and teach them manners.|One invader falls.|Another invader falls.|The last invader flees. Return to Magna.|",
+    "CollectItemTemplate": "|dr_epic_vidarl_payment|||||",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46823",
+    "FinishText": "Hammered indeed. Take this, <Player>.",
+    "QuestDependency": "Vision of the Visindakona",
+    "AllowedClasses": [
+     "Runemaster"
+    ]
+   },
+   "unless": {
+    "Name": "Hammering the Tomte",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Runemaster"
+    ]
+   },
+   "why": "Hammering the Tomte (city epic 2, level 10) for Runemaster: reward lv46823"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Hammering the Tomte",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "tomte",
+    "Description": "The [tomte] are planning something, <Player>, and an informant knows what.",
+    "SourceName": "",
+    "SourceText": "Burl in Vasudheim pays the informant. Get the payment from him and take it to Vidarl by the bridge east of Audliten.||||||",
+    "StepType": "4|2|4|0|0|0|5",
+    "StepText": "Find Burl in Vasudheim and collect the informant's payment.|Give the payment to Vidarl at the bridge east of Audliten.|Return to Burl in Vasudheim for the hammer.|Go to the tall pole west of Audliten and drive off the tomte invaders.|Drive off the tomte invaders.|Drive off the last tomte invader.|Return to Visindakona Magna in Jordheim.",
+    "StepItemTemplates": "dr_epic_vidarl_payment||dr_epic_burl_hammer||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Burl;100|Vidarl;100|Burl;100|tomte invader;100|tomte invader;100|tomte invader;100|Visindakona Magna;101",
+    "TargetText": "Here, take this to Vidarl by the bridge east of Audliten. He talks only when paid.|The tomte gather at the tall pole west of Audliten. Burl has a hammer for such pests.|Take my hammer and teach them manners.|One invader falls.|Another invader falls.|The last invader flees. Return to Magna.|",
+    "CollectItemTemplate": "|dr_epic_vidarl_payment|||||",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46895",
+    "FinishText": "Hammered indeed. Take this, <Player>.",
+    "QuestDependency": "Vision of the Visindakona",
+    "AllowedClasses": [
+     "Valkyrie"
+    ]
+   },
+   "unless": {
+    "Name": "Hammering the Tomte",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Valkyrie"
+    ]
+   },
+   "why": "Hammering the Tomte (city epic 2, level 10) for Valkyrie: reward lv46895"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Tomte Dawn",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "army",
+    "Description": "The tomte are gathering an [army], <Player>. Vidarl may know where.",
+    "SourceName": "",
+    "SourceText": "Find Vidarl by the bridge east of Audliten and whisper army to him.|Their army camps south, by the water. A sergeant leads them. Kill him and the rest will scatter.|",
+    "StepType": "6|0|5",
+    "StepText": "Find Vidarl by the bridge east of Audliten and /whisper army to him.|Kill the Tomte Sergeant at the tomte camp in southern East Svealand.|Report to Visindakona Magna in Jordheim.",
+    "StepItemTemplates": "||",
+    "AdvanceText": "army||",
+    "TargetName": "Vidarl;100|Tomte Sergeant;100|Visindakona Magna;101",
+    "TargetText": "|The sergeant falls and his soldiers scatter. Tell Magna.|",
+    "CollectItemTemplate": "||",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46864",
+    "FinishText": "Their dawn is postponed. Wear this, <Player>.",
+    "QuestDependency": "Hammering the Tomte",
+    "AllowedClasses": [
+     "Thane"
+    ]
+   },
+   "unless": {
+    "Name": "Tomte Dawn",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Thane"
+    ]
+   },
+   "why": "Tomte Dawn (city epic 3, level 15) for Thane: reward lv46864"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Tomte Dawn",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "army",
+    "Description": "The tomte are gathering an [army], <Player>. Vidarl may know where.",
+    "SourceName": "",
+    "SourceText": "Find Vidarl by the bridge east of Audliten and whisper army to him.|Their army camps south, by the water. A sergeant leads them. Kill him and the rest will scatter.|",
+    "StepType": "6|0|5",
+    "StepText": "Find Vidarl by the bridge east of Audliten and /whisper army to him.|Kill the Tomte Sergeant at the tomte camp in southern East Svealand.|Report to Visindakona Magna in Jordheim.",
+    "StepItemTemplates": "||",
+    "AdvanceText": "army||",
+    "TargetName": "Vidarl;100|Tomte Sergeant;100|Visindakona Magna;101",
+    "TargetText": "|The sergeant falls and his soldiers scatter. Tell Magna.|",
+    "CollectItemTemplate": "||",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46824",
+    "FinishText": "Their dawn is postponed. Wear this, <Player>.",
+    "QuestDependency": "Hammering the Tomte",
+    "AllowedClasses": [
+     "Runemaster"
+    ]
+   },
+   "unless": {
+    "Name": "Tomte Dawn",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Runemaster"
+    ]
+   },
+   "why": "Tomte Dawn (city epic 3, level 15) for Runemaster: reward lv46824"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Tomte Dawn",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "army",
+    "Description": "The tomte are gathering an [army], <Player>. Vidarl may know where.",
+    "SourceName": "",
+    "SourceText": "Find Vidarl by the bridge east of Audliten and whisper army to him.|Their army camps south, by the water. A sergeant leads them. Kill him and the rest will scatter.|",
+    "StepType": "6|0|5",
+    "StepText": "Find Vidarl by the bridge east of Audliten and /whisper army to him.|Kill the Tomte Sergeant at the tomte camp in southern East Svealand.|Report to Visindakona Magna in Jordheim.",
+    "StepItemTemplates": "||",
+    "AdvanceText": "army||",
+    "TargetName": "Vidarl;100|Tomte Sergeant;100|Visindakona Magna;101",
+    "TargetText": "|The sergeant falls and his soldiers scatter. Tell Magna.|",
+    "CollectItemTemplate": "||",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46896",
+    "FinishText": "Their dawn is postponed. Wear this, <Player>.",
+    "QuestDependency": "Hammering the Tomte",
+    "AllowedClasses": [
+     "Valkyrie"
+    ]
+   },
+   "unless": {
+    "Name": "Tomte Dawn",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Valkyrie"
+    ]
+   },
+   "why": "Tomte Dawn (city epic 3, level 15) for Valkyrie: reward lv46896"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Tomte Tide",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "tide",
+    "Description": "Admiral Maeto leads the tomte [tide] up the river, <Player>.",
+    "SourceName": "SEARCH;2;You uncork the draught.;100;742270;783900;500;5",
+    "SourceText": "The Viking Windjammer at the south-west tower has a draught to frighten the admiral. Go to him.||||",
+    "StepType": "4|8|0|4|5",
+    "StepText": "Find the Viking Windjammer at the south-west tower of East Svealand.|Go near Admiral Maeto by the river forks and /search to drink the Draught of Unseelie Dread.|Your form twists into a nightmare. Admiral Maeto shrieks and draws his blade! Defeat Admiral Maeto.|Return to the Viking Windjammer.|Return to Visindakona Magna in Jordheim.",
+    "StepItemTemplates": "dr_epic_windjammer_draught||||",
+    "AdvanceText": "||||",
+    "TargetName": "Viking Windjammer;100||Admiral Maeto;100|Viking Windjammer;100|Visindakona Magna;101",
+    "TargetText": "Take this draught. Drink it near the admiral and he will see his worst fear.||The admiral falls into the river. Report to the Windjammer.|The tide turns. Magna will want to know.|",
+    "CollectItemTemplate": "||||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46865",
+    "FinishText": "The admiral is gone. Take this cloak, <Player>.",
+    "QuestDependency": "Tomte Dawn",
+    "AllowedClasses": [
+     "Thane"
+    ]
+   },
+   "unless": {
+    "Name": "Tomte Tide",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Thane"
+    ]
+   },
+   "why": "Tomte Tide (city epic 4, level 20) for Thane: reward lv46865"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Tomte Tide",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "tide",
+    "Description": "Admiral Maeto leads the tomte [tide] up the river, <Player>.",
+    "SourceName": "SEARCH;2;You uncork the draught.;100;742270;783900;500;5",
+    "SourceText": "The Viking Windjammer at the south-west tower has a draught to frighten the admiral. Go to him.||||",
+    "StepType": "4|8|0|4|5",
+    "StepText": "Find the Viking Windjammer at the south-west tower of East Svealand.|Go near Admiral Maeto by the river forks and /search to drink the Draught of Unseelie Dread.|Your form twists into a nightmare. Admiral Maeto shrieks and draws his blade! Defeat Admiral Maeto.|Return to the Viking Windjammer.|Return to Visindakona Magna in Jordheim.",
+    "StepItemTemplates": "dr_epic_windjammer_draught||||",
+    "AdvanceText": "||||",
+    "TargetName": "Viking Windjammer;100||Admiral Maeto;100|Viking Windjammer;100|Visindakona Magna;101",
+    "TargetText": "Take this draught. Drink it near the admiral and he will see his worst fear.||The admiral falls into the river. Report to the Windjammer.|The tide turns. Magna will want to know.|",
+    "CollectItemTemplate": "||||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46825",
+    "FinishText": "The admiral is gone. Take this cloak, <Player>.",
+    "QuestDependency": "Tomte Dawn",
+    "AllowedClasses": [
+     "Runemaster"
+    ]
+   },
+   "unless": {
+    "Name": "Tomte Tide",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Runemaster"
+    ]
+   },
+   "why": "Tomte Tide (city epic 4, level 20) for Runemaster: reward lv46825"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Tomte Tide",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "tide",
+    "Description": "Admiral Maeto leads the tomte [tide] up the river, <Player>.",
+    "SourceName": "SEARCH;2;You uncork the draught.;100;742270;783900;500;5",
+    "SourceText": "The Viking Windjammer at the south-west tower has a draught to frighten the admiral. Go to him.||||",
+    "StepType": "4|8|0|4|5",
+    "StepText": "Find the Viking Windjammer at the south-west tower of East Svealand.|Go near Admiral Maeto by the river forks and /search to drink the Draught of Unseelie Dread.|Your form twists into a nightmare. Admiral Maeto shrieks and draws his blade! Defeat Admiral Maeto.|Return to the Viking Windjammer.|Return to Visindakona Magna in Jordheim.",
+    "StepItemTemplates": "dr_epic_windjammer_draught||||",
+    "AdvanceText": "||||",
+    "TargetName": "Viking Windjammer;100||Admiral Maeto;100|Viking Windjammer;100|Visindakona Magna;101",
+    "TargetText": "Take this draught. Drink it near the admiral and he will see his worst fear.||The admiral falls into the river. Report to the Windjammer.|The tide turns. Magna will want to know.|",
+    "CollectItemTemplate": "||||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46897",
+    "FinishText": "The admiral is gone. Take this cloak, <Player>.",
+    "QuestDependency": "Tomte Dawn",
+    "AllowedClasses": [
+     "Valkyrie"
+    ]
+   },
+   "unless": {
+    "Name": "Tomte Tide",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Valkyrie"
+    ]
+   },
+   "why": "Tomte Tide (city epic 4, level 20) for Valkyrie: reward lv46897"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Tomte Tumult",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "potentate",
+    "Description": "One leader remains, <Player>: the tomte [potentate], Matillo, and his guard.",
+    "SourceName": "",
+    "SourceText": "Matillo waits with two guards on the island beyond the tomte camp. Bring friends and kill all three.|||",
+    "StepType": "0|0|0|5",
+    "StepText": "Kill Potentate Matillo's guards.|Kill the second guard.|Kill Potentate Matillo.|Bring Matillo's words to Visindakona Magna in Jordheim.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "potentate guard;100|potentate guard;100|Potentate Matillo;100|Visindakona Magna;101",
+    "TargetText": "One guard falls.|The second guard falls. Matillo stands alone.|Matillo falls, babbling about a man named Ingmar.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46866",
+    "FinishText": "Ingmar. A name to remember, <Player>. Take this ring.",
+    "QuestDependency": "Tomte Tide",
+    "AllowedClasses": [
+     "Thane"
+    ]
+   },
+   "unless": {
+    "Name": "Tomte Tumult",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Thane"
+    ]
+   },
+   "why": "Tomte Tumult (city epic 5, level 25) for Thane: reward lv46866"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Tomte Tumult",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "potentate",
+    "Description": "One leader remains, <Player>: the tomte [potentate], Matillo, and his guard.",
+    "SourceName": "",
+    "SourceText": "Matillo waits with two guards on the island beyond the tomte camp. Bring friends and kill all three.|||",
+    "StepType": "0|0|0|5",
+    "StepText": "Kill Potentate Matillo's guards.|Kill the second guard.|Kill Potentate Matillo.|Bring Matillo's words to Visindakona Magna in Jordheim.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "potentate guard;100|potentate guard;100|Potentate Matillo;100|Visindakona Magna;101",
+    "TargetText": "One guard falls.|The second guard falls. Matillo stands alone.|Matillo falls, babbling about a man named Ingmar.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46826",
+    "FinishText": "Ingmar. A name to remember, <Player>. Take this ring.",
+    "QuestDependency": "Tomte Tide",
+    "AllowedClasses": [
+     "Runemaster"
+    ]
+   },
+   "unless": {
+    "Name": "Tomte Tumult",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Runemaster"
+    ]
+   },
+   "why": "Tomte Tumult (city epic 5, level 25) for Runemaster: reward lv46826"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Tomte Tumult",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "potentate",
+    "Description": "One leader remains, <Player>: the tomte [potentate], Matillo, and his guard.",
+    "SourceName": "",
+    "SourceText": "Matillo waits with two guards on the island beyond the tomte camp. Bring friends and kill all three.|||",
+    "StepType": "0|0|0|5",
+    "StepText": "Kill Potentate Matillo's guards.|Kill the second guard.|Kill Potentate Matillo.|Bring Matillo's words to Visindakona Magna in Jordheim.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "potentate guard;100|potentate guard;100|Potentate Matillo;100|Visindakona Magna;101",
+    "TargetText": "One guard falls.|The second guard falls. Matillo stands alone.|Matillo falls, babbling about a man named Ingmar.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46898",
+    "FinishText": "Ingmar. A name to remember, <Player>. Take this ring.",
+    "QuestDependency": "Tomte Tide",
+    "AllowedClasses": [
+     "Valkyrie"
+    ]
+   },
+   "unless": {
+    "Name": "Tomte Tumult",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Valkyrie"
+    ]
+   },
+   "why": "Tomte Tumult (city epic 5, level 25) for Valkyrie: reward lv46898"
+  }
+ ]
+}

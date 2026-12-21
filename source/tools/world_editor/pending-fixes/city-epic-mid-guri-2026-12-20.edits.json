@@ -1,0 +1,1011 @@
+{
+ "about": "Midgard city epics 1-5 from Visindakona Guri for Skald, Shadowblade, Healer, Shaman: Carved in Bone, The Bear Hunter, Rise of the Vendo, Vendo Vendetta, Vendo Vengeance. Visindakona Guri placed in Jordheim's Temple of the Aesir; the missing contacts and foes placed as plain NPCs; quest items added. Chapter 6 needs an instance and is not here. DR-659 / D8.",
+ "issue": "DR-659",
+ "edits": [
+  {
+   "recipe": "item",
+   "id": "dr_epic_bone_carving",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Vendo Bone Carving"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_kelbjorn_journal",
+   "like": "cq_ajniollia_s_scrolls",
+   "name": "Kelbjorn's Journal"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Gythja of Eir",
+   "name": "Visindakona Guri",
+   "level": 60,
+   "at": [
+    101,
+    32033,
+    34674,
+    8031,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 16,
+    "AggroLevel": 0,
+    "Guild": "Temple of the Aesir"
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Aegan",
+   "name": "Rielder",
+   "level": 40,
+   "at": [
+    100,
+    804300,
+    723900,
+    4680,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 16,
+    "AggroLevel": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "vendo bone-collector",
+   "name": "vendo bone carrier",
+   "level": 6,
+   "at": [
+    100,
+    796676,
+    696300,
+    4924,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Scout Haurg",
+   "name": "Scout Igbror",
+   "level": 9,
+   "at": [
+    100,
+    795046,
+    676917,
+    5280,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "vendo bone-collector",
+   "name": "Kelbjorn's killer",
+   "level": 16,
+   "at": [
+    100,
+    797187,
+    688800,
+    5286,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Sydney",
+   "name": "Hunter Ketilsson",
+   "level": 40,
+   "at": [
+    100,
+    798200,
+    676200,
+    5772,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 16,
+    "AggroLevel": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "vendo warrior",
+   "name": "vendo raider",
+   "level": 26,
+   "at": [
+    100,
+    797700,
+    676300,
+    5772,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "vendo warrior",
+   "name": "vendo raider",
+   "level": 26,
+   "at": [
+    100,
+    797700,
+    676600,
+    5772,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "vendo warrior",
+   "name": "vendo raider",
+   "level": 26,
+   "at": [
+    100,
+    797450,
+    676450,
+    5772,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Carved in Bone",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "orders",
+    "Description": "<Player>, the vendo are passing messages carved in bone. I have [orders] for you.",
+    "SourceName": "",
+    "SourceText": "Rielder, the dwarf in Mularn's northern tavern, will tell you where the vendo carriers walk.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Rielder in Mularn.|Kill the vendo bone carrier north of the Haggerfel tower.|Bring the bone carving to Rielder in Mularn.|Relay the warning to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|dr_epic_bone_carving||",
+    "AdvanceText": "|||",
+    "TargetName": "Rielder;100|vendo bone carrier;100|Rielder;100|Visindakona Guri;101",
+    "TargetText": "Guri's orders, eh? A vendo bone carrier walks north of the Haggerfel tower, near Scout Grogor. Bring me what it carries.|The carrier falls, dropping a carved bone.|It reads: the bear hunter comes. Tell Guri.|",
+    "CollectItemTemplate": "||dr_epic_bone_carving|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46886",
+    "FinishText": "A bear hunter. We must learn more, <Player>. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Skald"
+    ]
+   },
+   "unless": {
+    "Name": "Carved in Bone",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Skald"
+    ]
+   },
+   "why": "Carved in Bone (city epic 1, level 5) for Skald: reward lv46886"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Carved in Bone",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "orders",
+    "Description": "<Player>, the vendo are passing messages carved in bone. I have [orders] for you.",
+    "SourceName": "",
+    "SourceText": "Rielder, the dwarf in Mularn's northern tavern, will tell you where the vendo carriers walk.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Rielder in Mularn.|Kill the vendo bone carrier north of the Haggerfel tower.|Bring the bone carving to Rielder in Mularn.|Relay the warning to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|dr_epic_bone_carving||",
+    "AdvanceText": "|||",
+    "TargetName": "Rielder;100|vendo bone carrier;100|Rielder;100|Visindakona Guri;101",
+    "TargetText": "Guri's orders, eh? A vendo bone carrier walks north of the Haggerfel tower, near Scout Grogor. Bring me what it carries.|The carrier falls, dropping a carved bone.|It reads: the bear hunter comes. Tell Guri.|",
+    "CollectItemTemplate": "||dr_epic_bone_carving|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46854",
+    "FinishText": "A bear hunter. We must learn more, <Player>. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Shadowblade"
+    ]
+   },
+   "unless": {
+    "Name": "Carved in Bone",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Shadowblade"
+    ]
+   },
+   "why": "Carved in Bone (city epic 1, level 5) for Shadowblade: reward lv46854"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Carved in Bone",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "orders",
+    "Description": "<Player>, the vendo are passing messages carved in bone. I have [orders] for you.",
+    "SourceName": "",
+    "SourceText": "Rielder, the dwarf in Mularn's northern tavern, will tell you where the vendo carriers walk.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Rielder in Mularn.|Kill the vendo bone carrier north of the Haggerfel tower.|Bring the bone carving to Rielder in Mularn.|Relay the warning to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|dr_epic_bone_carving||",
+    "AdvanceText": "|||",
+    "TargetName": "Rielder;100|vendo bone carrier;100|Rielder;100|Visindakona Guri;101",
+    "TargetText": "Guri's orders, eh? A vendo bone carrier walks north of the Haggerfel tower, near Scout Grogor. Bring me what it carries.|The carrier falls, dropping a carved bone.|It reads: the bear hunter comes. Tell Guri.|",
+    "CollectItemTemplate": "||dr_epic_bone_carving|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46902",
+    "FinishText": "A bear hunter. We must learn more, <Player>. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Healer"
+    ]
+   },
+   "unless": {
+    "Name": "Carved in Bone",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Healer"
+    ]
+   },
+   "why": "Carved in Bone (city epic 1, level 5) for Healer: reward lv46902"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Carved in Bone",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "orders",
+    "Description": "<Player>, the vendo are passing messages carved in bone. I have [orders] for you.",
+    "SourceName": "",
+    "SourceText": "Rielder, the dwarf in Mularn's northern tavern, will tell you where the vendo carriers walk.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Rielder in Mularn.|Kill the vendo bone carrier north of the Haggerfel tower.|Bring the bone carving to Rielder in Mularn.|Relay the warning to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|dr_epic_bone_carving||",
+    "AdvanceText": "|||",
+    "TargetName": "Rielder;100|vendo bone carrier;100|Rielder;100|Visindakona Guri;101",
+    "TargetText": "Guri's orders, eh? A vendo bone carrier walks north of the Haggerfel tower, near Scout Grogor. Bring me what it carries.|The carrier falls, dropping a carved bone.|It reads: the bear hunter comes. Tell Guri.|",
+    "CollectItemTemplate": "||dr_epic_bone_carving|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46926",
+    "FinishText": "A bear hunter. We must learn more, <Player>. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Shaman"
+    ]
+   },
+   "unless": {
+    "Name": "Carved in Bone",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Shaman"
+    ]
+   },
+   "why": "Carved in Bone (city epic 1, level 5) for Shaman: reward lv46926"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Bear Hunter",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "bear hunter",
+    "Description": "The vendo speak of a [bear hunter], <Player>. Their scouts will know who.",
+    "SourceName": "",
+    "SourceText": "Rielder in Mularn will set you on the vendo scouts' trail.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Find Rielder in Mularn.|Kill Scout Haurg north of the south-west tower.|Kill Scout Grogor north of the Haggerfel tower.|Kill Scout Igbror west of Fort Veldon.|Return to Rielder in Mularn.|Report to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Rielder;100|Scout Haurg;100|Scout Grogor;100|Scout Igbror;100|Rielder;100|Visindakona Guri;101",
+    "TargetText": "Three vendo scouts: Haurg north of the south-west tower, Grogor north of the Haggerfel tower, Igbror west of Fort Veldon. Kill them all.|Scout Haurg falls.|Scout Grogor falls.|Scout Igbror falls. Return to Rielder.|The bear hunter is a vendo herald. Guri must know.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46887",
+    "FinishText": "Their eyes are put out, <Player>. Take this belt.",
+    "QuestDependency": "Carved in Bone",
+    "AllowedClasses": [
+     "Skald"
+    ]
+   },
+   "unless": {
+    "Name": "The Bear Hunter",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Skald"
+    ]
+   },
+   "why": "The Bear Hunter (city epic 2, level 10) for Skald: reward lv46887"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Bear Hunter",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "bear hunter",
+    "Description": "The vendo speak of a [bear hunter], <Player>. Their scouts will know who.",
+    "SourceName": "",
+    "SourceText": "Rielder in Mularn will set you on the vendo scouts' trail.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Find Rielder in Mularn.|Kill Scout Haurg north of the south-west tower.|Kill Scout Grogor north of the Haggerfel tower.|Kill Scout Igbror west of Fort Veldon.|Return to Rielder in Mularn.|Report to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Rielder;100|Scout Haurg;100|Scout Grogor;100|Scout Igbror;100|Rielder;100|Visindakona Guri;101",
+    "TargetText": "Three vendo scouts: Haurg north of the south-west tower, Grogor north of the Haggerfel tower, Igbror west of Fort Veldon. Kill them all.|Scout Haurg falls.|Scout Grogor falls.|Scout Igbror falls. Return to Rielder.|The bear hunter is a vendo herald. Guri must know.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46855",
+    "FinishText": "Their eyes are put out, <Player>. Take this belt.",
+    "QuestDependency": "Carved in Bone",
+    "AllowedClasses": [
+     "Shadowblade"
+    ]
+   },
+   "unless": {
+    "Name": "The Bear Hunter",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Shadowblade"
+    ]
+   },
+   "why": "The Bear Hunter (city epic 2, level 10) for Shadowblade: reward lv46855"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Bear Hunter",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "bear hunter",
+    "Description": "The vendo speak of a [bear hunter], <Player>. Their scouts will know who.",
+    "SourceName": "",
+    "SourceText": "Rielder in Mularn will set you on the vendo scouts' trail.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Find Rielder in Mularn.|Kill Scout Haurg north of the south-west tower.|Kill Scout Grogor north of the Haggerfel tower.|Kill Scout Igbror west of Fort Veldon.|Return to Rielder in Mularn.|Report to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Rielder;100|Scout Haurg;100|Scout Grogor;100|Scout Igbror;100|Rielder;100|Visindakona Guri;101",
+    "TargetText": "Three vendo scouts: Haurg north of the south-west tower, Grogor north of the Haggerfel tower, Igbror west of Fort Veldon. Kill them all.|Scout Haurg falls.|Scout Grogor falls.|Scout Igbror falls. Return to Rielder.|The bear hunter is a vendo herald. Guri must know.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46903",
+    "FinishText": "Their eyes are put out, <Player>. Take this belt.",
+    "QuestDependency": "Carved in Bone",
+    "AllowedClasses": [
+     "Healer"
+    ]
+   },
+   "unless": {
+    "Name": "The Bear Hunter",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Healer"
+    ]
+   },
+   "why": "The Bear Hunter (city epic 2, level 10) for Healer: reward lv46903"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Bear Hunter",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "bear hunter",
+    "Description": "The vendo speak of a [bear hunter], <Player>. Their scouts will know who.",
+    "SourceName": "",
+    "SourceText": "Rielder in Mularn will set you on the vendo scouts' trail.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Find Rielder in Mularn.|Kill Scout Haurg north of the south-west tower.|Kill Scout Grogor north of the Haggerfel tower.|Kill Scout Igbror west of Fort Veldon.|Return to Rielder in Mularn.|Report to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Rielder;100|Scout Haurg;100|Scout Grogor;100|Scout Igbror;100|Rielder;100|Visindakona Guri;101",
+    "TargetText": "Three vendo scouts: Haurg north of the south-west tower, Grogor north of the Haggerfel tower, Igbror west of Fort Veldon. Kill them all.|Scout Haurg falls.|Scout Grogor falls.|Scout Igbror falls. Return to Rielder.|The bear hunter is a vendo herald. Guri must know.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46927",
+    "FinishText": "Their eyes are put out, <Player>. Take this belt.",
+    "QuestDependency": "Carved in Bone",
+    "AllowedClasses": [
+     "Shaman"
+    ]
+   },
+   "unless": {
+    "Name": "The Bear Hunter",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Shaman"
+    ]
+   },
+   "why": "The Bear Hunter (city epic 2, level 10) for Shaman: reward lv46927"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Rise of the Vendo",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "rise",
+    "Description": "Hunter Kelbjorn went looking for the vendo and has not come back, <Player>. Their [rise] may have claimed him.",
+    "SourceName": "",
+    "SourceText": "Ask Rielder in Mularn where Kelbjorn went.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Ask Rielder in Mularn about Hunter Kelbjorn.|Search the valley north of the Haggerfel tower and kill what killed Kelbjorn.|Bring Kelbjorn's journal to Visindakona Guri.|Speak with Visindakona Guri again.",
+    "StepItemTemplates": "|dr_epic_kelbjorn_journal||",
+    "AdvanceText": "|||",
+    "TargetName": "Rielder;100|Kelbjorn's killer;100|Visindakona Guri;101|Visindakona Guri;101",
+    "TargetText": "Kelbjorn went to the valley north of the Haggerfel tower. Something followed him.|The vendo falls. Beside it lies Kelbjorn's journal.|Poor Kelbjorn. His last pages name Asbjom. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_kelbjorn_journal|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46888",
+    "FinishText": "Kelbjorn will be avenged, <Player>. Wear this.",
+    "QuestDependency": "The Bear Hunter",
+    "AllowedClasses": [
+     "Skald"
+    ]
+   },
+   "unless": {
+    "Name": "Rise of the Vendo",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Skald"
+    ]
+   },
+   "why": "Rise of the Vendo (city epic 3, level 15) for Skald: reward lv46888"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Rise of the Vendo",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "rise",
+    "Description": "Hunter Kelbjorn went looking for the vendo and has not come back, <Player>. Their [rise] may have claimed him.",
+    "SourceName": "",
+    "SourceText": "Ask Rielder in Mularn where Kelbjorn went.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Ask Rielder in Mularn about Hunter Kelbjorn.|Search the valley north of the Haggerfel tower and kill what killed Kelbjorn.|Bring Kelbjorn's journal to Visindakona Guri.|Speak with Visindakona Guri again.",
+    "StepItemTemplates": "|dr_epic_kelbjorn_journal||",
+    "AdvanceText": "|||",
+    "TargetName": "Rielder;100|Kelbjorn's killer;100|Visindakona Guri;101|Visindakona Guri;101",
+    "TargetText": "Kelbjorn went to the valley north of the Haggerfel tower. Something followed him.|The vendo falls. Beside it lies Kelbjorn's journal.|Poor Kelbjorn. His last pages name Asbjom. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_kelbjorn_journal|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46856",
+    "FinishText": "Kelbjorn will be avenged, <Player>. Wear this.",
+    "QuestDependency": "The Bear Hunter",
+    "AllowedClasses": [
+     "Shadowblade"
+    ]
+   },
+   "unless": {
+    "Name": "Rise of the Vendo",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Shadowblade"
+    ]
+   },
+   "why": "Rise of the Vendo (city epic 3, level 15) for Shadowblade: reward lv46856"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Rise of the Vendo",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "rise",
+    "Description": "Hunter Kelbjorn went looking for the vendo and has not come back, <Player>. Their [rise] may have claimed him.",
+    "SourceName": "",
+    "SourceText": "Ask Rielder in Mularn where Kelbjorn went.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Ask Rielder in Mularn about Hunter Kelbjorn.|Search the valley north of the Haggerfel tower and kill what killed Kelbjorn.|Bring Kelbjorn's journal to Visindakona Guri.|Speak with Visindakona Guri again.",
+    "StepItemTemplates": "|dr_epic_kelbjorn_journal||",
+    "AdvanceText": "|||",
+    "TargetName": "Rielder;100|Kelbjorn's killer;100|Visindakona Guri;101|Visindakona Guri;101",
+    "TargetText": "Kelbjorn went to the valley north of the Haggerfel tower. Something followed him.|The vendo falls. Beside it lies Kelbjorn's journal.|Poor Kelbjorn. His last pages name Asbjom. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_kelbjorn_journal|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46904",
+    "FinishText": "Kelbjorn will be avenged, <Player>. Wear this.",
+    "QuestDependency": "The Bear Hunter",
+    "AllowedClasses": [
+     "Healer"
+    ]
+   },
+   "unless": {
+    "Name": "Rise of the Vendo",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Healer"
+    ]
+   },
+   "why": "Rise of the Vendo (city epic 3, level 15) for Healer: reward lv46904"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Rise of the Vendo",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "rise",
+    "Description": "Hunter Kelbjorn went looking for the vendo and has not come back, <Player>. Their [rise] may have claimed him.",
+    "SourceName": "",
+    "SourceText": "Ask Rielder in Mularn where Kelbjorn went.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Ask Rielder in Mularn about Hunter Kelbjorn.|Search the valley north of the Haggerfel tower and kill what killed Kelbjorn.|Bring Kelbjorn's journal to Visindakona Guri.|Speak with Visindakona Guri again.",
+    "StepItemTemplates": "|dr_epic_kelbjorn_journal||",
+    "AdvanceText": "|||",
+    "TargetName": "Rielder;100|Kelbjorn's killer;100|Visindakona Guri;101|Visindakona Guri;101",
+    "TargetText": "Kelbjorn went to the valley north of the Haggerfel tower. Something followed him.|The vendo falls. Beside it lies Kelbjorn's journal.|Poor Kelbjorn. His last pages name Asbjom. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_kelbjorn_journal|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46928",
+    "FinishText": "Kelbjorn will be avenged, <Player>. Wear this.",
+    "QuestDependency": "The Bear Hunter",
+    "AllowedClasses": [
+     "Shaman"
+    ]
+   },
+   "unless": {
+    "Name": "Rise of the Vendo",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Shaman"
+    ]
+   },
+   "why": "Rise of the Vendo (city epic 3, level 15) for Shaman: reward lv46928"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Vendo Vendetta",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "Asbjom",
+    "Description": "The vendo herald [Asbjom] stands on the snowy peaks above the Vendo Caverns, <Player>.",
+    "SourceName": "",
+    "SourceText": "Kill Asbjom on the peaks north-east of the Vendo Caverns. Mind his bears.|",
+    "StepType": "0|5",
+    "StepText": "Kill Asbjom on the snowy peaks north-east of the Vendo Caverns.|Return to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|",
+    "AdvanceText": "|",
+    "TargetName": "Asbjom;100|Visindakona Guri;101",
+    "TargetText": "The albino herald falls. Tell Guri.|",
+    "CollectItemTemplate": "|",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0",
+    "RewardXP": "0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46889",
+    "FinishText": "The herald is silenced, <Player>. Take this cloak.",
+    "QuestDependency": "Rise of the Vendo",
+    "AllowedClasses": [
+     "Skald"
+    ]
+   },
+   "unless": {
+    "Name": "Vendo Vendetta",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Skald"
+    ]
+   },
+   "why": "Vendo Vendetta (city epic 4, level 20) for Skald: reward lv46889"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Vendo Vendetta",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "Asbjom",
+    "Description": "The vendo herald [Asbjom] stands on the snowy peaks above the Vendo Caverns, <Player>.",
+    "SourceName": "",
+    "SourceText": "Kill Asbjom on the peaks north-east of the Vendo Caverns. Mind his bears.|",
+    "StepType": "0|5",
+    "StepText": "Kill Asbjom on the snowy peaks north-east of the Vendo Caverns.|Return to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|",
+    "AdvanceText": "|",
+    "TargetName": "Asbjom;100|Visindakona Guri;101",
+    "TargetText": "The albino herald falls. Tell Guri.|",
+    "CollectItemTemplate": "|",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0",
+    "RewardXP": "0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46857",
+    "FinishText": "The herald is silenced, <Player>. Take this cloak.",
+    "QuestDependency": "Rise of the Vendo",
+    "AllowedClasses": [
+     "Shadowblade"
+    ]
+   },
+   "unless": {
+    "Name": "Vendo Vendetta",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Shadowblade"
+    ]
+   },
+   "why": "Vendo Vendetta (city epic 4, level 20) for Shadowblade: reward lv46857"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Vendo Vendetta",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "Asbjom",
+    "Description": "The vendo herald [Asbjom] stands on the snowy peaks above the Vendo Caverns, <Player>.",
+    "SourceName": "",
+    "SourceText": "Kill Asbjom on the peaks north-east of the Vendo Caverns. Mind his bears.|",
+    "StepType": "0|5",
+    "StepText": "Kill Asbjom on the snowy peaks north-east of the Vendo Caverns.|Return to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|",
+    "AdvanceText": "|",
+    "TargetName": "Asbjom;100|Visindakona Guri;101",
+    "TargetText": "The albino herald falls. Tell Guri.|",
+    "CollectItemTemplate": "|",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0",
+    "RewardXP": "0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46905",
+    "FinishText": "The herald is silenced, <Player>. Take this cloak.",
+    "QuestDependency": "Rise of the Vendo",
+    "AllowedClasses": [
+     "Healer"
+    ]
+   },
+   "unless": {
+    "Name": "Vendo Vendetta",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Healer"
+    ]
+   },
+   "why": "Vendo Vendetta (city epic 4, level 20) for Healer: reward lv46905"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Vendo Vendetta",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "Asbjom",
+    "Description": "The vendo herald [Asbjom] stands on the snowy peaks above the Vendo Caverns, <Player>.",
+    "SourceName": "",
+    "SourceText": "Kill Asbjom on the peaks north-east of the Vendo Caverns. Mind his bears.|",
+    "StepType": "0|5",
+    "StepText": "Kill Asbjom on the snowy peaks north-east of the Vendo Caverns.|Return to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|",
+    "AdvanceText": "|",
+    "TargetName": "Asbjom;100|Visindakona Guri;101",
+    "TargetText": "The albino herald falls. Tell Guri.|",
+    "CollectItemTemplate": "|",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0",
+    "RewardXP": "0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46929",
+    "FinishText": "The herald is silenced, <Player>. Take this cloak.",
+    "QuestDependency": "Rise of the Vendo",
+    "AllowedClasses": [
+     "Shaman"
+    ]
+   },
+   "unless": {
+    "Name": "Vendo Vendetta",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Shaman"
+    ]
+   },
+   "why": "Vendo Vendetta (city epic 4, level 20) for Shaman: reward lv46929"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Vendo Vengeance",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "vengeance",
+    "Description": "The vendo want [vengeance] for their herald, <Player>. They will strike Fort Veldon.",
+    "SourceName": "",
+    "SourceText": "Go to Fort Veldon and warn Hunter Ketilsson. Bring friends.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Find Hunter Ketilsson at Fort Veldon.|Defend Fort Veldon from the vendo raiders.|Defend Fort Veldon from the vendo raiders.|Kill the last vendo raider.|Speak to Hunter Ketilsson.|Bring Skelder's name to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Hunter Ketilsson;100|vendo raider;100|vendo raider;100|vendo raider;100|Hunter Ketilsson;100|Visindakona Guri;101",
+    "TargetText": "Raiders! Here they come!|One raider falls.|Another raider falls.|The last raider falls. Speak to Ketilsson.|One of them screamed a name as he died: Skelder. Tell Guri.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46890",
+    "FinishText": "Skelder. Their shaman. We will deal with him, <Player>. Take this ring.",
+    "QuestDependency": "Vendo Vendetta",
+    "AllowedClasses": [
+     "Skald"
+    ]
+   },
+   "unless": {
+    "Name": "Vendo Vengeance",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Skald"
+    ]
+   },
+   "why": "Vendo Vengeance (city epic 5, level 25) for Skald: reward lv46890"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Vendo Vengeance",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "vengeance",
+    "Description": "The vendo want [vengeance] for their herald, <Player>. They will strike Fort Veldon.",
+    "SourceName": "",
+    "SourceText": "Go to Fort Veldon and warn Hunter Ketilsson. Bring friends.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Find Hunter Ketilsson at Fort Veldon.|Defend Fort Veldon from the vendo raiders.|Defend Fort Veldon from the vendo raiders.|Kill the last vendo raider.|Speak to Hunter Ketilsson.|Bring Skelder's name to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Hunter Ketilsson;100|vendo raider;100|vendo raider;100|vendo raider;100|Hunter Ketilsson;100|Visindakona Guri;101",
+    "TargetText": "Raiders! Here they come!|One raider falls.|Another raider falls.|The last raider falls. Speak to Ketilsson.|One of them screamed a name as he died: Skelder. Tell Guri.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46858",
+    "FinishText": "Skelder. Their shaman. We will deal with him, <Player>. Take this ring.",
+    "QuestDependency": "Vendo Vendetta",
+    "AllowedClasses": [
+     "Shadowblade"
+    ]
+   },
+   "unless": {
+    "Name": "Vendo Vengeance",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Shadowblade"
+    ]
+   },
+   "why": "Vendo Vengeance (city epic 5, level 25) for Shadowblade: reward lv46858"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Vendo Vengeance",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "vengeance",
+    "Description": "The vendo want [vengeance] for their herald, <Player>. They will strike Fort Veldon.",
+    "SourceName": "",
+    "SourceText": "Go to Fort Veldon and warn Hunter Ketilsson. Bring friends.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Find Hunter Ketilsson at Fort Veldon.|Defend Fort Veldon from the vendo raiders.|Defend Fort Veldon from the vendo raiders.|Kill the last vendo raider.|Speak to Hunter Ketilsson.|Bring Skelder's name to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Hunter Ketilsson;100|vendo raider;100|vendo raider;100|vendo raider;100|Hunter Ketilsson;100|Visindakona Guri;101",
+    "TargetText": "Raiders! Here they come!|One raider falls.|Another raider falls.|The last raider falls. Speak to Ketilsson.|One of them screamed a name as he died: Skelder. Tell Guri.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46906",
+    "FinishText": "Skelder. Their shaman. We will deal with him, <Player>. Take this ring.",
+    "QuestDependency": "Vendo Vendetta",
+    "AllowedClasses": [
+     "Healer"
+    ]
+   },
+   "unless": {
+    "Name": "Vendo Vengeance",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Healer"
+    ]
+   },
+   "why": "Vendo Vengeance (city epic 5, level 25) for Healer: reward lv46906"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Vendo Vengeance",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "vengeance",
+    "Description": "The vendo want [vengeance] for their herald, <Player>. They will strike Fort Veldon.",
+    "SourceName": "",
+    "SourceText": "Go to Fort Veldon and warn Hunter Ketilsson. Bring friends.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Find Hunter Ketilsson at Fort Veldon.|Defend Fort Veldon from the vendo raiders.|Defend Fort Veldon from the vendo raiders.|Kill the last vendo raider.|Speak to Hunter Ketilsson.|Bring Skelder's name to Visindakona Guri in Jordheim.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Hunter Ketilsson;100|vendo raider;100|vendo raider;100|vendo raider;100|Hunter Ketilsson;100|Visindakona Guri;101",
+    "TargetText": "Raiders! Here they come!|One raider falls.|Another raider falls.|The last raider falls. Speak to Ketilsson.|One of them screamed a name as he died: Skelder. Tell Guri.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46930",
+    "FinishText": "Skelder. Their shaman. We will deal with him, <Player>. Take this ring.",
+    "QuestDependency": "Vendo Vendetta",
+    "AllowedClasses": [
+     "Shaman"
+    ]
+   },
+   "unless": {
+    "Name": "Vendo Vengeance",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Shaman"
+    ]
+   },
+   "why": "Vendo Vengeance (city epic 5, level 25) for Shaman: reward lv46930"
+  }
+ ]
+}

@@ -1,0 +1,939 @@
+{
+ "about": "Midgard city epics 1-5 from Visindakona Sigyn for Spiritmaster, Bonedancer, Warlock: Stone of the Visindakona, Dark Spy Revelation, The Hunt for Nymvayas, Svartalf Subterfuge, Svartalf Suppression. Visindakona Sigyn placed in Jordheim's Temple of the Aesir; the missing contacts and foes placed as plain NPCs; quest items added. Chapter 6 needs an instance and is not here. DR-659 / D8.",
+ "issue": "DR-659",
+ "edits": [
+  {
+   "recipe": "item",
+   "id": "dr_epic_dark_gem",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Dark Gem"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_idora_crystal",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Scrying Crystal"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_nymvayas_journal",
+   "like": "cq_ajniollia_s_scrolls",
+   "name": "Nymvayas's Journal"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_coded_message",
+   "like": "cq_aegan_s_letter",
+   "name": "Coded Message"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_invasion_plans",
+   "like": "cq_ajniollia_s_scrolls",
+   "name": "Svartalf Invasion Plans"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Gythja of Eir",
+   "name": "Visindakona Sigyn",
+   "level": 60,
+   "at": [
+    101,
+    31763,
+    34836,
+    8031,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 16,
+    "AggroLevel": 0,
+    "Guild": "Temple of the Aesir"
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Barkeep Kaari",
+   "name": "troll fisherman",
+   "level": 30,
+   "at": [
+    151,
+    288300,
+    354800,
+    3507,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 16,
+    "AggroLevel": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "yellowed skeleton",
+   "name": "restless skeleton",
+   "level": 6,
+   "at": [
+    151,
+    291775,
+    357700,
+    3866,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "svartalf guard",
+   "name": "Nymvayas's guard",
+   "level": 11,
+   "at": [
+    100,
+    767100,
+    722600,
+    4685,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "svartalf guard",
+   "name": "Nymvayas's guard",
+   "level": 11,
+   "at": [
+    100,
+    767400,
+    722600,
+    4685,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Olgara",
+   "name": "Mapmaker Salevia",
+   "level": 40,
+   "at": [
+    100,
+    749950,
+    814100,
+    4408,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 16,
+    "AggroLevel": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "svartalf guard",
+   "name": "Nymvayas",
+   "level": 17,
+   "at": [
+    100,
+    744943,
+    845000,
+    4717,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "fallen troll",
+   "name": "Troll Fen Warden",
+   "level": 21,
+   "at": [
+    100,
+    732400,
+    861800,
+    8729,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "fallen troll",
+   "name": "Troll Fen Warden",
+   "level": 21,
+   "at": [
+    100,
+    732700,
+    861800,
+    8729,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "fallen troll",
+   "name": "Troll Fen Warden",
+   "level": 21,
+   "at": [
+    100,
+    732550,
+    862000,
+    8729,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "svartalf outcast",
+   "name": "Svartalf dissident",
+   "level": 26,
+   "at": [
+    100,
+    755250,
+    850800,
+    4513,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "svartalf outcast",
+   "name": "Svartalf dissident",
+   "level": 26,
+   "at": [
+    100,
+    755550,
+    850800,
+    4513,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "svartalf outcast",
+   "name": "Svartalf dissident",
+   "level": 26,
+   "at": [
+    100,
+    755250,
+    851050,
+    4513,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "svartalf outcast",
+   "name": "Svartalf dissident",
+   "level": 26,
+   "at": [
+    100,
+    755550,
+    851050,
+    4513,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Stone of the Visindakona",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "stone",
+    "Description": "<Player>, a dark [stone] has surfaced in Aegirhamn, and the dead walk near it.",
+    "SourceName": "",
+    "SourceText": "A troll fisherman by the water in Aegirhamn saw where it went. Ask him.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find the troll fisherman by the water in Aegirhamn.|Kill the restless skeleton south of Aegirhamn.|Bring the dark gem to Visindakona Sigyn in Jordheim.|Speak with Visindakona Sigyn again.",
+    "StepItemTemplates": "|dr_epic_dark_gem||",
+    "AdvanceText": "|||",
+    "TargetName": "troll fisherman;151|restless skeleton;151|Visindakona Sigyn;101|Visindakona Sigyn;101",
+    "TargetText": "Stone? A skeleton carries it, south of town. It will not rest while it holds the thing.|The skeleton crumbles, and a dark gem rolls from its ribs.|A svartalf focus stone. Someone is watching us. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_dark_gem|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46830",
+    "FinishText": "You have done well, <Player>. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Spiritmaster"
+    ]
+   },
+   "unless": {
+    "Name": "Stone of the Visindakona",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Spiritmaster"
+    ]
+   },
+   "why": "Stone of the Visindakona (city epic 1, level 5) for Spiritmaster: reward lv46830"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Stone of the Visindakona",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "stone",
+    "Description": "<Player>, a dark [stone] has surfaced in Aegirhamn, and the dead walk near it.",
+    "SourceName": "",
+    "SourceText": "A troll fisherman by the water in Aegirhamn saw where it went. Ask him.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find the troll fisherman by the water in Aegirhamn.|Kill the restless skeleton south of Aegirhamn.|Bring the dark gem to Visindakona Sigyn in Jordheim.|Speak with Visindakona Sigyn again.",
+    "StepItemTemplates": "|dr_epic_dark_gem||",
+    "AdvanceText": "|||",
+    "TargetName": "troll fisherman;151|restless skeleton;151|Visindakona Sigyn;101|Visindakona Sigyn;101",
+    "TargetText": "Stone? A skeleton carries it, south of town. It will not rest while it holds the thing.|The skeleton crumbles, and a dark gem rolls from its ribs.|A svartalf focus stone. Someone is watching us. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_dark_gem|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46838",
+    "FinishText": "You have done well, <Player>. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Bonedancer"
+    ]
+   },
+   "unless": {
+    "Name": "Stone of the Visindakona",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Bonedancer"
+    ]
+   },
+   "why": "Stone of the Visindakona (city epic 1, level 5) for Bonedancer: reward lv46838"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Stone of the Visindakona",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "stone",
+    "Description": "<Player>, a dark [stone] has surfaced in Aegirhamn, and the dead walk near it.",
+    "SourceName": "",
+    "SourceText": "A troll fisherman by the water in Aegirhamn saw where it went. Ask him.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find the troll fisherman by the water in Aegirhamn.|Kill the restless skeleton south of Aegirhamn.|Bring the dark gem to Visindakona Sigyn in Jordheim.|Speak with Visindakona Sigyn again.",
+    "StepItemTemplates": "|dr_epic_dark_gem||",
+    "AdvanceText": "|||",
+    "TargetName": "troll fisherman;151|restless skeleton;151|Visindakona Sigyn;101|Visindakona Sigyn;101",
+    "TargetText": "Stone? A skeleton carries it, south of town. It will not rest while it holds the thing.|The skeleton crumbles, and a dark gem rolls from its ribs.|A svartalf focus stone. Someone is watching us. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_dark_gem|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46918",
+    "FinishText": "You have done well, <Player>. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Warlock"
+    ]
+   },
+   "unless": {
+    "Name": "Stone of the Visindakona",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Warlock"
+    ]
+   },
+   "why": "Stone of the Visindakona (city epic 1, level 5) for Warlock: reward lv46918"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Dark Spy Revelation",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "spy",
+    "Description": "A svartalf [spy] walks the Vale of Mularn dressed as a traveling merchant, <Player>.",
+    "SourceName": "SEARCH;3;You hold up the scrying crystal.;100;767265;722433;500;5",
+    "SourceText": "Find the traveling merchant in the south-west of the Vale of Mularn, then ask Scryer Idora for a crystal to unmask him.|||||",
+    "StepType": "4|4|8|0|0|5",
+    "StepText": "Find the traveling merchant in the south-west of the Vale of Mularn.|Ask Scryer Idora in the tower uphill to the north-east for a scrying crystal.|Return to the traveling merchant and /search with the scrying crystal.|The merchant's face ripples into a svartalf's: Nymvayas! He vanishes, and two guards leap at you. Kill Nymvayas's guards.|Kill the second guard.|Return to Visindakona Sigyn in Jordheim.",
+    "StepItemTemplates": "|dr_epic_idora_crystal||||",
+    "AdvanceText": "|||||",
+    "TargetName": "traveling merchant;100|Scryer Idora;100||Nymvayas's guard;100|Nymvayas's guard;100|Visindakona Sigyn;101",
+    "TargetText": "Buying? No? Then move along, friend.|Hold this crystal near him and /search; his true face will show.||One guard falls.|Both guards are dead. Nymvayas got away. Tell Sigyn.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46831",
+    "FinishText": "Nymvayas. Now we know his name, <Player>. Take this belt.",
+    "QuestDependency": "Stone of the Visindakona",
+    "AllowedClasses": [
+     "Spiritmaster"
+    ]
+   },
+   "unless": {
+    "Name": "Dark Spy Revelation",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Spiritmaster"
+    ]
+   },
+   "why": "Dark Spy Revelation (city epic 2, level 10) for Spiritmaster: reward lv46831"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Dark Spy Revelation",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "spy",
+    "Description": "A svartalf [spy] walks the Vale of Mularn dressed as a traveling merchant, <Player>.",
+    "SourceName": "SEARCH;3;You hold up the scrying crystal.;100;767265;722433;500;5",
+    "SourceText": "Find the traveling merchant in the south-west of the Vale of Mularn, then ask Scryer Idora for a crystal to unmask him.|||||",
+    "StepType": "4|4|8|0|0|5",
+    "StepText": "Find the traveling merchant in the south-west of the Vale of Mularn.|Ask Scryer Idora in the tower uphill to the north-east for a scrying crystal.|Return to the traveling merchant and /search with the scrying crystal.|The merchant's face ripples into a svartalf's: Nymvayas! He vanishes, and two guards leap at you. Kill Nymvayas's guards.|Kill the second guard.|Return to Visindakona Sigyn in Jordheim.",
+    "StepItemTemplates": "|dr_epic_idora_crystal||||",
+    "AdvanceText": "|||||",
+    "TargetName": "traveling merchant;100|Scryer Idora;100||Nymvayas's guard;100|Nymvayas's guard;100|Visindakona Sigyn;101",
+    "TargetText": "Buying? No? Then move along, friend.|Hold this crystal near him and /search; his true face will show.||One guard falls.|Both guards are dead. Nymvayas got away. Tell Sigyn.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46839",
+    "FinishText": "Nymvayas. Now we know his name, <Player>. Take this belt.",
+    "QuestDependency": "Stone of the Visindakona",
+    "AllowedClasses": [
+     "Bonedancer"
+    ]
+   },
+   "unless": {
+    "Name": "Dark Spy Revelation",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Bonedancer"
+    ]
+   },
+   "why": "Dark Spy Revelation (city epic 2, level 10) for Bonedancer: reward lv46839"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Dark Spy Revelation",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "spy",
+    "Description": "A svartalf [spy] walks the Vale of Mularn dressed as a traveling merchant, <Player>.",
+    "SourceName": "SEARCH;3;You hold up the scrying crystal.;100;767265;722433;500;5",
+    "SourceText": "Find the traveling merchant in the south-west of the Vale of Mularn, then ask Scryer Idora for a crystal to unmask him.|||||",
+    "StepType": "4|4|8|0|0|5",
+    "StepText": "Find the traveling merchant in the south-west of the Vale of Mularn.|Ask Scryer Idora in the tower uphill to the north-east for a scrying crystal.|Return to the traveling merchant and /search with the scrying crystal.|The merchant's face ripples into a svartalf's: Nymvayas! He vanishes, and two guards leap at you. Kill Nymvayas's guards.|Kill the second guard.|Return to Visindakona Sigyn in Jordheim.",
+    "StepItemTemplates": "|dr_epic_idora_crystal||||",
+    "AdvanceText": "|||||",
+    "TargetName": "traveling merchant;100|Scryer Idora;100||Nymvayas's guard;100|Nymvayas's guard;100|Visindakona Sigyn;101",
+    "TargetText": "Buying? No? Then move along, friend.|Hold this crystal near him and /search; his true face will show.||One guard falls.|Both guards are dead. Nymvayas got away. Tell Sigyn.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46919",
+    "FinishText": "Nymvayas. Now we know his name, <Player>. Take this belt.",
+    "QuestDependency": "Stone of the Visindakona",
+    "AllowedClasses": [
+     "Warlock"
+    ]
+   },
+   "unless": {
+    "Name": "Dark Spy Revelation",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Warlock"
+    ]
+   },
+   "why": "Dark Spy Revelation (city epic 2, level 10) for Warlock: reward lv46919"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Hunt for Nymvayas",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "hunt",
+    "Description": "Nymvayas has fled to Gotar, <Player>. Will you join the [hunt]?",
+    "SourceName": "",
+    "SourceText": "Thora in Huginfel knows who maps the svartalf lands. Start with her.||||",
+    "StepType": "4|4|0|2|5",
+    "StepText": "Find Thora in Huginfel.|Find Mapmaker Salevia at Fort Atla.|Kill Nymvayas in the svartalf fort in Gotar and take his journal.|Bring Nymvayas's journal to Visindakona Sigyn.|Speak with Visindakona Sigyn again.",
+    "StepItemTemplates": "||dr_epic_nymvayas_journal||",
+    "AdvanceText": "||||",
+    "TargetName": "Thora;100|Mapmaker Salevia;100|Nymvayas;100|Visindakona Sigyn;101|Visindakona Sigyn;101",
+    "TargetText": "You want Mapmaker Salevia at Fort Atla, behind the stable master's hut.|Nymvayas? He hides in the svartalf fort east of here. Mind the guards.|Nymvayas falls, his journal clutched to his chest.|He answered to someone called Svaldifari. Speak with me again.|",
+    "CollectItemTemplate": "|||dr_epic_nymvayas_journal|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46832",
+    "FinishText": "The hunt is over, <Player>. Take this bracer.",
+    "QuestDependency": "Dark Spy Revelation",
+    "AllowedClasses": [
+     "Spiritmaster"
+    ]
+   },
+   "unless": {
+    "Name": "The Hunt for Nymvayas",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Spiritmaster"
+    ]
+   },
+   "why": "The Hunt for Nymvayas (city epic 3, level 15) for Spiritmaster: reward lv46832"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Hunt for Nymvayas",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "hunt",
+    "Description": "Nymvayas has fled to Gotar, <Player>. Will you join the [hunt]?",
+    "SourceName": "",
+    "SourceText": "Thora in Huginfel knows who maps the svartalf lands. Start with her.||||",
+    "StepType": "4|4|0|2|5",
+    "StepText": "Find Thora in Huginfel.|Find Mapmaker Salevia at Fort Atla.|Kill Nymvayas in the svartalf fort in Gotar and take his journal.|Bring Nymvayas's journal to Visindakona Sigyn.|Speak with Visindakona Sigyn again.",
+    "StepItemTemplates": "||dr_epic_nymvayas_journal||",
+    "AdvanceText": "||||",
+    "TargetName": "Thora;100|Mapmaker Salevia;100|Nymvayas;100|Visindakona Sigyn;101|Visindakona Sigyn;101",
+    "TargetText": "You want Mapmaker Salevia at Fort Atla, behind the stable master's hut.|Nymvayas? He hides in the svartalf fort east of here. Mind the guards.|Nymvayas falls, his journal clutched to his chest.|He answered to someone called Svaldifari. Speak with me again.|",
+    "CollectItemTemplate": "|||dr_epic_nymvayas_journal|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46840",
+    "FinishText": "The hunt is over, <Player>. Take this bracer.",
+    "QuestDependency": "Dark Spy Revelation",
+    "AllowedClasses": [
+     "Bonedancer"
+    ]
+   },
+   "unless": {
+    "Name": "The Hunt for Nymvayas",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Bonedancer"
+    ]
+   },
+   "why": "The Hunt for Nymvayas (city epic 3, level 15) for Bonedancer: reward lv46840"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Hunt for Nymvayas",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "hunt",
+    "Description": "Nymvayas has fled to Gotar, <Player>. Will you join the [hunt]?",
+    "SourceName": "",
+    "SourceText": "Thora in Huginfel knows who maps the svartalf lands. Start with her.||||",
+    "StepType": "4|4|0|2|5",
+    "StepText": "Find Thora in Huginfel.|Find Mapmaker Salevia at Fort Atla.|Kill Nymvayas in the svartalf fort in Gotar and take his journal.|Bring Nymvayas's journal to Visindakona Sigyn.|Speak with Visindakona Sigyn again.",
+    "StepItemTemplates": "||dr_epic_nymvayas_journal||",
+    "AdvanceText": "||||",
+    "TargetName": "Thora;100|Mapmaker Salevia;100|Nymvayas;100|Visindakona Sigyn;101|Visindakona Sigyn;101",
+    "TargetText": "You want Mapmaker Salevia at Fort Atla, behind the stable master's hut.|Nymvayas? He hides in the svartalf fort east of here. Mind the guards.|Nymvayas falls, his journal clutched to his chest.|He answered to someone called Svaldifari. Speak with me again.|",
+    "CollectItemTemplate": "|||dr_epic_nymvayas_journal|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46920",
+    "FinishText": "The hunt is over, <Player>. Take this bracer.",
+    "QuestDependency": "Dark Spy Revelation",
+    "AllowedClasses": [
+     "Warlock"
+    ]
+   },
+   "unless": {
+    "Name": "The Hunt for Nymvayas",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Warlock"
+    ]
+   },
+   "why": "The Hunt for Nymvayas (city epic 3, level 15) for Warlock: reward lv46920"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Svartalf Subterfuge",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "Svaldifari",
+    "Description": "[Svaldifari] in Gotar was Nymvayas's master, <Player>. Or so he wants us to believe.",
+    "SourceName": "",
+    "SourceText": "Find Svaldifari on the snowy peak above the lake in Gotar and talk to him.||||||",
+    "StepType": "4|0|0|0|4|2|5",
+    "StepText": "Find Svaldifari on the snowy peak above the lake in Gotar.|Defend Svaldifari against the Troll Fen Wardens.|Defend Svaldifari against the Troll Fen Wardens.|Kill the last Troll Fen Warden.|Speak to Svaldifari again.|Bring the coded message to Visindakona Sigyn.|Speak with Visindakona Sigyn again.",
+    "StepItemTemplates": "||||dr_epic_coded_message||",
+    "AdvanceText": "||||||",
+    "TargetName": "Svaldifari;100|Troll Fen Warden;100|Troll Fen Warden;100|Troll Fen Warden;100|Svaldifari;100|Visindakona Sigyn;101|Visindakona Sigyn;101",
+    "TargetText": "Midgard's spy? Prove it. The trolls who guard the fens want me dead. Help me!|One warden falls.|Another warden falls.|The last warden falls. Speak to Svaldifari.|You saved me. Take this message to Sigyn.|Dissidents. Speak with me again.|",
+    "CollectItemTemplate": "|||||dr_epic_coded_message|",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46833",
+    "FinishText": "A friend among the svartalf, <Player>. Who would have thought? Wear this.",
+    "QuestDependency": "The Hunt for Nymvayas",
+    "AllowedClasses": [
+     "Spiritmaster"
+    ]
+   },
+   "unless": {
+    "Name": "Svartalf Subterfuge",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Spiritmaster"
+    ]
+   },
+   "why": "Svartalf Subterfuge (city epic 4, level 20) for Spiritmaster: reward lv46833"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Svartalf Subterfuge",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "Svaldifari",
+    "Description": "[Svaldifari] in Gotar was Nymvayas's master, <Player>. Or so he wants us to believe.",
+    "SourceName": "",
+    "SourceText": "Find Svaldifari on the snowy peak above the lake in Gotar and talk to him.||||||",
+    "StepType": "4|0|0|0|4|2|5",
+    "StepText": "Find Svaldifari on the snowy peak above the lake in Gotar.|Defend Svaldifari against the Troll Fen Wardens.|Defend Svaldifari against the Troll Fen Wardens.|Kill the last Troll Fen Warden.|Speak to Svaldifari again.|Bring the coded message to Visindakona Sigyn.|Speak with Visindakona Sigyn again.",
+    "StepItemTemplates": "||||dr_epic_coded_message||",
+    "AdvanceText": "||||||",
+    "TargetName": "Svaldifari;100|Troll Fen Warden;100|Troll Fen Warden;100|Troll Fen Warden;100|Svaldifari;100|Visindakona Sigyn;101|Visindakona Sigyn;101",
+    "TargetText": "Midgard's spy? Prove it. The trolls who guard the fens want me dead. Help me!|One warden falls.|Another warden falls.|The last warden falls. Speak to Svaldifari.|You saved me. Take this message to Sigyn.|Dissidents. Speak with me again.|",
+    "CollectItemTemplate": "|||||dr_epic_coded_message|",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46841",
+    "FinishText": "A friend among the svartalf, <Player>. Who would have thought? Wear this.",
+    "QuestDependency": "The Hunt for Nymvayas",
+    "AllowedClasses": [
+     "Bonedancer"
+    ]
+   },
+   "unless": {
+    "Name": "Svartalf Subterfuge",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Bonedancer"
+    ]
+   },
+   "why": "Svartalf Subterfuge (city epic 4, level 20) for Bonedancer: reward lv46841"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Svartalf Subterfuge",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "Svaldifari",
+    "Description": "[Svaldifari] in Gotar was Nymvayas's master, <Player>. Or so he wants us to believe.",
+    "SourceName": "",
+    "SourceText": "Find Svaldifari on the snowy peak above the lake in Gotar and talk to him.||||||",
+    "StepType": "4|0|0|0|4|2|5",
+    "StepText": "Find Svaldifari on the snowy peak above the lake in Gotar.|Defend Svaldifari against the Troll Fen Wardens.|Defend Svaldifari against the Troll Fen Wardens.|Kill the last Troll Fen Warden.|Speak to Svaldifari again.|Bring the coded message to Visindakona Sigyn.|Speak with Visindakona Sigyn again.",
+    "StepItemTemplates": "||||dr_epic_coded_message||",
+    "AdvanceText": "||||||",
+    "TargetName": "Svaldifari;100|Troll Fen Warden;100|Troll Fen Warden;100|Troll Fen Warden;100|Svaldifari;100|Visindakona Sigyn;101|Visindakona Sigyn;101",
+    "TargetText": "Midgard's spy? Prove it. The trolls who guard the fens want me dead. Help me!|One warden falls.|Another warden falls.|The last warden falls. Speak to Svaldifari.|You saved me. Take this message to Sigyn.|Dissidents. Speak with me again.|",
+    "CollectItemTemplate": "|||||dr_epic_coded_message|",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46921",
+    "FinishText": "A friend among the svartalf, <Player>. Who would have thought? Wear this.",
+    "QuestDependency": "The Hunt for Nymvayas",
+    "AllowedClasses": [
+     "Warlock"
+    ]
+   },
+   "unless": {
+    "Name": "Svartalf Subterfuge",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Warlock"
+    ]
+   },
+   "why": "Svartalf Subterfuge (city epic 4, level 20) for Warlock: reward lv46921"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Svartalf Suppression",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "dissidents",
+    "Description": "Four svartalf [dissidents] carry plans to invade Midgard, <Player>.",
+    "SourceName": "",
+    "SourceText": "They meet near the outcast camp in Gotar. Kill all four and bring me their plans.|||||",
+    "StepType": "0|0|0|0|2|5",
+    "StepText": "Kill the svartalf dissidents near the outcast camp in Gotar.|Kill the svartalf dissidents.|Kill the svartalf dissidents.|Kill the last dissident.|Bring the invasion plans to Visindakona Sigyn.|Speak with Visindakona Sigyn again.",
+    "StepItemTemplates": "|||dr_epic_invasion_plans||",
+    "AdvanceText": "|||||",
+    "TargetName": "Svartalf dissident;100|Svartalf dissident;100|Svartalf dissident;100|Svartalf dissident;100|Visindakona Sigyn;101|Visindakona Sigyn;101",
+    "TargetText": "One dissident falls. Three remain.|Two remain.|One remains.|The last dissident falls, and you take the invasion plans.|Freyvid's hand is in this. Speak with me again.|",
+    "CollectItemTemplate": "||||dr_epic_invasion_plans|",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46834",
+    "FinishText": "The invasion will not come, <Player>. Take this ring.",
+    "QuestDependency": "Svartalf Subterfuge",
+    "AllowedClasses": [
+     "Spiritmaster"
+    ]
+   },
+   "unless": {
+    "Name": "Svartalf Suppression",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Spiritmaster"
+    ]
+   },
+   "why": "Svartalf Suppression (city epic 5, level 25) for Spiritmaster: reward lv46834"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Svartalf Suppression",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "dissidents",
+    "Description": "Four svartalf [dissidents] carry plans to invade Midgard, <Player>.",
+    "SourceName": "",
+    "SourceText": "They meet near the outcast camp in Gotar. Kill all four and bring me their plans.|||||",
+    "StepType": "0|0|0|0|2|5",
+    "StepText": "Kill the svartalf dissidents near the outcast camp in Gotar.|Kill the svartalf dissidents.|Kill the svartalf dissidents.|Kill the last dissident.|Bring the invasion plans to Visindakona Sigyn.|Speak with Visindakona Sigyn again.",
+    "StepItemTemplates": "|||dr_epic_invasion_plans||",
+    "AdvanceText": "|||||",
+    "TargetName": "Svartalf dissident;100|Svartalf dissident;100|Svartalf dissident;100|Svartalf dissident;100|Visindakona Sigyn;101|Visindakona Sigyn;101",
+    "TargetText": "One dissident falls. Three remain.|Two remain.|One remains.|The last dissident falls, and you take the invasion plans.|Freyvid's hand is in this. Speak with me again.|",
+    "CollectItemTemplate": "||||dr_epic_invasion_plans|",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46842",
+    "FinishText": "The invasion will not come, <Player>. Take this ring.",
+    "QuestDependency": "Svartalf Subterfuge",
+    "AllowedClasses": [
+     "Bonedancer"
+    ]
+   },
+   "unless": {
+    "Name": "Svartalf Suppression",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Bonedancer"
+    ]
+   },
+   "why": "Svartalf Suppression (city epic 5, level 25) for Bonedancer: reward lv46842"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Svartalf Suppression",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "dissidents",
+    "Description": "Four svartalf [dissidents] carry plans to invade Midgard, <Player>.",
+    "SourceName": "",
+    "SourceText": "They meet near the outcast camp in Gotar. Kill all four and bring me their plans.|||||",
+    "StepType": "0|0|0|0|2|5",
+    "StepText": "Kill the svartalf dissidents near the outcast camp in Gotar.|Kill the svartalf dissidents.|Kill the svartalf dissidents.|Kill the last dissident.|Bring the invasion plans to Visindakona Sigyn.|Speak with Visindakona Sigyn again.",
+    "StepItemTemplates": "|||dr_epic_invasion_plans||",
+    "AdvanceText": "|||||",
+    "TargetName": "Svartalf dissident;100|Svartalf dissident;100|Svartalf dissident;100|Svartalf dissident;100|Visindakona Sigyn;101|Visindakona Sigyn;101",
+    "TargetText": "One dissident falls. Three remain.|Two remain.|One remains.|The last dissident falls, and you take the invasion plans.|Freyvid's hand is in this. Speak with me again.|",
+    "CollectItemTemplate": "||||dr_epic_invasion_plans|",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46922",
+    "FinishText": "The invasion will not come, <Player>. Take this ring.",
+    "QuestDependency": "Svartalf Subterfuge",
+    "AllowedClasses": [
+     "Warlock"
+    ]
+   },
+   "unless": {
+    "Name": "Svartalf Suppression",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Warlock"
+    ]
+   },
+   "why": "Svartalf Suppression (city epic 5, level 25) for Warlock: reward lv46922"
+  }
+ ]
+}
