@@ -48,6 +48,7 @@
     "ClassType": "DOL.GS.GameNPC",
     "ItemsListTemplateID": null,
     "NPCTemplateID": -1,
+    "Brain": "",
     "Flags": 16,
     "AggroLevel": 0,
     "Guild": "Path of Harmony"
@@ -69,6 +70,7 @@
     "ClassType": "DOL.GS.GameNPC",
     "ItemsListTemplateID": null,
     "NPCTemplateID": -1,
+    "Brain": "",
     "Flags": 16,
     "AggroLevel": 0,
     "Realm": 3
@@ -83,13 +85,14 @@
     200,
     305650,
     477642,
-    5157,
+    5249,
     0
    ],
    "set": {
     "ClassType": "DOL.GS.GameNPC",
     "ItemsListTemplateID": null,
     "NPCTemplateID": -1,
+    "Brain": "",
     "Flags": 0,
     "AggroLevel": 100,
     "AggroRange": 400,
@@ -98,7 +101,7 @@
   },
   {
    "recipe": "spawn",
-   "like": "druid",
+   "like": "siabra enchanter",
    "name": "Draoi Dorcha acolyte",
    "level": 16,
    "at": [
@@ -112,6 +115,7 @@
     "ClassType": "DOL.GS.GameNPC",
     "ItemsListTemplateID": null,
     "NPCTemplateID": -1,
+    "Brain": "",
     "Flags": 0,
     "AggroLevel": 100,
     "AggroRange": 400,
@@ -120,7 +124,7 @@
   },
   {
    "recipe": "spawn",
-   "like": "druid",
+   "like": "siabra enchanter",
    "name": "Draoi Dorcha acolyte",
    "level": 16,
    "at": [
@@ -134,6 +138,7 @@
     "ClassType": "DOL.GS.GameNPC",
     "ItemsListTemplateID": null,
     "NPCTemplateID": -1,
+    "Brain": "",
     "Flags": 0,
     "AggroLevel": 100,
     "AggroRange": 400,
@@ -156,6 +161,7 @@
     "ClassType": "DOL.GS.GameNPC",
     "ItemsListTemplateID": null,
     "NPCTemplateID": -1,
+    "Brain": "",
     "Flags": 0,
     "AggroLevel": 100,
     "AggroRange": 400,
@@ -171,13 +177,14 @@
     200,
     316520,
     624150,
-    5089,
+    4929,
     0
    ],
    "set": {
     "ClassType": "DOL.GS.GameNPC",
     "ItemsListTemplateID": null,
     "NPCTemplateID": -1,
+    "Brain": "",
     "Flags": 0,
     "AggroLevel": 100,
     "AggroRange": 400,

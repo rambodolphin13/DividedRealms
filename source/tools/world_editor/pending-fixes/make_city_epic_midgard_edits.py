@@ -25,7 +25,7 @@ from make_city_epic_amren_edits import DELIVER, FINISH, INTERACT, KILL, SEARCH, 
 
 DATE = "2026-12-20"
 XP = [5120, 61440, 409600, 1966080, 5779914]
-PLAIN = {"ClassType": "DOL.GS.GameNPC", "ItemsListTemplateID": None, "NPCTemplateID": -1}
+PLAIN = {"ClassType": "DOL.GS.GameNPC", "ItemsListTemplateID": None, "NPCTemplateID": -1, "Brain": ""}
 
 
 def giver(name):
@@ -71,7 +71,7 @@ SIV_PATH = {
         foe("blodfelag svard", "Muspel", (100, 795600, 708500, 4761), 6),
         foe("rabid wolfhound", "messenger hound", (100, 742914, 750744, 4610), 10),
         foe("blodfelag dreng", "Bjorgnerfell", (100, 760140, 751569, 4623), 12),
-        friendly("Garon", "Siegloden", (100, 724900, 761731, 4584), 40),
+        friendly("Garon", "Siegloden", (100, 724900, 761731, 4813), 40),
         friendly("Olgara", "Varn", (100, 710083, 781606, 4713), 45),
         friendly("blodfelag dreng", "Banished Blodfelag", (100, 691308, 770527, 5696), 18, Realm=2),
         foe("blodfelag wolfwarrior", "Blodvakt", (100, 847600, 651684, 9262), 26),
@@ -158,15 +158,15 @@ MAGNA_PATH = {
               ("dr_epic_windjammer_draught", "cq_ebony_fellwood_heart", "Draught of Unseelie Dread")],
     "spawns": [
         foe("tomte thug", "The Shadow", (100, 770600, 756050, 4600), 6),
-        foe("tomte pillager", "tomte invader", (100, 722200, 758289, 4544), 11),
+        foe("tomte pillager", "tomte invader", (100, 722200, 758289, 4609), 11),
         foe("tomte pillager", "tomte invader", (100, 722450, 758289, 4544), 11),
         foe("tomte pillager", "tomte invader", (100, 722325, 758500, 4544), 11),
         foe("tomte skirmisher", "Tomte Sergeant", (100, 755810, 792500, 4649), 16),
         friendly("Val", "Viking Windjammer", (100, 736167, 790930, 4767), 45),
-        foe("tomte aggressor", "Admiral Maeto", (100, 742270, 784500, 4600), 22),
-        foe("tomte aggressor", "potentate guard", (100, 779100, 787618, 4614), 26),
-        foe("tomte aggressor", "potentate guard", (100, 779400, 787618, 4614), 26),
-        foe("tomte aggressor", "Potentate Matillo", (100, 779256, 787800, 4614), 27),
+        foe("tomte aggressor", "Admiral Maeto", (100, 742270, 784500, 4494), 22),
+        foe("tomte aggressor", "potentate guard", (100, 779100, 787618, 4485), 26),
+        foe("tomte aggressor", "potentate guard", (100, 779400, 787618, 4356), 26),
+        foe("tomte aggressor", "Potentate Matillo", (100, 779256, 787800, 4360), 27),
     ],
     "chapters": [
         ch(0, "Vision of the Visindakona", "services",
@@ -229,7 +229,7 @@ MAGNA_PATH = {
 # ---------------------------------------------------------------- Sigyn
 SIGYN = giver("Visindakona Sigyn")
 SIGYN_PATH = {
-    "key": "sigyn", "giver": "Visindakona Sigyn", "at": (101, 31763, 34836, 8031),
+    "key": "sigyn", "giver": "Visindakona Sigyn", "at": (101, 31943, 34674, 8031),
     "rewards": {
         "Spiritmaster": ["lv46830", "lv46831", "lv46832", "lv46833", "lv46834"],
         "Bonedancer":   ["lv46838", "lv46839", "lv46840", "lv46841", "lv46842"],
@@ -242,7 +242,7 @@ SIGYN_PATH = {
               ("dr_epic_invasion_plans", "cq_ajniollia_s_scrolls", "Svartalf Invasion Plans")],
     "spawns": [
         friendly("Barkeep Kaari", "troll fisherman", (151, 288300, 354800, 3507), 30),
-        foe("yellowed skeleton", "restless skeleton", (151, 291775, 357700, 3866), 6),
+        foe("yellowed skeleton", "restless skeleton", (151, 291775, 357700, 3311), 6),
         foe("svartalf guard", "Nymvayas's guard", (100, 767100, 722600, 4685), 11),
         foe("svartalf guard", "Nymvayas's guard", (100, 767400, 722600, 4685), 11),
         friendly("Olgara", "Mapmaker Salevia", (100, 749950, 814100, 4408), 40),
@@ -336,9 +336,9 @@ GURI_PATH = {
               ("dr_epic_kelbjorn_journal", "cq_ajniollia_s_scrolls", "Kelbjorn's Journal")],
     "spawns": [
         friendly("Aegan", "Rielder", (100, 804300, 723900, 4680), 40),
-        foe("vendo bone-collector", "vendo bone carrier", (100, 796676, 696300, 4924), 6),
+        foe("vendo bone-collector", "vendo bone carrier", (100, 796676, 696300, 4999), 6),
         foe("Scout Haurg", "Scout Igbror", (100, 795046, 676917, 5280), 9),
-        foe("vendo bone-collector", "Kelbjorn's killer", (100, 797187, 688800, 5286), 16),
+        foe("vendo bone-collector", "Kelbjorn's killer", (100, 797187, 688800, 5186), 16),
         friendly("Sydney", "Hunter Ketilsson", (100, 798200, 676200, 5772), 40),
         foe("vendo warrior", "vendo raider", (100, 797700, 676300, 5772), 26),
         foe("vendo warrior", "vendo raider", (100, 797700, 676600, 5772), 26),

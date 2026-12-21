@@ -30,6 +30,7 @@
     "ClassType": "DOL.GS.GameNPC",
     "ItemsListTemplateID": null,
     "NPCTemplateID": -1,
+    "Brain": "",
     "Flags": 16,
     "AggroLevel": 0,
     "Guild": "Temple of the Aesir"
@@ -51,6 +52,7 @@
     "ClassType": "DOL.GS.GameNPC",
     "ItemsListTemplateID": null,
     "NPCTemplateID": -1,
+    "Brain": "",
     "Flags": 16,
     "AggroLevel": 0
    }
@@ -64,13 +66,14 @@
     100,
     796676,
     696300,
-    4924,
+    4999,
     0
    ],
    "set": {
     "ClassType": "DOL.GS.GameNPC",
     "ItemsListTemplateID": null,
     "NPCTemplateID": -1,
+    "Brain": "",
     "Flags": 0,
     "AggroLevel": 100,
     "AggroRange": 400,
@@ -93,6 +96,7 @@
     "ClassType": "DOL.GS.GameNPC",
     "ItemsListTemplateID": null,
     "NPCTemplateID": -1,
+    "Brain": "",
     "Flags": 0,
     "AggroLevel": 100,
     "AggroRange": 400,
@@ -108,13 +112,14 @@
     100,
     797187,
     688800,
-    5286,
+    5186,
     0
    ],
    "set": {
     "ClassType": "DOL.GS.GameNPC",
     "ItemsListTemplateID": null,
     "NPCTemplateID": -1,
+    "Brain": "",
     "Flags": 0,
     "AggroLevel": 100,
     "AggroRange": 400,
@@ -137,6 +142,7 @@
     "ClassType": "DOL.GS.GameNPC",
     "ItemsListTemplateID": null,
     "NPCTemplateID": -1,
+    "Brain": "",
     "Flags": 16,
     "AggroLevel": 0
    }
@@ -157,6 +163,7 @@
     "ClassType": "DOL.GS.GameNPC",
     "ItemsListTemplateID": null,
     "NPCTemplateID": -1,
+    "Brain": "",
     "Flags": 0,
     "AggroLevel": 100,
     "AggroRange": 400,
@@ -179,6 +186,7 @@
     "ClassType": "DOL.GS.GameNPC",
     "ItemsListTemplateID": null,
     "NPCTemplateID": -1,
+    "Brain": "",
     "Flags": 0,
     "AggroLevel": 100,
     "AggroRange": 400,
@@ -201,6 +209,7 @@
     "ClassType": "DOL.GS.GameNPC",
     "ItemsListTemplateID": null,
     "NPCTemplateID": -1,
+    "Brain": "",
     "Flags": 0,
     "AggroLevel": 100,
     "AggroRange": 400,

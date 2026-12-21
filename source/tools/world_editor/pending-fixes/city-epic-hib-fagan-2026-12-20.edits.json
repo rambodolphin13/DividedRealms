@@ -48,6 +48,7 @@
     "ClassType": "DOL.GS.GameNPC",
     "ItemsListTemplateID": null,
     "NPCTemplateID": -1,
+    "Brain": "",
     "Flags": 0,
     "AggroLevel": 100,
     "AggroRange": 400,

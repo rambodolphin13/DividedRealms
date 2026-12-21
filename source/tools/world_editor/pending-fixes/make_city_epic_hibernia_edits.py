@@ -54,11 +54,11 @@ TORRANCE_PATH = {
               ("dr_epic_irewood_branch", "cq_ebony_fellwood_heart", "Irewood Branch")],
     "spawns": [
         friendly("Kaylee", "Aibhaill Treesworn", (200, 304950, 477642, 5157), 40, Realm=3),
-        foe("young irewood", "Huathe", (200, 305650, 477642, 5157), 11),
-        foe("druid", "Draoi Dorcha acolyte", (200, 332398, 551049, 5295), 16),
-        foe("druid", "Draoi Dorcha acolyte", (200, 332398, 551249, 5295), 16),
+        foe("young irewood", "Huathe", (200, 305650, 477642, 5249), 11),
+        foe("siabra enchanter", "Draoi Dorcha acolyte", (200, 332398, 551049, 5295), 16),
+        foe("siabra enchanter", "Draoi Dorcha acolyte", (200, 332398, 551249, 5295), 16),
         foe("wrath sprite", "Filimenth", (200, 285411, 469402, 5251), 21),
-        foe("grovewood", "Guardian of the Grove", (200, 316520, 624150, 5089), 26),
+        foe("grovewood", "Guardian of the Grove", (200, 316520, 624150, 4929), 26),
     ],
     "chapters": [
         ch(0, "Echoes of Cad Goddeau", "history",
