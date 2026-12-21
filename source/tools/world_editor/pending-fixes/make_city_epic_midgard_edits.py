@@ -252,7 +252,7 @@ SIGYN_PATH = {
         foe("fallen troll", "Troll Fen Warden", (100, 732550, 862000, 8729), 21),
         foe("svartalf outcast", "Svartalf dissident", (100, 755400, 850800, 4513), 26),
         foe("svartalf outcast", "Svartalf dissident", (100, 756300, 850800, 4513), 26),
-        foe("svartalf outcast", "Svartalf dissident", (100, 755400, 851700, 4513), 26),
+        foe("svartalf outcast", "Svartalf dissident", (100, 755400, 851700, 4365), 26),
         foe("svartalf outcast", "Svartalf dissident", (100, 754500, 850800, 4513), 26),
     ],
     "chapters": [
