@@ -1,0 +1,788 @@
+{
+ "about": "Hibernia city epics 1-5 from Druid Torrance for Blademaster, Druid, Mentalist: Echoes of Cad Goddeau, The Apple's Kiss, Return of the Draoi Dorcha, Ley Line Legerdemain, Breaking the Seal. Druid Torrance placed; the missing contacts and foes placed as plain NPCs; quest items added. Chapter 6 needs an instance and is not here. DR-659 / D8.",
+ "issue": "DR-659",
+ "edits": [
+  {
+   "recipe": "item",
+   "id": "dr_epic_irewood_seedling",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Irewood Seedling"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_apple_wand",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Apple Wand"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_corrupted_heartwood",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Corrupted Heartwood"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_ritual_implements",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Draoi Dorcha Ritual Implements"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_irewood_branch",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Irewood Branch"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Lovernios",
+   "name": "Druid Torrance",
+   "level": 60,
+   "at": [
+    201,
+    34857,
+    32150,
+    8000,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 16,
+    "AggroLevel": 0,
+    "Guild": "Path of Harmony"
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Kaylee",
+   "name": "Aibhaill Treesworn",
+   "level": 40,
+   "at": [
+    200,
+    304950,
+    477642,
+    5157,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 16,
+    "AggroLevel": 0,
+    "Realm": 3
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "young irewood",
+   "name": "Huathe",
+   "level": 11,
+   "at": [
+    200,
+    305650,
+    477642,
+    5157,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "druid",
+   "name": "Draoi Dorcha acolyte",
+   "level": 16,
+   "at": [
+    200,
+    332398,
+    551049,
+    5295,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "druid",
+   "name": "Draoi Dorcha acolyte",
+   "level": 16,
+   "at": [
+    200,
+    332398,
+    551249,
+    5295,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "wrath sprite",
+   "name": "Filimenth",
+   "level": 21,
+   "at": [
+    200,
+    285411,
+    469402,
+    5251,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "grovewood",
+   "name": "Guardian of the Grove",
+   "level": 26,
+   "at": [
+    200,
+    316520,
+    624150,
+    5089,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Echoes of Cad Goddeau",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "history",
+    "Description": "<Player>, the [history] of Cad Goddeau is waking in the trees again. Will you hear it?",
+    "SourceName": "",
+    "SourceText": "Bow to Lovernios in the gardens behind Alainn Cuir first; the Path of Harmony keeps the old songs.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Lovernios in the gardens behind Alainn Cuir.|Find the stirring Irewood Seedling in Connacht and take it.|Bring the Irewood Seedling to Druid Torrance in Tir na Nog.|Speak with Druid Torrance again.",
+    "StepItemTemplates": "|dr_epic_irewood_seedling||",
+    "AdvanceText": "|||",
+    "TargetName": "Lovernios;201|Irewood Seedling;200|Druid Torrance;201|Druid Torrance;201",
+    "TargetText": "Torrance sent you. North-east of Mag Mell an Irewood Seedling has stirred. Bring it to him before it grows.|The seedling stills, and you lift it from the earth.|The trees remember Cad Goddeau, <Player>, the battle where trees fought. Some change is irrevocable. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_irewood_seedling|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46749",
+    "FinishText": "Remember what the trees remember, <Player>. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Blademaster"
+    ]
+   },
+   "unless": {
+    "Name": "Echoes of Cad Goddeau",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Blademaster"
+    ]
+   },
+   "why": "Echoes of Cad Goddeau (city epic 1, level 5) for Blademaster: reward lv46749"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Echoes of Cad Goddeau",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "history",
+    "Description": "<Player>, the [history] of Cad Goddeau is waking in the trees again. Will you hear it?",
+    "SourceName": "",
+    "SourceText": "Bow to Lovernios in the gardens behind Alainn Cuir first; the Path of Harmony keeps the old songs.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Lovernios in the gardens behind Alainn Cuir.|Find the stirring Irewood Seedling in Connacht and take it.|Bring the Irewood Seedling to Druid Torrance in Tir na Nog.|Speak with Druid Torrance again.",
+    "StepItemTemplates": "|dr_epic_irewood_seedling||",
+    "AdvanceText": "|||",
+    "TargetName": "Lovernios;201|Irewood Seedling;200|Druid Torrance;201|Druid Torrance;201",
+    "TargetText": "Torrance sent you. North-east of Mag Mell an Irewood Seedling has stirred. Bring it to him before it grows.|The seedling stills, and you lift it from the earth.|The trees remember Cad Goddeau, <Player>, the battle where trees fought. Some change is irrevocable. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_irewood_seedling|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46781",
+    "FinishText": "Remember what the trees remember, <Player>. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Druid"
+    ]
+   },
+   "unless": {
+    "Name": "Echoes of Cad Goddeau",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Druid"
+    ]
+   },
+   "why": "Echoes of Cad Goddeau (city epic 1, level 5) for Druid: reward lv46781"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Echoes of Cad Goddeau",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "history",
+    "Description": "<Player>, the [history] of Cad Goddeau is waking in the trees again. Will you hear it?",
+    "SourceName": "",
+    "SourceText": "Bow to Lovernios in the gardens behind Alainn Cuir first; the Path of Harmony keeps the old songs.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Lovernios in the gardens behind Alainn Cuir.|Find the stirring Irewood Seedling in Connacht and take it.|Bring the Irewood Seedling to Druid Torrance in Tir na Nog.|Speak with Druid Torrance again.",
+    "StepItemTemplates": "|dr_epic_irewood_seedling||",
+    "AdvanceText": "|||",
+    "TargetName": "Lovernios;201|Irewood Seedling;200|Druid Torrance;201|Druid Torrance;201",
+    "TargetText": "Torrance sent you. North-east of Mag Mell an Irewood Seedling has stirred. Bring it to him before it grows.|The seedling stills, and you lift it from the earth.|The trees remember Cad Goddeau, <Player>, the battle where trees fought. Some change is irrevocable. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_irewood_seedling|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46701",
+    "FinishText": "Remember what the trees remember, <Player>. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Mentalist"
+    ]
+   },
+   "unless": {
+    "Name": "Echoes of Cad Goddeau",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Mentalist"
+    ]
+   },
+   "why": "Echoes of Cad Goddeau (city epic 1, level 5) for Mentalist: reward lv46701"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Apple's Kiss",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "apple",
+    "Description": "One of the old trees has gone bad, <Player>. The [apple] wand will find it.",
+    "SourceName": "SEARCH;2;You raise the apple wand to the rough bark.;200;304950;477642;500;5",
+    "SourceText": "Aibhaill Treesworn walks among the redwoods west of the road in Connacht. She keeps the apple wand.||||",
+    "StepType": "4|8|0|2|5",
+    "StepText": "Find Aibhaill Treesworn among the redwoods in Connacht.|Search the rough-barked trees beside Aibhaill with the apple wand (/search).|The wand glows, and a tree tears itself from the ground: Huathe! Destroy Huathe, the corrupted tree.|Bring the corrupted heartwood to Druid Torrance.|Speak with Druid Torrance again.",
+    "StepItemTemplates": "dr_epic_apple_wand||dr_epic_corrupted_heartwood||",
+    "AdvanceText": "||||",
+    "TargetName": "Aibhaill Treesworn;200||Huathe;200|Druid Torrance;201|Druid Torrance;201",
+    "TargetText": "Take the apple wand. Where the bark is rough, /search with it, and the rotten one will show itself.||Huathe falls. Its heartwood is black.|Corrupted from within. This is druid work, and not ours. Speak with me again.|",
+    "CollectItemTemplate": "|||dr_epic_corrupted_heartwood|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46750",
+    "FinishText": "Someone is poisoning the groves, <Player>. Wear this belt.",
+    "QuestDependency": "Echoes of Cad Goddeau",
+    "AllowedClasses": [
+     "Blademaster"
+    ]
+   },
+   "unless": {
+    "Name": "The Apple's Kiss",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Blademaster"
+    ]
+   },
+   "why": "The Apple's Kiss (city epic 2, level 10) for Blademaster: reward lv46750"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Apple's Kiss",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "apple",
+    "Description": "One of the old trees has gone bad, <Player>. The [apple] wand will find it.",
+    "SourceName": "SEARCH;2;You raise the apple wand to the rough bark.;200;304950;477642;500;5",
+    "SourceText": "Aibhaill Treesworn walks among the redwoods west of the road in Connacht. She keeps the apple wand.||||",
+    "StepType": "4|8|0|2|5",
+    "StepText": "Find Aibhaill Treesworn among the redwoods in Connacht.|Search the rough-barked trees beside Aibhaill with the apple wand (/search).|The wand glows, and a tree tears itself from the ground: Huathe! Destroy Huathe, the corrupted tree.|Bring the corrupted heartwood to Druid Torrance.|Speak with Druid Torrance again.",
+    "StepItemTemplates": "dr_epic_apple_wand||dr_epic_corrupted_heartwood||",
+    "AdvanceText": "||||",
+    "TargetName": "Aibhaill Treesworn;200||Huathe;200|Druid Torrance;201|Druid Torrance;201",
+    "TargetText": "Take the apple wand. Where the bark is rough, /search with it, and the rotten one will show itself.||Huathe falls. Its heartwood is black.|Corrupted from within. This is druid work, and not ours. Speak with me again.|",
+    "CollectItemTemplate": "|||dr_epic_corrupted_heartwood|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46782",
+    "FinishText": "Someone is poisoning the groves, <Player>. Wear this belt.",
+    "QuestDependency": "Echoes of Cad Goddeau",
+    "AllowedClasses": [
+     "Druid"
+    ]
+   },
+   "unless": {
+    "Name": "The Apple's Kiss",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Druid"
+    ]
+   },
+   "why": "The Apple's Kiss (city epic 2, level 10) for Druid: reward lv46782"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Apple's Kiss",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "apple",
+    "Description": "One of the old trees has gone bad, <Player>. The [apple] wand will find it.",
+    "SourceName": "SEARCH;2;You raise the apple wand to the rough bark.;200;304950;477642;500;5",
+    "SourceText": "Aibhaill Treesworn walks among the redwoods west of the road in Connacht. She keeps the apple wand.||||",
+    "StepType": "4|8|0|2|5",
+    "StepText": "Find Aibhaill Treesworn among the redwoods in Connacht.|Search the rough-barked trees beside Aibhaill with the apple wand (/search).|The wand glows, and a tree tears itself from the ground: Huathe! Destroy Huathe, the corrupted tree.|Bring the corrupted heartwood to Druid Torrance.|Speak with Druid Torrance again.",
+    "StepItemTemplates": "dr_epic_apple_wand||dr_epic_corrupted_heartwood||",
+    "AdvanceText": "||||",
+    "TargetName": "Aibhaill Treesworn;200||Huathe;200|Druid Torrance;201|Druid Torrance;201",
+    "TargetText": "Take the apple wand. Where the bark is rough, /search with it, and the rotten one will show itself.||Huathe falls. Its heartwood is black.|Corrupted from within. This is druid work, and not ours. Speak with me again.|",
+    "CollectItemTemplate": "|||dr_epic_corrupted_heartwood|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46702",
+    "FinishText": "Someone is poisoning the groves, <Player>. Wear this belt.",
+    "QuestDependency": "Echoes of Cad Goddeau",
+    "AllowedClasses": [
+     "Mentalist"
+    ]
+   },
+   "unless": {
+    "Name": "The Apple's Kiss",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Mentalist"
+    ]
+   },
+   "why": "The Apple's Kiss (city epic 2, level 10) for Mentalist: reward lv46702"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Return of the Draoi Dorcha",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "cult",
+    "Description": "A [cult] of dark druids, the Draoi Dorcha, has returned, <Player>.",
+    "SourceName": "SEARCH;1;You crouch by the cold fire and wait.;200;331698;551049;500;5",
+    "SourceText": "Their camp lies west of Ardagh in the Silvermine Mountains. Wait there for the two who come to tend it.|||||",
+    "StepType": "8|0|0|2|4|5",
+    "StepText": "Go to the Draoi Dorcha camp west of Ardagh and /search it.|Footsteps from the south-east: two robed druids come to tend the fire. Kill the Draoi Dorcha acolytes.|Kill the second acolyte.|Bring the ritual implements to Druid Torrance.|Visit the Old Hermit in his tent south of Brynach.|Report to Druid Torrance in Tir na Nog.",
+    "StepItemTemplates": "||dr_epic_ritual_implements|||",
+    "AdvanceText": "|||||",
+    "TargetName": "|Draoi Dorcha acolyte;200|Draoi Dorcha acolyte;200|Druid Torrance;201|Old Hermit;200|Druid Torrance;201",
+    "TargetText": "|One acolyte falls.|The second acolyte falls, and you gather their ritual implements.|These are older than I feared. The hermit south of Brynach knows the cult. Ask him.|The Draoi Dorcha? They bind the ley lines to feed their grove. Tell Torrance.|",
+    "CollectItemTemplate": "|||dr_epic_ritual_implements||",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46751",
+    "FinishText": "They feed on the ley lines. Take this bracer, <Player>.",
+    "QuestDependency": "The Apple's Kiss",
+    "AllowedClasses": [
+     "Blademaster"
+    ]
+   },
+   "unless": {
+    "Name": "Return of the Draoi Dorcha",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Blademaster"
+    ]
+   },
+   "why": "Return of the Draoi Dorcha (city epic 3, level 15) for Blademaster: reward lv46751"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Return of the Draoi Dorcha",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "cult",
+    "Description": "A [cult] of dark druids, the Draoi Dorcha, has returned, <Player>.",
+    "SourceName": "SEARCH;1;You crouch by the cold fire and wait.;200;331698;551049;500;5",
+    "SourceText": "Their camp lies west of Ardagh in the Silvermine Mountains. Wait there for the two who come to tend it.|||||",
+    "StepType": "8|0|0|2|4|5",
+    "StepText": "Go to the Draoi Dorcha camp west of Ardagh and /search it.|Footsteps from the south-east: two robed druids come to tend the fire. Kill the Draoi Dorcha acolytes.|Kill the second acolyte.|Bring the ritual implements to Druid Torrance.|Visit the Old Hermit in his tent south of Brynach.|Report to Druid Torrance in Tir na Nog.",
+    "StepItemTemplates": "||dr_epic_ritual_implements|||",
+    "AdvanceText": "|||||",
+    "TargetName": "|Draoi Dorcha acolyte;200|Draoi Dorcha acolyte;200|Druid Torrance;201|Old Hermit;200|Druid Torrance;201",
+    "TargetText": "|One acolyte falls.|The second acolyte falls, and you gather their ritual implements.|These are older than I feared. The hermit south of Brynach knows the cult. Ask him.|The Draoi Dorcha? They bind the ley lines to feed their grove. Tell Torrance.|",
+    "CollectItemTemplate": "|||dr_epic_ritual_implements||",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46783",
+    "FinishText": "They feed on the ley lines. Take this bracer, <Player>.",
+    "QuestDependency": "The Apple's Kiss",
+    "AllowedClasses": [
+     "Druid"
+    ]
+   },
+   "unless": {
+    "Name": "Return of the Draoi Dorcha",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Druid"
+    ]
+   },
+   "why": "Return of the Draoi Dorcha (city epic 3, level 15) for Druid: reward lv46783"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Return of the Draoi Dorcha",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "cult",
+    "Description": "A [cult] of dark druids, the Draoi Dorcha, has returned, <Player>.",
+    "SourceName": "SEARCH;1;You crouch by the cold fire and wait.;200;331698;551049;500;5",
+    "SourceText": "Their camp lies west of Ardagh in the Silvermine Mountains. Wait there for the two who come to tend it.|||||",
+    "StepType": "8|0|0|2|4|5",
+    "StepText": "Go to the Draoi Dorcha camp west of Ardagh and /search it.|Footsteps from the south-east: two robed druids come to tend the fire. Kill the Draoi Dorcha acolytes.|Kill the second acolyte.|Bring the ritual implements to Druid Torrance.|Visit the Old Hermit in his tent south of Brynach.|Report to Druid Torrance in Tir na Nog.",
+    "StepItemTemplates": "||dr_epic_ritual_implements|||",
+    "AdvanceText": "|||||",
+    "TargetName": "|Draoi Dorcha acolyte;200|Draoi Dorcha acolyte;200|Druid Torrance;201|Old Hermit;200|Druid Torrance;201",
+    "TargetText": "|One acolyte falls.|The second acolyte falls, and you gather their ritual implements.|These are older than I feared. The hermit south of Brynach knows the cult. Ask him.|The Draoi Dorcha? They bind the ley lines to feed their grove. Tell Torrance.|",
+    "CollectItemTemplate": "|||dr_epic_ritual_implements||",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46703",
+    "FinishText": "They feed on the ley lines. Take this bracer, <Player>.",
+    "QuestDependency": "The Apple's Kiss",
+    "AllowedClasses": [
+     "Mentalist"
+    ]
+   },
+   "unless": {
+    "Name": "Return of the Draoi Dorcha",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Mentalist"
+    ]
+   },
+   "why": "Return of the Draoi Dorcha (city epic 3, level 15) for Mentalist: reward lv46703"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Ley Line Legerdemain",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "ley lines",
+    "Description": "We must follow the [ley lines] to the Draoi Dorcha's hidden grove, <Player>.",
+    "SourceName": "",
+    "SourceText": "Cathbad in Howth has studied the lines. Start with him.||||",
+    "StepType": "4|0|4|4|5",
+    "StepText": "Ask Cathbad in Howth about the Draoi Dorcha stronghold.|Go to the withered grove at the Cliffs of Moher border and defeat Filimenth.|Ask the demi-fey to trace the ley lines.|Return to Cathbad in Howth.|Return to Druid Torrance in Tir na Nog.",
+    "StepItemTemplates": "||||",
+    "AdvanceText": "||||",
+    "TargetName": "Cathbad;200|Filimenth;200|demi-fey;200|Cathbad;200|Druid Torrance;201",
+    "TargetText": "The lines cross at a withered grove near the Cliffs of Moher. A demi-fey lives there, guarded by Filimenth.|Filimenth falls, and the demi-fey creeps out to look at you.|The lines run south, to a grove of dead trees west of the Howth road. That is where they hide.|A dead grove. Of course. Tell Torrance.|",
+    "CollectItemTemplate": "||||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46752",
+    "FinishText": "Now we know where they hide, <Player>. Take this cloak.",
+    "QuestDependency": "Return of the Draoi Dorcha",
+    "AllowedClasses": [
+     "Blademaster"
+    ]
+   },
+   "unless": {
+    "Name": "Ley Line Legerdemain",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Blademaster"
+    ]
+   },
+   "why": "Ley Line Legerdemain (city epic 4, level 20) for Blademaster: reward lv46752"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Ley Line Legerdemain",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "ley lines",
+    "Description": "We must follow the [ley lines] to the Draoi Dorcha's hidden grove, <Player>.",
+    "SourceName": "",
+    "SourceText": "Cathbad in Howth has studied the lines. Start with him.||||",
+    "StepType": "4|0|4|4|5",
+    "StepText": "Ask Cathbad in Howth about the Draoi Dorcha stronghold.|Go to the withered grove at the Cliffs of Moher border and defeat Filimenth.|Ask the demi-fey to trace the ley lines.|Return to Cathbad in Howth.|Return to Druid Torrance in Tir na Nog.",
+    "StepItemTemplates": "||||",
+    "AdvanceText": "||||",
+    "TargetName": "Cathbad;200|Filimenth;200|demi-fey;200|Cathbad;200|Druid Torrance;201",
+    "TargetText": "The lines cross at a withered grove near the Cliffs of Moher. A demi-fey lives there, guarded by Filimenth.|Filimenth falls, and the demi-fey creeps out to look at you.|The lines run south, to a grove of dead trees west of the Howth road. That is where they hide.|A dead grove. Of course. Tell Torrance.|",
+    "CollectItemTemplate": "||||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46784",
+    "FinishText": "Now we know where they hide, <Player>. Take this cloak.",
+    "QuestDependency": "Return of the Draoi Dorcha",
+    "AllowedClasses": [
+     "Druid"
+    ]
+   },
+   "unless": {
+    "Name": "Ley Line Legerdemain",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Druid"
+    ]
+   },
+   "why": "Ley Line Legerdemain (city epic 4, level 20) for Druid: reward lv46784"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Ley Line Legerdemain",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "ley lines",
+    "Description": "We must follow the [ley lines] to the Draoi Dorcha's hidden grove, <Player>.",
+    "SourceName": "",
+    "SourceText": "Cathbad in Howth has studied the lines. Start with him.||||",
+    "StepType": "4|0|4|4|5",
+    "StepText": "Ask Cathbad in Howth about the Draoi Dorcha stronghold.|Go to the withered grove at the Cliffs of Moher border and defeat Filimenth.|Ask the demi-fey to trace the ley lines.|Return to Cathbad in Howth.|Return to Druid Torrance in Tir na Nog.",
+    "StepItemTemplates": "||||",
+    "AdvanceText": "||||",
+    "TargetName": "Cathbad;200|Filimenth;200|demi-fey;200|Cathbad;200|Druid Torrance;201",
+    "TargetText": "The lines cross at a withered grove near the Cliffs of Moher. A demi-fey lives there, guarded by Filimenth.|Filimenth falls, and the demi-fey creeps out to look at you.|The lines run south, to a grove of dead trees west of the Howth road. That is where they hide.|A dead grove. Of course. Tell Torrance.|",
+    "CollectItemTemplate": "||||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46704",
+    "FinishText": "Now we know where they hide, <Player>. Take this cloak.",
+    "QuestDependency": "Return of the Draoi Dorcha",
+    "AllowedClasses": [
+     "Mentalist"
+    ]
+   },
+   "unless": {
+    "Name": "Ley Line Legerdemain",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Mentalist"
+    ]
+   },
+   "why": "Ley Line Legerdemain (city epic 4, level 20) for Mentalist: reward lv46704"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Breaking the Seal",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "seal",
+    "Description": "The dead grove is sealed, <Player>. An irewood branch can break the [seal].",
+    "SourceName": "SEARCH;3;You hold Torrance's bundle to the dead trees.;200;315820;624150;500;5",
+    "SourceText": "Cut a branch from an irewood sapling in the south, then bring it to me.||||",
+    "StepType": "0|2|8|0|5",
+    "StepText": "Kill an irewood sapling in the south and take a branch.|Bring the irewood branch to Druid Torrance.|Go to the dead-tree grove west of the Howth road and /search to break the seals.|The seals crack, and the Guardian of the Grove tears free of the earth! Defeat the Guardian of the Grove.|Return to Druid Torrance in Tir na Nog.",
+    "StepItemTemplates": "dr_epic_irewood_branch||||",
+    "AdvanceText": "||||",
+    "TargetName": "Irewood Sapling;200|Druid Torrance;201||Guardian of the Grove;200|Druid Torrance;201",
+    "TargetText": "The sapling falls, and you cut a living branch.|I have bound it into a bundle with my own charm. Take it to the dead-tree grove west of the Howth road and /search there.||The guardian falls. The way is open. Tell Torrance.|",
+    "CollectItemTemplate": "|dr_epic_irewood_branch|||",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46753",
+    "FinishText": "The seals are broken, <Player>. Take this ring.",
+    "QuestDependency": "Ley Line Legerdemain",
+    "AllowedClasses": [
+     "Blademaster"
+    ]
+   },
+   "unless": {
+    "Name": "Breaking the Seal",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Blademaster"
+    ]
+   },
+   "why": "Breaking the Seal (city epic 5, level 25) for Blademaster: reward lv46753"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Breaking the Seal",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "seal",
+    "Description": "The dead grove is sealed, <Player>. An irewood branch can break the [seal].",
+    "SourceName": "SEARCH;3;You hold Torrance's bundle to the dead trees.;200;315820;624150;500;5",
+    "SourceText": "Cut a branch from an irewood sapling in the south, then bring it to me.||||",
+    "StepType": "0|2|8|0|5",
+    "StepText": "Kill an irewood sapling in the south and take a branch.|Bring the irewood branch to Druid Torrance.|Go to the dead-tree grove west of the Howth road and /search to break the seals.|The seals crack, and the Guardian of the Grove tears free of the earth! Defeat the Guardian of the Grove.|Return to Druid Torrance in Tir na Nog.",
+    "StepItemTemplates": "dr_epic_irewood_branch||||",
+    "AdvanceText": "||||",
+    "TargetName": "Irewood Sapling;200|Druid Torrance;201||Guardian of the Grove;200|Druid Torrance;201",
+    "TargetText": "The sapling falls, and you cut a living branch.|I have bound it into a bundle with my own charm. Take it to the dead-tree grove west of the Howth road and /search there.||The guardian falls. The way is open. Tell Torrance.|",
+    "CollectItemTemplate": "|dr_epic_irewood_branch|||",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46785",
+    "FinishText": "The seals are broken, <Player>. Take this ring.",
+    "QuestDependency": "Ley Line Legerdemain",
+    "AllowedClasses": [
+     "Druid"
+    ]
+   },
+   "unless": {
+    "Name": "Breaking the Seal",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Druid"
+    ]
+   },
+   "why": "Breaking the Seal (city epic 5, level 25) for Druid: reward lv46785"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Breaking the Seal",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "seal",
+    "Description": "The dead grove is sealed, <Player>. An irewood branch can break the [seal].",
+    "SourceName": "SEARCH;3;You hold Torrance's bundle to the dead trees.;200;315820;624150;500;5",
+    "SourceText": "Cut a branch from an irewood sapling in the south, then bring it to me.||||",
+    "StepType": "0|2|8|0|5",
+    "StepText": "Kill an irewood sapling in the south and take a branch.|Bring the irewood branch to Druid Torrance.|Go to the dead-tree grove west of the Howth road and /search to break the seals.|The seals crack, and the Guardian of the Grove tears free of the earth! Defeat the Guardian of the Grove.|Return to Druid Torrance in Tir na Nog.",
+    "StepItemTemplates": "dr_epic_irewood_branch||||",
+    "AdvanceText": "||||",
+    "TargetName": "Irewood Sapling;200|Druid Torrance;201||Guardian of the Grove;200|Druid Torrance;201",
+    "TargetText": "The sapling falls, and you cut a living branch.|I have bound it into a bundle with my own charm. Take it to the dead-tree grove west of the Howth road and /search there.||The guardian falls. The way is open. Tell Torrance.|",
+    "CollectItemTemplate": "|dr_epic_irewood_branch|||",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46705",
+    "FinishText": "The seals are broken, <Player>. Take this ring.",
+    "QuestDependency": "Ley Line Legerdemain",
+    "AllowedClasses": [
+     "Mentalist"
+    ]
+   },
+   "unless": {
+    "Name": "Breaking the Seal",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Mentalist"
+    ]
+   },
+   "why": "Breaking the Seal (city epic 5, level 25) for Mentalist: reward lv46705"
+  }
+ ]
+}

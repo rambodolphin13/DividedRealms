@@ -1,0 +1,1076 @@
+{
+ "about": "Hibernia city epics 1-5 from Dian Cecht for Hero, Ranger, Warden, Eldritch, MaulerHib: The Hand of Nuada Airgedlamh, Argent Arrowheads, Sweating the Smith, Emancipation, Mining for Information. Dian Cecht placed; the missing contacts and foes placed as plain NPCs; quest items added. Chapter 6 needs an instance and is not here. DR-659 / D8.",
+ "issue": "DR-659",
+ "edits": [
+  {
+   "recipe": "item",
+   "id": "dr_epic_silver_nugget",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Silver Nugget"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_glowing_arrow",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Glowing Silver Arrow"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_dacyn_weapons",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Dacyn's Weapons"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_shackle_key",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Shackle Key"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_camlin_report",
+   "like": "cq_aegan_s_letter",
+   "name": "Overseer's Report"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_forged_report",
+   "like": "cq_aegan_s_letter",
+   "name": "Forged Report"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Greagoir",
+   "name": "Dian Cecht",
+   "level": 60,
+   "at": [
+    200,
+    349346,
+    491376,
+    5296,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 16,
+    "AggroLevel": 0,
+    "Guild": "Healer of the Tuatha",
+    "Realm": 3
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Greagoir",
+   "name": "Wounded Sentinel",
+   "level": 30,
+   "at": [
+    200,
+    340500,
+    490500,
+    5389,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 16,
+    "AggroLevel": 0,
+    "Realm": 3
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Champion Weaponsmith",
+   "name": "Goronwy",
+   "level": 18,
+   "at": [
+    200,
+    385854,
+    492486,
+    5200,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "mist wraith",
+   "name": "Goronwy's ghost",
+   "level": 18,
+   "at": [
+    200,
+    385654,
+    492486,
+    5200,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 16,
+    "AggroLevel": 0,
+    "Realm": 3
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "sheevra swordsman",
+   "name": "Sheevra slave guard",
+   "level": 21,
+   "at": [
+    200,
+    370339,
+    598752,
+    5201,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "sheevra swordsman",
+   "name": "Sheevra slave guard",
+   "level": 21,
+   "at": [
+    200,
+    370539,
+    598752,
+    5201,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "sheevra chieftain",
+   "name": "Sheevra Slave Master",
+   "level": 22,
+   "at": [
+    200,
+    370439,
+    599052,
+    5201,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Kaylee",
+   "name": "Hibernian prisoner",
+   "level": 15,
+   "at": [
+    200,
+    370239,
+    599052,
+    5201,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 16,
+    "AggroLevel": 0,
+    "Realm": 3
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "siabra",
+   "name": "Siabra Messenger",
+   "level": 25,
+   "at": [
+    200,
+    372584,
+    582068,
+    5220,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 16,
+    "AggroLevel": 0,
+    "Realm": 3
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Hand of Nuada Airgedlamh",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "silver",
+    "Description": "<Player>, I am making King Nuada a hand of [silver], and I need silver from the earth itself.",
+    "SourceName": "",
+    "SourceText": "The mudmen in the hills of Connacht carry nuggets in their bellies. Bring me one.||",
+    "StepType": "0|2|5",
+    "StepText": "Kill a mudman in Connacht and take its silver nugget.|Bring the silver nugget to Dian Cecht in Mag Mell.|Speak with Dian Cecht again.",
+    "StepItemTemplates": "dr_epic_silver_nugget||",
+    "AdvanceText": "||",
+    "TargetName": "Mudman;200|Dian Cecht;200|Dian Cecht;200",
+    "TargetText": "The mudman crumbles, leaving a silver nugget.|Pure silver. The hand will be fine work. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_silver_nugget|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46757",
+    "FinishText": "The king thanks you, <Player>, and so do I. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Hero"
+    ]
+   },
+   "unless": {
+    "Name": "The Hand of Nuada Airgedlamh",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Hero"
+    ]
+   },
+   "why": "The Hand of Nuada Airgedlamh (city epic 1, level 5) for Hero: reward lv46757"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Hand of Nuada Airgedlamh",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "silver",
+    "Description": "<Player>, I am making King Nuada a hand of [silver], and I need silver from the earth itself.",
+    "SourceName": "",
+    "SourceText": "The mudmen in the hills of Connacht carry nuggets in their bellies. Bring me one.||",
+    "StepType": "0|2|5",
+    "StepText": "Kill a mudman in Connacht and take its silver nugget.|Bring the silver nugget to Dian Cecht in Mag Mell.|Speak with Dian Cecht again.",
+    "StepItemTemplates": "dr_epic_silver_nugget||",
+    "AdvanceText": "||",
+    "TargetName": "Mudman;200|Dian Cecht;200|Dian Cecht;200",
+    "TargetText": "The mudman crumbles, leaving a silver nugget.|Pure silver. The hand will be fine work. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_silver_nugget|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46725",
+    "FinishText": "The king thanks you, <Player>, and so do I. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Ranger"
+    ]
+   },
+   "unless": {
+    "Name": "The Hand of Nuada Airgedlamh",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Ranger"
+    ]
+   },
+   "why": "The Hand of Nuada Airgedlamh (city epic 1, level 5) for Ranger: reward lv46725"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Hand of Nuada Airgedlamh",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "silver",
+    "Description": "<Player>, I am making King Nuada a hand of [silver], and I need silver from the earth itself.",
+    "SourceName": "",
+    "SourceText": "The mudmen in the hills of Connacht carry nuggets in their bellies. Bring me one.||",
+    "StepType": "0|2|5",
+    "StepText": "Kill a mudman in Connacht and take its silver nugget.|Bring the silver nugget to Dian Cecht in Mag Mell.|Speak with Dian Cecht again.",
+    "StepItemTemplates": "dr_epic_silver_nugget||",
+    "AdvanceText": "||",
+    "TargetName": "Mudman;200|Dian Cecht;200|Dian Cecht;200",
+    "TargetText": "The mudman crumbles, leaving a silver nugget.|Pure silver. The hand will be fine work. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_silver_nugget|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46773",
+    "FinishText": "The king thanks you, <Player>, and so do I. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Warden"
+    ]
+   },
+   "unless": {
+    "Name": "The Hand of Nuada Airgedlamh",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Warden"
+    ]
+   },
+   "why": "The Hand of Nuada Airgedlamh (city epic 1, level 5) for Warden: reward lv46773"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Hand of Nuada Airgedlamh",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "silver",
+    "Description": "<Player>, I am making King Nuada a hand of [silver], and I need silver from the earth itself.",
+    "SourceName": "",
+    "SourceText": "The mudmen in the hills of Connacht carry nuggets in their bellies. Bring me one.||",
+    "StepType": "0|2|5",
+    "StepText": "Kill a mudman in Connacht and take its silver nugget.|Bring the silver nugget to Dian Cecht in Mag Mell.|Speak with Dian Cecht again.",
+    "StepItemTemplates": "dr_epic_silver_nugget||",
+    "AdvanceText": "||",
+    "TargetName": "Mudman;200|Dian Cecht;200|Dian Cecht;200",
+    "TargetText": "The mudman crumbles, leaving a silver nugget.|Pure silver. The hand will be fine work. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_silver_nugget|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46717",
+    "FinishText": "The king thanks you, <Player>, and so do I. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Eldritch"
+    ]
+   },
+   "unless": {
+    "Name": "The Hand of Nuada Airgedlamh",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Eldritch"
+    ]
+   },
+   "why": "The Hand of Nuada Airgedlamh (city epic 1, level 5) for Eldritch: reward lv46717"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Hand of Nuada Airgedlamh",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "silver",
+    "Description": "<Player>, I am making King Nuada a hand of [silver], and I need silver from the earth itself.",
+    "SourceName": "",
+    "SourceText": "The mudmen in the hills of Connacht carry nuggets in their bellies. Bring me one.||",
+    "StepType": "0|2|5",
+    "StepText": "Kill a mudman in Connacht and take its silver nugget.|Bring the silver nugget to Dian Cecht in Mag Mell.|Speak with Dian Cecht again.",
+    "StepItemTemplates": "dr_epic_silver_nugget||",
+    "AdvanceText": "||",
+    "TargetName": "Mudman;200|Dian Cecht;200|Dian Cecht;200",
+    "TargetText": "The mudman crumbles, leaving a silver nugget.|Pure silver. The hand will be fine work. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_silver_nugget|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv57879",
+    "FinishText": "The king thanks you, <Player>, and so do I. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "MaulerHib"
+    ]
+   },
+   "unless": {
+    "Name": "The Hand of Nuada Airgedlamh",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "MaulerHib"
+    ]
+   },
+   "why": "The Hand of Nuada Airgedlamh (city epic 1, level 5) for MaulerHib: reward lv57879"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Argent Arrowheads",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "arrowheads",
+    "Description": "Silver [arrowheads] were found in a wounded sentinel, <Player>. Silver that should be mine.",
+    "SourceName": "SEARCH;2;You search among the standing stones.;200;337488;505328;500;5",
+    "SourceText": "The wounded sentinel lies in the hut west of Mag Mell. Ask him where he was shot.|||||",
+    "StepType": "4|8|2|0|2|5",
+    "StepText": "Find the wounded sentinel west of Mag Mell.|Search the three standing stones south-west of Mag Mell (/search).|Among the grass, an arrow glows with silver light. Bring the glowing arrow to Dian Cecht.|Kill Dacyn west of Mardagh and take his weapons.|Bring Dacyn's weapons to Dian Cecht.|Speak with Dian Cecht again.",
+    "StepItemTemplates": "|dr_epic_glowing_arrow||dr_epic_dacyn_weapons||",
+    "AdvanceText": "|||||",
+    "TargetName": "Wounded Sentinel;200||Dian Cecht;200|Dacyn;200|Dian Cecht;200|Dian Cecht;200",
+    "TargetText": "We fought at the three standing stones south-west of here. Search there; we left arrows behind.||My silver! Dacyn, west of Mardagh, has been selling such weapons. Take what he carries.|Dacyn falls; his pack holds silver-tipped weapons.|Silver from Nuada's own mines. Someone smelts it for the Sheevra. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_glowing_arrow||dr_epic_dacyn_weapons|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46758",
+    "FinishText": "We will find the smith, <Player>. Wear this belt.",
+    "QuestDependency": "The Hand of Nuada Airgedlamh",
+    "AllowedClasses": [
+     "Hero"
+    ]
+   },
+   "unless": {
+    "Name": "Argent Arrowheads",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Hero"
+    ]
+   },
+   "why": "Argent Arrowheads (city epic 2, level 10) for Hero: reward lv46758"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Argent Arrowheads",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "arrowheads",
+    "Description": "Silver [arrowheads] were found in a wounded sentinel, <Player>. Silver that should be mine.",
+    "SourceName": "SEARCH;2;You search among the standing stones.;200;337488;505328;500;5",
+    "SourceText": "The wounded sentinel lies in the hut west of Mag Mell. Ask him where he was shot.|||||",
+    "StepType": "4|8|2|0|2|5",
+    "StepText": "Find the wounded sentinel west of Mag Mell.|Search the three standing stones south-west of Mag Mell (/search).|Among the grass, an arrow glows with silver light. Bring the glowing arrow to Dian Cecht.|Kill Dacyn west of Mardagh and take his weapons.|Bring Dacyn's weapons to Dian Cecht.|Speak with Dian Cecht again.",
+    "StepItemTemplates": "|dr_epic_glowing_arrow||dr_epic_dacyn_weapons||",
+    "AdvanceText": "|||||",
+    "TargetName": "Wounded Sentinel;200||Dian Cecht;200|Dacyn;200|Dian Cecht;200|Dian Cecht;200",
+    "TargetText": "We fought at the three standing stones south-west of here. Search there; we left arrows behind.||My silver! Dacyn, west of Mardagh, has been selling such weapons. Take what he carries.|Dacyn falls; his pack holds silver-tipped weapons.|Silver from Nuada's own mines. Someone smelts it for the Sheevra. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_glowing_arrow||dr_epic_dacyn_weapons|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46726",
+    "FinishText": "We will find the smith, <Player>. Wear this belt.",
+    "QuestDependency": "The Hand of Nuada Airgedlamh",
+    "AllowedClasses": [
+     "Ranger"
+    ]
+   },
+   "unless": {
+    "Name": "Argent Arrowheads",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Ranger"
+    ]
+   },
+   "why": "Argent Arrowheads (city epic 2, level 10) for Ranger: reward lv46726"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Argent Arrowheads",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "arrowheads",
+    "Description": "Silver [arrowheads] were found in a wounded sentinel, <Player>. Silver that should be mine.",
+    "SourceName": "SEARCH;2;You search among the standing stones.;200;337488;505328;500;5",
+    "SourceText": "The wounded sentinel lies in the hut west of Mag Mell. Ask him where he was shot.|||||",
+    "StepType": "4|8|2|0|2|5",
+    "StepText": "Find the wounded sentinel west of Mag Mell.|Search the three standing stones south-west of Mag Mell (/search).|Among the grass, an arrow glows with silver light. Bring the glowing arrow to Dian Cecht.|Kill Dacyn west of Mardagh and take his weapons.|Bring Dacyn's weapons to Dian Cecht.|Speak with Dian Cecht again.",
+    "StepItemTemplates": "|dr_epic_glowing_arrow||dr_epic_dacyn_weapons||",
+    "AdvanceText": "|||||",
+    "TargetName": "Wounded Sentinel;200||Dian Cecht;200|Dacyn;200|Dian Cecht;200|Dian Cecht;200",
+    "TargetText": "We fought at the three standing stones south-west of here. Search there; we left arrows behind.||My silver! Dacyn, west of Mardagh, has been selling such weapons. Take what he carries.|Dacyn falls; his pack holds silver-tipped weapons.|Silver from Nuada's own mines. Someone smelts it for the Sheevra. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_glowing_arrow||dr_epic_dacyn_weapons|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46774",
+    "FinishText": "We will find the smith, <Player>. Wear this belt.",
+    "QuestDependency": "The Hand of Nuada Airgedlamh",
+    "AllowedClasses": [
+     "Warden"
+    ]
+   },
+   "unless": {
+    "Name": "Argent Arrowheads",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Warden"
+    ]
+   },
+   "why": "Argent Arrowheads (city epic 2, level 10) for Warden: reward lv46774"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Argent Arrowheads",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "arrowheads",
+    "Description": "Silver [arrowheads] were found in a wounded sentinel, <Player>. Silver that should be mine.",
+    "SourceName": "SEARCH;2;You search among the standing stones.;200;337488;505328;500;5",
+    "SourceText": "The wounded sentinel lies in the hut west of Mag Mell. Ask him where he was shot.|||||",
+    "StepType": "4|8|2|0|2|5",
+    "StepText": "Find the wounded sentinel west of Mag Mell.|Search the three standing stones south-west of Mag Mell (/search).|Among the grass, an arrow glows with silver light. Bring the glowing arrow to Dian Cecht.|Kill Dacyn west of Mardagh and take his weapons.|Bring Dacyn's weapons to Dian Cecht.|Speak with Dian Cecht again.",
+    "StepItemTemplates": "|dr_epic_glowing_arrow||dr_epic_dacyn_weapons||",
+    "AdvanceText": "|||||",
+    "TargetName": "Wounded Sentinel;200||Dian Cecht;200|Dacyn;200|Dian Cecht;200|Dian Cecht;200",
+    "TargetText": "We fought at the three standing stones south-west of here. Search there; we left arrows behind.||My silver! Dacyn, west of Mardagh, has been selling such weapons. Take what he carries.|Dacyn falls; his pack holds silver-tipped weapons.|Silver from Nuada's own mines. Someone smelts it for the Sheevra. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_glowing_arrow||dr_epic_dacyn_weapons|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46718",
+    "FinishText": "We will find the smith, <Player>. Wear this belt.",
+    "QuestDependency": "The Hand of Nuada Airgedlamh",
+    "AllowedClasses": [
+     "Eldritch"
+    ]
+   },
+   "unless": {
+    "Name": "Argent Arrowheads",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Eldritch"
+    ]
+   },
+   "why": "Argent Arrowheads (city epic 2, level 10) for Eldritch: reward lv46718"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Sweating the Smith",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "smith",
+    "Description": "The [smith] is Goronwy, <Player>, and he works south-west of the Coruscating Mine.",
+    "SourceName": "SEARCH;2;You uncork the binding potion.;200;385854;492486;500;5",
+    "SourceText": "Defeat Goronwy at his workshop, then bind his ghost and make it talk.|||",
+    "StepType": "0|8|4|5",
+    "StepText": "Defeat Goronwy at his workshop south-west of the Coruscating Mine.|Uncork the binding potion over his body (/search).|A pale shape rises from the body: Goronwy's ghost, bound to answer. Question Goronwy's ghost.|Report to Dian Cecht in Mag Mell.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Goronwy;200||Goronwy's ghost;200|Dian Cecht;200",
+    "TargetText": "Goronwy falls across his anvil.||The weapons went to the Sheevra. They keep slaves in a camp east of Howth, and they plan to strike. Let me rest.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46759",
+    "FinishText": "Slaves, and an attack. Take this bracer, <Player>.",
+    "QuestDependency": "Argent Arrowheads",
+    "AllowedClasses": [
+     "Hero"
+    ]
+   },
+   "unless": {
+    "Name": "Sweating the Smith",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Hero"
+    ]
+   },
+   "why": "Sweating the Smith (city epic 3, level 15) for Hero: reward lv46759"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Sweating the Smith",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "smith",
+    "Description": "The [smith] is Goronwy, <Player>, and he works south-west of the Coruscating Mine.",
+    "SourceName": "SEARCH;2;You uncork the binding potion.;200;385854;492486;500;5",
+    "SourceText": "Defeat Goronwy at his workshop, then bind his ghost and make it talk.|||",
+    "StepType": "0|8|4|5",
+    "StepText": "Defeat Goronwy at his workshop south-west of the Coruscating Mine.|Uncork the binding potion over his body (/search).|A pale shape rises from the body: Goronwy's ghost, bound to answer. Question Goronwy's ghost.|Report to Dian Cecht in Mag Mell.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Goronwy;200||Goronwy's ghost;200|Dian Cecht;200",
+    "TargetText": "Goronwy falls across his anvil.||The weapons went to the Sheevra. They keep slaves in a camp east of Howth, and they plan to strike. Let me rest.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46727",
+    "FinishText": "Slaves, and an attack. Take this bracer, <Player>.",
+    "QuestDependency": "Argent Arrowheads",
+    "AllowedClasses": [
+     "Ranger"
+    ]
+   },
+   "unless": {
+    "Name": "Sweating the Smith",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Ranger"
+    ]
+   },
+   "why": "Sweating the Smith (city epic 3, level 15) for Ranger: reward lv46727"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Sweating the Smith",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "smith",
+    "Description": "The [smith] is Goronwy, <Player>, and he works south-west of the Coruscating Mine.",
+    "SourceName": "SEARCH;2;You uncork the binding potion.;200;385854;492486;500;5",
+    "SourceText": "Defeat Goronwy at his workshop, then bind his ghost and make it talk.|||",
+    "StepType": "0|8|4|5",
+    "StepText": "Defeat Goronwy at his workshop south-west of the Coruscating Mine.|Uncork the binding potion over his body (/search).|A pale shape rises from the body: Goronwy's ghost, bound to answer. Question Goronwy's ghost.|Report to Dian Cecht in Mag Mell.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Goronwy;200||Goronwy's ghost;200|Dian Cecht;200",
+    "TargetText": "Goronwy falls across his anvil.||The weapons went to the Sheevra. They keep slaves in a camp east of Howth, and they plan to strike. Let me rest.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46775",
+    "FinishText": "Slaves, and an attack. Take this bracer, <Player>.",
+    "QuestDependency": "Argent Arrowheads",
+    "AllowedClasses": [
+     "Warden"
+    ]
+   },
+   "unless": {
+    "Name": "Sweating the Smith",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Warden"
+    ]
+   },
+   "why": "Sweating the Smith (city epic 3, level 15) for Warden: reward lv46775"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Sweating the Smith",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "smith",
+    "Description": "The [smith] is Goronwy, <Player>, and he works south-west of the Coruscating Mine.",
+    "SourceName": "SEARCH;2;You uncork the binding potion.;200;385854;492486;500;5",
+    "SourceText": "Defeat Goronwy at his workshop, then bind his ghost and make it talk.|||",
+    "StepType": "0|8|4|5",
+    "StepText": "Defeat Goronwy at his workshop south-west of the Coruscating Mine.|Uncork the binding potion over his body (/search).|A pale shape rises from the body: Goronwy's ghost, bound to answer. Question Goronwy's ghost.|Report to Dian Cecht in Mag Mell.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Goronwy;200||Goronwy's ghost;200|Dian Cecht;200",
+    "TargetText": "Goronwy falls across his anvil.||The weapons went to the Sheevra. They keep slaves in a camp east of Howth, and they plan to strike. Let me rest.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46719",
+    "FinishText": "Slaves, and an attack. Take this bracer, <Player>.",
+    "QuestDependency": "Argent Arrowheads",
+    "AllowedClasses": [
+     "Eldritch"
+    ]
+   },
+   "unless": {
+    "Name": "Sweating the Smith",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Eldritch"
+    ]
+   },
+   "why": "Sweating the Smith (city epic 3, level 15) for Eldritch: reward lv46719"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Emancipation",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "captives",
+    "Description": "The Sheevra hold Hibernian [captives], <Player>. Chief Proinnsias in Howth will help you free them.",
+    "SourceName": "",
+    "SourceText": "Go to Chief Proinnsias in the centre hut at Howth.||||||",
+    "StepType": "4|0|0|0|2|4|5",
+    "StepText": "Report to Chief Proinnsias in the Circle of Howth.|Kill the Sheevra camp guards.|Kill the second guard.|Kill the Sheevra Slave Master and take his shackle key.|Free the Hibernian prisoner with the shackle key.|Warn Chief Proinnsias in Howth to expect the freed prisoners.|Return to Dian Cecht in Mag Mell.",
+    "StepItemTemplates": "|||dr_epic_shackle_key|||",
+    "AdvanceText": "||||||",
+    "TargetName": "Chief Proinnsias;200|Sheevra slave guard;200|Sheevra slave guard;200|Sheevra Slave Master;200|Hibernian prisoner;200|Chief Proinnsias;200|Dian Cecht;200",
+    "TargetText": "The slave camp lies over the hills east of the water. Kill the guards and the master; he carries the key.|One guard falls.|The second guard falls. The slave master comes out.|The slave master falls, and his key is yours.|Free! We will make for Howth. Tell the chief to expect us.|We will have food and fires ready. Go and tell Dian Cecht.|",
+    "CollectItemTemplate": "||||dr_epic_shackle_key||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46760",
+    "FinishText": "They are free, <Player>. Take this cloak.",
+    "QuestDependency": "Sweating the Smith",
+    "AllowedClasses": [
+     "Hero"
+    ]
+   },
+   "unless": {
+    "Name": "Emancipation",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Hero"
+    ]
+   },
+   "why": "Emancipation (city epic 4, level 20) for Hero: reward lv46760"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Emancipation",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "captives",
+    "Description": "The Sheevra hold Hibernian [captives], <Player>. Chief Proinnsias in Howth will help you free them.",
+    "SourceName": "",
+    "SourceText": "Go to Chief Proinnsias in the centre hut at Howth.||||||",
+    "StepType": "4|0|0|0|2|4|5",
+    "StepText": "Report to Chief Proinnsias in the Circle of Howth.|Kill the Sheevra camp guards.|Kill the second guard.|Kill the Sheevra Slave Master and take his shackle key.|Free the Hibernian prisoner with the shackle key.|Warn Chief Proinnsias in Howth to expect the freed prisoners.|Return to Dian Cecht in Mag Mell.",
+    "StepItemTemplates": "|||dr_epic_shackle_key|||",
+    "AdvanceText": "||||||",
+    "TargetName": "Chief Proinnsias;200|Sheevra slave guard;200|Sheevra slave guard;200|Sheevra Slave Master;200|Hibernian prisoner;200|Chief Proinnsias;200|Dian Cecht;200",
+    "TargetText": "The slave camp lies over the hills east of the water. Kill the guards and the master; he carries the key.|One guard falls.|The second guard falls. The slave master comes out.|The slave master falls, and his key is yours.|Free! We will make for Howth. Tell the chief to expect us.|We will have food and fires ready. Go and tell Dian Cecht.|",
+    "CollectItemTemplate": "||||dr_epic_shackle_key||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46728",
+    "FinishText": "They are free, <Player>. Take this cloak.",
+    "QuestDependency": "Sweating the Smith",
+    "AllowedClasses": [
+     "Ranger"
+    ]
+   },
+   "unless": {
+    "Name": "Emancipation",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Ranger"
+    ]
+   },
+   "why": "Emancipation (city epic 4, level 20) for Ranger: reward lv46728"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Emancipation",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "captives",
+    "Description": "The Sheevra hold Hibernian [captives], <Player>. Chief Proinnsias in Howth will help you free them.",
+    "SourceName": "",
+    "SourceText": "Go to Chief Proinnsias in the centre hut at Howth.||||||",
+    "StepType": "4|0|0|0|2|4|5",
+    "StepText": "Report to Chief Proinnsias in the Circle of Howth.|Kill the Sheevra camp guards.|Kill the second guard.|Kill the Sheevra Slave Master and take his shackle key.|Free the Hibernian prisoner with the shackle key.|Warn Chief Proinnsias in Howth to expect the freed prisoners.|Return to Dian Cecht in Mag Mell.",
+    "StepItemTemplates": "|||dr_epic_shackle_key|||",
+    "AdvanceText": "||||||",
+    "TargetName": "Chief Proinnsias;200|Sheevra slave guard;200|Sheevra slave guard;200|Sheevra Slave Master;200|Hibernian prisoner;200|Chief Proinnsias;200|Dian Cecht;200",
+    "TargetText": "The slave camp lies over the hills east of the water. Kill the guards and the master; he carries the key.|One guard falls.|The second guard falls. The slave master comes out.|The slave master falls, and his key is yours.|Free! We will make for Howth. Tell the chief to expect us.|We will have food and fires ready. Go and tell Dian Cecht.|",
+    "CollectItemTemplate": "||||dr_epic_shackle_key||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46776",
+    "FinishText": "They are free, <Player>. Take this cloak.",
+    "QuestDependency": "Sweating the Smith",
+    "AllowedClasses": [
+     "Warden"
+    ]
+   },
+   "unless": {
+    "Name": "Emancipation",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Warden"
+    ]
+   },
+   "why": "Emancipation (city epic 4, level 20) for Warden: reward lv46776"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Emancipation",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "captives",
+    "Description": "The Sheevra hold Hibernian [captives], <Player>. Chief Proinnsias in Howth will help you free them.",
+    "SourceName": "",
+    "SourceText": "Go to Chief Proinnsias in the centre hut at Howth.||||||",
+    "StepType": "4|0|0|0|2|4|5",
+    "StepText": "Report to Chief Proinnsias in the Circle of Howth.|Kill the Sheevra camp guards.|Kill the second guard.|Kill the Sheevra Slave Master and take his shackle key.|Free the Hibernian prisoner with the shackle key.|Warn Chief Proinnsias in Howth to expect the freed prisoners.|Return to Dian Cecht in Mag Mell.",
+    "StepItemTemplates": "|||dr_epic_shackle_key|||",
+    "AdvanceText": "||||||",
+    "TargetName": "Chief Proinnsias;200|Sheevra slave guard;200|Sheevra slave guard;200|Sheevra Slave Master;200|Hibernian prisoner;200|Chief Proinnsias;200|Dian Cecht;200",
+    "TargetText": "The slave camp lies over the hills east of the water. Kill the guards and the master; he carries the key.|One guard falls.|The second guard falls. The slave master comes out.|The slave master falls, and his key is yours.|Free! We will make for Howth. Tell the chief to expect us.|We will have food and fires ready. Go and tell Dian Cecht.|",
+    "CollectItemTemplate": "||||dr_epic_shackle_key||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46720",
+    "FinishText": "They are free, <Player>. Take this cloak.",
+    "QuestDependency": "Sweating the Smith",
+    "AllowedClasses": [
+     "Eldritch"
+    ]
+   },
+   "unless": {
+    "Name": "Emancipation",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Eldritch"
+    ]
+   },
+   "why": "Emancipation (city epic 4, level 20) for Eldritch: reward lv46720"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Mining for Information",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "report",
+    "Description": "Overseer Camlin sends a [report] on the silver mines to the Siabra, <Player>. We will send our own.",
+    "SourceName": "",
+    "SourceText": "Kill Overseer Camlin north of the Sheevra village and take his report to Chief Proinnsias.||||",
+    "StepType": "0|2|4|2|5",
+    "StepText": "Kill Overseer Camlin north of the Sheevra village and take his report.|Bring the report to Chief Proinnsias in Howth.|Speak with Chief Proinnsias again.|Give the forged report to the Siabra Messenger south of the Sheevra village.|Return to Dian Cecht in Mag Mell.",
+    "StepItemTemplates": "dr_epic_camlin_report||dr_epic_forged_report||",
+    "AdvanceText": "||||",
+    "TargetName": "Overseer Camlin;200|Chief Proinnsias;200|Chief Proinnsias;200|Siabra Messenger;200|Dian Cecht;200",
+    "TargetText": "Camlin falls; his report names every guard in the mines.|Good. My scribe will copy it with a few changes. Speak with me again.|Here is the forgery. The Siabra messenger waits south of the village. Give it to him as if you were Camlin's runner.|The messenger takes it without a second look and hurries off.|",
+    "CollectItemTemplate": "|dr_epic_camlin_report||dr_epic_forged_report|",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46761",
+    "FinishText": "The Siabra will guard the wrong tunnels, <Player>. Take this ring.",
+    "QuestDependency": "Emancipation",
+    "AllowedClasses": [
+     "Hero"
+    ]
+   },
+   "unless": {
+    "Name": "Mining for Information",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Hero"
+    ]
+   },
+   "why": "Mining for Information (city epic 5, level 25) for Hero: reward lv46761"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Mining for Information",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "report",
+    "Description": "Overseer Camlin sends a [report] on the silver mines to the Siabra, <Player>. We will send our own.",
+    "SourceName": "",
+    "SourceText": "Kill Overseer Camlin north of the Sheevra village and take his report to Chief Proinnsias.||||",
+    "StepType": "0|2|4|2|5",
+    "StepText": "Kill Overseer Camlin north of the Sheevra village and take his report.|Bring the report to Chief Proinnsias in Howth.|Speak with Chief Proinnsias again.|Give the forged report to the Siabra Messenger south of the Sheevra village.|Return to Dian Cecht in Mag Mell.",
+    "StepItemTemplates": "dr_epic_camlin_report||dr_epic_forged_report||",
+    "AdvanceText": "||||",
+    "TargetName": "Overseer Camlin;200|Chief Proinnsias;200|Chief Proinnsias;200|Siabra Messenger;200|Dian Cecht;200",
+    "TargetText": "Camlin falls; his report names every guard in the mines.|Good. My scribe will copy it with a few changes. Speak with me again.|Here is the forgery. The Siabra messenger waits south of the village. Give it to him as if you were Camlin's runner.|The messenger takes it without a second look and hurries off.|",
+    "CollectItemTemplate": "|dr_epic_camlin_report||dr_epic_forged_report|",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46729",
+    "FinishText": "The Siabra will guard the wrong tunnels, <Player>. Take this ring.",
+    "QuestDependency": "Emancipation",
+    "AllowedClasses": [
+     "Ranger"
+    ]
+   },
+   "unless": {
+    "Name": "Mining for Information",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Ranger"
+    ]
+   },
+   "why": "Mining for Information (city epic 5, level 25) for Ranger: reward lv46729"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Mining for Information",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "report",
+    "Description": "Overseer Camlin sends a [report] on the silver mines to the Siabra, <Player>. We will send our own.",
+    "SourceName": "",
+    "SourceText": "Kill Overseer Camlin north of the Sheevra village and take his report to Chief Proinnsias.||||",
+    "StepType": "0|2|4|2|5",
+    "StepText": "Kill Overseer Camlin north of the Sheevra village and take his report.|Bring the report to Chief Proinnsias in Howth.|Speak with Chief Proinnsias again.|Give the forged report to the Siabra Messenger south of the Sheevra village.|Return to Dian Cecht in Mag Mell.",
+    "StepItemTemplates": "dr_epic_camlin_report||dr_epic_forged_report||",
+    "AdvanceText": "||||",
+    "TargetName": "Overseer Camlin;200|Chief Proinnsias;200|Chief Proinnsias;200|Siabra Messenger;200|Dian Cecht;200",
+    "TargetText": "Camlin falls; his report names every guard in the mines.|Good. My scribe will copy it with a few changes. Speak with me again.|Here is the forgery. The Siabra messenger waits south of the village. Give it to him as if you were Camlin's runner.|The messenger takes it without a second look and hurries off.|",
+    "CollectItemTemplate": "|dr_epic_camlin_report||dr_epic_forged_report|",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46777",
+    "FinishText": "The Siabra will guard the wrong tunnels, <Player>. Take this ring.",
+    "QuestDependency": "Emancipation",
+    "AllowedClasses": [
+     "Warden"
+    ]
+   },
+   "unless": {
+    "Name": "Mining for Information",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Warden"
+    ]
+   },
+   "why": "Mining for Information (city epic 5, level 25) for Warden: reward lv46777"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Mining for Information",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "report",
+    "Description": "Overseer Camlin sends a [report] on the silver mines to the Siabra, <Player>. We will send our own.",
+    "SourceName": "",
+    "SourceText": "Kill Overseer Camlin north of the Sheevra village and take his report to Chief Proinnsias.||||",
+    "StepType": "0|2|4|2|5",
+    "StepText": "Kill Overseer Camlin north of the Sheevra village and take his report.|Bring the report to Chief Proinnsias in Howth.|Speak with Chief Proinnsias again.|Give the forged report to the Siabra Messenger south of the Sheevra village.|Return to Dian Cecht in Mag Mell.",
+    "StepItemTemplates": "dr_epic_camlin_report||dr_epic_forged_report||",
+    "AdvanceText": "||||",
+    "TargetName": "Overseer Camlin;200|Chief Proinnsias;200|Chief Proinnsias;200|Siabra Messenger;200|Dian Cecht;200",
+    "TargetText": "Camlin falls; his report names every guard in the mines.|Good. My scribe will copy it with a few changes. Speak with me again.|Here is the forgery. The Siabra messenger waits south of the village. Give it to him as if you were Camlin's runner.|The messenger takes it without a second look and hurries off.|",
+    "CollectItemTemplate": "|dr_epic_camlin_report||dr_epic_forged_report|",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46721",
+    "FinishText": "The Siabra will guard the wrong tunnels, <Player>. Take this ring.",
+    "QuestDependency": "Emancipation",
+    "AllowedClasses": [
+     "Eldritch"
+    ]
+   },
+   "unless": {
+    "Name": "Mining for Information",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Eldritch"
+    ]
+   },
+   "why": "Mining for Information (city epic 5, level 25) for Eldritch: reward lv46721"
+  }
+ ]
+}

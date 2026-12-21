@@ -1,0 +1,858 @@
+{
+ "about": "Hibernia city epics 1-5 from Fagan for Bard, Champion, Enchanter, Nightshade: The Treasures of Tir na mBeo, Assessing the Threat, Settling the Score, A Ring and a Prayer, The Elf Lord's Vengeance. the missing contacts and foes placed as plain NPCs; quest items added. Chapter 6 needs an instance and is not here. DR-659 / D8.",
+ "issue": "DR-659",
+ "edits": [
+  {
+   "recipe": "item",
+   "id": "dr_epic_sprite_message",
+   "like": "cq_aegan_s_letter",
+   "name": "Sprite's Message"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_siabra_insignia",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Siabra Insignia"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_ultan_scroll",
+   "like": "cq_ajniollia_s_scrolls",
+   "name": "Ultan's Scroll"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_moonstone_shard",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Moonstone Shard"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_kirwyn_head",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Kirwyn's Head"
+  },
+  {
+   "recipe": "spawn",
+   "like": "siabra archer",
+   "name": "Rhaegit",
+   "level": 11,
+   "at": [
+    200,
+    319501,
+    440978,
+    5744,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Treasures of Tir na mBeo",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "treasures",
+    "Description": "<Player>, someone is after the [treasures] of Tir na mBeo, and a mad sprite has heard who.",
+    "SourceName": "",
+    "SourceText": "The Mad Sprite hides in the trees south of Tir na Nog's east gate. Get its message.||",
+    "StepType": "4|2|5",
+    "StepText": "Find the Mad Sprite in the trees south of Tir na Nog's east gate.|Bring the sprite's message to Fagan in Mag Mell.|Speak with Fagan again.",
+    "StepItemTemplates": "dr_epic_sprite_message||",
+    "AdvanceText": "||",
+    "TargetName": "Mad Sprite;200|Fagan;200|Fagan;200",
+    "TargetText": "Moonstone, moonstone, Siabra want the moonstone! Take the message to the man in Mag Mell, take it!|The Moonstone. I feared as much. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_sprite_message|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46765",
+    "FinishText": "The Siabra want the Moonstone, <Player>. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Bard"
+    ]
+   },
+   "unless": {
+    "Name": "The Treasures of Tir na mBeo",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Bard"
+    ]
+   },
+   "why": "The Treasures of Tir na mBeo (city epic 1, level 5) for Bard: reward lv46765"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Treasures of Tir na mBeo",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "treasures",
+    "Description": "<Player>, someone is after the [treasures] of Tir na mBeo, and a mad sprite has heard who.",
+    "SourceName": "",
+    "SourceText": "The Mad Sprite hides in the trees south of Tir na Nog's east gate. Get its message.||",
+    "StepType": "4|2|5",
+    "StepText": "Find the Mad Sprite in the trees south of Tir na Nog's east gate.|Bring the sprite's message to Fagan in Mag Mell.|Speak with Fagan again.",
+    "StepItemTemplates": "dr_epic_sprite_message||",
+    "AdvanceText": "||",
+    "TargetName": "Mad Sprite;200|Fagan;200|Fagan;200",
+    "TargetText": "Moonstone, moonstone, Siabra want the moonstone! Take the message to the man in Mag Mell, take it!|The Moonstone. I feared as much. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_sprite_message|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46741",
+    "FinishText": "The Siabra want the Moonstone, <Player>. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Champion"
+    ]
+   },
+   "unless": {
+    "Name": "The Treasures of Tir na mBeo",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Champion"
+    ]
+   },
+   "why": "The Treasures of Tir na mBeo (city epic 1, level 5) for Champion: reward lv46741"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Treasures of Tir na mBeo",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "treasures",
+    "Description": "<Player>, someone is after the [treasures] of Tir na mBeo, and a mad sprite has heard who.",
+    "SourceName": "",
+    "SourceText": "The Mad Sprite hides in the trees south of Tir na Nog's east gate. Get its message.||",
+    "StepType": "4|2|5",
+    "StepText": "Find the Mad Sprite in the trees south of Tir na Nog's east gate.|Bring the sprite's message to Fagan in Mag Mell.|Speak with Fagan again.",
+    "StepItemTemplates": "dr_epic_sprite_message||",
+    "AdvanceText": "||",
+    "TargetName": "Mad Sprite;200|Fagan;200|Fagan;200",
+    "TargetText": "Moonstone, moonstone, Siabra want the moonstone! Take the message to the man in Mag Mell, take it!|The Moonstone. I feared as much. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_sprite_message|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46709",
+    "FinishText": "The Siabra want the Moonstone, <Player>. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Enchanter"
+    ]
+   },
+   "unless": {
+    "Name": "The Treasures of Tir na mBeo",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Enchanter"
+    ]
+   },
+   "why": "The Treasures of Tir na mBeo (city epic 1, level 5) for Enchanter: reward lv46709"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Treasures of Tir na mBeo",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "treasures",
+    "Description": "<Player>, someone is after the [treasures] of Tir na mBeo, and a mad sprite has heard who.",
+    "SourceName": "",
+    "SourceText": "The Mad Sprite hides in the trees south of Tir na Nog's east gate. Get its message.||",
+    "StepType": "4|2|5",
+    "StepText": "Find the Mad Sprite in the trees south of Tir na Nog's east gate.|Bring the sprite's message to Fagan in Mag Mell.|Speak with Fagan again.",
+    "StepItemTemplates": "dr_epic_sprite_message||",
+    "AdvanceText": "||",
+    "TargetName": "Mad Sprite;200|Fagan;200|Fagan;200",
+    "TargetText": "Moonstone, moonstone, Siabra want the moonstone! Take the message to the man in Mag Mell, take it!|The Moonstone. I feared as much. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_sprite_message|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46733",
+    "FinishText": "The Siabra want the Moonstone, <Player>. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Nightshade"
+    ]
+   },
+   "unless": {
+    "Name": "The Treasures of Tir na mBeo",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Nightshade"
+    ]
+   },
+   "why": "The Treasures of Tir na mBeo (city epic 1, level 5) for Nightshade: reward lv46733"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Assessing the Threat",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "threat",
+    "Description": "We must assess the [threat], <Player>. The Siabra have a camp north-west of Ardee.",
+    "SourceName": "",
+    "SourceText": "Kill Rhaegit, the camp's leader, and bring me his insignia.||",
+    "StepType": "0|2|5",
+    "StepText": "Kill Rhaegit at the Siabra camp south-west of Darkness Falls.|Bring Rhaegit's insignia to Fagan.|Speak with Fagan again.",
+    "StepItemTemplates": "dr_epic_siabra_insignia||",
+    "AdvanceText": "||",
+    "TargetName": "Rhaegit;200|Fagan;200|Fagan;200",
+    "TargetText": "Rhaegit falls; his insignia bears a moonstone.|A moonstone on their insignia. They are organised. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_siabra_insignia|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46766",
+    "FinishText": "Now we know their mark, <Player>. Wear this belt.",
+    "QuestDependency": "The Treasures of Tir na mBeo",
+    "AllowedClasses": [
+     "Bard"
+    ]
+   },
+   "unless": {
+    "Name": "Assessing the Threat",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Bard"
+    ]
+   },
+   "why": "Assessing the Threat (city epic 2, level 10) for Bard: reward lv46766"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Assessing the Threat",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "threat",
+    "Description": "We must assess the [threat], <Player>. The Siabra have a camp north-west of Ardee.",
+    "SourceName": "",
+    "SourceText": "Kill Rhaegit, the camp's leader, and bring me his insignia.||",
+    "StepType": "0|2|5",
+    "StepText": "Kill Rhaegit at the Siabra camp south-west of Darkness Falls.|Bring Rhaegit's insignia to Fagan.|Speak with Fagan again.",
+    "StepItemTemplates": "dr_epic_siabra_insignia||",
+    "AdvanceText": "||",
+    "TargetName": "Rhaegit;200|Fagan;200|Fagan;200",
+    "TargetText": "Rhaegit falls; his insignia bears a moonstone.|A moonstone on their insignia. They are organised. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_siabra_insignia|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46742",
+    "FinishText": "Now we know their mark, <Player>. Wear this belt.",
+    "QuestDependency": "The Treasures of Tir na mBeo",
+    "AllowedClasses": [
+     "Champion"
+    ]
+   },
+   "unless": {
+    "Name": "Assessing the Threat",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Champion"
+    ]
+   },
+   "why": "Assessing the Threat (city epic 2, level 10) for Champion: reward lv46742"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Assessing the Threat",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "threat",
+    "Description": "We must assess the [threat], <Player>. The Siabra have a camp north-west of Ardee.",
+    "SourceName": "",
+    "SourceText": "Kill Rhaegit, the camp's leader, and bring me his insignia.||",
+    "StepType": "0|2|5",
+    "StepText": "Kill Rhaegit at the Siabra camp south-west of Darkness Falls.|Bring Rhaegit's insignia to Fagan.|Speak with Fagan again.",
+    "StepItemTemplates": "dr_epic_siabra_insignia||",
+    "AdvanceText": "||",
+    "TargetName": "Rhaegit;200|Fagan;200|Fagan;200",
+    "TargetText": "Rhaegit falls; his insignia bears a moonstone.|A moonstone on their insignia. They are organised. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_siabra_insignia|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46710",
+    "FinishText": "Now we know their mark, <Player>. Wear this belt.",
+    "QuestDependency": "The Treasures of Tir na mBeo",
+    "AllowedClasses": [
+     "Enchanter"
+    ]
+   },
+   "unless": {
+    "Name": "Assessing the Threat",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Enchanter"
+    ]
+   },
+   "why": "Assessing the Threat (city epic 2, level 10) for Enchanter: reward lv46710"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Assessing the Threat",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "threat",
+    "Description": "We must assess the [threat], <Player>. The Siabra have a camp north-west of Ardee.",
+    "SourceName": "",
+    "SourceText": "Kill Rhaegit, the camp's leader, and bring me his insignia.||",
+    "StepType": "0|2|5",
+    "StepText": "Kill Rhaegit at the Siabra camp south-west of Darkness Falls.|Bring Rhaegit's insignia to Fagan.|Speak with Fagan again.",
+    "StepItemTemplates": "dr_epic_siabra_insignia||",
+    "AdvanceText": "||",
+    "TargetName": "Rhaegit;200|Fagan;200|Fagan;200",
+    "TargetText": "Rhaegit falls; his insignia bears a moonstone.|A moonstone on their insignia. They are organised. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_siabra_insignia|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46734",
+    "FinishText": "Now we know their mark, <Player>. Wear this belt.",
+    "QuestDependency": "The Treasures of Tir na mBeo",
+    "AllowedClasses": [
+     "Nightshade"
+    ]
+   },
+   "unless": {
+    "Name": "Assessing the Threat",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Nightshade"
+    ]
+   },
+   "why": "Assessing the Threat (city epic 2, level 10) for Nightshade: reward lv46734"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Settling the Score",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "score",
+    "Description": "Time to settle the [score] with the Siabra, <Player>. Chieftain Ultan leads them.",
+    "SourceName": "",
+    "SourceText": "Ultan camps north-east of the Parthanan farm. Kill him and take his scroll to Lobais at Alainn Cuir.||",
+    "StepType": "0|2|5",
+    "StepText": "Kill Chieftain Ultan north-east of the Parthanan farm.|Take Ultan's scroll to Lobais at Alainn Cuir for translation.|Bring the translation to Fagan in Mag Mell.",
+    "StepItemTemplates": "dr_epic_ultan_scroll||",
+    "AdvanceText": "||",
+    "TargetName": "Chieftain Ultan;200|Lobais;201|Fagan;200",
+    "TargetText": "Ultan falls; a scroll in an old script is tucked in his belt.|It names a search party sent to the withered grove across from Connla. Tell Fagan.|",
+    "CollectItemTemplate": "|dr_epic_ultan_scroll|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46767",
+    "FinishText": "A search party. We will follow it, <Player>. Take this bracer.",
+    "QuestDependency": "Assessing the Threat",
+    "AllowedClasses": [
+     "Bard"
+    ]
+   },
+   "unless": {
+    "Name": "Settling the Score",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Bard"
+    ]
+   },
+   "why": "Settling the Score (city epic 3, level 15) for Bard: reward lv46767"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Settling the Score",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "score",
+    "Description": "Time to settle the [score] with the Siabra, <Player>. Chieftain Ultan leads them.",
+    "SourceName": "",
+    "SourceText": "Ultan camps north-east of the Parthanan farm. Kill him and take his scroll to Lobais at Alainn Cuir.||",
+    "StepType": "0|2|5",
+    "StepText": "Kill Chieftain Ultan north-east of the Parthanan farm.|Take Ultan's scroll to Lobais at Alainn Cuir for translation.|Bring the translation to Fagan in Mag Mell.",
+    "StepItemTemplates": "dr_epic_ultan_scroll||",
+    "AdvanceText": "||",
+    "TargetName": "Chieftain Ultan;200|Lobais;201|Fagan;200",
+    "TargetText": "Ultan falls; a scroll in an old script is tucked in his belt.|It names a search party sent to the withered grove across from Connla. Tell Fagan.|",
+    "CollectItemTemplate": "|dr_epic_ultan_scroll|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46743",
+    "FinishText": "A search party. We will follow it, <Player>. Take this bracer.",
+    "QuestDependency": "Assessing the Threat",
+    "AllowedClasses": [
+     "Champion"
+    ]
+   },
+   "unless": {
+    "Name": "Settling the Score",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Champion"
+    ]
+   },
+   "why": "Settling the Score (city epic 3, level 15) for Champion: reward lv46743"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Settling the Score",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "score",
+    "Description": "Time to settle the [score] with the Siabra, <Player>. Chieftain Ultan leads them.",
+    "SourceName": "",
+    "SourceText": "Ultan camps north-east of the Parthanan farm. Kill him and take his scroll to Lobais at Alainn Cuir.||",
+    "StepType": "0|2|5",
+    "StepText": "Kill Chieftain Ultan north-east of the Parthanan farm.|Take Ultan's scroll to Lobais at Alainn Cuir for translation.|Bring the translation to Fagan in Mag Mell.",
+    "StepItemTemplates": "dr_epic_ultan_scroll||",
+    "AdvanceText": "||",
+    "TargetName": "Chieftain Ultan;200|Lobais;201|Fagan;200",
+    "TargetText": "Ultan falls; a scroll in an old script is tucked in his belt.|It names a search party sent to the withered grove across from Connla. Tell Fagan.|",
+    "CollectItemTemplate": "|dr_epic_ultan_scroll|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46711",
+    "FinishText": "A search party. We will follow it, <Player>. Take this bracer.",
+    "QuestDependency": "Assessing the Threat",
+    "AllowedClasses": [
+     "Enchanter"
+    ]
+   },
+   "unless": {
+    "Name": "Settling the Score",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Enchanter"
+    ]
+   },
+   "why": "Settling the Score (city epic 3, level 15) for Enchanter: reward lv46711"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Settling the Score",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "score",
+    "Description": "Time to settle the [score] with the Siabra, <Player>. Chieftain Ultan leads them.",
+    "SourceName": "",
+    "SourceText": "Ultan camps north-east of the Parthanan farm. Kill him and take his scroll to Lobais at Alainn Cuir.||",
+    "StepType": "0|2|5",
+    "StepText": "Kill Chieftain Ultan north-east of the Parthanan farm.|Take Ultan's scroll to Lobais at Alainn Cuir for translation.|Bring the translation to Fagan in Mag Mell.",
+    "StepItemTemplates": "dr_epic_ultan_scroll||",
+    "AdvanceText": "||",
+    "TargetName": "Chieftain Ultan;200|Lobais;201|Fagan;200",
+    "TargetText": "Ultan falls; a scroll in an old script is tucked in his belt.|It names a search party sent to the withered grove across from Connla. Tell Fagan.|",
+    "CollectItemTemplate": "|dr_epic_ultan_scroll|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46735",
+    "FinishText": "A search party. We will follow it, <Player>. Take this bracer.",
+    "QuestDependency": "Assessing the Threat",
+    "AllowedClasses": [
+     "Nightshade"
+    ]
+   },
+   "unless": {
+    "Name": "Settling the Score",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Nightshade"
+    ]
+   },
+   "why": "Settling the Score (city epic 3, level 15) for Nightshade: reward lv46735"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A Ring and a Prayer",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "Moonstone",
+    "Description": "The search party went after the [Moonstone], <Player>, and found Srandamar.",
+    "SourceName": "SEARCH;2;You dig through Srandamar's hoard.;200;345387;617309;500;5",
+    "SourceText": "Srandamar guards a hoard on the river's east bank in the north-east of the Shannon Estuary. Defeat him and search his hoard.|||",
+    "StepType": "0|8|2|5",
+    "StepText": "Defeat Srandamar on the river's east bank.|Search Srandamar's hoard (/search).|Among the coins lies a shard of moonstone. Bring the moonstone shard to Fagan.|Speak with Fagan again.",
+    "StepItemTemplates": "|dr_epic_moonstone_shard||",
+    "AdvanceText": "|||",
+    "TargetName": "Srandamar;200||Fagan;200|Fagan;200",
+    "TargetText": "Srandamar falls. His hoard lies open.||A shard of the Moonstone. Kirwyn, the elf lord of the dead grove, must have the rest. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_moonstone_shard|",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46768",
+    "FinishText": "Kirwyn. I should have known, <Player>. Take this cloak.",
+    "QuestDependency": "Settling the Score",
+    "AllowedClasses": [
+     "Bard"
+    ]
+   },
+   "unless": {
+    "Name": "A Ring and a Prayer",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Bard"
+    ]
+   },
+   "why": "A Ring and a Prayer (city epic 4, level 20) for Bard: reward lv46768"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A Ring and a Prayer",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "Moonstone",
+    "Description": "The search party went after the [Moonstone], <Player>, and found Srandamar.",
+    "SourceName": "SEARCH;2;You dig through Srandamar's hoard.;200;345387;617309;500;5",
+    "SourceText": "Srandamar guards a hoard on the river's east bank in the north-east of the Shannon Estuary. Defeat him and search his hoard.|||",
+    "StepType": "0|8|2|5",
+    "StepText": "Defeat Srandamar on the river's east bank.|Search Srandamar's hoard (/search).|Among the coins lies a shard of moonstone. Bring the moonstone shard to Fagan.|Speak with Fagan again.",
+    "StepItemTemplates": "|dr_epic_moonstone_shard||",
+    "AdvanceText": "|||",
+    "TargetName": "Srandamar;200||Fagan;200|Fagan;200",
+    "TargetText": "Srandamar falls. His hoard lies open.||A shard of the Moonstone. Kirwyn, the elf lord of the dead grove, must have the rest. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_moonstone_shard|",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46744",
+    "FinishText": "Kirwyn. I should have known, <Player>. Take this cloak.",
+    "QuestDependency": "Settling the Score",
+    "AllowedClasses": [
+     "Champion"
+    ]
+   },
+   "unless": {
+    "Name": "A Ring and a Prayer",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Champion"
+    ]
+   },
+   "why": "A Ring and a Prayer (city epic 4, level 20) for Champion: reward lv46744"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A Ring and a Prayer",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "Moonstone",
+    "Description": "The search party went after the [Moonstone], <Player>, and found Srandamar.",
+    "SourceName": "SEARCH;2;You dig through Srandamar's hoard.;200;345387;617309;500;5",
+    "SourceText": "Srandamar guards a hoard on the river's east bank in the north-east of the Shannon Estuary. Defeat him and search his hoard.|||",
+    "StepType": "0|8|2|5",
+    "StepText": "Defeat Srandamar on the river's east bank.|Search Srandamar's hoard (/search).|Among the coins lies a shard of moonstone. Bring the moonstone shard to Fagan.|Speak with Fagan again.",
+    "StepItemTemplates": "|dr_epic_moonstone_shard||",
+    "AdvanceText": "|||",
+    "TargetName": "Srandamar;200||Fagan;200|Fagan;200",
+    "TargetText": "Srandamar falls. His hoard lies open.||A shard of the Moonstone. Kirwyn, the elf lord of the dead grove, must have the rest. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_moonstone_shard|",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46712",
+    "FinishText": "Kirwyn. I should have known, <Player>. Take this cloak.",
+    "QuestDependency": "Settling the Score",
+    "AllowedClasses": [
+     "Enchanter"
+    ]
+   },
+   "unless": {
+    "Name": "A Ring and a Prayer",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Enchanter"
+    ]
+   },
+   "why": "A Ring and a Prayer (city epic 4, level 20) for Enchanter: reward lv46712"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A Ring and a Prayer",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "Moonstone",
+    "Description": "The search party went after the [Moonstone], <Player>, and found Srandamar.",
+    "SourceName": "SEARCH;2;You dig through Srandamar's hoard.;200;345387;617309;500;5",
+    "SourceText": "Srandamar guards a hoard on the river's east bank in the north-east of the Shannon Estuary. Defeat him and search his hoard.|||",
+    "StepType": "0|8|2|5",
+    "StepText": "Defeat Srandamar on the river's east bank.|Search Srandamar's hoard (/search).|Among the coins lies a shard of moonstone. Bring the moonstone shard to Fagan.|Speak with Fagan again.",
+    "StepItemTemplates": "|dr_epic_moonstone_shard||",
+    "AdvanceText": "|||",
+    "TargetName": "Srandamar;200||Fagan;200|Fagan;200",
+    "TargetText": "Srandamar falls. His hoard lies open.||A shard of the Moonstone. Kirwyn, the elf lord of the dead grove, must have the rest. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_moonstone_shard|",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46736",
+    "FinishText": "Kirwyn. I should have known, <Player>. Take this cloak.",
+    "QuestDependency": "Settling the Score",
+    "AllowedClasses": [
+     "Nightshade"
+    ]
+   },
+   "unless": {
+    "Name": "A Ring and a Prayer",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Nightshade"
+    ]
+   },
+   "why": "A Ring and a Prayer (city epic 4, level 20) for Nightshade: reward lv46736"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Elf Lord's Vengeance",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "vengeance",
+    "Description": "Kirwyn swears [vengeance] on Mag Mell, <Player>. We strike first.",
+    "SourceName": "",
+    "SourceText": "Win a lucky charm from a luricaduane across the river from Howth, then kill Kirwyn in the dead grove across from Connla.|||",
+    "StepType": "0|0|2|5",
+    "StepText": "Kill a luricaduane across the river from Howth and take its lucky charm.|Kill Kirwyn in the dead grove across from Connla and take his head.|Bring Kirwyn's head to Fagan in Mag Mell.|Speak with Fagan again.",
+    "StepItemTemplates": "|dr_epic_kirwyn_head||",
+    "AdvanceText": "|||",
+    "TargetName": "Luricaduane;200|Kirwyn;200|Fagan;200|Fagan;200",
+    "TargetText": "The luricaduane falls. Its charm will keep you safe.|Kirwyn falls.|The elf lord is dead. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_kirwyn_head|",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46769",
+    "FinishText": "Mag Mell is safe, <Player>. Take this ring.",
+    "QuestDependency": "A Ring and a Prayer",
+    "AllowedClasses": [
+     "Bard"
+    ]
+   },
+   "unless": {
+    "Name": "The Elf Lord's Vengeance",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Bard"
+    ]
+   },
+   "why": "The Elf Lord's Vengeance (city epic 5, level 25) for Bard: reward lv46769"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Elf Lord's Vengeance",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "vengeance",
+    "Description": "Kirwyn swears [vengeance] on Mag Mell, <Player>. We strike first.",
+    "SourceName": "",
+    "SourceText": "Win a lucky charm from a luricaduane across the river from Howth, then kill Kirwyn in the dead grove across from Connla.|||",
+    "StepType": "0|0|2|5",
+    "StepText": "Kill a luricaduane across the river from Howth and take its lucky charm.|Kill Kirwyn in the dead grove across from Connla and take his head.|Bring Kirwyn's head to Fagan in Mag Mell.|Speak with Fagan again.",
+    "StepItemTemplates": "|dr_epic_kirwyn_head||",
+    "AdvanceText": "|||",
+    "TargetName": "Luricaduane;200|Kirwyn;200|Fagan;200|Fagan;200",
+    "TargetText": "The luricaduane falls. Its charm will keep you safe.|Kirwyn falls.|The elf lord is dead. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_kirwyn_head|",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46745",
+    "FinishText": "Mag Mell is safe, <Player>. Take this ring.",
+    "QuestDependency": "A Ring and a Prayer",
+    "AllowedClasses": [
+     "Champion"
+    ]
+   },
+   "unless": {
+    "Name": "The Elf Lord's Vengeance",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Champion"
+    ]
+   },
+   "why": "The Elf Lord's Vengeance (city epic 5, level 25) for Champion: reward lv46745"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Elf Lord's Vengeance",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "vengeance",
+    "Description": "Kirwyn swears [vengeance] on Mag Mell, <Player>. We strike first.",
+    "SourceName": "",
+    "SourceText": "Win a lucky charm from a luricaduane across the river from Howth, then kill Kirwyn in the dead grove across from Connla.|||",
+    "StepType": "0|0|2|5",
+    "StepText": "Kill a luricaduane across the river from Howth and take its lucky charm.|Kill Kirwyn in the dead grove across from Connla and take his head.|Bring Kirwyn's head to Fagan in Mag Mell.|Speak with Fagan again.",
+    "StepItemTemplates": "|dr_epic_kirwyn_head||",
+    "AdvanceText": "|||",
+    "TargetName": "Luricaduane;200|Kirwyn;200|Fagan;200|Fagan;200",
+    "TargetText": "The luricaduane falls. Its charm will keep you safe.|Kirwyn falls.|The elf lord is dead. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_kirwyn_head|",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46713",
+    "FinishText": "Mag Mell is safe, <Player>. Take this ring.",
+    "QuestDependency": "A Ring and a Prayer",
+    "AllowedClasses": [
+     "Enchanter"
+    ]
+   },
+   "unless": {
+    "Name": "The Elf Lord's Vengeance",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Enchanter"
+    ]
+   },
+   "why": "The Elf Lord's Vengeance (city epic 5, level 25) for Enchanter: reward lv46713"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Elf Lord's Vengeance",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "vengeance",
+    "Description": "Kirwyn swears [vengeance] on Mag Mell, <Player>. We strike first.",
+    "SourceName": "",
+    "SourceText": "Win a lucky charm from a luricaduane across the river from Howth, then kill Kirwyn in the dead grove across from Connla.|||",
+    "StepType": "0|0|2|5",
+    "StepText": "Kill a luricaduane across the river from Howth and take its lucky charm.|Kill Kirwyn in the dead grove across from Connla and take his head.|Bring Kirwyn's head to Fagan in Mag Mell.|Speak with Fagan again.",
+    "StepItemTemplates": "|dr_epic_kirwyn_head||",
+    "AdvanceText": "|||",
+    "TargetName": "Luricaduane;200|Kirwyn;200|Fagan;200|Fagan;200",
+    "TargetText": "The luricaduane falls. Its charm will keep you safe.|Kirwyn falls.|The elf lord is dead. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_kirwyn_head|",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46737",
+    "FinishText": "Mag Mell is safe, <Player>. Take this ring.",
+    "QuestDependency": "A Ring and a Prayer",
+    "AllowedClasses": [
+     "Nightshade"
+    ]
+   },
+   "unless": {
+    "Name": "The Elf Lord's Vengeance",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Nightshade"
+    ]
+   },
+   "why": "The Elf Lord's Vengeance (city epic 5, level 25) for Nightshade: reward lv46737"
+  }
+ ]
+}

@@ -1,0 +1,929 @@
+{
+ "about": "Hibernia city epics 1-5 from Brigit for Animist, Bainshee, Valewalker, Vampiir: The Legacy of Fragarach, The Sword of Cuchulainn, The Light-Fingered Blademaster, Following Fragarach, Reprisal. the missing contacts and foes placed as plain NPCs; quest items added. Chapter 6 needs an instance and is not here. DR-659 / D8.",
+ "issue": "DR-659",
+ "edits": [
+  {
+   "recipe": "item",
+   "id": "dr_epic_spirit_essence",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Spirit Essence"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_inscribed_ring",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Inscribed Ring"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_rathil_confession",
+   "like": "cq_aegan_s_letter",
+   "name": "Rathil's Confession"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_ritual_map",
+   "like": "cq_ajniollia_s_scrolls",
+   "name": "Map of the Ritual Sites"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_assassin_belongings",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Assassin's Belongings"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_pure_water",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Vial of Pure Water"
+  },
+  {
+   "recipe": "spawn",
+   "like": "fog phantom",
+   "name": "malicious spirit",
+   "level": 11,
+   "at": [
+    200,
+    327344,
+    443277,
+    5866,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "mist wraith",
+   "name": "spirit of Cuchulainn's man",
+   "level": 15,
+   "at": [
+    200,
+    326444,
+    443277,
+    5866,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 16,
+    "AggroLevel": 0,
+    "Realm": 3
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "fomorian militar",
+   "name": "Fomorian Sacrificer",
+   "level": 21,
+   "at": [
+    200,
+    275594,
+    447121,
+    5800,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "siog waylayer",
+   "name": "Fomorian assassin",
+   "level": 23,
+   "at": [
+    200,
+    391198,
+    538565,
+    5186,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Legacy of Fragarach",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "Fragarach",
+    "Description": "<Player>, the sword [Fragarach] was lost long ago, and I mean to find it. First I need a spirit's essence.",
+    "SourceName": "",
+    "SourceText": "Take Channeler Garl's road to the Shrouded Isles. Celendir haunts the lakeshore north-east of the Grove of Domnann.||",
+    "StepType": "0|2|5",
+    "StepText": "Find Celendir on the lakeshore north-east of the Grove of Domnann and take its essence.|Bring the spirit essence to Brigit at Alainn Cuir.|Speak with Brigit again.",
+    "StepItemTemplates": "dr_epic_spirit_essence||",
+    "AdvanceText": "||",
+    "TargetName": "Celendir;181|Brigit;201|Brigit;201",
+    "TargetText": "Celendir fades, leaving a glowing spirit essence.|Watch the centre of the room, <Player>... There. The essence shows the sword's last bearer. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_spirit_essence|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46797",
+    "FinishText": "The search for Fragarach begins, <Player>. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Animist"
+    ]
+   },
+   "unless": {
+    "Name": "The Legacy of Fragarach",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Animist"
+    ]
+   },
+   "why": "The Legacy of Fragarach (city epic 1, level 5) for Animist: reward lv46797"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Legacy of Fragarach",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "Fragarach",
+    "Description": "<Player>, the sword [Fragarach] was lost long ago, and I mean to find it. First I need a spirit's essence.",
+    "SourceName": "",
+    "SourceText": "Take Channeler Garl's road to the Shrouded Isles. Celendir haunts the lakeshore north-east of the Grove of Domnann.||",
+    "StepType": "0|2|5",
+    "StepText": "Find Celendir on the lakeshore north-east of the Grove of Domnann and take its essence.|Bring the spirit essence to Brigit at Alainn Cuir.|Speak with Brigit again.",
+    "StepItemTemplates": "dr_epic_spirit_essence||",
+    "AdvanceText": "||",
+    "TargetName": "Celendir;181|Brigit;201|Brigit;201",
+    "TargetText": "Celendir fades, leaving a glowing spirit essence.|Watch the centre of the room, <Player>... There. The essence shows the sword's last bearer. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_spirit_essence|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46813",
+    "FinishText": "The search for Fragarach begins, <Player>. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Bainshee"
+    ]
+   },
+   "unless": {
+    "Name": "The Legacy of Fragarach",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Bainshee"
+    ]
+   },
+   "why": "The Legacy of Fragarach (city epic 1, level 5) for Bainshee: reward lv46813"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Legacy of Fragarach",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "Fragarach",
+    "Description": "<Player>, the sword [Fragarach] was lost long ago, and I mean to find it. First I need a spirit's essence.",
+    "SourceName": "",
+    "SourceText": "Take Channeler Garl's road to the Shrouded Isles. Celendir haunts the lakeshore north-east of the Grove of Domnann.||",
+    "StepType": "0|2|5",
+    "StepText": "Find Celendir on the lakeshore north-east of the Grove of Domnann and take its essence.|Bring the spirit essence to Brigit at Alainn Cuir.|Speak with Brigit again.",
+    "StepItemTemplates": "dr_epic_spirit_essence||",
+    "AdvanceText": "||",
+    "TargetName": "Celendir;181|Brigit;201|Brigit;201",
+    "TargetText": "Celendir fades, leaving a glowing spirit essence.|Watch the centre of the room, <Player>... There. The essence shows the sword's last bearer. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_spirit_essence|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46789",
+    "FinishText": "The search for Fragarach begins, <Player>. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Valewalker"
+    ]
+   },
+   "unless": {
+    "Name": "The Legacy of Fragarach",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Valewalker"
+    ]
+   },
+   "why": "The Legacy of Fragarach (city epic 1, level 5) for Valewalker: reward lv46789"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Legacy of Fragarach",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "Fragarach",
+    "Description": "<Player>, the sword [Fragarach] was lost long ago, and I mean to find it. First I need a spirit's essence.",
+    "SourceName": "",
+    "SourceText": "Take Channeler Garl's road to the Shrouded Isles. Celendir haunts the lakeshore north-east of the Grove of Domnann.||",
+    "StepType": "0|2|5",
+    "StepText": "Find Celendir on the lakeshore north-east of the Grove of Domnann and take its essence.|Bring the spirit essence to Brigit at Alainn Cuir.|Speak with Brigit again.",
+    "StepItemTemplates": "dr_epic_spirit_essence||",
+    "AdvanceText": "||",
+    "TargetName": "Celendir;181|Brigit;201|Brigit;201",
+    "TargetText": "Celendir fades, leaving a glowing spirit essence.|Watch the centre of the room, <Player>... There. The essence shows the sword's last bearer. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_spirit_essence|",
+    "MaxCount": 1,
+    "MinLevel": 5,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|5120",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46805",
+    "FinishText": "The search for Fragarach begins, <Player>. Take this jewel.",
+    "QuestDependency": "",
+    "AllowedClasses": [
+     "Vampiir"
+    ]
+   },
+   "unless": {
+    "Name": "The Legacy of Fragarach",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Vampiir"
+    ]
+   },
+   "why": "The Legacy of Fragarach (city epic 1, level 5) for Vampiir: reward lv46805"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Sword of Cuchulainn",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "Cuchulainn",
+    "Description": "The essence showed me [Cuchulainn], <Player>. His bones lie on the hill south of the Darkness Falls portal.",
+    "SourceName": "SEARCH;1;You kneel among the old bones.;200;326644;443277;500;5",
+    "SourceText": "Search the hill where he fell. The dead there may still talk.||||",
+    "StepType": "8|0|4|2|5",
+    "StepText": "Search Cuchulainn's resting place on the hill south of the Darkness Falls portal (/search).|The air turns cold. A malicious spirit rises from the grass! Destroy the malicious spirit.|Speak to the spirit of Cuchulainn's man.|Bring the inscribed ring to Brigit.|Speak with Brigit again.",
+    "StepItemTemplates": "||dr_epic_inscribed_ring||",
+    "AdvanceText": "||||",
+    "TargetName": "|malicious spirit;200|spirit of Cuchulainn's man;200|Brigit;201|Brigit;201",
+    "TargetText": "|The malicious spirit is gone. A gentler ghost waits nearby.|Fragarach? A blademaster stole it from his hand. Take this ring; it bears the thief's mark.|The mark of Rathil O'Carolan, the light-fingered blademaster. Speak with me again.|",
+    "CollectItemTemplate": "|||dr_epic_inscribed_ring|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46798",
+    "FinishText": "A thief's name at last, <Player>. Wear this belt.",
+    "QuestDependency": "The Legacy of Fragarach",
+    "AllowedClasses": [
+     "Animist"
+    ]
+   },
+   "unless": {
+    "Name": "The Sword of Cuchulainn",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Animist"
+    ]
+   },
+   "why": "The Sword of Cuchulainn (city epic 2, level 10) for Animist: reward lv46798"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Sword of Cuchulainn",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "Cuchulainn",
+    "Description": "The essence showed me [Cuchulainn], <Player>. His bones lie on the hill south of the Darkness Falls portal.",
+    "SourceName": "SEARCH;1;You kneel among the old bones.;200;326644;443277;500;5",
+    "SourceText": "Search the hill where he fell. The dead there may still talk.||||",
+    "StepType": "8|0|4|2|5",
+    "StepText": "Search Cuchulainn's resting place on the hill south of the Darkness Falls portal (/search).|The air turns cold. A malicious spirit rises from the grass! Destroy the malicious spirit.|Speak to the spirit of Cuchulainn's man.|Bring the inscribed ring to Brigit.|Speak with Brigit again.",
+    "StepItemTemplates": "||dr_epic_inscribed_ring||",
+    "AdvanceText": "||||",
+    "TargetName": "|malicious spirit;200|spirit of Cuchulainn's man;200|Brigit;201|Brigit;201",
+    "TargetText": "|The malicious spirit is gone. A gentler ghost waits nearby.|Fragarach? A blademaster stole it from his hand. Take this ring; it bears the thief's mark.|The mark of Rathil O'Carolan, the light-fingered blademaster. Speak with me again.|",
+    "CollectItemTemplate": "|||dr_epic_inscribed_ring|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46814",
+    "FinishText": "A thief's name at last, <Player>. Wear this belt.",
+    "QuestDependency": "The Legacy of Fragarach",
+    "AllowedClasses": [
+     "Bainshee"
+    ]
+   },
+   "unless": {
+    "Name": "The Sword of Cuchulainn",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Bainshee"
+    ]
+   },
+   "why": "The Sword of Cuchulainn (city epic 2, level 10) for Bainshee: reward lv46814"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Sword of Cuchulainn",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "Cuchulainn",
+    "Description": "The essence showed me [Cuchulainn], <Player>. His bones lie on the hill south of the Darkness Falls portal.",
+    "SourceName": "SEARCH;1;You kneel among the old bones.;200;326644;443277;500;5",
+    "SourceText": "Search the hill where he fell. The dead there may still talk.||||",
+    "StepType": "8|0|4|2|5",
+    "StepText": "Search Cuchulainn's resting place on the hill south of the Darkness Falls portal (/search).|The air turns cold. A malicious spirit rises from the grass! Destroy the malicious spirit.|Speak to the spirit of Cuchulainn's man.|Bring the inscribed ring to Brigit.|Speak with Brigit again.",
+    "StepItemTemplates": "||dr_epic_inscribed_ring||",
+    "AdvanceText": "||||",
+    "TargetName": "|malicious spirit;200|spirit of Cuchulainn's man;200|Brigit;201|Brigit;201",
+    "TargetText": "|The malicious spirit is gone. A gentler ghost waits nearby.|Fragarach? A blademaster stole it from his hand. Take this ring; it bears the thief's mark.|The mark of Rathil O'Carolan, the light-fingered blademaster. Speak with me again.|",
+    "CollectItemTemplate": "|||dr_epic_inscribed_ring|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46790",
+    "FinishText": "A thief's name at last, <Player>. Wear this belt.",
+    "QuestDependency": "The Legacy of Fragarach",
+    "AllowedClasses": [
+     "Valewalker"
+    ]
+   },
+   "unless": {
+    "Name": "The Sword of Cuchulainn",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Valewalker"
+    ]
+   },
+   "why": "The Sword of Cuchulainn (city epic 2, level 10) for Valewalker: reward lv46790"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Sword of Cuchulainn",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "Cuchulainn",
+    "Description": "The essence showed me [Cuchulainn], <Player>. His bones lie on the hill south of the Darkness Falls portal.",
+    "SourceName": "SEARCH;1;You kneel among the old bones.;200;326644;443277;500;5",
+    "SourceText": "Search the hill where he fell. The dead there may still talk.||||",
+    "StepType": "8|0|4|2|5",
+    "StepText": "Search Cuchulainn's resting place on the hill south of the Darkness Falls portal (/search).|The air turns cold. A malicious spirit rises from the grass! Destroy the malicious spirit.|Speak to the spirit of Cuchulainn's man.|Bring the inscribed ring to Brigit.|Speak with Brigit again.",
+    "StepItemTemplates": "||dr_epic_inscribed_ring||",
+    "AdvanceText": "||||",
+    "TargetName": "|malicious spirit;200|spirit of Cuchulainn's man;200|Brigit;201|Brigit;201",
+    "TargetText": "|The malicious spirit is gone. A gentler ghost waits nearby.|Fragarach? A blademaster stole it from his hand. Take this ring; it bears the thief's mark.|The mark of Rathil O'Carolan, the light-fingered blademaster. Speak with me again.|",
+    "CollectItemTemplate": "|||dr_epic_inscribed_ring|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46806",
+    "FinishText": "A thief's name at last, <Player>. Wear this belt.",
+    "QuestDependency": "The Legacy of Fragarach",
+    "AllowedClasses": [
+     "Vampiir"
+    ]
+   },
+   "unless": {
+    "Name": "The Sword of Cuchulainn",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Vampiir"
+    ]
+   },
+   "why": "The Sword of Cuchulainn (city epic 2, level 10) for Vampiir: reward lv46806"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Light-Fingered Blademaster",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "Rathil",
+    "Description": "[Rathil] O'Carolan camps south-east of the Parthanan farm, <Player>. Beat the truth out of him.",
+    "SourceName": "",
+    "SourceText": "Find Rathil west of Darkness Falls and make him talk. Bring friends.||",
+    "StepType": "0|2|5",
+    "StepText": "Find Rathil O'Carolan south-east of the Parthanan farm and beat him until he talks.|Bring Rathil's confession to Brigit.|Speak with Brigit again.",
+    "StepItemTemplates": "dr_epic_rathil_confession||",
+    "AdvanceText": "||",
+    "TargetName": "Rathil O'Carolan;200|Brigit;201|Brigit;201",
+    "TargetText": "Rathil yields: 'I sold it! I sold Fragarach to Cethlenn! Take my word in writing, only stop!'|Cethlenn, the Fomorian. Then it is worse than I feared. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_rathil_confession|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46799",
+    "FinishText": "Cethlenn has the sword, <Player>. Take this bracer.",
+    "QuestDependency": "The Sword of Cuchulainn",
+    "AllowedClasses": [
+     "Animist"
+    ]
+   },
+   "unless": {
+    "Name": "The Light-Fingered Blademaster",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Animist"
+    ]
+   },
+   "why": "The Light-Fingered Blademaster (city epic 3, level 15) for Animist: reward lv46799"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Light-Fingered Blademaster",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "Rathil",
+    "Description": "[Rathil] O'Carolan camps south-east of the Parthanan farm, <Player>. Beat the truth out of him.",
+    "SourceName": "",
+    "SourceText": "Find Rathil west of Darkness Falls and make him talk. Bring friends.||",
+    "StepType": "0|2|5",
+    "StepText": "Find Rathil O'Carolan south-east of the Parthanan farm and beat him until he talks.|Bring Rathil's confession to Brigit.|Speak with Brigit again.",
+    "StepItemTemplates": "dr_epic_rathil_confession||",
+    "AdvanceText": "||",
+    "TargetName": "Rathil O'Carolan;200|Brigit;201|Brigit;201",
+    "TargetText": "Rathil yields: 'I sold it! I sold Fragarach to Cethlenn! Take my word in writing, only stop!'|Cethlenn, the Fomorian. Then it is worse than I feared. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_rathil_confession|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46815",
+    "FinishText": "Cethlenn has the sword, <Player>. Take this bracer.",
+    "QuestDependency": "The Sword of Cuchulainn",
+    "AllowedClasses": [
+     "Bainshee"
+    ]
+   },
+   "unless": {
+    "Name": "The Light-Fingered Blademaster",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Bainshee"
+    ]
+   },
+   "why": "The Light-Fingered Blademaster (city epic 3, level 15) for Bainshee: reward lv46815"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Light-Fingered Blademaster",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "Rathil",
+    "Description": "[Rathil] O'Carolan camps south-east of the Parthanan farm, <Player>. Beat the truth out of him.",
+    "SourceName": "",
+    "SourceText": "Find Rathil west of Darkness Falls and make him talk. Bring friends.||",
+    "StepType": "0|2|5",
+    "StepText": "Find Rathil O'Carolan south-east of the Parthanan farm and beat him until he talks.|Bring Rathil's confession to Brigit.|Speak with Brigit again.",
+    "StepItemTemplates": "dr_epic_rathil_confession||",
+    "AdvanceText": "||",
+    "TargetName": "Rathil O'Carolan;200|Brigit;201|Brigit;201",
+    "TargetText": "Rathil yields: 'I sold it! I sold Fragarach to Cethlenn! Take my word in writing, only stop!'|Cethlenn, the Fomorian. Then it is worse than I feared. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_rathil_confession|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46791",
+    "FinishText": "Cethlenn has the sword, <Player>. Take this bracer.",
+    "QuestDependency": "The Sword of Cuchulainn",
+    "AllowedClasses": [
+     "Valewalker"
+    ]
+   },
+   "unless": {
+    "Name": "The Light-Fingered Blademaster",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Valewalker"
+    ]
+   },
+   "why": "The Light-Fingered Blademaster (city epic 3, level 15) for Valewalker: reward lv46791"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Light-Fingered Blademaster",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "Rathil",
+    "Description": "[Rathil] O'Carolan camps south-east of the Parthanan farm, <Player>. Beat the truth out of him.",
+    "SourceName": "",
+    "SourceText": "Find Rathil west of Darkness Falls and make him talk. Bring friends.||",
+    "StepType": "0|2|5",
+    "StepText": "Find Rathil O'Carolan south-east of the Parthanan farm and beat him until he talks.|Bring Rathil's confession to Brigit.|Speak with Brigit again.",
+    "StepItemTemplates": "dr_epic_rathil_confession||",
+    "AdvanceText": "||",
+    "TargetName": "Rathil O'Carolan;200|Brigit;201|Brigit;201",
+    "TargetText": "Rathil yields: 'I sold it! I sold Fragarach to Cethlenn! Take my word in writing, only stop!'|Cethlenn, the Fomorian. Then it is worse than I feared. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_rathil_confession|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46807",
+    "FinishText": "Cethlenn has the sword, <Player>. Take this bracer.",
+    "QuestDependency": "The Sword of Cuchulainn",
+    "AllowedClasses": [
+     "Vampiir"
+    ]
+   },
+   "unless": {
+    "Name": "The Light-Fingered Blademaster",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Vampiir"
+    ]
+   },
+   "why": "The Light-Fingered Blademaster (city epic 3, level 15) for Vampiir: reward lv46807"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Following Fragarach",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "ritual",
+    "Description": "Cethlenn's Fomorians use Fragarach in a [ritual], <Player>. The hermit south of Brynach knows their sites.",
+    "SourceName": "SEARCH;2;You unroll the hermit's map at the stone.;200;274894;447121;500;5",
+    "SourceText": "Ask the Old Hermit south of Brynach for his map of the ritual sites.|||",
+    "StepType": "4|8|0|5",
+    "StepText": "Ask the Old Hermit south of Brynach for the map of the ritual sites.|Go to the ritual stone in the Cliffs of Moher and /search it with the map.|The stone is wet with fresh blood. A Fomorian Sacrificer steps out of the rocks! Kill the Fomorian Sacrificer.|Report the fresh sacrifice to Brigit at Alainn Cuir.",
+    "StepItemTemplates": "dr_epic_ritual_map|||",
+    "AdvanceText": "|||",
+    "TargetName": "Old Hermit;200||Fomorian Sacrificer;200|Brigit;201",
+    "TargetText": "Here. The freshest site is the tall rock with the mushrooms in the Cliffs of Moher.||The sacrificer falls. Tell Brigit what you saw.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46800",
+    "FinishText": "Fresh blood. They are close, <Player>. Take this cloak.",
+    "QuestDependency": "The Light-Fingered Blademaster",
+    "AllowedClasses": [
+     "Animist"
+    ]
+   },
+   "unless": {
+    "Name": "Following Fragarach",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Animist"
+    ]
+   },
+   "why": "Following Fragarach (city epic 4, level 20) for Animist: reward lv46800"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Following Fragarach",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "ritual",
+    "Description": "Cethlenn's Fomorians use Fragarach in a [ritual], <Player>. The hermit south of Brynach knows their sites.",
+    "SourceName": "SEARCH;2;You unroll the hermit's map at the stone.;200;274894;447121;500;5",
+    "SourceText": "Ask the Old Hermit south of Brynach for his map of the ritual sites.|||",
+    "StepType": "4|8|0|5",
+    "StepText": "Ask the Old Hermit south of Brynach for the map of the ritual sites.|Go to the ritual stone in the Cliffs of Moher and /search it with the map.|The stone is wet with fresh blood. A Fomorian Sacrificer steps out of the rocks! Kill the Fomorian Sacrificer.|Report the fresh sacrifice to Brigit at Alainn Cuir.",
+    "StepItemTemplates": "dr_epic_ritual_map|||",
+    "AdvanceText": "|||",
+    "TargetName": "Old Hermit;200||Fomorian Sacrificer;200|Brigit;201",
+    "TargetText": "Here. The freshest site is the tall rock with the mushrooms in the Cliffs of Moher.||The sacrificer falls. Tell Brigit what you saw.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46816",
+    "FinishText": "Fresh blood. They are close, <Player>. Take this cloak.",
+    "QuestDependency": "The Light-Fingered Blademaster",
+    "AllowedClasses": [
+     "Bainshee"
+    ]
+   },
+   "unless": {
+    "Name": "Following Fragarach",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Bainshee"
+    ]
+   },
+   "why": "Following Fragarach (city epic 4, level 20) for Bainshee: reward lv46816"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Following Fragarach",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "ritual",
+    "Description": "Cethlenn's Fomorians use Fragarach in a [ritual], <Player>. The hermit south of Brynach knows their sites.",
+    "SourceName": "SEARCH;2;You unroll the hermit's map at the stone.;200;274894;447121;500;5",
+    "SourceText": "Ask the Old Hermit south of Brynach for his map of the ritual sites.|||",
+    "StepType": "4|8|0|5",
+    "StepText": "Ask the Old Hermit south of Brynach for the map of the ritual sites.|Go to the ritual stone in the Cliffs of Moher and /search it with the map.|The stone is wet with fresh blood. A Fomorian Sacrificer steps out of the rocks! Kill the Fomorian Sacrificer.|Report the fresh sacrifice to Brigit at Alainn Cuir.",
+    "StepItemTemplates": "dr_epic_ritual_map|||",
+    "AdvanceText": "|||",
+    "TargetName": "Old Hermit;200||Fomorian Sacrificer;200|Brigit;201",
+    "TargetText": "Here. The freshest site is the tall rock with the mushrooms in the Cliffs of Moher.||The sacrificer falls. Tell Brigit what you saw.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46792",
+    "FinishText": "Fresh blood. They are close, <Player>. Take this cloak.",
+    "QuestDependency": "The Light-Fingered Blademaster",
+    "AllowedClasses": [
+     "Valewalker"
+    ]
+   },
+   "unless": {
+    "Name": "Following Fragarach",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Valewalker"
+    ]
+   },
+   "why": "Following Fragarach (city epic 4, level 20) for Valewalker: reward lv46792"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Following Fragarach",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "ritual",
+    "Description": "Cethlenn's Fomorians use Fragarach in a [ritual], <Player>. The hermit south of Brynach knows their sites.",
+    "SourceName": "SEARCH;2;You unroll the hermit's map at the stone.;200;274894;447121;500;5",
+    "SourceText": "Ask the Old Hermit south of Brynach for his map of the ritual sites.|||",
+    "StepType": "4|8|0|5",
+    "StepText": "Ask the Old Hermit south of Brynach for the map of the ritual sites.|Go to the ritual stone in the Cliffs of Moher and /search it with the map.|The stone is wet with fresh blood. A Fomorian Sacrificer steps out of the rocks! Kill the Fomorian Sacrificer.|Report the fresh sacrifice to Brigit at Alainn Cuir.",
+    "StepItemTemplates": "dr_epic_ritual_map|||",
+    "AdvanceText": "|||",
+    "TargetName": "Old Hermit;200||Fomorian Sacrificer;200|Brigit;201",
+    "TargetText": "Here. The freshest site is the tall rock with the mushrooms in the Cliffs of Moher.||The sacrificer falls. Tell Brigit what you saw.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46808",
+    "FinishText": "Fresh blood. They are close, <Player>. Take this cloak.",
+    "QuestDependency": "The Light-Fingered Blademaster",
+    "AllowedClasses": [
+     "Vampiir"
+    ]
+   },
+   "unless": {
+    "Name": "Following Fragarach",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Vampiir"
+    ]
+   },
+   "why": "Following Fragarach (city epic 4, level 20) for Vampiir: reward lv46808"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Reprisal",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "assassin",
+    "Description": "A Fomorian [assassin] came for me in the night, <Player>. Find him.",
+    "SourceName": "",
+    "SourceText": "He hides in the south-west of the Valley of Bri Leith. Kill him, keep his belongings, and bring pure water from a mist sheerie.||||",
+    "StepType": "0|0|2|2|5",
+    "StepText": "Hunt down the Fomorian assassin in the south-west of the Valley of Bri Leith.|Kill a mist sheerie for a vial of pure water.|Bring the assassin's belongings to Lobais at Alainn Cuir.|Give the vial of pure water to Lobais.|Return to Brigit at Alainn Cuir.",
+    "StepItemTemplates": "dr_epic_assassin_belongings|dr_epic_pure_water|||",
+    "AdvanceText": "||||",
+    "TargetName": "Fomorian assassin;200|mist sheerie;200|Lobais;201|Lobais;201|Brigit;201",
+    "TargetText": "The assassin falls. You take his belongings.|The sheerie dissolves into a vial of pure water.|There is a note in here, written in a hidden hand. Pure water will show it.|There: 'Cethlenn pays on delivery, at the abandoned mine north of Caille.' Tell Brigit.|",
+    "CollectItemTemplate": "||dr_epic_assassin_belongings|dr_epic_pure_water|",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46801",
+    "FinishText": "The abandoned mine. Now we can strike, <Player>. Take this ring.",
+    "QuestDependency": "Following Fragarach",
+    "AllowedClasses": [
+     "Animist"
+    ]
+   },
+   "unless": {
+    "Name": "Reprisal",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Animist"
+    ]
+   },
+   "why": "Reprisal (city epic 5, level 25) for Animist: reward lv46801"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Reprisal",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "assassin",
+    "Description": "A Fomorian [assassin] came for me in the night, <Player>. Find him.",
+    "SourceName": "",
+    "SourceText": "He hides in the south-west of the Valley of Bri Leith. Kill him, keep his belongings, and bring pure water from a mist sheerie.||||",
+    "StepType": "0|0|2|2|5",
+    "StepText": "Hunt down the Fomorian assassin in the south-west of the Valley of Bri Leith.|Kill a mist sheerie for a vial of pure water.|Bring the assassin's belongings to Lobais at Alainn Cuir.|Give the vial of pure water to Lobais.|Return to Brigit at Alainn Cuir.",
+    "StepItemTemplates": "dr_epic_assassin_belongings|dr_epic_pure_water|||",
+    "AdvanceText": "||||",
+    "TargetName": "Fomorian assassin;200|mist sheerie;200|Lobais;201|Lobais;201|Brigit;201",
+    "TargetText": "The assassin falls. You take his belongings.|The sheerie dissolves into a vial of pure water.|There is a note in here, written in a hidden hand. Pure water will show it.|There: 'Cethlenn pays on delivery, at the abandoned mine north of Caille.' Tell Brigit.|",
+    "CollectItemTemplate": "||dr_epic_assassin_belongings|dr_epic_pure_water|",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46817",
+    "FinishText": "The abandoned mine. Now we can strike, <Player>. Take this ring.",
+    "QuestDependency": "Following Fragarach",
+    "AllowedClasses": [
+     "Bainshee"
+    ]
+   },
+   "unless": {
+    "Name": "Reprisal",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Bainshee"
+    ]
+   },
+   "why": "Reprisal (city epic 5, level 25) for Bainshee: reward lv46817"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Reprisal",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "assassin",
+    "Description": "A Fomorian [assassin] came for me in the night, <Player>. Find him.",
+    "SourceName": "",
+    "SourceText": "He hides in the south-west of the Valley of Bri Leith. Kill him, keep his belongings, and bring pure water from a mist sheerie.||||",
+    "StepType": "0|0|2|2|5",
+    "StepText": "Hunt down the Fomorian assassin in the south-west of the Valley of Bri Leith.|Kill a mist sheerie for a vial of pure water.|Bring the assassin's belongings to Lobais at Alainn Cuir.|Give the vial of pure water to Lobais.|Return to Brigit at Alainn Cuir.",
+    "StepItemTemplates": "dr_epic_assassin_belongings|dr_epic_pure_water|||",
+    "AdvanceText": "||||",
+    "TargetName": "Fomorian assassin;200|mist sheerie;200|Lobais;201|Lobais;201|Brigit;201",
+    "TargetText": "The assassin falls. You take his belongings.|The sheerie dissolves into a vial of pure water.|There is a note in here, written in a hidden hand. Pure water will show it.|There: 'Cethlenn pays on delivery, at the abandoned mine north of Caille.' Tell Brigit.|",
+    "CollectItemTemplate": "||dr_epic_assassin_belongings|dr_epic_pure_water|",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46793",
+    "FinishText": "The abandoned mine. Now we can strike, <Player>. Take this ring.",
+    "QuestDependency": "Following Fragarach",
+    "AllowedClasses": [
+     "Valewalker"
+    ]
+   },
+   "unless": {
+    "Name": "Reprisal",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Valewalker"
+    ]
+   },
+   "why": "Reprisal (city epic 5, level 25) for Valewalker: reward lv46793"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Reprisal",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "assassin",
+    "Description": "A Fomorian [assassin] came for me in the night, <Player>. Find him.",
+    "SourceName": "",
+    "SourceText": "He hides in the south-west of the Valley of Bri Leith. Kill him, keep his belongings, and bring pure water from a mist sheerie.||||",
+    "StepType": "0|0|2|2|5",
+    "StepText": "Hunt down the Fomorian assassin in the south-west of the Valley of Bri Leith.|Kill a mist sheerie for a vial of pure water.|Bring the assassin's belongings to Lobais at Alainn Cuir.|Give the vial of pure water to Lobais.|Return to Brigit at Alainn Cuir.",
+    "StepItemTemplates": "dr_epic_assassin_belongings|dr_epic_pure_water|||",
+    "AdvanceText": "||||",
+    "TargetName": "Fomorian assassin;200|mist sheerie;200|Lobais;201|Lobais;201|Brigit;201",
+    "TargetText": "The assassin falls. You take his belongings.|The sheerie dissolves into a vial of pure water.|There is a note in here, written in a hidden hand. Pure water will show it.|There: 'Cethlenn pays on delivery, at the abandoned mine north of Caille.' Tell Brigit.|",
+    "CollectItemTemplate": "||dr_epic_assassin_belongings|dr_epic_pure_water|",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46809",
+    "FinishText": "The abandoned mine. Now we can strike, <Player>. Take this ring.",
+    "QuestDependency": "Following Fragarach",
+    "AllowedClasses": [
+     "Vampiir"
+    ]
+   },
+   "unless": {
+    "Name": "Reprisal",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Vampiir"
+    ]
+   },
+   "why": "Reprisal (city epic 5, level 25) for Vampiir: reward lv46809"
+  }
+ ]
+}
