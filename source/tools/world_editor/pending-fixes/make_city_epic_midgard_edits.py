@@ -43,7 +43,7 @@ def ch(i, name, keyword, offer, accept, steps, finish, searches=()):
 
 def friendly(like, name, at, level=50, **extra):
     return {"recipe": "spawn", "like": like, "name": name, "level": level, "at": list(at) + [0],
-            "set": dict(PLAIN, Flags=16, AggroLevel=0, **extra)}
+            "set": dict(PLAIN, Flags=16, AggroLevel=0, RoamingRange=0, PathID="", **extra)}
 
 
 def foe(like, name, at, level):
@@ -71,7 +71,7 @@ SIV_PATH = {
         foe("blodfelag svard", "Muspel", (100, 795600, 708500, 4761), 6),
         foe("rabid wolfhound", "messenger hound", (100, 742914, 750744, 4610), 10),
         foe("blodfelag dreng", "Bjorgnerfell", (100, 760140, 751569, 4623), 12),
-        friendly("Garon", "Siegloden", (100, 724900, 761731, 4813), 40),
+        friendly("Garon", "Siegloden", (100, 731180, 760250, 4615), 40),
         friendly("Olgara", "Varn", (100, 710083, 781606, 4713), 45),
         friendly("blodfelag dreng", "Banished Blodfelag", (100, 691308, 770527, 5696), 18, Realm=2),
         foe("blodfelag wolfwarrior", "Blodvakt", (100, 847600, 651684, 9262), 26),
@@ -250,10 +250,10 @@ SIGYN_PATH = {
         foe("fallen troll", "Troll Fen Warden", (100, 732400, 861800, 8729), 21),
         foe("fallen troll", "Troll Fen Warden", (100, 732700, 861800, 8729), 21),
         foe("fallen troll", "Troll Fen Warden", (100, 732550, 862000, 8729), 21),
-        foe("svartalf outcast", "Svartalf dissident", (100, 755250, 850800, 4513), 26),
-        foe("svartalf outcast", "Svartalf dissident", (100, 755550, 850800, 4513), 26),
-        foe("svartalf outcast", "Svartalf dissident", (100, 755250, 851050, 4513), 26),
-        foe("svartalf outcast", "Svartalf dissident", (100, 755550, 851050, 4513), 26),
+        foe("svartalf outcast", "Svartalf dissident", (100, 755400, 850800, 4513), 26),
+        foe("svartalf outcast", "Svartalf dissident", (100, 756300, 850800, 4513), 26),
+        foe("svartalf outcast", "Svartalf dissident", (100, 755400, 851700, 4513), 26),
+        foe("svartalf outcast", "Svartalf dissident", (100, 754500, 850800, 4513), 26),
     ],
     "chapters": [
         ch(0, "Stone of the Visindakona", "stone",

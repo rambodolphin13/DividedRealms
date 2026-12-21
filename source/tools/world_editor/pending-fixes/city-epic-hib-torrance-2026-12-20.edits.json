@@ -51,6 +51,8 @@
     "Brain": "",
     "Flags": 16,
     "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
     "Guild": "Path of Harmony"
    }
   },
@@ -73,6 +75,8 @@
     "Brain": "",
     "Flags": 16,
     "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
     "Realm": 3
    }
   },

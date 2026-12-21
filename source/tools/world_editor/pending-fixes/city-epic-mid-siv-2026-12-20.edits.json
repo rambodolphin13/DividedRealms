@@ -39,6 +39,8 @@
     "Brain": "",
     "Flags": 16,
     "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
     "Guild": "Temple of the Aesir"
    }
   },
@@ -164,9 +166,9 @@
    "level": 40,
    "at": [
     100,
-    724900,
-    761731,
-    4813,
+    731180,
+    760250,
+    4615,
     0
    ],
    "set": {
@@ -175,7 +177,9 @@
     "NPCTemplateID": -1,
     "Brain": "",
     "Flags": 16,
-    "AggroLevel": 0
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": ""
    }
   },
   {
@@ -196,7 +200,9 @@
     "NPCTemplateID": -1,
     "Brain": "",
     "Flags": 16,
-    "AggroLevel": 0
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": ""
    }
   },
   {
@@ -218,6 +224,8 @@
     "Brain": "",
     "Flags": 16,
     "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
     "Realm": 2
    }
   },

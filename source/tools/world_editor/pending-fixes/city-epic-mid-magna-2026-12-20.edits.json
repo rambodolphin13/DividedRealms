@@ -45,6 +45,8 @@
     "Brain": "",
     "Flags": 16,
     "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
     "Guild": "Temple of the Aesir"
    }
   },
@@ -181,7 +183,9 @@
     "NPCTemplateID": -1,
     "Brain": "",
     "Flags": 16,
-    "AggroLevel": 0
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": ""
    }
   },
   {
