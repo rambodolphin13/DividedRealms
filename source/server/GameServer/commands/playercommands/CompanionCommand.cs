@@ -355,6 +355,7 @@ namespace DOL.GS.Commands
                 string state = AccountCompanionManager.IsSummoned(character.ObjectId) ? "with you"
                     : refusal == AccountCompanionRules.SummonRefusal.None ? "ready"
                     : refusal == AccountCompanionRules.SummonRefusal.GroupFull ? "group full"
+                    : refusal == AccountCompanionRules.SummonRefusal.Away ? $"away, visiting {where}"
                     : AccountCompanionRules.RefusalMessage(refusal, character.Name, where);
                 // A summoned companion's bar lives on the bot until it is saved.
                 GameBot summoned = AccountCompanionManager.ActiveFor(player)
