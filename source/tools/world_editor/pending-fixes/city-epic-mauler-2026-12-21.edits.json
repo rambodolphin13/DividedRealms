@@ -1,0 +1,1104 @@
+{
+ "about": "City epics chapters 2-9 for Maulers in all three realms: 24 quest rows copied from the Armsman, Warrior and Hero paths, and six Mauler rewards (live names, our stats, after the other classes' epic set). DR-659 / D8.",
+ "issue": "DR-659",
+ "edits": [
+  {
+   "recipe": "item",
+   "id": "dr_mauler_stone_palm_belt",
+   "like": "lv46992",
+   "name": "Stone Palm Belt",
+   "classes": [
+    "MaulerAlb",
+    "MaulerMid",
+    "MaulerHib"
+   ],
+   "bonuses": {
+    "Constitution": 9,
+    "Quickness": 6,
+    "ConCapBonus": 1,
+    "MeleeDamage": 2
+   },
+   "set": {
+    "PackageID": "DR-659 Mauler city epics",
+    "Description": "Name from the live quest archive; stats modelled on the other classes' epic set"
+   }
+  },
+  {
+   "recipe": "item",
+   "id": "dr_mauler_five_paws_bracer",
+   "like": "lv46993",
+   "name": "Five Paws Bracer",
+   "classes": [
+    "MaulerAlb",
+    "MaulerMid",
+    "MaulerHib"
+   ],
+   "bonuses": {
+    "Skill_Power_Strikes": 2,
+    "Strength": 7,
+    "Constitution": 7,
+    "Quickness": 7,
+    "QuiCapBonus": 2,
+    "ArmorFactor": 5
+   },
+   "set": {
+    "PackageID": "DR-659 Mauler city epics",
+    "Description": "Name from the live quest archive; stats modelled on the other classes' epic set"
+   }
+  },
+  {
+   "recipe": "item",
+   "id": "dr_mauler_pugilist_cloak",
+   "like": "lv46994",
+   "name": "Pugilist Cloak",
+   "classes": [
+    "MaulerAlb",
+    "MaulerMid",
+    "MaulerHib"
+   ],
+   "bonuses": {
+    "AllMagicSkills": 2,
+    "Strength": 10,
+    "Constitution": 9,
+    "Quickness": 9,
+    "StrCapBonus": 2,
+    "MeleeSpeed": 2,
+    "MaxHealth": 20
+   },
+   "set": {
+    "PackageID": "DR-659 Mauler city epics",
+    "Description": "Name from the live quest archive; stats modelled on the other classes' epic set"
+   }
+  },
+  {
+   "recipe": "item",
+   "id": "dr_mauler_aggressor_ring",
+   "like": "lv46995",
+   "name": "Aggressor Ring",
+   "classes": [
+    "MaulerAlb",
+    "MaulerMid",
+    "MaulerHib"
+   ],
+   "bonuses": {
+    "AllMeleeWeaponSkills": 3,
+    "Strength": 9,
+    "Constitution": 12,
+    "ConCapBonus": 3,
+    "MaxHealth": 24,
+    "MaxHealthCapBonus": 24
+   },
+   "set": {
+    "PackageID": "DR-659 Mauler city epics",
+    "Description": "Name from the live quest archive; stats modelled on the other classes' epic set"
+   }
+  },
+  {
+   "recipe": "item",
+   "id": "dr_mauler_ten_hands_jewel",
+   "like": "lv46996",
+   "name": "Ten Hands Jewel",
+   "classes": [
+    "MaulerAlb",
+    "MaulerMid",
+    "MaulerHib"
+   ],
+   "bonuses": {
+    "Skill_Power_Strikes": 3,
+    "Strength": 18,
+    "Constitution": 15,
+    "StrCapBonus": 3,
+    "MaxHealth": 24,
+    "StyleDamage": 5
+   },
+   "set": {
+    "PackageID": "DR-659 Mauler city epics",
+    "Description": "Name from the live quest archive; stats modelled on the other classes' epic set"
+   }
+  },
+  {
+   "recipe": "item",
+   "id": "dr_mauler_iron_fist_belt",
+   "like": "lv46998",
+   "name": "Iron Fist Belt",
+   "classes": [
+    "MaulerAlb",
+    "MaulerMid",
+    "MaulerHib"
+   ],
+   "bonuses": {
+    "AllMeleeWeaponSkills": 3,
+    "Strength": 21,
+    "Constitution": 15,
+    "StrCapBonus": 5,
+    "MeleeDamage": 5,
+    "MaxHealth": 40,
+    "MaxHealthCapBonus": 40
+   },
+   "set": {
+    "PackageID": "DR-659 Mauler city epics",
+    "Description": "Name from the live quest archive; stats modelled on the other classes' epic set"
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Island Holiday",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "island",
+    "Description": "The druid you met was not alone, <Player>. More have been seen across the water, on the [island] they call the Isle of Glass.",
+    "SourceName": "SEARCH;1;You brush the moss from the standing stone.;51;544762;519050;500;5",
+    "SourceText": "Take the portal at Cotswold to Gothwaite Harbor and travel on to Caifelle. A standing stone sits by the lake south of the town. Search it and see who comes. They may well fight.||",
+    "StepType": "8|0|5",
+    "StepText": "Travel to Caifelle on the Isle of Glass and /search the standing stone by the lake south of the town.|As you touch the stone, a druid seeker rises from the reeds to stop you! Defeat the druid seeker by the lake south of Caifelle.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "||",
+    "AdvanceText": "||",
+    "TargetName": "|druid seeker;51|Sir Amren;10",
+    "TargetText": "|Another druid seeker slain. Sir Amren will want to hear of this.|",
+    "CollectItemTemplate": "||",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "dr_mauler_stone_palm_belt",
+    "FinishText": "Two stones and two druids. They are looking for something, <Player>. Keep this, and keep your eyes open.",
+    "QuestDependency": "Stones of Power",
+    "AllowedClasses": [
+     "MaulerAlb"
+    ]
+   },
+   "unless": {
+    "Name": "Island Holiday",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "MaulerAlb"
+    ]
+   },
+   "why": "Island Holiday (city epic 2, level 10) for MaulerAlb from Sir Amren, as the Armsman's: reward dr_mauler_stone_palm_belt"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Defensive Measures",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "measures",
+    "Description": "The druids grow bold, <Player>. General Vaul must look to our defenses. Will you carry my orders for these defensive [measures]?",
+    "SourceName": "SEARCH;2;You pry at the lid of an old wooden chest.;1;487699;439694;400;5",
+    "SourceText": "Take these orders to General Vaul. He keeps the guard tower east of Tepok's Mine, near the northern edge of Black Mountains South.|||",
+    "StepType": "2|8|2|5",
+    "StepText": "Deliver the orders to General Vaul in the guard tower east of Tepok's Mine.|Search the wooden chest in the ruined house west of Tepok's Mine for General Vaul's Ley Line Map. Goblins camp nearby.|Under the rags in the chest you find a folded map of the ley lines. Bring the Ley Line Map to General Vaul in his tower.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "dr_epic_vaul_orders|dr_epic_ley_line_map||",
+    "AdvanceText": "|||",
+    "TargetName": "General Vaul;1||General Vaul;1|Sir Amren;10",
+    "TargetText": "Orders from Camelot. They want me to watch the ley lines, but my map of them was lost when goblins raided a house west of here, outside the mine. Search the old chest in that ruined house and bring the map back. Mind the goblins.||Good work. With this I can see where the druids will strike. Tell Sir Amren the tower is ready.|",
+    "CollectItemTemplate": "dr_epic_vaul_orders||dr_epic_ley_line_map|",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "dr_mauler_five_paws_bracer",
+    "FinishText": "Vaul has his map, and Albion is safer for it. Take this, <Player>. You have earned it.",
+    "QuestDependency": "Island Holiday",
+    "AllowedClasses": [
+     "MaulerAlb"
+    ]
+   },
+   "unless": {
+    "Name": "Defensive Measures",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "MaulerAlb"
+    ]
+   },
+   "why": "Defensive Measures (city epic 3, level 15) for MaulerAlb from Sir Amren, as the Armsman's: reward dr_mauler_five_paws_bracer"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A Friend in Need",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "friend",
+    "Description": "Someone has tried to take Lady Nimue's life, <Player>. She is a [friend] of the Defenders, and we must learn who did this.",
+    "SourceName": "",
+    "SourceText": "Go to Lady Nimue at her pond in Camelot Hills. She will tell you where to look.|||||",
+    "StepType": "4|0|0|0|2|5",
+    "StepText": "Speak with Lady Nimue at her pond in Camelot Hills.|Defeat the first of the three druid disenchanters at the lone stone northeast of Stonehenge on Salisbury Plains.|Defeat the second druid disenchanter at the lone stone.|Defeat the last druid disenchanter at the lone stone.|Bring the Druid's Letter to Lady Nimue at her pond.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "|||dr_epic_druids_letter||",
+    "AdvanceText": "|||||",
+    "TargetName": "Lady Nimue;1|druid disenchanter;1|druid disenchanter;1|druid disenchanter;1|Lady Nimue;1|Sir Amren;10",
+    "TargetText": "It was druids, I am certain of it. Northeast of the great circle on Salisbury Plains stands a lone stone where three of their disenchanters gather. Strike one and the others will join. Bring me whatever they carry.|One disenchanter falls. Two remain.|Only one disenchanter remains.|The last disenchanter falls, and a sealed letter slips from its robes.|They mean to wake a menhir and turn it against Camelot. Tell Sir Amren at once.|",
+    "CollectItemTemplate": "||||dr_epic_druids_letter|",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "dr_mauler_pugilist_cloak",
+    "FinishText": "A menhir turned against us. Thank you for standing by Nimue, <Player>. Wear this with pride.",
+    "QuestDependency": "Defensive Measures",
+    "AllowedClasses": [
+     "MaulerAlb"
+    ]
+   },
+   "unless": {
+    "Name": "A Friend in Need",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "MaulerAlb"
+    ]
+   },
+   "why": "A Friend in Need (city epic 4, level 20) for MaulerAlb from Sir Amren, as the Armsman's: reward dr_mauler_pugilist_cloak"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Menhir Menace",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "menhir",
+    "Description": "The druids have found a second [menhir], <Player>, and Vaul's scouts say they are working it already. Lady Nimue knows more.",
+    "SourceName": "",
+    "SourceText": "Go to Lady Nimue. She has a letter for a friend of ours on the Isle of Glass.||||||",
+    "StepType": "4|2|0|0|0|4|5",
+    "StepText": "Speak with Lady Nimue at her pond in Camelot Hills.|Deliver Lady Nimue's letter to Laeryn on the hill east of Anniogel, Isle of Glass.|Defeat the first of the three drakoran disenchanters on the hill of dead trees, west past the forts and palisade.|Defeat the second drakoran disenchanter on the hill of dead trees.|Defeat the last drakoran disenchanter on the hill of dead trees.|Return to Lady Nimue and tell her the menhir is silent.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "dr_epic_nimues_letter||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lady Nimue;1|Laeryn;51|drakoran disenchanter;51|drakoran disenchanter;51|drakoran disenchanter;51|Lady Nimue;1|Sir Amren;10",
+    "TargetText": "Take this letter to Laeryn, a druid who still keeps faith with Albion. He lives on the hill east of Anniogel on the Isle of Glass.|Nimue writes that the menhir must be silenced. Drakoran disenchanters are working it on the hill of dead trees, west past the forts and the palisade. There are three of them, and all three must die or the menhir will wake.|One disenchanter falls. Two remain.|Only one disenchanter remains.|With the last disenchanter dead, the menhir falls silent.|Then Albion can breathe again, for now. Sir Amren is waiting for you.|",
+    "CollectItemTemplate": "|dr_epic_nimues_letter|||||",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "dr_mauler_aggressor_ring",
+    "FinishText": "Two menhirs silenced. Vaul's name keeps coming up in all this, and I do not like it. For now, take this ring, <Player>.",
+    "QuestDependency": "A Friend in Need",
+    "AllowedClasses": [
+     "MaulerAlb"
+    ]
+   },
+   "unless": {
+    "Name": "Menhir Menace",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "MaulerAlb"
+    ]
+   },
+   "why": "Menhir Menace (city epic 5, level 25) for MaulerAlb from Sir Amren, as the Armsman's: reward dr_mauler_aggressor_ring"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "General Vaul's Last Stand",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "Vaul",
+    "Description": "<Player>, there is no doubt left. General [Vaul] has sold us to the druids, and he must be stopped.",
+    "SourceName": "",
+    "SourceText": "Lady Nimue has found where he hides. Meet her at the pond north of Nob's stable in Camelot Hills, and bring friends.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Lady Nimue at the pond north of Nob's stable in Camelot Hills.|Ask the Handmaiden of the Lake for [the hidden lair], fight past the drakorans and druids, and kill General Vaul.|Bring the mysterious parchment to Lady Nimue.|Return to Sir Amren.",
+    "StepItemTemplates": "|dr_epic_vaul_parchment||",
+    "AdvanceText": "|||",
+    "TargetName": "Lady Nimue;1|General Vaul;326|Lady Nimue;1|Sir Amren;10",
+    "TargetText": "Vaul has gone to ground with his drakorans and druids. My handmaiden can send you to [the hidden lair]. Bring me whatever he carries.|Vaul falls. A sealed parchment slips from his coat.|This is an old hand, older than Vaul. Someone was giving him orders. Tell Sir Amren he is dead.|",
+    "CollectItemTemplate": "||dr_epic_vaul_parchment|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "dr_mauler_ten_hands_jewel",
+    "FinishText": "Vaul was a friend once. Take this jewel, <Player>, and pray we never see another like him.",
+    "QuestDependency": "Menhir Menace",
+    "AllowedClasses": [
+     "MaulerAlb"
+    ]
+   },
+   "unless": {
+    "Name": "General Vaul's Last Stand",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "MaulerAlb"
+    ]
+   },
+   "why": "General Vaul's Last Stand (city epic 6, level 30) for MaulerAlb from Sir Amren, as the Armsman's: reward dr_mauler_ten_hands_jewel"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A New Threat",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "threat",
+    "Description": "<Player>, you have served this guild well. Lady Nimue has seen a new [threat] gathering beneath Salisbury.",
+    "SourceName": "SEARCH;2;You press close to the wall and listen.;356;32704;35072;500;5",
+    "SourceText": "Go to Lady Nimue at the pond north of Nob's stable in Camelot Hills. She will tell you what she has seen.|||",
+    "StepType": "4|8|0|5",
+    "StepText": "Speak with Lady Nimue at the pond north of Nob's stable in Camelot Hills.|Ask the Handmaiden of the Lake for [the meeting], then creep along the barrow's lower hall and listen to the council.|You hear Vortimer order Promotus to hold the barrow while he gathers the old legions. Promotus is alone with his guards now. Kill General Promotus in the far hall of the barrow.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Lady Nimue;1||General Promotus;356|Sir Amren;10",
+    "TargetText": "Vortimer has called his captains to a war council in the old barrow. My handmaiden can send you to [the meeting]. Listen first, then strike at his general, Promotus.||Promotus falls. Somewhere deeper in the barrow, Vortimer curses and flees.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv57885",
+    "FinishText": "Promotus is dead and Vortimer is on the run. Wear this cloak; the guild will need you again soon.",
+    "QuestDependency": "General Vaul's Last Stand",
+    "AllowedClasses": [
+     "MaulerAlb"
+    ]
+   },
+   "unless": {
+    "Name": "A New Threat",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "MaulerAlb"
+    ]
+   },
+   "why": "A New Threat (city epic 7, level 35) for MaulerAlb from Sir Amren, as the Armsman's: reward lv57885"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Confronting Vortimer",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "Vortimer",
+    "Description": "<Player>, Vortimer has gone to ground with what is left of his legion. It is time to confront [Vortimer] himself.",
+    "SourceName": "",
+    "SourceText": "Laeryn on the Isle of Glass has watched the barrow for Lady Nimue. Speak to her east of Anniogel.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Laeryn east of Anniogel on the Isle of Glass.|Ask the Handmaiden of the Lake for [Vortimer's hall], fight through the legionnaires and kill Vortimer.|Bring Vortimer's amulet to Lady Nimue in Camelot Hills.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "|dr_epic_vortimer_amulet||",
+    "AdvanceText": "|||",
+    "TargetName": "Laeryn;51|Vortimer;356|Lady Nimue;1|Sir Amren;10",
+    "TargetText": "Vortimer hides past the barrow's legion hall. Ask Lady Nimue's handmaiden for [Vortimer's hall] and bring back whatever he carries; Nimue must see it.|Vortimer falls. Around his neck hangs an amulet carved with a king's face.|This is the seal of his father, King Vortigern. If the son wore it, the father is waking. Tell your guild what you found.|",
+    "CollectItemTemplate": "||dr_epic_vortimer_amulet|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "dr_mauler_iron_fist_belt",
+    "FinishText": "Vortimer is dead, and his father stirs. Take this belt, and be ready.",
+    "QuestDependency": "A New Threat",
+    "AllowedClasses": [
+     "MaulerAlb"
+    ]
+   },
+   "unless": {
+    "Name": "Confronting Vortimer",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "MaulerAlb"
+    ]
+   },
+   "why": "Confronting Vortimer (city epic 8, level 40) for MaulerAlb from Sir Amren, as the Armsman's: reward dr_mauler_iron_fist_belt"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Rest for the Dead",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "rest",
+    "Description": "<Player>, King Vortigern rises in his burial chambers. Help us lay the dead to [rest] for good.",
+    "SourceName": "SEARCH;2;You step into the alcove nearest the hall.;356;38592;33920;500;5",
+    "SourceText": "Lady Nimue has found the way into Vortigern's burial chambers. Go to her in Camelot Hills.||||||",
+    "StepType": "4|8|4|0|0|4|5",
+    "StepText": "Speak with Lady Nimue in Camelot Hills.|Ask the Handmaiden of the Lake for [the burial chambers] and find the alcove that stills the whirlwind.|The wind drops as you step into the alcove. The passage to Chancellor Etham lies open. Speak with Chancellor Etham beyond the winds.|Kill Vortigern's Champion.|Kill King Vortigern.|Tell Lady Nimue that King Vortigern is dead.|Return to Sir Amren in Camelot.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lady Nimue;1||Chancellor Etham;356|Vortigern's Champion;356|King Vortigern;356|Lady Nimue;1|Sir Amren;10",
+    "TargetText": "My handmaiden can send you to [the burial chambers]. A whirlwind guards the passage: only the right alcove will still it. Beyond it waits Chancellor Etham, who served the king and does not love him.||The king will not rest while his champion stands. End them both and Albion is free of his line.|The champion falls. King Vortigern rises from his throne.|The king falls and his crown rolls into the dust. Lady Nimue will want to know.|Then the barrow is quiet at last. Go to Sir Amren; I have sent word ahead of you.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_mauler_alb_vest|live_epic_mauler_alb_arms|live_epic_mauler_alb_legs|live_epic_mauler_alb_helm|live_epic_mauler_alb_gloves|live_epic_mauler_alb_boots",
+    "FinishText": "Vortigern rests, and his line with him. This armor was made for the guild's champions. It is yours.",
+    "QuestDependency": "Confronting Vortimer",
+    "AllowedClasses": [
+     "MaulerAlb"
+    ]
+   },
+   "unless": {
+    "Name": "Rest for the Dead",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "MaulerAlb"
+    ]
+   },
+   "why": "Rest for the Dead (city epic 9, level 45) for MaulerAlb from Sir Amren, as the Armsman's: reward live_epic_mauler_alb_vest|live_epic_mauler_alb_arms|live_epic_mauler_alb_legs|live_epic_mauler_alb_helm|live_epic_mauler_alb_gloves|live_epic_mauler_alb_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Shadow of War",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "war",
+    "Description": "Someone is recruiting for a [war], <Player>, right under our noses in Svealand.",
+    "SourceName": "",
+    "SourceText": "Silvertone at the tavern in Vasudheim hears much. Ask him what troubles him.||||",
+    "StepType": "4|0|2|0|5",
+    "StepText": "Find Silvertone in Vasudheim and ask what troubles him.|Intercept a messenger hound on the road west of Vasudheim.|Bring the hound's message to Silvertone.|Defeat Bjorgnerfell at the isolated house west of Vasudheim.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "|dr_epic_hound_message|||",
+    "AdvanceText": "||||",
+    "TargetName": "Silvertone;100|messenger hound;100|Silvertone;100|Bjorgnerfell;100|Visindakona Siv;101",
+    "TargetText": "Hounds run messages along the road west to Audliten. Catch one coming back and bring me what it carries.|The hound falls, a message tied to its collar.|Bjorgnerfell! The recruiter hides in the lone house west of Vasudheim. End him.|The recruiter falls. Tell Siv.|",
+    "CollectItemTemplate": "||dr_epic_hound_message||",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "dr_mauler_stone_palm_belt",
+    "FinishText": "One recruiter fewer. Well done, <Player>.",
+    "QuestDependency": "Whispers of Conflict",
+    "AllowedClasses": [
+     "MaulerMid"
+    ]
+   },
+   "unless": {
+    "Name": "The Shadow of War",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "MaulerMid"
+    ]
+   },
+   "why": "The Shadow of War (city epic 2, level 10) for MaulerMid from Visindakona Siv, as the Warrior's: reward dr_mauler_stone_palm_belt"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Armed and Dangerous",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "armed",
+    "Description": "The recruits are being [armed], <Player>, and the weapons come from our own merchants.",
+    "SourceName": "",
+    "SourceText": "Armond sells weapons by the tents in Audliten. Whisper buyers to him and learn who has been buying.|Buyers? Ask Josli beside me. She keeps the ledger, if she will speak.|I cannot say. Siegloden sanctioned those sales. Speak to him first.||||",
+    "StepType": "6|6|4|0|0|0|5",
+    "StepText": "Find Armond by the tents in Audliten and /whisper buyers to him.|/whisper ledger to Josli beside Armond.|Confront Siegloden in Audliten.|Find the arms buyers on the road north-west of Audliten. Kill Skalheng first.|Kill Henrek.|Kill Thorsgir.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "buyers|ledger|||||",
+    "TargetName": "Armond;100|Josli;100|Siegloden;100|Skalheng;100|Henrek;100|Thorsgir;100|Visindakona Siv;101",
+    "TargetText": "||Sanctioned? Not to bandits. The trade stops now. The buyers left north with a pack horse: Thorsgir, Henrek and Skalheng.|Skalheng falls. Henrek is next.|Henrek falls. Thorsgir remains.|The arms buyers are dead. Return to Siv.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "dr_mauler_five_paws_bracer",
+    "FinishText": "No more weapons for the Blodfelag from our own stalls. Take this, <Player>.",
+    "QuestDependency": "The Shadow of War",
+    "AllowedClasses": [
+     "MaulerMid"
+    ]
+   },
+   "unless": {
+    "Name": "Armed and Dangerous",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "MaulerMid"
+    ]
+   },
+   "why": "Armed and Dangerous (city epic 3, level 15) for MaulerMid from Visindakona Siv, as the Warrior's: reward dr_mauler_five_paws_bracer"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Blodfelag Jailbreak",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "jailbreak",
+    "Description": "The Blodfelag keep one of their own captive, <Player>, and he may talk to us. Will you plan a [jailbreak]?",
+    "SourceName": "SEARCH;2;You raise the phial to your lips.;100;691360;770146;500;5",
+    "SourceText": "Varn in northern Huginfel has a phial that lets you pass unseen. Go to him.||||",
+    "StepType": "4|8|4|4|5",
+    "StepText": "Find Varn in northern Huginfel.|Walk to the end of the path into the Blodfelag camp and /search to drink the Phial of Loki Sight.|The phial's taste is bitter; the camp's guards look straight through you. Speak to the banished Blodfelag captive in the camp.|Return to Varn in Huginfel.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "dr_epic_loki_phial||||",
+    "AdvanceText": "||||",
+    "TargetName": "Varn;100||Banished Blodfelag;100|Varn;100|Visindakona Siv;101",
+    "TargetText": "Drink this phial at the end of the path into the Blodfelag camp, and they will not see you. Then find the banished one.||You are not one of them. Good. Their Konung, Botolf Redhands, plans to march on Jordheim. Tell Varn.|Botolf Redhands himself. Siv must hear this.|",
+    "CollectItemTemplate": "||||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "dr_mauler_pugilist_cloak",
+    "FinishText": "Botolf Redhands. Then we know where to strike, <Player>. Wear this.",
+    "QuestDependency": "Armed and Dangerous",
+    "AllowedClasses": [
+     "MaulerMid"
+    ]
+   },
+   "unless": {
+    "Name": "Blodfelag Jailbreak",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "MaulerMid"
+    ]
+   },
+   "why": "Blodfelag Jailbreak (city epic 4, level 20) for MaulerMid from Visindakona Siv, as the Warrior's: reward dr_mauler_pugilist_cloak"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Blodfelag Brouhaha",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "Botolf",
+    "Description": "It is time to deal with Konung [Botolf] Redhands, <Player>. Bring friends.",
+    "SourceName": "",
+    "SourceText": "Botolf holds the back of the Blodfelag fortress with two of his Blodvakt. Kill them all.|||",
+    "StepType": "0|0|0|5",
+    "StepText": "Assault the back of the Blodfelag fortress and kill Botolf's Blodvakt.|Kill the second Blodvakt.|Kill Konung Botolf Redhands.|Bring Botolf's dying words to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Blodvakt;100|Blodvakt;100|Konung Botolf Redhands;100|Visindakona Siv;101",
+    "TargetText": "One Blodvakt falls.|The second Blodvakt falls. Botolf roars.|Botolf gasps as he falls: 'My son... will finish this.'|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "dr_mauler_aggressor_ring",
+    "FinishText": "His son. So this is not over, <Player>, but you have done all I asked. Take this ring.",
+    "QuestDependency": "Blodfelag Jailbreak",
+    "AllowedClasses": [
+     "MaulerMid"
+    ]
+   },
+   "unless": {
+    "Name": "Blodfelag Brouhaha",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "MaulerMid"
+    ]
+   },
+   "why": "Blodfelag Brouhaha (city epic 5, level 25) for MaulerMid from Visindakona Siv, as the Warrior's: reward dr_mauler_aggressor_ring"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Caught Redhanded",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "Redhands",
+    "Description": "<Player>, the Blodfelag answer to one man: Arngeir [Redhands]. The gods want him caught.",
+    "SourceName": "",
+    "SourceText": "Gudlor in Huginfel has been watching their hideout. Ask him where it is.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Gudlor in Huginfel, in West Svealand.|Find Gudlor's Scout at the Blodfelag camp west-northwest of Huginfel, ask for [the hideout] and kill Arngeir Redhands.|Bring Arngeir's note to Visindakona Siv in Jordheim.|Return to Visindakona Siv.",
+    "StepItemTemplates": "|dr_epic_arngeir_note||",
+    "AdvanceText": "|||",
+    "TargetName": "Gudlor;100|Arngeir Redhands;328|Visindakona Siv;101|Visindakona Siv;101",
+    "TargetText": "There is a concealed door at the Blodfelag camp west-northwest of here. My scout waits beside it with the key, and can take you into [the hideout].|Arngeir falls. A note is crushed in his red glove.|He was taking orders after all. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_arngeir_note|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "dr_mauler_ten_hands_jewel",
+    "FinishText": "The Blodfelag have lost their head. Take this jewel, <Player>.",
+    "QuestDependency": "Blodfelag Brouhaha",
+    "AllowedClasses": [
+     "MaulerMid"
+    ]
+   },
+   "unless": {
+    "Name": "Caught Redhanded",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "MaulerMid"
+    ]
+   },
+   "why": "Caught Redhanded (city epic 6, level 30) for MaulerMid from Visindakona Siv, as the Warrior's: reward dr_mauler_ten_hands_jewel"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Visions of Red",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "red",
+    "Description": "<Player>, our scouts took papers from a Red Dagger courier. My visions are full of [red] since I read them.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh keeps watch from the island southwest of Vasudheim. Take the papers to her.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Find Lynnleigh by the standing stone on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the training hall] and kill Armsmaster Samdal.|Bring Samdal's orders to Lynnleigh.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "|dr_epic_samdal_orders||",
+    "AdvanceText": "|||",
+    "TargetName": "Lynnleigh;100|Armsmaster Samdal;359|Lynnleigh;100|Visindakona Siv;101",
+    "TargetText": "These are drill orders. The Red Daggers train fighters in a hidden hall. My seer can send you to [the training hall]; their armsmaster, Samdal, will carry the real orders.|Samdal falls with his orders still in his fist. Take them before the guards come running.|They mean to march when the serpent wakes. Take this word to your Visindakona.|",
+    "CollectItemTemplate": "||dr_epic_samdal_orders|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv57885",
+    "FinishText": "So the Red Daggers prepare for war. Wear this cloak; we will need you.",
+    "QuestDependency": "Caught Redhanded",
+    "AllowedClasses": [
+     "MaulerMid"
+    ]
+   },
+   "unless": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "MaulerMid"
+    ]
+   },
+   "why": "Visions of Red (city epic 7, level 35) for MaulerMid from Visindakona Siv, as the Warrior's: reward lv57885"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Ragnarok Now",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "Ragnarok",
+    "Description": "<Player>, the Red Daggers have taken scholars and the books they guard. They talk of [Ragnarok] now.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh has found the hideout. Go to her island southwest of Vasudheim.||||",
+    "StepType": "4|4|0|2|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the hideout] and find the captive scholar Finn.|Kill Aermir in the hideout's high hall.|Bring the stolen books to Lynnleigh.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "|dr_epic_stolen_books|||",
+    "AdvanceText": "||||",
+    "TargetName": "Lynnleigh;100|Finn;359|Aermir;359|Lynnleigh;100|Visindakona Siv;101",
+    "TargetText": "The scholars are held in their hideout with the stolen books. My seer can send you to [the hideout]. Free Finn first; he will know where the books are.|They made us read the books aloud to them. Take the books! Aermir, their leader, waits in the high hall.|Aermir falls. The scholars slip away toward the exit.|Every one of them is here. Tell your Visindakona the scholars are free.|",
+    "CollectItemTemplate": "|||dr_epic_stolen_books|",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "dr_mauler_iron_fist_belt",
+    "FinishText": "The books are safe and Aermir is dead. Take this belt.",
+    "QuestDependency": "Visions of Red",
+    "AllowedClasses": [
+     "MaulerMid"
+    ]
+   },
+   "unless": {
+    "Name": "Ragnarok Now",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "MaulerMid"
+    ]
+   },
+   "why": "Ragnarok Now (city epic 8, level 40) for MaulerMid from Visindakona Siv, as the Warrior's: reward dr_mauler_iron_fist_belt"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "serpents",
+    "Description": "<Player>, Hagall leads the Red Daggers now, and his seithkonas are waking the serpent. Some [serpents] must be left to sleep.",
+    "SourceName": "",
+    "SourceText": "Lynnleigh can send you to Hagall's den. Go to her island southwest of Vasudheim.|||||",
+    "StepType": "4|0|0|0|4|5",
+    "StepText": "Speak with Lynnleigh on the island southwest of Vasudheim.|Ask the Seer of the Isle for [the serpent's den] and kill the seithkona Fronda.|Kill the Champion of Hagall.|Kill Hagall in the deepest chamber of the den.|Tell Lynnleigh that Hagall is dead.|Return to Visindakona Siv in Jordheim.",
+    "StepItemTemplates": "|||||",
+    "AdvanceText": "|||||",
+    "TargetName": "Lynnleigh;100|Fronda;359|Champion of Hagall;359|Hagall;359|Lynnleigh;100|Visindakona Siv;101",
+    "TargetText": "My seer can send you to [the serpent's den]. Silence Fronda and her seithkonas first, then Hagall's champion, then Hagall himself.|Fronda's chant breaks off. The den shakes, then falls still.|The champion falls. Hagall roars from the deepest chamber.|Hagall is dead, and the serpent sleeps on.|Then Midgard can breathe again. Go to Visindakona Siv; your reward is waiting.|",
+    "CollectItemTemplate": "|||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_mauler_mid_vest|live_epic_mauler_mid_arms|live_epic_mauler_mid_legs|live_epic_mauler_mid_helm|live_epic_mauler_mid_gloves|live_epic_mauler_mid_boots",
+    "FinishText": "The serpent sleeps and the Red Daggers are broken. This armor is yours.",
+    "QuestDependency": "Ragnarok Now",
+    "AllowedClasses": [
+     "MaulerMid"
+    ]
+   },
+   "unless": {
+    "Name": "Let Sleeping Serpents Lie",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "MaulerMid"
+    ]
+   },
+   "why": "Let Sleeping Serpents Lie (city epic 9, level 45) for MaulerMid from Visindakona Siv, as the Warrior's: reward live_epic_mauler_mid_vest|live_epic_mauler_mid_arms|live_epic_mauler_mid_legs|live_epic_mauler_mid_helm|live_epic_mauler_mid_gloves|live_epic_mauler_mid_boots"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Argent Arrowheads",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "arrowheads",
+    "Description": "Silver [arrowheads] were found in a wounded sentinel, <Player>. Silver that should be mine.",
+    "SourceName": "SEARCH;2;You search among the standing stones.;200;337488;505328;500;5",
+    "SourceText": "The wounded sentinel lies in the hut west of Mag Mell. Ask him where he was shot.|||||",
+    "StepType": "4|8|2|0|2|5",
+    "StepText": "Find the wounded sentinel west of Mag Mell.|Search the three standing stones south-west of Mag Mell (/search).|Among the grass, an arrow glows with silver light. Bring the glowing arrow to Dian Cecht.|Kill Dacyn west of Mardagh and take his weapons.|Bring Dacyn's weapons to Dian Cecht.|Speak with Dian Cecht again.",
+    "StepItemTemplates": "|dr_epic_glowing_arrow||dr_epic_dacyn_weapons||",
+    "AdvanceText": "|||||",
+    "TargetName": "Wounded Sentinel;200||Dian Cecht;200|Dacyn;200|Dian Cecht;200|Dian Cecht;200",
+    "TargetText": "We fought at the three standing stones south-west of here. Search there; we left arrows behind.||My silver! Dacyn, west of Mardagh, has been selling such weapons. Take what he carries.|Dacyn falls; his pack holds silver-tipped weapons.|Silver from Nuada's own mines. Someone smelts it for the Sheevra. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_glowing_arrow||dr_epic_dacyn_weapons|",
+    "MaxCount": 1,
+    "MinLevel": 10,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|61440",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "dr_mauler_stone_palm_belt",
+    "FinishText": "We will find the smith, <Player>. Wear this belt.",
+    "QuestDependency": "The Hand of Nuada Airgedlamh",
+    "AllowedClasses": [
+     "MaulerHib"
+    ]
+   },
+   "unless": {
+    "Name": "Argent Arrowheads",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "MaulerHib"
+    ]
+   },
+   "why": "Argent Arrowheads (city epic 2, level 10) for MaulerHib from Dian Cecht, as the Hero's: reward dr_mauler_stone_palm_belt"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Sweating the Smith",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "smith",
+    "Description": "The [smith] is Goronwy, <Player>, and he works south-west of the Coruscating Mine.",
+    "SourceName": "SEARCH;2;You uncork the binding potion.;200;385854;492486;500;5",
+    "SourceText": "Defeat Goronwy at his workshop, then bind his ghost and make it talk.|||",
+    "StepType": "0|8|4|5",
+    "StepText": "Defeat Goronwy at his workshop south-west of the Coruscating Mine.|Uncork the binding potion over his body (/search).|A pale shape rises from the body: Goronwy's ghost, bound to answer. Question Goronwy's ghost.|Report to Dian Cecht in Mag Mell.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Goronwy;200||Goronwy's ghost;200|Dian Cecht;200",
+    "TargetText": "Goronwy falls across his anvil.||The weapons went to the Sheevra. They keep slaves in a camp east of Howth, and they plan to strike. Let me rest.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 15,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|409600",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "dr_mauler_five_paws_bracer",
+    "FinishText": "Slaves, and an attack. Take this bracer, <Player>.",
+    "QuestDependency": "Argent Arrowheads",
+    "AllowedClasses": [
+     "MaulerHib"
+    ]
+   },
+   "unless": {
+    "Name": "Sweating the Smith",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "MaulerHib"
+    ]
+   },
+   "why": "Sweating the Smith (city epic 3, level 15) for MaulerHib from Dian Cecht, as the Hero's: reward dr_mauler_five_paws_bracer"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Emancipation",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "captives",
+    "Description": "The Sheevra hold Hibernian [captives], <Player>. Chief Proinnsias in Howth will help you free them.",
+    "SourceName": "",
+    "SourceText": "Go to Chief Proinnsias in the centre hut at Howth.||||||",
+    "StepType": "4|0|0|0|2|4|5",
+    "StepText": "Report to Chief Proinnsias in the Circle of Howth.|Kill the Sheevra camp guards.|Kill the second guard.|Kill the Sheevra Slave Master and take his shackle key.|Free the Hibernian prisoner with the shackle key.|Warn Chief Proinnsias in Howth to expect the freed prisoners.|Return to Dian Cecht in Mag Mell.",
+    "StepItemTemplates": "|||dr_epic_shackle_key|||",
+    "AdvanceText": "||||||",
+    "TargetName": "Chief Proinnsias;200|Sheevra slave guard;200|Sheevra slave guard;200|Sheevra Slave Master;200|Hibernian prisoner;200|Chief Proinnsias;200|Dian Cecht;200",
+    "TargetText": "The slave camp lies over the hills east of the water. Kill the guards and the master; he carries the key.|One guard falls.|The second guard falls. The slave master comes out.|The slave master falls, and his key is yours.|Free! We will make for Howth. Tell the chief to expect us.|We will have food and fires ready. Go and tell Dian Cecht.|",
+    "CollectItemTemplate": "||||dr_epic_shackle_key||",
+    "MaxCount": 1,
+    "MinLevel": 20,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1966080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "dr_mauler_pugilist_cloak",
+    "FinishText": "They are free, <Player>. Take this cloak.",
+    "QuestDependency": "Sweating the Smith",
+    "AllowedClasses": [
+     "MaulerHib"
+    ]
+   },
+   "unless": {
+    "Name": "Emancipation",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "MaulerHib"
+    ]
+   },
+   "why": "Emancipation (city epic 4, level 20) for MaulerHib from Dian Cecht, as the Hero's: reward dr_mauler_pugilist_cloak"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Mining for Information",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "report",
+    "Description": "Overseer Camlin sends a [report] on the silver mines to the Siabra, <Player>. We will send our own.",
+    "SourceName": "",
+    "SourceText": "Kill Overseer Camlin north of the Sheevra village and take his report to Chief Proinnsias.||||",
+    "StepType": "0|2|4|2|5",
+    "StepText": "Kill Overseer Camlin north of the Sheevra village and take his report.|Bring the report to Chief Proinnsias in Howth.|Speak with Chief Proinnsias again.|Give the forged report to the Siabra Messenger south of the Sheevra village.|Return to Dian Cecht in Mag Mell.",
+    "StepItemTemplates": "dr_epic_camlin_report||dr_epic_forged_report||",
+    "AdvanceText": "||||",
+    "TargetName": "Overseer Camlin;200|Chief Proinnsias;200|Chief Proinnsias;200|Siabra Messenger;200|Dian Cecht;200",
+    "TargetText": "Camlin falls; his report names every guard in the mines.|Good. My scribe will copy it with a few changes. Speak with me again.|Here is the forgery. The Siabra messenger waits south of the village. Give it to him as if you were Camlin's runner.|The messenger takes it without a second look and hurries off.|",
+    "CollectItemTemplate": "|dr_epic_camlin_report||dr_epic_forged_report|",
+    "MaxCount": 1,
+    "MinLevel": 25,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|5779914",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "dr_mauler_aggressor_ring",
+    "FinishText": "The Siabra will guard the wrong tunnels, <Player>. Take this ring.",
+    "QuestDependency": "Emancipation",
+    "AllowedClasses": [
+     "MaulerHib"
+    ]
+   },
+   "unless": {
+    "Name": "Mining for Information",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "MaulerHib"
+    ]
+   },
+   "why": "Mining for Information (city epic 5, level 25) for MaulerHib from Dian Cecht, as the Hero's: reward dr_mauler_aggressor_ring"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Reclaiming the Mines",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "mines",
+    "Description": "<Player>, the sheevra hold the silver [mines], and Nuada's silver hand with them.",
+    "SourceName": "",
+    "SourceText": "Chief Proinnsias in Howth has a plan to follow their prince inside. Speak with him.||||",
+    "StepType": "4|0|4|2|5",
+    "StepText": "Speak with Chief Proinnsias in Howth.|Find Proinnsias's Scout at the cliffs in the northeast of the Silvermine Mountains, ask for [the silver mine] and kill Crown Prince Geddyn.|Tell Chief Proinnsias in Howth that Geddyn is dead.|Bring Nuada's Silver Hand to Dian Cecht in Mag Mell.|Return to Dian Cecht.",
+    "StepItemTemplates": "|dr_epic_silver_hand|||",
+    "AdvanceText": "||||",
+    "TargetName": "Chief Proinnsias;200|Crown Prince Geddyn;325|Chief Proinnsias;200|Dian Cecht;200|Dian Cecht;200",
+    "TargetText": "Crown Prince Geddyn goes in by a trapdoor in the cliffs of the Silvermine Mountains. My scout watches it with a brooch of shadows and can take you into [the silver mine]. Kill him and take back the hand.|Geddyn falls. Wrapped in his cloak is a hand of bright silver.|Then the mines are ours again. Take the hand to Dian Cecht; he made it.|I had not hoped to hold it again. Speak with me once more.|",
+    "CollectItemTemplate": "|||dr_epic_silver_hand|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "dr_mauler_ten_hands_jewel",
+    "FinishText": "The king's hand is home. Take this jewel, <Player>, with my thanks.",
+    "QuestDependency": "Mining for Information",
+    "AllowedClasses": [
+     "MaulerHib"
+    ]
+   },
+   "unless": {
+    "Name": "Reclaiming the Mines",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "MaulerHib"
+    ]
+   },
+   "why": "Reclaiming the Mines (city epic 6, level 30) for MaulerHib from Dian Cecht, as the Hero's: reward dr_mauler_ten_hands_jewel"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "A Foot in the Door",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "invasion",
+    "Description": "<Player>, the Fomorians are gathering for an [invasion]. Brigit has asked every guild for help.",
+    "SourceName": "SEARCH;4;You kneel at the trunk and try Haelad's key.;355;24621;23075;500;5",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||||",
+    "StepType": "4|4|0|8|2|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Find the Nightshade Commander by the Parthanan stables in Lough Gur.|Ask the Nightshade Scout for [the fortress] and kill Gatekeeper Haelad.|Find the storage trunk down the long hall and unlock it with Haelad's key.|The trunk opens. Under a pile of furs lies Haelad's logbook. Bring Haelad's logbook to Brigit in Tir na Nog.|Return to Dian Cecht.",
+    "StepItemTemplates": "||dr_epic_haelad_key|dr_epic_haelad_logbook||",
+    "AdvanceText": "|||||",
+    "TargetName": "Brigit;201|Nightshade Commander;200|Gatekeeper Haelad;355||Brigit;201|Dian Cecht;200",
+    "TargetText": "Our Nightshades have watched the Fomorian fortress for weeks. Their commander waits by the Parthanan stables north of Innis Carthaig in Lough Gur.|My scout can take you to [the fortress]. Kill Haelad, their gatekeeper, and take his key: his logbook is locked in a trunk down the long hall.|Haelad falls. A heavy iron key hangs from his belt.||Great Druid Gweoran has been letting them through. One of our own.|",
+    "CollectItemTemplate": "||||dr_epic_haelad_logbook|",
+    "MaxCount": 1,
+    "MinLevel": 35,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|69180220",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv57885",
+    "FinishText": "Now we know who opened the door. Wear this cloak; the guild will call on you again.",
+    "QuestDependency": "Reclaiming the Mines",
+    "AllowedClasses": [
+     "MaulerHib"
+    ]
+   },
+   "unless": {
+    "Name": "A Foot in the Door",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "MaulerHib"
+    ]
+   },
+   "why": "A Foot in the Door (city epic 7, level 35) for MaulerHib from Dian Cecht, as the Hero's: reward lv57885"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Shattering the Alliance",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "Gweoran",
+    "Description": "<Player>, Great Druid [Gweoran] has sold us to the Fomorians. Brigit wants him stopped.",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|||",
+    "StepType": "4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Ask the Nightshade Scout for [the inner chamber] and kill Great Druid Gweoran.|Tell Brigit that Gweoran is dead.|Return to Dian Cecht.",
+    "StepItemTemplates": "|||",
+    "AdvanceText": "|||",
+    "TargetName": "Brigit;201|Great Druid Gweoran;355|Brigit;201|Dian Cecht;200",
+    "TargetText": "Gweoran hides in the fortress's inner chamber with four followers. Ask the Nightshade Scout in Lough Gur for [the inner chamber].|Gweoran falls. The stair to the floor above stays sealed.|Then Prince Sephius and King Tethra are still above us. Their alliance is broken, but not their army.|",
+    "CollectItemTemplate": "|||",
+    "MaxCount": 1,
+    "MinLevel": 40,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|540376960",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "dr_mauler_iron_fist_belt",
+    "FinishText": "The traitor is dead. Take this belt.",
+    "QuestDependency": "A Foot in the Door",
+    "AllowedClasses": [
+     "MaulerHib"
+    ]
+   },
+   "unless": {
+    "Name": "Shattering the Alliance",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "MaulerHib"
+    ]
+   },
+   "why": "Shattering the Alliance (city epic 8, level 40) for MaulerHib from Dian Cecht, as the Hero's: reward dr_mauler_iron_fist_belt"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Final Strike",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "strike",
+    "Description": "<Player>, the Fomorian king sits in the fortress above us. Brigit is ready for the final [strike].",
+    "SourceName": "",
+    "SourceText": "Speak with Brigit at Alainn Cuir in Tir na Nog.||||||",
+    "StepType": "4|4|0|4|0|4|5",
+    "StepText": "Speak with Brigit at Alainn Cuir in Tir na Nog.|Speak with Lobais in Tir na Nog.|Ask the Nightshade Scout for [the king's floor] and kill Prince Sephius.|Show the prince's letter to the King's Herald.|Kill King Tethra in the throne room.|Tell Brigit that King Tethra is dead.|Return to Dian Cecht.",
+    "StepItemTemplates": "||||||",
+    "AdvanceText": "||||||",
+    "TargetName": "Brigit;201|Lobais;201|Prince Sephius;355|King's Herald;355|King Tethra;355|Brigit;201|Dian Cecht;200",
+    "TargetText": "Lobais has found a way up to the king's floor. Go to him.|The Nightshade Scout can now send you to [the king's floor]. Prince Sephius holds the hall; the King's Herald guards the barrier before the throne.|Sephius falls. A letter slips from his belt: the herald answers only to the prince's seal.|The prince is dead? Then I serve no one. The barrier is down; the king is yours.|King Tethra falls. The fortress shudders.|Hibernia is safe. Go to Dian Cecht; you have earned your reward.|",
+    "CollectItemTemplate": "||||||",
+    "MaxCount": 1,
+    "MinLevel": 45,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|1303262080",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "live_epic_mauler_hib_vest|live_epic_mauler_hib_arms|live_epic_mauler_hib_legs|live_epic_mauler_hib_helm|live_epic_mauler_hib_gloves|live_epic_mauler_hib_boots",
+    "FinishText": "The Fomorian king is dead. This armor was made for Hibernia's champions. Wear it well.",
+    "QuestDependency": "Shattering the Alliance",
+    "AllowedClasses": [
+     "MaulerHib"
+    ]
+   },
+   "unless": {
+    "Name": "The Final Strike",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "MaulerHib"
+    ]
+   },
+   "why": "The Final Strike (city epic 9, level 45) for MaulerHib from Dian Cecht, as the Hero's: reward live_epic_mauler_hib_vest|live_epic_mauler_hib_arms|live_epic_mauler_hib_legs|live_epic_mauler_hib_helm|live_epic_mauler_hib_gloves|live_epic_mauler_hib_boots"
+  }
+ ]
+}
