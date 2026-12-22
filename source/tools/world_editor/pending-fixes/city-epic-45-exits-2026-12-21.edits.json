@@ -1,0 +1,226 @@
+{
+ "about": "The level 45 city epic dungeons' own exit circles (356, 359, 355): each leads to where the return teleporter takes you, and the two doors inside 355 join the fortress and the inner chamber. The ids and places are the 1.130 client's (zonejump.csv); each circle can be walked to from its wing on the installed navmesh. Where live's circles led is not known. DR-659 / D8.",
+ "issue": "DR-659",
+ "edits": [
+  {
+   "table": "ZonePoint",
+   "insert": {
+    "Id": 698,
+    "TargetX": 574097,
+    "TargetY": 498308,
+    "TargetZ": 2427,
+    "TargetRegion": 1,
+    "TargetHeading": 0,
+    "SourceX": 0,
+    "SourceY": 0,
+    "SourceZ": 0,
+    "SourceRegion": 0,
+    "Realm": 0,
+    "ClassType": "",
+    "ZonePoint_ID": "dr659-epic45-698"
+   },
+   "unless": {
+    "Id": 698
+   },
+   "why": "Albion level 45 dungeon, the meeting: out to the Handmaiden of the Lake"
+  },
+  {
+   "table": "ZonePoint",
+   "insert": {
+    "Id": 703,
+    "TargetX": 574097,
+    "TargetY": 498308,
+    "TargetZ": 2427,
+    "TargetRegion": 1,
+    "TargetHeading": 0,
+    "SourceX": 0,
+    "SourceY": 0,
+    "SourceZ": 0,
+    "SourceRegion": 0,
+    "Realm": 0,
+    "ClassType": "",
+    "ZonePoint_ID": "dr659-epic45-703"
+   },
+   "unless": {
+    "Id": 703
+   },
+   "why": "Albion level 45 dungeon, the burial chambers: out to the Handmaiden of the Lake"
+  },
+  {
+   "table": "ZonePoint",
+   "insert": {
+    "Id": 694,
+    "TargetX": 760118,
+    "TargetY": 758453,
+    "TargetZ": 4737,
+    "TargetRegion": 100,
+    "TargetHeading": 0,
+    "SourceX": 0,
+    "SourceY": 0,
+    "SourceZ": 0,
+    "SourceRegion": 0,
+    "Realm": 0,
+    "ClassType": "",
+    "ZonePoint_ID": "dr659-epic45-694"
+   },
+   "unless": {
+    "Id": 694
+   },
+   "why": "Midgard level 45 dungeon, the serpent's den (first circle): out to the Seer of the Isle"
+  },
+  {
+   "table": "ZonePoint",
+   "insert": {
+    "Id": 695,
+    "TargetX": 760118,
+    "TargetY": 758453,
+    "TargetZ": 4737,
+    "TargetRegion": 100,
+    "TargetHeading": 0,
+    "SourceX": 0,
+    "SourceY": 0,
+    "SourceZ": 0,
+    "SourceRegion": 0,
+    "Realm": 0,
+    "ClassType": "",
+    "ZonePoint_ID": "dr659-epic45-695"
+   },
+   "unless": {
+    "Id": 695
+   },
+   "why": "Midgard level 45 dungeon, the serpent's den (second circle): out to the Seer of the Isle"
+  },
+  {
+   "table": "ZonePoint",
+   "insert": {
+    "Id": 696,
+    "TargetX": 760118,
+    "TargetY": 758453,
+    "TargetZ": 4737,
+    "TargetRegion": 100,
+    "TargetHeading": 0,
+    "SourceX": 0,
+    "SourceY": 0,
+    "SourceZ": 0,
+    "SourceRegion": 0,
+    "Realm": 0,
+    "ClassType": "",
+    "ZonePoint_ID": "dr659-epic45-696"
+   },
+   "unless": {
+    "Id": 696
+   },
+   "why": "Midgard level 45 dungeon, the training hall: out to the Seer of the Isle"
+  },
+  {
+   "table": "ZonePoint",
+   "insert": {
+    "Id": 697,
+    "TargetX": 760118,
+    "TargetY": 758453,
+    "TargetZ": 4737,
+    "TargetRegion": 100,
+    "TargetHeading": 0,
+    "SourceX": 0,
+    "SourceY": 0,
+    "SourceZ": 0,
+    "SourceRegion": 0,
+    "Realm": 0,
+    "ClassType": "",
+    "ZonePoint_ID": "dr659-epic45-697"
+   },
+   "unless": {
+    "Id": 697
+   },
+   "why": "Midgard level 45 dungeon, the hideout: out to the Seer of the Isle"
+  },
+  {
+   "table": "ZonePoint",
+   "insert": {
+    "Id": 689,
+    "TargetX": 343231,
+    "TargetY": 706329,
+    "TargetZ": 6336,
+    "TargetRegion": 200,
+    "TargetHeading": 0,
+    "SourceX": 0,
+    "SourceY": 0,
+    "SourceZ": 0,
+    "SourceRegion": 0,
+    "Realm": 0,
+    "ClassType": "",
+    "ZonePoint_ID": "dr659-epic45-689"
+   },
+   "unless": {
+    "Id": 689
+   },
+   "why": "Hibernia level 45 dungeon, the fortress (first circle): out to the Nightshade Scout"
+  },
+  {
+   "table": "ZonePoint",
+   "insert": {
+    "Id": 690,
+    "TargetX": 343231,
+    "TargetY": 706329,
+    "TargetZ": 6336,
+    "TargetRegion": 200,
+    "TargetHeading": 0,
+    "SourceX": 0,
+    "SourceY": 0,
+    "SourceZ": 0,
+    "SourceRegion": 0,
+    "Realm": 0,
+    "ClassType": "",
+    "ZonePoint_ID": "dr659-epic45-690"
+   },
+   "unless": {
+    "Id": 690
+   },
+   "why": "Hibernia level 45 dungeon, the fortress (second circle): out to the Nightshade Scout"
+  },
+  {
+   "table": "ZonePoint",
+   "insert": {
+    "Id": 653,
+    "TargetX": 28796,
+    "TargetY": 26292,
+    "TargetZ": 4228,
+    "TargetRegion": 355,
+    "TargetHeading": 3072,
+    "SourceX": 0,
+    "SourceY": 0,
+    "SourceZ": 0,
+    "SourceRegion": 0,
+    "Realm": 0,
+    "ClassType": "",
+    "ZonePoint_ID": "dr659-epic45-653"
+   },
+   "unless": {
+    "Id": 653
+   },
+   "why": "Hibernia level 45 dungeon: the client's 'door into 40', fortress to inner chamber"
+  },
+  {
+   "table": "ZonePoint",
+   "insert": {
+    "Id": 654,
+    "TargetX": 27516,
+    "TargetY": 26292,
+    "TargetZ": 4227,
+    "TargetRegion": 355,
+    "TargetHeading": 1024,
+    "SourceX": 0,
+    "SourceY": 0,
+    "SourceZ": 0,
+    "SourceRegion": 0,
+    "Realm": 0,
+    "ClassType": "",
+    "ZonePoint_ID": "dr659-epic45-654"
+   },
+   "unless": {
+    "Id": 654
+   },
+   "why": "Hibernia level 45 dungeon: the client's 'door back to 35', inner chamber to fortress"
+  }
+ ]
+}

@@ -129,6 +129,9 @@ namespace OfflineDaoc.TestClient
                 KeepDoor, none, ("door", "integer", "Whole door id"), ("keep", "integer", "Owner keep id (KeepID & 0xFF)"),
                 ("tower", "integer", "Tower number (KeepID >> 8), default 0"), ("component", "integer", "Component id, default 0"),
                 ("index", "integer", "Door index, default 1"), ("open", "boolean", "Default true")));
+            All.Add(Make("use_exit", "Take a zone or dungeon exit circle as the client does when you walk into it: the zone point id from the " +
+                "client's zonejump.csv. Stand at the circle first; the server does not check where you are.", UseExit,
+                new[] { "id" }, ("id", "integer", "Zone point id"), ("wait_ms", "integer", "Default 3000")));
             All.Add(Make("delve", "Ask for a delve (the right-click information) as the client does and return the 'delve' or 'detail' " +
                 "event. Type 24 spell, 25 style, 26 song, 27 realm ability, 28 ability, with the tooltip id; type 1 with an inventory slot. " +
                 "The server sends each new-style tooltip once per login.", Delve, new[] { "type", "id" },
@@ -788,6 +791,16 @@ namespace OfflineDaoc.TestClient
                 : 700000000 + Whole(a, "keep", 0) * 100000 + Whole(a, "tower", 0) * 10000 + Whole(a, "component", 0) * 100 + Whole(a, "index", 1);
             s.DoorRequest(id, a["open"] == null || bool.Parse(a["open"].ToString()));
             return Collect(s, since, 1200);
+        }
+
+        object UseExit(JsonObject a)
+        {
+            TestSession s = Session(a);
+            int id = Whole(a, "id", 0);
+            if (id is < 1 or > 0xFFFF) throw new Exception("id must be a zone point id from 1 to 65535.");
+            long since = s.LastSeq;
+            s.UseExit(id);
+            return Collect(s, since, Whole(a, "wait_ms", 3000));
         }
 
         object Delve(JsonObject a)

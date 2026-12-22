@@ -910,6 +910,14 @@ namespace OfflineDaoc.TestClient
             _client.Send(0x99, w);
         }
 
+        /// <summary>PlayerRegionChangeRequestHandler: the zone point id (zonejump.csv) of an exit circle, low byte first from 1.126.</summary>
+        public void UseExit(int zonePoint)
+        {
+            var w = new DaocClient.Writer();
+            w.Byte((byte)(zonePoint & 0xFF)); w.Byte((byte)(zonePoint >> 8));
+            _client.Send(0x90, w);
+        }
+
         /// <summary>HousingPlaceItemHandler: item flag, slot, house, unknown, position, method, rotation, indoor x, indoor y.</summary>
         public void HousePlace(int slot, int house, int position, int method, int x, int y)
         {
