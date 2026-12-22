@@ -60,7 +60,11 @@ namespace DOL.GS
             TemporaryGroupClassCatalog.ForRealm(realm).Any(entry => (int)entry.CharacterClass == classId) &&
             BotSpec.GetSpec((eCharacterClass)classId) != null;
 
-        public static AccountCompanionRules.SummonRefusal Check(GamePlayer owner, DbCoreCharacter character)
+        public static AccountCompanionRules.SummonRefusal Check(GamePlayer owner, DbCoreCharacter character) =>
+            Check(owner, character, out _);
+
+        /// <param name="where">The world the character is visiting, for <see cref="AccountCompanionRules.SummonRefusal.Away"/>.</param>
+        public static AccountCompanionRules.SummonRefusal Check(GamePlayer owner, DbCoreCharacter character, out string where)
         {
             bool groupFull = owner.Group != null && owner.Group.MemberCount >= owner.Group.MaximumMemberCount;
             return AccountCompanionRules.Check(
@@ -70,7 +74,8 @@ namespace DOL.GS
                 HasAdvancedClass(character),
                 IsClassSupported(owner.Realm, character.Class),
                 IsSummoned(character.ObjectId),
-                groupFull);
+                groupFull,
+                PassportLock.IsAway(character, out where));
         }
 
         /// <summary>Advanced classes this base-class character may choose, for its race.</summary>
@@ -100,6 +105,11 @@ namespace DOL.GS
         /// </summary>
         public static bool Promote(GamePlayer owner, DbCoreCharacter character, eCharacterClass chosen, out string message)
         {
+            if (PassportLock.IsAway(character, out string where))
+            {
+                message = AccountCompanionRules.AwayMessage(character.Name, where);
+                return false;
+            }
             if (IsSummoned(character.ObjectId))
             {
                 message = $"Dismiss {character.Name} before changing its class.";
@@ -131,6 +141,11 @@ namespace DOL.GS
 
         public static bool SetStyle(GamePlayer owner, DbCoreCharacter character, string style, out string message)
         {
+            if (PassportLock.IsAway(character, out string where))
+            {
+                message = AccountCompanionRules.AwayMessage(character.Name, where);
+                return false;
+            }
             IReadOnlyList<eSpecType> choices = BotSpec.GetSpecializationChoices((eCharacterClass)character.Class);
             eSpecType wanted = choices.FirstOrDefault(choice => string.Equals(choice.ToString(), style?.Trim(), StringComparison.OrdinalIgnoreCase));
             if (choices.Count <= 1 || !choices.Contains(wanted) || string.IsNullOrWhiteSpace(style))
@@ -159,10 +174,10 @@ namespace DOL.GS
 
         public static GameBot Summon(GamePlayer owner, DbCoreCharacter character, out string message)
         {
-            AccountCompanionRules.SummonRefusal refusal = Check(owner, character);
+            AccountCompanionRules.SummonRefusal refusal = Check(owner, character, out string where);
             if (refusal != AccountCompanionRules.SummonRefusal.None)
             {
-                message = AccountCompanionRules.RefusalMessage(refusal, character.Name);
+                message = AccountCompanionRules.RefusalMessage(refusal, character.Name, where);
                 return null;
             }
 

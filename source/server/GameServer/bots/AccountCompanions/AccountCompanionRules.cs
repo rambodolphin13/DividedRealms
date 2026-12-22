@@ -22,15 +22,17 @@ namespace DOL.GS
             NeedsPromotion,
             AlreadySummoned,
             GroupFull,
+            Away,
         }
 
         public readonly record struct PlanLine(string Spec, int Cap, float Ratio);
 
         public static SummonRefusal Check(bool isOwnersActiveCharacter, int ownerRealm, int characterRealm,
-            bool hasAdvancedClass, bool classSupported, bool alreadySummoned, bool groupFull)
+            bool hasAdvancedClass, bool classSupported, bool alreadySummoned, bool groupFull, bool away = false)
         {
             if (isOwnersActiveCharacter) return SummonRefusal.Yourself;
             if (ownerRealm != characterRealm) return SummonRefusal.OtherRealm;
+            if (away) return SummonRefusal.Away; // DR-760: its trip home would overwrite everything it earned here
             if (alreadySummoned) return SummonRefusal.AlreadySummoned;
             if (!hasAdvancedClass) return SummonRefusal.NeedsPromotion;
             if (!classSupported) return SummonRefusal.UnsupportedClass;
@@ -266,7 +268,11 @@ namespace DOL.GS
             _ => 50,
         };
 
-        public static string RefusalMessage(SummonRefusal refusal, string name) => refusal switch
+        /// <summary>A character on a passport trip belongs to the world it visits until it comes home.</summary>
+        public static string AwayMessage(string name, string where) =>
+            $"{name} is visiting {where} and can't join you or be changed here until it comes home.";
+
+        public static string RefusalMessage(SummonRefusal refusal, string name, string where = "another world") => refusal switch
         {
             SummonRefusal.Yourself => "You are playing that character.",
             SummonRefusal.OtherRealm => $"{name} is from another realm and cannot join you.",
@@ -274,6 +280,7 @@ namespace DOL.GS
             SummonRefusal.NeedsPromotion => $"{name} has not chosen a class yet. Type /companion {name} <class> to choose one.",
             SummonRefusal.UnsupportedClass => $"{name}'s class has no companion AI yet, so it can only be played directly.",
             SummonRefusal.GroupFull => "Your group is full.",
+            SummonRefusal.Away => AwayMessage(name, where),
             _ => string.Empty,
         };
     }
