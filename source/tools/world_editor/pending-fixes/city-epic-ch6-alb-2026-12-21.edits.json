@@ -1,0 +1,1697 @@
+{
+ "about": "Albion city epics chapter 6 at level 30 (General Vaul's Last Stand, Into the Serpent's Lair, Into the Spider's Lair, Closing the Way) for 15 classes; each path has its own area of region 326 with a teleporter in and out and the client's exit circle; A New Threat (chapter 7) now waits for chapter 6. DR-659 / D8.",
+ "issue": "DR-659",
+ "edits": [
+  {
+   "recipe": "item",
+   "id": "dr_epic_vaul_parchment",
+   "like": "cq_aegan_s_letter",
+   "name": "Mysterious Parchment"
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Handmaiden of the Lake",
+    "TeleportID": "the hidden lair",
+    "Realm": 1,
+    "RegionID": 326,
+    "X": 27582,
+    "Y": 32988,
+    "Z": 10656,
+    "Heading": 0,
+    "Teleport_ID": "dr659_vaul_ch6_in"
+   },
+   "unless": {
+    "Type": "Handmaiden of the Lake",
+    "TeleportID": "the hidden lair"
+   },
+   "why": "Handmaiden of the Lake: [the hidden lair]"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Lady Nimue",
+   "name": "Handmaiden of the Lake",
+   "level": 50,
+   "at": [
+    326,
+    27692,
+    32988,
+    10655,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 1,
+    "Guild": "Return: Handmaiden of the Lake",
+    "PackageID": "Whenever you are ready, I can send you [back]."
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Return: Handmaiden of the Lake",
+    "TeleportID": "back",
+    "Realm": 1,
+    "RegionID": 1,
+    "X": 574247,
+    "Y": 498158,
+    "Z": 2427,
+    "Heading": 0,
+    "Teleport_ID": "dr659_vaul_ch6_out"
+   },
+   "unless": {
+    "Type": "Return: Handmaiden of the Lake",
+    "TeleportID": "back"
+   },
+   "why": "Return: Handmaiden of the Lake: [back]"
+  },
+  {
+   "table": "ZonePoint",
+   "insert": {
+    "Id": 702,
+    "TargetX": 574247,
+    "TargetY": 498158,
+    "TargetZ": 2427,
+    "TargetRegion": 1,
+    "TargetHeading": 0,
+    "SourceX": 0,
+    "SourceY": 0,
+    "SourceZ": 0,
+    "SourceRegion": 0,
+    "Realm": 0,
+    "ClassType": "",
+    "ZonePoint_ID": "dr659-ch6-702"
+   },
+   "unless": {
+    "Id": 702
+   },
+   "why": "exit circle 702 in region 326"
+  },
+  {
+   "recipe": "spawn",
+   "like": "drakoran fighter",
+   "name": "Vaul's drakoran",
+   "level": 31,
+   "at": [
+    326,
+    29822,
+    33884,
+    10673,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "drakoran fighter",
+   "name": "Vaul's drakoran",
+   "level": 31,
+   "at": [
+    326,
+    31294,
+    33884,
+    10622,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "druid seeker",
+   "name": "Vaul's druid",
+   "level": 31,
+   "at": [
+    326,
+    32574,
+    34396,
+    10656,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "druid seeker",
+   "name": "Vaul's druid",
+   "level": 31,
+   "at": [
+    326,
+    34110,
+    34332,
+    10655,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "General Vaul",
+   "name": "General Vaul",
+   "level": 35,
+   "at": [
+    326,
+    35198,
+    31644,
+    10907,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "General Vaul's Last Stand",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "Vaul",
+    "Description": "<Player>, there is no doubt left. General [Vaul] has sold us to the druids, and he must be stopped.",
+    "SourceName": "",
+    "SourceText": "Lady Nimue has found where he hides. Meet her at the pond north of Nob's stable in Camelot Hills, and bring friends.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Lady Nimue at the pond north of Nob's stable in Camelot Hills.|Ask the Handmaiden of the Lake for [the hidden lair], fight past the drakorans and druids, and kill General Vaul.|Bring the mysterious parchment to Lady Nimue.|Return to Sir Amren.",
+    "StepItemTemplates": "|dr_epic_vaul_parchment||",
+    "AdvanceText": "|||",
+    "TargetName": "Lady Nimue;1|General Vaul;326|Lady Nimue;1|Sir Amren;10",
+    "TargetText": "Vaul has gone to ground with his drakorans and druids. My handmaiden can send you to [the hidden lair]. Bring me whatever he carries.|Vaul falls. A sealed parchment slips from his coat.|This is an old hand, older than Vaul. Someone was giving him orders. Tell Sir Amren he is dead.|",
+    "CollectItemTemplate": "||dr_epic_vaul_parchment|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46996",
+    "FinishText": "Vaul was a friend once. Take this jewel, <Player>, and pray we never see another like him.",
+    "QuestDependency": "Menhir Menace",
+    "AllowedClasses": [
+     "Armsman"
+    ]
+   },
+   "unless": {
+    "Name": "General Vaul's Last Stand",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Armsman"
+    ]
+   },
+   "why": "General Vaul's Last Stand (city epic 6, level 30) for Armsman from Sir Amren: reward lv46996"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A New Threat",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Armsman"
+    ],
+    "QuestDependency": "Menhir Menace"
+   },
+   "set": {
+    "QuestDependency": "General Vaul's Last Stand"
+   },
+   "why": "A New Threat for Armsman now waits for chapter 6 (General Vaul's Last Stand) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "General Vaul's Last Stand",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "Vaul",
+    "Description": "<Player>, there is no doubt left. General [Vaul] has sold us to the druids, and he must be stopped.",
+    "SourceName": "",
+    "SourceText": "Lady Nimue has found where he hides. Meet her at the pond north of Nob's stable in Camelot Hills, and bring friends.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Lady Nimue at the pond north of Nob's stable in Camelot Hills.|Ask the Handmaiden of the Lake for [the hidden lair], fight past the drakorans and druids, and kill General Vaul.|Bring the mysterious parchment to Lady Nimue.|Return to Sir Amren.",
+    "StepItemTemplates": "|dr_epic_vaul_parchment||",
+    "AdvanceText": "|||",
+    "TargetName": "Lady Nimue;1|General Vaul;326|Lady Nimue;1|Sir Amren;10",
+    "TargetText": "Vaul has gone to ground with his drakorans and druids. My handmaiden can send you to [the hidden lair]. Bring me whatever he carries.|Vaul falls. A sealed parchment slips from his coat.|This is an old hand, older than Vaul. Someone was giving him orders. Tell Sir Amren he is dead.|",
+    "CollectItemTemplate": "||dr_epic_vaul_parchment|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46964",
+    "FinishText": "Vaul was a friend once. Take this jewel, <Player>, and pray we never see another like him.",
+    "QuestDependency": "Menhir Menace",
+    "AllowedClasses": [
+     "Scout"
+    ]
+   },
+   "unless": {
+    "Name": "General Vaul's Last Stand",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Scout"
+    ]
+   },
+   "why": "General Vaul's Last Stand (city epic 6, level 30) for Scout from Sir Amren: reward lv46964"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A New Threat",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Scout"
+    ],
+    "QuestDependency": "Menhir Menace"
+   },
+   "set": {
+    "QuestDependency": "General Vaul's Last Stand"
+   },
+   "why": "A New Threat for Scout now waits for chapter 6 (General Vaul's Last Stand) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "General Vaul's Last Stand",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "Vaul",
+    "Description": "<Player>, there is no doubt left. General [Vaul] has sold us to the druids, and he must be stopped.",
+    "SourceName": "",
+    "SourceText": "Lady Nimue has found where he hides. Meet her at the pond north of Nob's stable in Camelot Hills, and bring friends.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Lady Nimue at the pond north of Nob's stable in Camelot Hills.|Ask the Handmaiden of the Lake for [the hidden lair], fight past the drakorans and druids, and kill General Vaul.|Bring the mysterious parchment to Lady Nimue.|Return to Sir Amren.",
+    "StepItemTemplates": "|dr_epic_vaul_parchment||",
+    "AdvanceText": "|||",
+    "TargetName": "Lady Nimue;1|General Vaul;326|Lady Nimue;1|Sir Amren;10",
+    "TargetText": "Vaul has gone to ground with his drakorans and druids. My handmaiden can send you to [the hidden lair]. Bring me whatever he carries.|Vaul falls. A sealed parchment slips from his coat.|This is an old hand, older than Vaul. Someone was giving him orders. Tell Sir Amren he is dead.|",
+    "CollectItemTemplate": "||dr_epic_vaul_parchment|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47012",
+    "FinishText": "Vaul was a friend once. Take this jewel, <Player>, and pray we never see another like him.",
+    "QuestDependency": "Menhir Menace",
+    "AllowedClasses": [
+     "Friar"
+    ]
+   },
+   "unless": {
+    "Name": "General Vaul's Last Stand",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Friar"
+    ]
+   },
+   "why": "General Vaul's Last Stand (city epic 6, level 30) for Friar from Sir Amren: reward lv47012"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A New Threat",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Friar"
+    ],
+    "QuestDependency": "Menhir Menace"
+   },
+   "set": {
+    "QuestDependency": "General Vaul's Last Stand"
+   },
+   "why": "A New Threat for Friar now waits for chapter 6 (General Vaul's Last Stand) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "General Vaul's Last Stand",
+    "StartType": 0,
+    "StartName": "Sir Amren",
+    "StartRegionID": 10,
+    "AcceptText": "Vaul",
+    "Description": "<Player>, there is no doubt left. General [Vaul] has sold us to the druids, and he must be stopped.",
+    "SourceName": "",
+    "SourceText": "Lady Nimue has found where he hides. Meet her at the pond north of Nob's stable in Camelot Hills, and bring friends.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Lady Nimue at the pond north of Nob's stable in Camelot Hills.|Ask the Handmaiden of the Lake for [the hidden lair], fight past the drakorans and druids, and kill General Vaul.|Bring the mysterious parchment to Lady Nimue.|Return to Sir Amren.",
+    "StepItemTemplates": "|dr_epic_vaul_parchment||",
+    "AdvanceText": "|||",
+    "TargetName": "Lady Nimue;1|General Vaul;326|Lady Nimue;1|Sir Amren;10",
+    "TargetText": "Vaul has gone to ground with his drakorans and druids. My handmaiden can send you to [the hidden lair]. Bring me whatever he carries.|Vaul falls. A sealed parchment slips from his coat.|This is an old hand, older than Vaul. Someone was giving him orders. Tell Sir Amren he is dead.|",
+    "CollectItemTemplate": "||dr_epic_vaul_parchment|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47052",
+    "FinishText": "Vaul was a friend once. Take this jewel, <Player>, and pray we never see another like him.",
+    "QuestDependency": "Menhir Menace",
+    "AllowedClasses": [
+     "Theurgist"
+    ]
+   },
+   "unless": {
+    "Name": "General Vaul's Last Stand",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Theurgist"
+    ]
+   },
+   "why": "General Vaul's Last Stand (city epic 6, level 30) for Theurgist from Sir Amren: reward lv47052"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A New Threat",
+    "StartName": "Sir Amren",
+    "AllowedClasses": [
+     "Theurgist"
+    ],
+    "QuestDependency": "Menhir Menace"
+   },
+   "set": {
+    "QuestDependency": "General Vaul's Last Stand"
+   },
+   "why": "A New Threat for Theurgist now waits for chapter 6 (General Vaul's Last Stand) instead of chapter 5"
+  },
+  {
+   "recipe": "spawn",
+   "like": "bandit henchman",
+   "name": "Dostram's Lookout",
+   "level": 50,
+   "at": [
+    10,
+    38981,
+    27696,
+    8319,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 1,
+    "Guild": "Dostram's Lookout",
+    "PackageID": "Say the word and I will take you there:"
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Dostram's Lookout",
+    "TeleportID": "the serpent's lair",
+    "Realm": 1,
+    "RegionID": 326,
+    "X": 28222,
+    "Y": 31452,
+    "Z": 16003,
+    "Heading": 0,
+    "Teleport_ID": "dr659_morrys_ch6_in"
+   },
+   "unless": {
+    "Type": "Dostram's Lookout",
+    "TeleportID": "the serpent's lair"
+   },
+   "why": "Dostram's Lookout: [the serpent's lair]"
+  },
+  {
+   "recipe": "spawn",
+   "like": "bandit henchman",
+   "name": "Dostram's Lookout",
+   "level": 50,
+   "at": [
+    326,
+    28332,
+    31452,
+    16003,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 1,
+    "Guild": "Return: Dostram's Lookout",
+    "PackageID": "Whenever you are ready, I can send you [back]."
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Return: Dostram's Lookout",
+    "TeleportID": "back",
+    "Realm": 1,
+    "RegionID": 10,
+    "X": 38835,
+    "Y": 27342,
+    "Z": 8319,
+    "Heading": 0,
+    "Teleport_ID": "dr659_morrys_ch6_out"
+   },
+   "unless": {
+    "Type": "Return: Dostram's Lookout",
+    "TeleportID": "back"
+   },
+   "why": "Return: Dostram's Lookout: [back]"
+  },
+  {
+   "table": "ZonePoint",
+   "insert": {
+    "Id": 700,
+    "TargetX": 38835,
+    "TargetY": 27342,
+    "TargetZ": 8319,
+    "TargetRegion": 10,
+    "TargetHeading": 0,
+    "SourceX": 0,
+    "SourceY": 0,
+    "SourceZ": 0,
+    "SourceRegion": 0,
+    "Realm": 0,
+    "ClassType": "",
+    "ZonePoint_ID": "dr659-ch6-700"
+   },
+   "unless": {
+    "Id": 700
+   },
+   "why": "exit circle 700 in region 326"
+  },
+  {
+   "recipe": "spawn",
+   "like": "bandit henchman",
+   "name": "serpent rogue",
+   "level": 31,
+   "at": [
+    326,
+    29822,
+    32348,
+    16049,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "bandit henchman",
+   "name": "serpent rogue",
+   "level": 31,
+   "at": [
+    326,
+    31102,
+    31836,
+    15933,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "bandit henchman",
+   "name": "serpent rogue",
+   "level": 31,
+   "at": [
+    326,
+    32062,
+    32028,
+    16003,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "bandit henchman",
+   "name": "serpent rogue",
+   "level": 31,
+   "at": [
+    326,
+    34174,
+    31644,
+    15750,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Dostram",
+   "name": "Morrys the Snake",
+   "level": 35,
+   "at": [
+    326,
+    35390,
+    30236,
+    15747,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Into the Serpent's Lair",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "serpent",
+    "Description": "<Player>, we know where Morrys the Snake sleeps. It is time to walk into the [serpent]'s lair.",
+    "SourceName": "SEARCH;1;You run your fingers along the old bricks.;10;38981;27696;500;5",
+    "SourceText": "The way in is in Camelot itself. Search the nook by the church and the eastern wall for a loose brick.||",
+    "StepType": "8|0|5",
+    "StepText": "Search the nook by the church and the eastern wall of Camelot for a loose brick.|One brick turns under your hand, and part of the wall swings inward. Dostram's lookout steps out of the dark. Ask Dostram's Lookout for [the serpent's lair], clear the rogues and defeat Morrys the Snake.|Return to Dostram.",
+    "StepItemTemplates": "||",
+    "AdvanceText": "||",
+    "TargetName": "|Morrys the Snake;326|Dostram;10",
+    "TargetText": "|Morrys drops his blades. 'Enough! The guild is yours. I was only ever paid to keep you busy.'|",
+    "CollectItemTemplate": "||",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46988",
+    "FinishText": "Paid to keep us busy? I will look into who was paying. This jewel is yours, <Player>.",
+    "QuestDependency": "Bait for a Bandit",
+    "AllowedClasses": [
+     "Mercenary"
+    ]
+   },
+   "unless": {
+    "Name": "Into the Serpent's Lair",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Mercenary"
+    ]
+   },
+   "why": "Into the Serpent's Lair (city epic 6, level 30) for Mercenary from Dostram: reward lv46988"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A New Threat",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Mercenary"
+    ],
+    "QuestDependency": "Bait for a Bandit"
+   },
+   "set": {
+    "QuestDependency": "Into the Serpent's Lair"
+   },
+   "why": "A New Threat for Mercenary now waits for chapter 6 (Into the Serpent's Lair) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Into the Serpent's Lair",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "serpent",
+    "Description": "<Player>, we know where Morrys the Snake sleeps. It is time to walk into the [serpent]'s lair.",
+    "SourceName": "SEARCH;1;You run your fingers along the old bricks.;10;38981;27696;500;5",
+    "SourceText": "The way in is in Camelot itself. Search the nook by the church and the eastern wall for a loose brick.||",
+    "StepType": "8|0|5",
+    "StepText": "Search the nook by the church and the eastern wall of Camelot for a loose brick.|One brick turns under your hand, and part of the wall swings inward. Dostram's lookout steps out of the dark. Ask Dostram's Lookout for [the serpent's lair], clear the rogues and defeat Morrys the Snake.|Return to Dostram.",
+    "StepItemTemplates": "||",
+    "AdvanceText": "||",
+    "TargetName": "|Morrys the Snake;326|Dostram;10",
+    "TargetText": "|Morrys drops his blades. 'Enough! The guild is yours. I was only ever paid to keep you busy.'|",
+    "CollectItemTemplate": "||",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46948",
+    "FinishText": "Paid to keep us busy? I will look into who was paying. This jewel is yours, <Player>.",
+    "QuestDependency": "Bait for a Bandit",
+    "AllowedClasses": [
+     "Cabalist"
+    ]
+   },
+   "unless": {
+    "Name": "Into the Serpent's Lair",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Cabalist"
+    ]
+   },
+   "why": "Into the Serpent's Lair (city epic 6, level 30) for Cabalist from Dostram: reward lv46948"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A New Threat",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Cabalist"
+    ],
+    "QuestDependency": "Bait for a Bandit"
+   },
+   "set": {
+    "QuestDependency": "Into the Serpent's Lair"
+   },
+   "why": "A New Threat for Cabalist now waits for chapter 6 (Into the Serpent's Lair) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Into the Serpent's Lair",
+    "StartType": 0,
+    "StartName": "Dostram",
+    "StartRegionID": 10,
+    "AcceptText": "serpent",
+    "Description": "<Player>, we know where Morrys the Snake sleeps. It is time to walk into the [serpent]'s lair.",
+    "SourceName": "SEARCH;1;You run your fingers along the old bricks.;10;38981;27696;500;5",
+    "SourceText": "The way in is in Camelot itself. Search the nook by the church and the eastern wall for a loose brick.||",
+    "StepType": "8|0|5",
+    "StepText": "Search the nook by the church and the eastern wall of Camelot for a loose brick.|One brick turns under your hand, and part of the wall swings inward. Dostram's lookout steps out of the dark. Ask Dostram's Lookout for [the serpent's lair], clear the rogues and defeat Morrys the Snake.|Return to Dostram.",
+    "StepItemTemplates": "||",
+    "AdvanceText": "||",
+    "TargetName": "|Morrys the Snake;326|Dostram;10",
+    "TargetText": "|Morrys drops his blades. 'Enough! The guild is yours. I was only ever paid to keep you busy.'|",
+    "CollectItemTemplate": "||",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46972",
+    "FinishText": "Paid to keep us busy? I will look into who was paying. This jewel is yours, <Player>.",
+    "QuestDependency": "Bait for a Bandit",
+    "AllowedClasses": [
+     "Infiltrator"
+    ]
+   },
+   "unless": {
+    "Name": "Into the Serpent's Lair",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Infiltrator"
+    ]
+   },
+   "why": "Into the Serpent's Lair (city epic 6, level 30) for Infiltrator from Dostram: reward lv46972"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A New Threat",
+    "StartName": "Dostram",
+    "AllowedClasses": [
+     "Infiltrator"
+    ],
+    "QuestDependency": "Bait for a Bandit"
+   },
+   "set": {
+    "QuestDependency": "Into the Serpent's Lair"
+   },
+   "why": "A New Threat for Infiltrator now waits for chapter 6 (Into the Serpent's Lair) instead of chapter 5"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_ardrya_documents",
+   "like": "cq_aegan_s_letter",
+   "name": "Ardrya's Documents"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Magess Cormac",
+   "name": "Narudos's Apprentice",
+   "level": 50,
+   "at": [
+    10,
+    33804,
+    31067,
+    7958,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 1,
+    "Guild": "Narudos's Apprentice",
+    "PackageID": "Say the word and I will take you there:"
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Narudos's Apprentice",
+    "TeleportID": "the spider's lair",
+    "Realm": 1,
+    "RegionID": 326,
+    "X": 32766,
+    "Y": 34844,
+    "Z": 12712,
+    "Heading": 0,
+    "Teleport_ID": "dr659_ardrya_ch6_in"
+   },
+   "unless": {
+    "Type": "Narudos's Apprentice",
+    "TeleportID": "the spider's lair"
+   },
+   "why": "Narudos's Apprentice: [the spider's lair]"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Magess Cormac",
+   "name": "Narudos's Apprentice",
+   "level": 50,
+   "at": [
+    326,
+    32876,
+    34844,
+    12715,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 1,
+    "Guild": "Return: Narudos's Apprentice",
+    "PackageID": "Whenever you are ready, I can send you [back]."
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Return: Narudos's Apprentice",
+    "TeleportID": "back",
+    "Realm": 1,
+    "RegionID": 10,
+    "X": 33705,
+    "Y": 31356,
+    "Z": 7992,
+    "Heading": 0,
+    "Teleport_ID": "dr659_ardrya_ch6_out"
+   },
+   "unless": {
+    "Type": "Return: Narudos's Apprentice",
+    "TeleportID": "back"
+   },
+   "why": "Return: Narudos's Apprentice: [back]"
+  },
+  {
+   "table": "ZonePoint",
+   "insert": {
+    "Id": 699,
+    "TargetX": 33705,
+    "TargetY": 31356,
+    "TargetZ": 7992,
+    "TargetRegion": 10,
+    "TargetHeading": 0,
+    "SourceX": 0,
+    "SourceY": 0,
+    "SourceZ": 0,
+    "SourceRegion": 0,
+    "Realm": 0,
+    "ClassType": "",
+    "ZonePoint_ID": "dr659-ch6-699"
+   },
+   "unless": {
+    "Id": 699
+   },
+   "why": "exit circle 699 in region 326"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Ardrya's zombie",
+   "name": "Ardrya's servant",
+   "level": 31,
+   "at": [
+    326,
+    34558,
+    34396,
+    12704,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Ardrya's zombie",
+   "name": "Ardrya's servant",
+   "level": 31,
+   "at": [
+    326,
+    35710,
+    33820,
+    12651,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Ardrya's channeler",
+   "name": "Ardrya's acolyte",
+   "level": 31,
+   "at": [
+    326,
+    37502,
+    33820,
+    12395,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Magess Cormac",
+   "name": "Ardrya",
+   "level": 35,
+   "at": [
+    326,
+    39166,
+    34332,
+    12125,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Into the Spider's Lair",
+    "StartType": 0,
+    "StartName": "Master Narudos",
+    "StartRegionID": 10,
+    "AcceptText": "spider",
+    "Description": "<Player>, Ardrya's web is cut, but the [spider] still sits in her lair.",
+    "SourceName": "SEARCH;2;You lift the lid of the chest.;326;40062;34332;500;5",
+    "SourceText": "Gather your friends. My apprentice will hold the way open to Ardrya's lair. Bring me her documents.|||",
+    "StepType": "0|8|2|5",
+    "StepText": "Ask Narudos's Apprentice, beside Master Narudos, for [the spider's lair] and kill Ardrya.|Search the chest in Ardrya's chamber for her documents.|Under a false bottom lies a bundle of letters. Bring Ardrya's documents to Master Narudos.|Return to Master Narudos.",
+    "StepItemTemplates": "|dr_epic_ardrya_documents||",
+    "AdvanceText": "|||",
+    "TargetName": "Ardrya;326||Master Narudos;10|Master Narudos;10",
+    "TargetText": "Ardrya crumples. The chest behind her stands unlocked.||These are letters from a patron, unsigned. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_ardrya_documents|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46940",
+    "FinishText": "Ardrya is dead, and the Academy can sleep. Take this jewel, <Player>.",
+    "QuestDependency": "The Web and the Weaver",
+    "AllowedClasses": [
+     "Wizard"
+    ]
+   },
+   "unless": {
+    "Name": "Into the Spider's Lair",
+    "StartName": "Master Narudos",
+    "AllowedClasses": [
+     "Wizard"
+    ]
+   },
+   "why": "Into the Spider's Lair (city epic 6, level 30) for Wizard from Master Narudos: reward lv46940"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A New Threat",
+    "StartName": "Master Narudos",
+    "AllowedClasses": [
+     "Wizard"
+    ],
+    "QuestDependency": "The Web and the Weaver"
+   },
+   "set": {
+    "QuestDependency": "Into the Spider's Lair"
+   },
+   "why": "A New Threat for Wizard now waits for chapter 6 (Into the Spider's Lair) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Into the Spider's Lair",
+    "StartType": 0,
+    "StartName": "Master Narudos",
+    "StartRegionID": 10,
+    "AcceptText": "spider",
+    "Description": "<Player>, Ardrya's web is cut, but the [spider] still sits in her lair.",
+    "SourceName": "SEARCH;2;You lift the lid of the chest.;326;40062;34332;500;5",
+    "SourceText": "Gather your friends. My apprentice will hold the way open to Ardrya's lair. Bring me her documents.|||",
+    "StepType": "0|8|2|5",
+    "StepText": "Ask Narudos's Apprentice, beside Master Narudos, for [the spider's lair] and kill Ardrya.|Search the chest in Ardrya's chamber for her documents.|Under a false bottom lies a bundle of letters. Bring Ardrya's documents to Master Narudos.|Return to Master Narudos.",
+    "StepItemTemplates": "|dr_epic_ardrya_documents||",
+    "AdvanceText": "|||",
+    "TargetName": "Ardrya;326||Master Narudos;10|Master Narudos;10",
+    "TargetText": "Ardrya crumples. The chest behind her stands unlocked.||These are letters from a patron, unsigned. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_ardrya_documents|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46956",
+    "FinishText": "Ardrya is dead, and the Academy can sleep. Take this jewel, <Player>.",
+    "QuestDependency": "The Web and the Weaver",
+    "AllowedClasses": [
+     "Sorcerer"
+    ]
+   },
+   "unless": {
+    "Name": "Into the Spider's Lair",
+    "StartName": "Master Narudos",
+    "AllowedClasses": [
+     "Sorcerer"
+    ]
+   },
+   "why": "Into the Spider's Lair (city epic 6, level 30) for Sorcerer from Master Narudos: reward lv46956"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A New Threat",
+    "StartName": "Master Narudos",
+    "AllowedClasses": [
+     "Sorcerer"
+    ],
+    "QuestDependency": "The Web and the Weaver"
+   },
+   "set": {
+    "QuestDependency": "Into the Spider's Lair"
+   },
+   "why": "A New Threat for Sorcerer now waits for chapter 6 (Into the Spider's Lair) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Into the Spider's Lair",
+    "StartType": 0,
+    "StartName": "Master Narudos",
+    "StartRegionID": 10,
+    "AcceptText": "spider",
+    "Description": "<Player>, Ardrya's web is cut, but the [spider] still sits in her lair.",
+    "SourceName": "SEARCH;2;You lift the lid of the chest.;326;40062;34332;500;5",
+    "SourceText": "Gather your friends. My apprentice will hold the way open to Ardrya's lair. Bring me her documents.|||",
+    "StepType": "0|8|2|5",
+    "StepText": "Ask Narudos's Apprentice, beside Master Narudos, for [the spider's lair] and kill Ardrya.|Search the chest in Ardrya's chamber for her documents.|Under a false bottom lies a bundle of letters. Bring Ardrya's documents to Master Narudos.|Return to Master Narudos.",
+    "StepItemTemplates": "|dr_epic_ardrya_documents||",
+    "AdvanceText": "|||",
+    "TargetName": "Ardrya;326||Master Narudos;10|Master Narudos;10",
+    "TargetText": "Ardrya crumples. The chest behind her stands unlocked.||These are letters from a patron, unsigned. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_ardrya_documents|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47004",
+    "FinishText": "Ardrya is dead, and the Academy can sleep. Take this jewel, <Player>.",
+    "QuestDependency": "The Web and the Weaver",
+    "AllowedClasses": [
+     "Minstrel"
+    ]
+   },
+   "unless": {
+    "Name": "Into the Spider's Lair",
+    "StartName": "Master Narudos",
+    "AllowedClasses": [
+     "Minstrel"
+    ]
+   },
+   "why": "Into the Spider's Lair (city epic 6, level 30) for Minstrel from Master Narudos: reward lv47004"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A New Threat",
+    "StartName": "Master Narudos",
+    "AllowedClasses": [
+     "Minstrel"
+    ],
+    "QuestDependency": "The Web and the Weaver"
+   },
+   "set": {
+    "QuestDependency": "Into the Spider's Lair"
+   },
+   "why": "A New Threat for Minstrel now waits for chapter 6 (Into the Spider's Lair) instead of chapter 5"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Arawnite Messenger",
+   "name": "Kustan's Acolyte",
+   "level": 50,
+   "at": [
+    10,
+    38391,
+    27707,
+    8319,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 1,
+    "Guild": "Kustan's Acolyte",
+    "PackageID": "Say the word and I will take you there:"
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Kustan's Acolyte",
+    "TeleportID": "Ansgar's lair",
+    "Realm": 1,
+    "RegionID": 326,
+    "X": 34558,
+    "Y": 37852,
+    "Z": 21638,
+    "Heading": 0,
+    "Teleport_ID": "dr659_ansgar_ch6_in"
+   },
+   "unless": {
+    "Type": "Kustan's Acolyte",
+    "TeleportID": "Ansgar's lair"
+   },
+   "why": "Kustan's Acolyte: [Ansgar's lair]"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Arawnite Messenger",
+   "name": "Kustan's Acolyte",
+   "level": 50,
+   "at": [
+    326,
+    34551,
+    37957,
+    21638,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 1,
+    "Guild": "Return: Kustan's Acolyte",
+    "PackageID": "Whenever you are ready, I can send you [back]."
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Return: Kustan's Acolyte",
+    "TeleportID": "back",
+    "Realm": 1,
+    "RegionID": 10,
+    "X": 38481,
+    "Y": 27456,
+    "Z": 8319,
+    "Heading": 0,
+    "Teleport_ID": "dr659_ansgar_ch6_out"
+   },
+   "unless": {
+    "Type": "Return: Kustan's Acolyte",
+    "TeleportID": "back"
+   },
+   "why": "Return: Kustan's Acolyte: [back]"
+  },
+  {
+   "table": "ZonePoint",
+   "insert": {
+    "Id": 701,
+    "TargetX": 38481,
+    "TargetY": 27456,
+    "TargetZ": 8319,
+    "TargetRegion": 10,
+    "TargetHeading": 0,
+    "SourceX": 0,
+    "SourceY": 0,
+    "SourceZ": 0,
+    "SourceRegion": 0,
+    "Realm": 0,
+    "ClassType": "",
+    "ZonePoint_ID": "dr659-ch6-701"
+   },
+   "unless": {
+    "Id": 701
+   },
+   "why": "exit circle 701 in region 326"
+  },
+  {
+   "recipe": "spawn",
+   "like": "spectral Briton invader",
+   "name": "spectral defender",
+   "level": 31,
+   "at": [
+    326,
+    32894,
+    37852,
+    21638,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "spectral Briton invader",
+   "name": "spectral defender",
+   "level": 31,
+   "at": [
+    326,
+    31934,
+    37788,
+    21398,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "spectral feline",
+   "name": "Ansgar's pet",
+   "level": 33,
+   "at": [
+    326,
+    31038,
+    37788,
+    21366,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Arawnite Messenger",
+   "name": "Ansgar",
+   "level": 35,
+   "at": [
+    326,
+    29630,
+    37788,
+    21368,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Closing the Way",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "portal",
+    "Description": "<Player>, Ansgar has opened a [portal] for the dead. It must be closed.",
+    "SourceName": "",
+    "SourceText": "My acolyte can send you to Ansgar's lair. Kill his pet first: while it lives, he hides behind his barrier.||",
+    "StepType": "0|0|5",
+    "StepText": "Ask Kustan's Acolyte, beside Bishop Kustan, for [Ansgar's lair], go through the spectral defenders and kill Ansgar's pet.|Kill Ansgar and close the portal.|Return to Bishop Kustan.",
+    "StepItemTemplates": "||",
+    "AdvanceText": "||",
+    "TargetName": "Ansgar's pet;326|Ansgar;326|Bishop Kustan;10",
+    "TargetText": "The beast fades, and the barrier fades with it.|Ansgar falls. The portal folds in on itself and is gone.|",
+    "CollectItemTemplate": "||",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46980",
+    "FinishText": "The way is closed. Church and Temple both owe you, <Player>. Take this jewel.",
+    "QuestDependency": "Finding the Way",
+    "AllowedClasses": [
+     "Paladin"
+    ]
+   },
+   "unless": {
+    "Name": "Closing the Way",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Paladin"
+    ]
+   },
+   "why": "Closing the Way (city epic 6, level 30) for Paladin from Bishop Kustan: reward lv46980"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A New Threat",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Paladin"
+    ],
+    "QuestDependency": "Finding the Way"
+   },
+   "set": {
+    "QuestDependency": "Closing the Way"
+   },
+   "why": "A New Threat for Paladin now waits for chapter 6 (Closing the Way) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Closing the Way",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "portal",
+    "Description": "<Player>, Ansgar has opened a [portal] for the dead. It must be closed.",
+    "SourceName": "",
+    "SourceText": "My acolyte can send you to Ansgar's lair. Kill his pet first: while it lives, he hides behind his barrier.||",
+    "StepType": "0|0|5",
+    "StepText": "Ask Kustan's Acolyte, beside Bishop Kustan, for [Ansgar's lair], go through the spectral defenders and kill Ansgar's pet.|Kill Ansgar and close the portal.|Return to Bishop Kustan.",
+    "StepItemTemplates": "||",
+    "AdvanceText": "||",
+    "TargetName": "Ansgar's pet;326|Ansgar;326|Bishop Kustan;10",
+    "TargetText": "The beast fades, and the barrier fades with it.|Ansgar falls. The portal folds in on itself and is gone.|",
+    "CollectItemTemplate": "||",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47020",
+    "FinishText": "The way is closed. Church and Temple both owe you, <Player>. Take this jewel.",
+    "QuestDependency": "Finding the Way",
+    "AllowedClasses": [
+     "Cleric"
+    ]
+   },
+   "unless": {
+    "Name": "Closing the Way",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Cleric"
+    ]
+   },
+   "why": "Closing the Way (city epic 6, level 30) for Cleric from Bishop Kustan: reward lv47020"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A New Threat",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Cleric"
+    ],
+    "QuestDependency": "Finding the Way"
+   },
+   "set": {
+    "QuestDependency": "Closing the Way"
+   },
+   "why": "A New Threat for Cleric now waits for chapter 6 (Closing the Way) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Closing the Way",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "portal",
+    "Description": "<Player>, Ansgar has opened a [portal] for the dead. It must be closed.",
+    "SourceName": "",
+    "SourceText": "My acolyte can send you to Ansgar's lair. Kill his pet first: while it lives, he hides behind his barrier.||",
+    "StepType": "0|0|5",
+    "StepText": "Ask Kustan's Acolyte, beside Bishop Kustan, for [Ansgar's lair], go through the spectral defenders and kill Ansgar's pet.|Kill Ansgar and close the portal.|Return to Bishop Kustan.",
+    "StepItemTemplates": "||",
+    "AdvanceText": "||",
+    "TargetName": "Ansgar's pet;326|Ansgar;326|Bishop Kustan;10",
+    "TargetText": "The beast fades, and the barrier fades with it.|Ansgar falls. The portal folds in on itself and is gone.|",
+    "CollectItemTemplate": "||",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47036",
+    "FinishText": "The way is closed. Church and Temple both owe you, <Player>. Take this jewel.",
+    "QuestDependency": "Finding the Way",
+    "AllowedClasses": [
+     "Necromancer"
+    ]
+   },
+   "unless": {
+    "Name": "Closing the Way",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Necromancer"
+    ]
+   },
+   "why": "Closing the Way (city epic 6, level 30) for Necromancer from Bishop Kustan: reward lv47036"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A New Threat",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Necromancer"
+    ],
+    "QuestDependency": "Finding the Way"
+   },
+   "set": {
+    "QuestDependency": "Closing the Way"
+   },
+   "why": "A New Threat for Necromancer now waits for chapter 6 (Closing the Way) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Closing the Way",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "portal",
+    "Description": "<Player>, Ansgar has opened a [portal] for the dead. It must be closed.",
+    "SourceName": "",
+    "SourceText": "My acolyte can send you to Ansgar's lair. Kill his pet first: while it lives, he hides behind his barrier.||",
+    "StepType": "0|0|5",
+    "StepText": "Ask Kustan's Acolyte, beside Bishop Kustan, for [Ansgar's lair], go through the spectral defenders and kill Ansgar's pet.|Kill Ansgar and close the portal.|Return to Bishop Kustan.",
+    "StepItemTemplates": "||",
+    "AdvanceText": "||",
+    "TargetName": "Ansgar's pet;326|Ansgar;326|Bishop Kustan;10",
+    "TargetText": "The beast fades, and the barrier fades with it.|Ansgar falls. The portal folds in on itself and is gone.|",
+    "CollectItemTemplate": "||",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47044",
+    "FinishText": "The way is closed. Church and Temple both owe you, <Player>. Take this jewel.",
+    "QuestDependency": "Finding the Way",
+    "AllowedClasses": [
+     "Heretic"
+    ]
+   },
+   "unless": {
+    "Name": "Closing the Way",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Heretic"
+    ]
+   },
+   "why": "Closing the Way (city epic 6, level 30) for Heretic from Bishop Kustan: reward lv47044"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A New Threat",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Heretic"
+    ],
+    "QuestDependency": "Finding the Way"
+   },
+   "set": {
+    "QuestDependency": "Closing the Way"
+   },
+   "why": "A New Threat for Heretic now waits for chapter 6 (Closing the Way) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Closing the Way",
+    "StartType": 0,
+    "StartName": "Bishop Kustan",
+    "StartRegionID": 10,
+    "AcceptText": "portal",
+    "Description": "<Player>, Ansgar has opened a [portal] for the dead. It must be closed.",
+    "SourceName": "",
+    "SourceText": "My acolyte can send you to Ansgar's lair. Kill his pet first: while it lives, he hides behind his barrier.||",
+    "StepType": "0|0|5",
+    "StepText": "Ask Kustan's Acolyte, beside Bishop Kustan, for [Ansgar's lair], go through the spectral defenders and kill Ansgar's pet.|Kill Ansgar and close the portal.|Return to Bishop Kustan.",
+    "StepItemTemplates": "||",
+    "AdvanceText": "||",
+    "TargetName": "Ansgar's pet;326|Ansgar;326|Bishop Kustan;10",
+    "TargetText": "The beast fades, and the barrier fades with it.|Ansgar falls. The portal folds in on itself and is gone.|",
+    "CollectItemTemplate": "||",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv47028",
+    "FinishText": "The way is closed. Church and Temple both owe you, <Player>. Take this jewel.",
+    "QuestDependency": "Finding the Way",
+    "AllowedClasses": [
+     "Reaver"
+    ]
+   },
+   "unless": {
+    "Name": "Closing the Way",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Reaver"
+    ]
+   },
+   "why": "Closing the Way (city epic 6, level 30) for Reaver from Bishop Kustan: reward lv47028"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A New Threat",
+    "StartName": "Bishop Kustan",
+    "AllowedClasses": [
+     "Reaver"
+    ],
+    "QuestDependency": "Finding the Way"
+   },
+   "set": {
+    "QuestDependency": "Closing the Way"
+   },
+   "why": "A New Threat for Reaver now waits for chapter 6 (Closing the Way) instead of chapter 5"
+  }
+ ]
+}

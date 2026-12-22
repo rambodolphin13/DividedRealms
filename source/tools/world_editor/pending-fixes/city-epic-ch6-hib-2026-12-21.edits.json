@@ -1,0 +1,1765 @@
+{
+ "about": "Hibernia city epics chapter 6 at level 30 (Downfall of the Dark Druids, Reclaiming the Mines, Confronting Cethlenn, The Empyrean Dilemma) for 15 classes; each path has its own area of region 325 with a teleporter in and out and the client's exit circle; A Foot in the Door (chapter 7) now waits for chapter 6. DR-659 / D8.",
+ "issue": "DR-659",
+ "edits": [
+  {
+   "recipe": "item",
+   "id": "dr_epic_gweoran_note",
+   "like": "cq_aegan_s_letter",
+   "name": "Gweoran's Note"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Cathbad",
+   "name": "Cathbad's Apprentice",
+   "level": 50,
+   "at": [
+    200,
+    315820,
+    624150,
+    4988,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 3,
+    "Guild": "Cathbad's Apprentice",
+    "PackageID": "Say the word and I will take you there:"
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Cathbad's Apprentice",
+    "TeleportID": "the grove",
+    "Realm": 3,
+    "RegionID": 325,
+    "X": 10539,
+    "Y": 10428,
+    "Z": 2024,
+    "Heading": 0,
+    "Teleport_ID": "dr659_druids_ch6_in"
+   },
+   "unless": {
+    "Type": "Cathbad's Apprentice",
+    "TeleportID": "the grove"
+   },
+   "why": "Cathbad's Apprentice: [the grove]"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Cathbad",
+   "name": "Cathbad's Apprentice",
+   "level": 50,
+   "at": [
+    325,
+    10461,
+    10350,
+    2020,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 3,
+    "Guild": "Return: Cathbad's Apprentice",
+    "PackageID": "Whenever you are ready, I can send you [back]."
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Return: Cathbad's Apprentice",
+    "TeleportID": "back",
+    "Realm": 3,
+    "RegionID": 200,
+    "X": 315608,
+    "Y": 623938,
+    "Z": 4995,
+    "Heading": 0,
+    "Teleport_ID": "dr659_druids_ch6_out"
+   },
+   "unless": {
+    "Type": "Return: Cathbad's Apprentice",
+    "TeleportID": "back"
+   },
+   "why": "Return: Cathbad's Apprentice: [back]"
+  },
+  {
+   "table": "ZonePoint",
+   "insert": {
+    "Id": 684,
+    "TargetX": 315608,
+    "TargetY": 623938,
+    "TargetZ": 4995,
+    "TargetRegion": 200,
+    "TargetHeading": 0,
+    "SourceX": 0,
+    "SourceY": 0,
+    "SourceZ": 0,
+    "SourceRegion": 0,
+    "Realm": 0,
+    "ClassType": "",
+    "ZonePoint_ID": "dr659-ch6-684"
+   },
+   "unless": {
+    "Id": 684
+   },
+   "why": "exit circle 684 in region 325"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Draoi Dorcha acolyte",
+   "name": "Draoi Dorcha guardian",
+   "level": 31,
+   "at": [
+    325,
+    11819,
+    10300,
+    2014,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Draoi Dorcha acolyte",
+   "name": "Draoi Dorcha guardian",
+   "level": 31,
+   "at": [
+    325,
+    11755,
+    11580,
+    2017,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "dragonsworn druid",
+   "name": "Lurraent",
+   "level": 33,
+   "at": [
+    325,
+    13163,
+    12092,
+    1996,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "dragonsworn druid",
+   "name": "Aethin",
+   "level": 33,
+   "at": [
+    325,
+    13355,
+    13436,
+    1964,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "dragonsworn druid",
+   "name": "Owain",
+   "level": 35,
+   "at": [
+    325,
+    13355,
+    12796,
+    1698,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Downfall of the Dark Druids",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "elders",
+    "Description": "<Player>, the seal is broken and the Draoi Dorcha's grove lies open. Their [elders] must fall.",
+    "SourceName": "",
+    "SourceText": "Cathbad in Howth has made ready for the assault. Go to him.|||||",
+    "StepType": "4|0|0|0|2|5",
+    "StepText": "Speak with Cathbad in Howth.|Find Cathbad's Apprentice at the dead trees in the Shannon Estuary, ask for [the grove] and kill the elder Lurraent.|Kill the elder Aethin.|Kill the elder Owain.|Bring Gweoran's note to Cathbad in Howth.|Return to Druid Torrance.",
+    "StepItemTemplates": "|||dr_epic_gweoran_note||",
+    "AdvanceText": "|||||",
+    "TargetName": "Cathbad;200|Lurraent;325|Aethin;325|Owain;325|Cathbad;200|Druid Torrance;201",
+    "TargetText": "The way in is a grove of dead trees in the Shannon Estuary. My apprentice holds the wand there and can open [the grove]. Lurraent, Aethin and Owain must all die.|Lurraent falls. Two elders remain.|Aethin falls. Only Owain is left.|Owain falls. In his sleeve is a sealed note, signed by Gweoran.|Great Druid Gweoran left before you came. He was warned. Tell Torrance the elders are dead.|",
+    "CollectItemTemplate": "||||dr_epic_gweoran_note|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46754",
+    "FinishText": "The Draoi Dorcha are finished, but Gweoran walks free. Take this jewel, <Player>.",
+    "QuestDependency": "Breaking the Seal",
+    "AllowedClasses": [
+     "Blademaster"
+    ]
+   },
+   "unless": {
+    "Name": "Downfall of the Dark Druids",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Blademaster"
+    ]
+   },
+   "why": "Downfall of the Dark Druids (city epic 6, level 30) for Blademaster from Druid Torrance: reward lv46754"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A Foot in the Door",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Blademaster"
+    ],
+    "QuestDependency": "Breaking the Seal"
+   },
+   "set": {
+    "QuestDependency": "Downfall of the Dark Druids"
+   },
+   "why": "A Foot in the Door for Blademaster now waits for chapter 6 (Downfall of the Dark Druids) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Downfall of the Dark Druids",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "elders",
+    "Description": "<Player>, the seal is broken and the Draoi Dorcha's grove lies open. Their [elders] must fall.",
+    "SourceName": "",
+    "SourceText": "Cathbad in Howth has made ready for the assault. Go to him.|||||",
+    "StepType": "4|0|0|0|2|5",
+    "StepText": "Speak with Cathbad in Howth.|Find Cathbad's Apprentice at the dead trees in the Shannon Estuary, ask for [the grove] and kill the elder Lurraent.|Kill the elder Aethin.|Kill the elder Owain.|Bring Gweoran's note to Cathbad in Howth.|Return to Druid Torrance.",
+    "StepItemTemplates": "|||dr_epic_gweoran_note||",
+    "AdvanceText": "|||||",
+    "TargetName": "Cathbad;200|Lurraent;325|Aethin;325|Owain;325|Cathbad;200|Druid Torrance;201",
+    "TargetText": "The way in is a grove of dead trees in the Shannon Estuary. My apprentice holds the wand there and can open [the grove]. Lurraent, Aethin and Owain must all die.|Lurraent falls. Two elders remain.|Aethin falls. Only Owain is left.|Owain falls. In his sleeve is a sealed note, signed by Gweoran.|Great Druid Gweoran left before you came. He was warned. Tell Torrance the elders are dead.|",
+    "CollectItemTemplate": "||||dr_epic_gweoran_note|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46786",
+    "FinishText": "The Draoi Dorcha are finished, but Gweoran walks free. Take this jewel, <Player>.",
+    "QuestDependency": "Breaking the Seal",
+    "AllowedClasses": [
+     "Druid"
+    ]
+   },
+   "unless": {
+    "Name": "Downfall of the Dark Druids",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Druid"
+    ]
+   },
+   "why": "Downfall of the Dark Druids (city epic 6, level 30) for Druid from Druid Torrance: reward lv46786"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A Foot in the Door",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Druid"
+    ],
+    "QuestDependency": "Breaking the Seal"
+   },
+   "set": {
+    "QuestDependency": "Downfall of the Dark Druids"
+   },
+   "why": "A Foot in the Door for Druid now waits for chapter 6 (Downfall of the Dark Druids) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Downfall of the Dark Druids",
+    "StartType": 0,
+    "StartName": "Druid Torrance",
+    "StartRegionID": 201,
+    "AcceptText": "elders",
+    "Description": "<Player>, the seal is broken and the Draoi Dorcha's grove lies open. Their [elders] must fall.",
+    "SourceName": "",
+    "SourceText": "Cathbad in Howth has made ready for the assault. Go to him.|||||",
+    "StepType": "4|0|0|0|2|5",
+    "StepText": "Speak with Cathbad in Howth.|Find Cathbad's Apprentice at the dead trees in the Shannon Estuary, ask for [the grove] and kill the elder Lurraent.|Kill the elder Aethin.|Kill the elder Owain.|Bring Gweoran's note to Cathbad in Howth.|Return to Druid Torrance.",
+    "StepItemTemplates": "|||dr_epic_gweoran_note||",
+    "AdvanceText": "|||||",
+    "TargetName": "Cathbad;200|Lurraent;325|Aethin;325|Owain;325|Cathbad;200|Druid Torrance;201",
+    "TargetText": "The way in is a grove of dead trees in the Shannon Estuary. My apprentice holds the wand there and can open [the grove]. Lurraent, Aethin and Owain must all die.|Lurraent falls. Two elders remain.|Aethin falls. Only Owain is left.|Owain falls. In his sleeve is a sealed note, signed by Gweoran.|Great Druid Gweoran left before you came. He was warned. Tell Torrance the elders are dead.|",
+    "CollectItemTemplate": "||||dr_epic_gweoran_note|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46706",
+    "FinishText": "The Draoi Dorcha are finished, but Gweoran walks free. Take this jewel, <Player>.",
+    "QuestDependency": "Breaking the Seal",
+    "AllowedClasses": [
+     "Mentalist"
+    ]
+   },
+   "unless": {
+    "Name": "Downfall of the Dark Druids",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Mentalist"
+    ]
+   },
+   "why": "Downfall of the Dark Druids (city epic 6, level 30) for Mentalist from Druid Torrance: reward lv46706"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A Foot in the Door",
+    "StartName": "Druid Torrance",
+    "AllowedClasses": [
+     "Mentalist"
+    ],
+    "QuestDependency": "Breaking the Seal"
+   },
+   "set": {
+    "QuestDependency": "Downfall of the Dark Druids"
+   },
+   "why": "A Foot in the Door for Mentalist now waits for chapter 6 (Downfall of the Dark Druids) instead of chapter 5"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_silver_hand",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Nuada's Silver Hand"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Tracker Tremain",
+   "name": "Proinnsias's Scout",
+   "level": 50,
+   "at": [
+    200,
+    380158,
+    555914,
+    8186,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 3,
+    "Guild": "Proinnsias's Scout",
+    "PackageID": "Say the word and I will take you there:"
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Proinnsias's Scout",
+    "TeleportID": "the silver mine",
+    "Realm": 3,
+    "RegionID": 325,
+    "X": 14251,
+    "Y": 20988,
+    "Z": 4114,
+    "Heading": 0,
+    "Teleport_ID": "dr659_geddyn_ch6_in"
+   },
+   "unless": {
+    "Type": "Proinnsias's Scout",
+    "TeleportID": "the silver mine"
+   },
+   "why": "Proinnsias's Scout: [the silver mine]"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Tracker Tremain",
+   "name": "Proinnsias's Scout",
+   "level": 50,
+   "at": [
+    325,
+    14173,
+    21066,
+    4119,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 3,
+    "Guild": "Return: Proinnsias's Scout",
+    "PackageID": "Whenever you are ready, I can send you [back]."
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Return: Proinnsias's Scout",
+    "TeleportID": "back",
+    "Realm": 3,
+    "RegionID": 200,
+    "X": 380158,
+    "Y": 556064,
+    "Z": 8195,
+    "Heading": 0,
+    "Teleport_ID": "dr659_geddyn_ch6_out"
+   },
+   "unless": {
+    "Type": "Return: Proinnsias's Scout",
+    "TeleportID": "back"
+   },
+   "why": "Return: Proinnsias's Scout: [back]"
+  },
+  {
+   "table": "ZonePoint",
+   "insert": {
+    "Id": 686,
+    "TargetX": 380158,
+    "TargetY": 556064,
+    "TargetZ": 8195,
+    "TargetRegion": 200,
+    "TargetHeading": 0,
+    "SourceX": 0,
+    "SourceY": 0,
+    "SourceZ": 0,
+    "SourceRegion": 0,
+    "Realm": 0,
+    "ClassType": "",
+    "ZonePoint_ID": "dr659-ch6-686"
+   },
+   "unless": {
+    "Id": 686
+   },
+   "why": "exit circle 686 in region 325"
+  },
+  {
+   "recipe": "spawn",
+   "like": "sheevra swordsman",
+   "name": "Silver Hand guard",
+   "level": 31,
+   "at": [
+    325,
+    15083,
+    19644,
+    4099,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "sheevra swordsman",
+   "name": "Silver Hand guard",
+   "level": 31,
+   "at": [
+    325,
+    14251,
+    16572,
+    3737,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "sheevra swordsman",
+   "name": "Silver Hand guard",
+   "level": 31,
+   "at": [
+    325,
+    13995,
+    15996,
+    3865,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "sheevra swordsman",
+   "name": "Silver Hand guard",
+   "level": 31,
+   "at": [
+    325,
+    14507,
+    14012,
+    3865,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "sheevra chieftain",
+   "name": "Crown Prince Geddyn",
+   "level": 35,
+   "at": [
+    325,
+    15403,
+    13372,
+    3609,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Reclaiming the Mines",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "mines",
+    "Description": "<Player>, the sheevra hold the silver [mines], and Nuada's silver hand with them.",
+    "SourceName": "",
+    "SourceText": "Chief Proinnsias in Howth has a plan to follow their prince inside. Speak with him.||||",
+    "StepType": "4|0|4|2|5",
+    "StepText": "Speak with Chief Proinnsias in Howth.|Find Proinnsias's Scout at the cliffs in the northeast of the Silvermine Mountains, ask for [the silver mine] and kill Crown Prince Geddyn.|Tell Chief Proinnsias in Howth that Geddyn is dead.|Bring Nuada's Silver Hand to Dian Cecht in Mag Mell.|Return to Dian Cecht.",
+    "StepItemTemplates": "|dr_epic_silver_hand|||",
+    "AdvanceText": "||||",
+    "TargetName": "Chief Proinnsias;200|Crown Prince Geddyn;325|Chief Proinnsias;200|Dian Cecht;200|Dian Cecht;200",
+    "TargetText": "Crown Prince Geddyn goes in by a trapdoor in the cliffs of the Silvermine Mountains. My scout watches it with a brooch of shadows and can take you into [the silver mine]. Kill him and take back the hand.|Geddyn falls. Wrapped in his cloak is a hand of bright silver.|Then the mines are ours again. Take the hand to Dian Cecht; he made it.|I had not hoped to hold it again. Speak with me once more.|",
+    "CollectItemTemplate": "|||dr_epic_silver_hand|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46762",
+    "FinishText": "The king's hand is home. Take this jewel, <Player>, with my thanks.",
+    "QuestDependency": "Mining for Information",
+    "AllowedClasses": [
+     "Hero"
+    ]
+   },
+   "unless": {
+    "Name": "Reclaiming the Mines",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Hero"
+    ]
+   },
+   "why": "Reclaiming the Mines (city epic 6, level 30) for Hero from Dian Cecht: reward lv46762"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A Foot in the Door",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Hero"
+    ],
+    "QuestDependency": "Mining for Information"
+   },
+   "set": {
+    "QuestDependency": "Reclaiming the Mines"
+   },
+   "why": "A Foot in the Door for Hero now waits for chapter 6 (Reclaiming the Mines) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Reclaiming the Mines",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "mines",
+    "Description": "<Player>, the sheevra hold the silver [mines], and Nuada's silver hand with them.",
+    "SourceName": "",
+    "SourceText": "Chief Proinnsias in Howth has a plan to follow their prince inside. Speak with him.||||",
+    "StepType": "4|0|4|2|5",
+    "StepText": "Speak with Chief Proinnsias in Howth.|Find Proinnsias's Scout at the cliffs in the northeast of the Silvermine Mountains, ask for [the silver mine] and kill Crown Prince Geddyn.|Tell Chief Proinnsias in Howth that Geddyn is dead.|Bring Nuada's Silver Hand to Dian Cecht in Mag Mell.|Return to Dian Cecht.",
+    "StepItemTemplates": "|dr_epic_silver_hand|||",
+    "AdvanceText": "||||",
+    "TargetName": "Chief Proinnsias;200|Crown Prince Geddyn;325|Chief Proinnsias;200|Dian Cecht;200|Dian Cecht;200",
+    "TargetText": "Crown Prince Geddyn goes in by a trapdoor in the cliffs of the Silvermine Mountains. My scout watches it with a brooch of shadows and can take you into [the silver mine]. Kill him and take back the hand.|Geddyn falls. Wrapped in his cloak is a hand of bright silver.|Then the mines are ours again. Take the hand to Dian Cecht; he made it.|I had not hoped to hold it again. Speak with me once more.|",
+    "CollectItemTemplate": "|||dr_epic_silver_hand|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46730",
+    "FinishText": "The king's hand is home. Take this jewel, <Player>, with my thanks.",
+    "QuestDependency": "Mining for Information",
+    "AllowedClasses": [
+     "Ranger"
+    ]
+   },
+   "unless": {
+    "Name": "Reclaiming the Mines",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Ranger"
+    ]
+   },
+   "why": "Reclaiming the Mines (city epic 6, level 30) for Ranger from Dian Cecht: reward lv46730"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A Foot in the Door",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Ranger"
+    ],
+    "QuestDependency": "Mining for Information"
+   },
+   "set": {
+    "QuestDependency": "Reclaiming the Mines"
+   },
+   "why": "A Foot in the Door for Ranger now waits for chapter 6 (Reclaiming the Mines) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Reclaiming the Mines",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "mines",
+    "Description": "<Player>, the sheevra hold the silver [mines], and Nuada's silver hand with them.",
+    "SourceName": "",
+    "SourceText": "Chief Proinnsias in Howth has a plan to follow their prince inside. Speak with him.||||",
+    "StepType": "4|0|4|2|5",
+    "StepText": "Speak with Chief Proinnsias in Howth.|Find Proinnsias's Scout at the cliffs in the northeast of the Silvermine Mountains, ask for [the silver mine] and kill Crown Prince Geddyn.|Tell Chief Proinnsias in Howth that Geddyn is dead.|Bring Nuada's Silver Hand to Dian Cecht in Mag Mell.|Return to Dian Cecht.",
+    "StepItemTemplates": "|dr_epic_silver_hand|||",
+    "AdvanceText": "||||",
+    "TargetName": "Chief Proinnsias;200|Crown Prince Geddyn;325|Chief Proinnsias;200|Dian Cecht;200|Dian Cecht;200",
+    "TargetText": "Crown Prince Geddyn goes in by a trapdoor in the cliffs of the Silvermine Mountains. My scout watches it with a brooch of shadows and can take you into [the silver mine]. Kill him and take back the hand.|Geddyn falls. Wrapped in his cloak is a hand of bright silver.|Then the mines are ours again. Take the hand to Dian Cecht; he made it.|I had not hoped to hold it again. Speak with me once more.|",
+    "CollectItemTemplate": "|||dr_epic_silver_hand|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46778",
+    "FinishText": "The king's hand is home. Take this jewel, <Player>, with my thanks.",
+    "QuestDependency": "Mining for Information",
+    "AllowedClasses": [
+     "Warden"
+    ]
+   },
+   "unless": {
+    "Name": "Reclaiming the Mines",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Warden"
+    ]
+   },
+   "why": "Reclaiming the Mines (city epic 6, level 30) for Warden from Dian Cecht: reward lv46778"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A Foot in the Door",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Warden"
+    ],
+    "QuestDependency": "Mining for Information"
+   },
+   "set": {
+    "QuestDependency": "Reclaiming the Mines"
+   },
+   "why": "A Foot in the Door for Warden now waits for chapter 6 (Reclaiming the Mines) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Reclaiming the Mines",
+    "StartType": 0,
+    "StartName": "Dian Cecht",
+    "StartRegionID": 200,
+    "AcceptText": "mines",
+    "Description": "<Player>, the sheevra hold the silver [mines], and Nuada's silver hand with them.",
+    "SourceName": "",
+    "SourceText": "Chief Proinnsias in Howth has a plan to follow their prince inside. Speak with him.||||",
+    "StepType": "4|0|4|2|5",
+    "StepText": "Speak with Chief Proinnsias in Howth.|Find Proinnsias's Scout at the cliffs in the northeast of the Silvermine Mountains, ask for [the silver mine] and kill Crown Prince Geddyn.|Tell Chief Proinnsias in Howth that Geddyn is dead.|Bring Nuada's Silver Hand to Dian Cecht in Mag Mell.|Return to Dian Cecht.",
+    "StepItemTemplates": "|dr_epic_silver_hand|||",
+    "AdvanceText": "||||",
+    "TargetName": "Chief Proinnsias;200|Crown Prince Geddyn;325|Chief Proinnsias;200|Dian Cecht;200|Dian Cecht;200",
+    "TargetText": "Crown Prince Geddyn goes in by a trapdoor in the cliffs of the Silvermine Mountains. My scout watches it with a brooch of shadows and can take you into [the silver mine]. Kill him and take back the hand.|Geddyn falls. Wrapped in his cloak is a hand of bright silver.|Then the mines are ours again. Take the hand to Dian Cecht; he made it.|I had not hoped to hold it again. Speak with me once more.|",
+    "CollectItemTemplate": "|||dr_epic_silver_hand|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0",
+    "RewardXP": "0|0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46722",
+    "FinishText": "The king's hand is home. Take this jewel, <Player>, with my thanks.",
+    "QuestDependency": "Mining for Information",
+    "AllowedClasses": [
+     "Eldritch"
+    ]
+   },
+   "unless": {
+    "Name": "Reclaiming the Mines",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Eldritch"
+    ]
+   },
+   "why": "Reclaiming the Mines (city epic 6, level 30) for Eldritch from Dian Cecht: reward lv46722"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A Foot in the Door",
+    "StartName": "Dian Cecht",
+    "AllowedClasses": [
+     "Eldritch"
+    ],
+    "QuestDependency": "Mining for Information"
+   },
+   "set": {
+    "QuestDependency": "Reclaiming the Mines"
+   },
+   "why": "A Foot in the Door for Eldritch now waits for chapter 6 (Reclaiming the Mines) instead of chapter 5"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_fragarach",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Fragarach"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_fomorian_note",
+   "like": "cq_aegan_s_letter",
+   "name": "Fomorian Note"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Tracker Tremain",
+   "name": "Saraid's Ranger",
+   "level": 50,
+   "at": [
+    200,
+    415024,
+    489658,
+    1734,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 3,
+    "Guild": "Saraid's Ranger",
+    "PackageID": "Say the word and I will take you there:"
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Saraid's Ranger",
+    "TeleportID": "the Fomorian lair",
+    "Realm": 3,
+    "RegionID": 325,
+    "X": 20395,
+    "Y": 19452,
+    "Z": 3670,
+    "Heading": 0,
+    "Teleport_ID": "dr659_cethlenn_ch6_in"
+   },
+   "unless": {
+    "Type": "Saraid's Ranger",
+    "TeleportID": "the Fomorian lair"
+   },
+   "why": "Saraid's Ranger: [the Fomorian lair]"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Tracker Tremain",
+   "name": "Saraid's Ranger",
+   "level": 50,
+   "at": [
+    325,
+    20505,
+    19452,
+    3682,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 3,
+    "Guild": "Return: Saraid's Ranger",
+    "PackageID": "Whenever you are ready, I can send you [back]."
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Return: Saraid's Ranger",
+    "TeleportID": "back",
+    "Realm": 3,
+    "RegionID": 200,
+    "X": 415024,
+    "Y": 489258,
+    "Z": 1760,
+    "Heading": 0,
+    "Teleport_ID": "dr659_cethlenn_ch6_out"
+   },
+   "unless": {
+    "Type": "Return: Saraid's Ranger",
+    "TeleportID": "back"
+   },
+   "why": "Return: Saraid's Ranger: [back]"
+  },
+  {
+   "table": "ZonePoint",
+   "insert": {
+    "Id": 685,
+    "TargetX": 415024,
+    "TargetY": 489258,
+    "TargetZ": 1760,
+    "TargetRegion": 200,
+    "TargetHeading": 0,
+    "SourceX": 0,
+    "SourceY": 0,
+    "SourceZ": 0,
+    "SourceRegion": 0,
+    "Realm": 0,
+    "ClassType": "",
+    "ZonePoint_ID": "dr659-ch6-685"
+   },
+   "unless": {
+    "Id": 685
+   },
+   "why": "exit circle 685 in region 325"
+  },
+  {
+   "recipe": "spawn",
+   "like": "fomorian militar",
+   "name": "Fomorian mercenary",
+   "level": 31,
+   "at": [
+    325,
+    20267,
+    17852,
+    3645,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "fomorian militar",
+   "name": "Fomorian mercenary",
+   "level": 31,
+   "at": [
+    325,
+    20267,
+    17084,
+    3654,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "fomorian militar",
+   "name": "Fomorian mercenary",
+   "level": 31,
+   "at": [
+    325,
+    18603,
+    17084,
+    3654,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "fomorian scein",
+   "name": "Cethlenn",
+   "level": 35,
+   "at": [
+    325,
+    18219,
+    18620,
+    3395,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Confronting Cethlenn",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "Cethlenn",
+    "Description": "<Player>, the assassin's note names a mine, and [Cethlenn] will be there with Fragarach.",
+    "SourceName": "SEARCH;4;You lift the lid of the paychest.;325;19243;18748;500;5",
+    "SourceText": "Lobais has translated the rest of the note. Speak with him here in Tir na Nog.||||||",
+    "StepType": "4|4|0|8|2|2|5",
+    "StepText": "Speak with Lobais in Tir na Nog.|Speak with Saraid in Caille, in the Valley of Bri Leith.|Find Saraid's Ranger at the abandoned mine north of Caille, ask for [the Fomorian lair] and kill Cethlenn.|Search the paychest behind Cethlenn.|Among the coins is a note in Fomorian script. Bring the Fomorian note to Lobais in Tir na Nog.|Bring Fragarach to Brigit in Tir na Nog.|Return to Brigit.",
+    "StepItemTemplates": "||dr_epic_fragarach|dr_epic_fomorian_note|||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lobais;201|Saraid;200|Cethlenn;325||Lobais;201|Brigit;201|Brigit;201",
+    "TargetText": "It speaks of a meeting place near Caille. Saraid lives there and knows every stone of the valley.|The abandoned mine, north of here at the end of the valley. My ranger watches the fence and can show you into [the Fomorian lair].|Cethlenn falls, and Fragarach rings on the stone. A paychest stands behind her.||It will take time to read, but one word is plain: invasion. Take the sword to Brigit.|The Answerer, after all these years. Speak with me again.|",
+    "CollectItemTemplate": "||||dr_epic_fomorian_note|dr_epic_fragarach|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46802",
+    "FinishText": "Fragarach is home. Take this jewel, <Player>; you have earned a place in its story.",
+    "QuestDependency": "Reprisal",
+    "AllowedClasses": [
+     "Animist"
+    ]
+   },
+   "unless": {
+    "Name": "Confronting Cethlenn",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Animist"
+    ]
+   },
+   "why": "Confronting Cethlenn (city epic 6, level 30) for Animist from Brigit: reward lv46802"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A Foot in the Door",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Animist"
+    ],
+    "QuestDependency": "Reprisal"
+   },
+   "set": {
+    "QuestDependency": "Confronting Cethlenn"
+   },
+   "why": "A Foot in the Door for Animist now waits for chapter 6 (Confronting Cethlenn) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Confronting Cethlenn",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "Cethlenn",
+    "Description": "<Player>, the assassin's note names a mine, and [Cethlenn] will be there with Fragarach.",
+    "SourceName": "SEARCH;4;You lift the lid of the paychest.;325;19243;18748;500;5",
+    "SourceText": "Lobais has translated the rest of the note. Speak with him here in Tir na Nog.||||||",
+    "StepType": "4|4|0|8|2|2|5",
+    "StepText": "Speak with Lobais in Tir na Nog.|Speak with Saraid in Caille, in the Valley of Bri Leith.|Find Saraid's Ranger at the abandoned mine north of Caille, ask for [the Fomorian lair] and kill Cethlenn.|Search the paychest behind Cethlenn.|Among the coins is a note in Fomorian script. Bring the Fomorian note to Lobais in Tir na Nog.|Bring Fragarach to Brigit in Tir na Nog.|Return to Brigit.",
+    "StepItemTemplates": "||dr_epic_fragarach|dr_epic_fomorian_note|||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lobais;201|Saraid;200|Cethlenn;325||Lobais;201|Brigit;201|Brigit;201",
+    "TargetText": "It speaks of a meeting place near Caille. Saraid lives there and knows every stone of the valley.|The abandoned mine, north of here at the end of the valley. My ranger watches the fence and can show you into [the Fomorian lair].|Cethlenn falls, and Fragarach rings on the stone. A paychest stands behind her.||It will take time to read, but one word is plain: invasion. Take the sword to Brigit.|The Answerer, after all these years. Speak with me again.|",
+    "CollectItemTemplate": "||||dr_epic_fomorian_note|dr_epic_fragarach|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46818",
+    "FinishText": "Fragarach is home. Take this jewel, <Player>; you have earned a place in its story.",
+    "QuestDependency": "Reprisal",
+    "AllowedClasses": [
+     "Bainshee"
+    ]
+   },
+   "unless": {
+    "Name": "Confronting Cethlenn",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Bainshee"
+    ]
+   },
+   "why": "Confronting Cethlenn (city epic 6, level 30) for Bainshee from Brigit: reward lv46818"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A Foot in the Door",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Bainshee"
+    ],
+    "QuestDependency": "Reprisal"
+   },
+   "set": {
+    "QuestDependency": "Confronting Cethlenn"
+   },
+   "why": "A Foot in the Door for Bainshee now waits for chapter 6 (Confronting Cethlenn) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Confronting Cethlenn",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "Cethlenn",
+    "Description": "<Player>, the assassin's note names a mine, and [Cethlenn] will be there with Fragarach.",
+    "SourceName": "SEARCH;4;You lift the lid of the paychest.;325;19243;18748;500;5",
+    "SourceText": "Lobais has translated the rest of the note. Speak with him here in Tir na Nog.||||||",
+    "StepType": "4|4|0|8|2|2|5",
+    "StepText": "Speak with Lobais in Tir na Nog.|Speak with Saraid in Caille, in the Valley of Bri Leith.|Find Saraid's Ranger at the abandoned mine north of Caille, ask for [the Fomorian lair] and kill Cethlenn.|Search the paychest behind Cethlenn.|Among the coins is a note in Fomorian script. Bring the Fomorian note to Lobais in Tir na Nog.|Bring Fragarach to Brigit in Tir na Nog.|Return to Brigit.",
+    "StepItemTemplates": "||dr_epic_fragarach|dr_epic_fomorian_note|||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lobais;201|Saraid;200|Cethlenn;325||Lobais;201|Brigit;201|Brigit;201",
+    "TargetText": "It speaks of a meeting place near Caille. Saraid lives there and knows every stone of the valley.|The abandoned mine, north of here at the end of the valley. My ranger watches the fence and can show you into [the Fomorian lair].|Cethlenn falls, and Fragarach rings on the stone. A paychest stands behind her.||It will take time to read, but one word is plain: invasion. Take the sword to Brigit.|The Answerer, after all these years. Speak with me again.|",
+    "CollectItemTemplate": "||||dr_epic_fomorian_note|dr_epic_fragarach|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46794",
+    "FinishText": "Fragarach is home. Take this jewel, <Player>; you have earned a place in its story.",
+    "QuestDependency": "Reprisal",
+    "AllowedClasses": [
+     "Valewalker"
+    ]
+   },
+   "unless": {
+    "Name": "Confronting Cethlenn",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Valewalker"
+    ]
+   },
+   "why": "Confronting Cethlenn (city epic 6, level 30) for Valewalker from Brigit: reward lv46794"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A Foot in the Door",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Valewalker"
+    ],
+    "QuestDependency": "Reprisal"
+   },
+   "set": {
+    "QuestDependency": "Confronting Cethlenn"
+   },
+   "why": "A Foot in the Door for Valewalker now waits for chapter 6 (Confronting Cethlenn) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Confronting Cethlenn",
+    "StartType": 0,
+    "StartName": "Brigit",
+    "StartRegionID": 201,
+    "AcceptText": "Cethlenn",
+    "Description": "<Player>, the assassin's note names a mine, and [Cethlenn] will be there with Fragarach.",
+    "SourceName": "SEARCH;4;You lift the lid of the paychest.;325;19243;18748;500;5",
+    "SourceText": "Lobais has translated the rest of the note. Speak with him here in Tir na Nog.||||||",
+    "StepType": "4|4|0|8|2|2|5",
+    "StepText": "Speak with Lobais in Tir na Nog.|Speak with Saraid in Caille, in the Valley of Bri Leith.|Find Saraid's Ranger at the abandoned mine north of Caille, ask for [the Fomorian lair] and kill Cethlenn.|Search the paychest behind Cethlenn.|Among the coins is a note in Fomorian script. Bring the Fomorian note to Lobais in Tir na Nog.|Bring Fragarach to Brigit in Tir na Nog.|Return to Brigit.",
+    "StepItemTemplates": "||dr_epic_fragarach|dr_epic_fomorian_note|||",
+    "AdvanceText": "||||||",
+    "TargetName": "Lobais;201|Saraid;200|Cethlenn;325||Lobais;201|Brigit;201|Brigit;201",
+    "TargetText": "It speaks of a meeting place near Caille. Saraid lives there and knows every stone of the valley.|The abandoned mine, north of here at the end of the valley. My ranger watches the fence and can show you into [the Fomorian lair].|Cethlenn falls, and Fragarach rings on the stone. A paychest stands behind her.||It will take time to read, but one word is plain: invasion. Take the sword to Brigit.|The Answerer, after all these years. Speak with me again.|",
+    "CollectItemTemplate": "||||dr_epic_fomorian_note|dr_epic_fragarach|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46810",
+    "FinishText": "Fragarach is home. Take this jewel, <Player>; you have earned a place in its story.",
+    "QuestDependency": "Reprisal",
+    "AllowedClasses": [
+     "Vampiir"
+    ]
+   },
+   "unless": {
+    "Name": "Confronting Cethlenn",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Vampiir"
+    ]
+   },
+   "why": "Confronting Cethlenn (city epic 6, level 30) for Vampiir from Brigit: reward lv46810"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A Foot in the Door",
+    "StartName": "Brigit",
+    "AllowedClasses": [
+     "Vampiir"
+    ],
+    "QuestDependency": "Reprisal"
+   },
+   "set": {
+    "QuestDependency": "Confronting Cethlenn"
+   },
+   "why": "A Foot in the Door for Vampiir now waits for chapter 6 (Confronting Cethlenn) instead of chapter 5"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_radiant_moonstone",
+   "like": "cq_ebony_fellwood_heart",
+   "name": "Radiant Moonstone"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Tracker Tremain",
+   "name": "Rasa's Watcher",
+   "level": 50,
+   "at": [
+    200,
+    397471,
+    488916,
+    7520,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 3,
+    "Guild": "Rasa's Watcher",
+    "PackageID": "Say the word and I will take you there:"
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Rasa's Watcher",
+    "TeleportID": "Danyc's tunnels",
+    "Realm": 3,
+    "RegionID": 325,
+    "X": 10475,
+    "Y": 19580,
+    "Z": 2226,
+    "Heading": 0,
+    "Teleport_ID": "dr659_danyc_ch6_in"
+   },
+   "unless": {
+    "Type": "Rasa's Watcher",
+    "TeleportID": "Danyc's tunnels"
+   },
+   "why": "Rasa's Watcher: [Danyc's tunnels]"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Tracker Tremain",
+   "name": "Rasa's Watcher",
+   "level": 50,
+   "at": [
+    325,
+    10578,
+    19573,
+    2226,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 3,
+    "Guild": "Return: Rasa's Watcher",
+    "PackageID": "Whenever you are ready, I can send you [back]."
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Return: Rasa's Watcher",
+    "TeleportID": "back",
+    "Realm": 3,
+    "RegionID": 200,
+    "X": 397621,
+    "Y": 489066,
+    "Z": 7514,
+    "Heading": 0,
+    "Teleport_ID": "dr659_danyc_ch6_out"
+   },
+   "unless": {
+    "Type": "Return: Rasa's Watcher",
+    "TeleportID": "back"
+   },
+   "why": "Return: Rasa's Watcher: [back]"
+  },
+  {
+   "table": "ZonePoint",
+   "insert": {
+    "Id": 687,
+    "TargetX": 397621,
+    "TargetY": 489066,
+    "TargetZ": 7514,
+    "TargetRegion": 200,
+    "TargetHeading": 0,
+    "SourceX": 0,
+    "SourceY": 0,
+    "SourceZ": 0,
+    "SourceRegion": 0,
+    "Realm": 0,
+    "ClassType": "",
+    "ZonePoint_ID": "dr659-ch6-687"
+   },
+   "unless": {
+    "Id": 687
+   },
+   "why": "exit circle 687 in region 325"
+  },
+  {
+   "recipe": "spawn",
+   "like": "siog seeker",
+   "name": "siog tribesman",
+   "level": 31,
+   "at": [
+    325,
+    11243,
+    18300,
+    2226,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "siog seeker",
+   "name": "siog tribesman",
+   "level": 31,
+   "at": [
+    325,
+    10283,
+    16188,
+    2239,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "siog seeker",
+   "name": "siog tribesman",
+   "level": 31,
+   "at": [
+    325,
+    11243,
+    14332,
+    2229,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "siog waylayer",
+   "name": "Chieftain Danyc",
+   "level": 35,
+   "at": [
+    325,
+    11371,
+    15548,
+    1870,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Olane",
+   "name": "Sioldar",
+   "level": 30,
+   "at": [
+    325,
+    11371,
+    16316,
+    1882,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 3
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Empyrean Dilemma",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "Empyrean",
+    "Description": "<Player>, our [Empyrean] friends are in trouble, and they are too proud to say so.",
+    "SourceName": "",
+    "SourceText": "Olane in Caille will tell you more than their elders would. Go to him.||||||",
+    "StepType": "4|4|0|4|4|2|5",
+    "StepText": "Speak with Olane in Caille, in the Valley of Bri Leith.|Speak with Keeper Rasa at the huts northeast of Caille.|Find Rasa's Watcher outside the Coruscating Mine, ask for [Danyc's tunnels] and kill Chieftain Danyc.|Find Sioldar in Danyc's tunnels and speak with him.|Tell Keeper Rasa that Sioldar is free.|Bring the Radiant Moonstone to Fagan in Mag Mell.|Return to Fagan.",
+    "StepItemTemplates": "||||dr_epic_radiant_moonstone||",
+    "AdvanceText": "||||||",
+    "TargetName": "Olane;200|Keeper Rasa;200|Chieftain Danyc;325|Sioldar;325|Keeper Rasa;200|Fagan;200|Fagan;200",
+    "TargetText": "Sioldar is missing. Keeper Rasa, at the huts northeast of here, thinks the siog have him.|Chieftain Danyc took him. There are tunnels beside the Coruscating Mine, and my watcher there can send you into [Danyc's tunnels]. Bring Sioldar back to us.|Danyc falls. Someone calls out from the next chamber.|Danyc is dead? Then I can walk out on my own feet. Tell Keeper Rasa I am coming.|You have done what we would not ask. Take this moonstone to Fagan, so he knows our friendship is real.|A moonstone! They do not give these lightly. Speak with me again.|",
+    "CollectItemTemplate": "|||||dr_epic_radiant_moonstone|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46770",
+    "FinishText": "The Empyreans will stand with us now. Take this jewel, <Player>.",
+    "QuestDependency": "The Elf Lord's Vengeance",
+    "AllowedClasses": [
+     "Bard"
+    ]
+   },
+   "unless": {
+    "Name": "The Empyrean Dilemma",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Bard"
+    ]
+   },
+   "why": "The Empyrean Dilemma (city epic 6, level 30) for Bard from Fagan: reward lv46770"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A Foot in the Door",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Bard"
+    ],
+    "QuestDependency": "The Elf Lord's Vengeance"
+   },
+   "set": {
+    "QuestDependency": "The Empyrean Dilemma"
+   },
+   "why": "A Foot in the Door for Bard now waits for chapter 6 (The Empyrean Dilemma) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Empyrean Dilemma",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "Empyrean",
+    "Description": "<Player>, our [Empyrean] friends are in trouble, and they are too proud to say so.",
+    "SourceName": "",
+    "SourceText": "Olane in Caille will tell you more than their elders would. Go to him.||||||",
+    "StepType": "4|4|0|4|4|2|5",
+    "StepText": "Speak with Olane in Caille, in the Valley of Bri Leith.|Speak with Keeper Rasa at the huts northeast of Caille.|Find Rasa's Watcher outside the Coruscating Mine, ask for [Danyc's tunnels] and kill Chieftain Danyc.|Find Sioldar in Danyc's tunnels and speak with him.|Tell Keeper Rasa that Sioldar is free.|Bring the Radiant Moonstone to Fagan in Mag Mell.|Return to Fagan.",
+    "StepItemTemplates": "||||dr_epic_radiant_moonstone||",
+    "AdvanceText": "||||||",
+    "TargetName": "Olane;200|Keeper Rasa;200|Chieftain Danyc;325|Sioldar;325|Keeper Rasa;200|Fagan;200|Fagan;200",
+    "TargetText": "Sioldar is missing. Keeper Rasa, at the huts northeast of here, thinks the siog have him.|Chieftain Danyc took him. There are tunnels beside the Coruscating Mine, and my watcher there can send you into [Danyc's tunnels]. Bring Sioldar back to us.|Danyc falls. Someone calls out from the next chamber.|Danyc is dead? Then I can walk out on my own feet. Tell Keeper Rasa I am coming.|You have done what we would not ask. Take this moonstone to Fagan, so he knows our friendship is real.|A moonstone! They do not give these lightly. Speak with me again.|",
+    "CollectItemTemplate": "|||||dr_epic_radiant_moonstone|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46746",
+    "FinishText": "The Empyreans will stand with us now. Take this jewel, <Player>.",
+    "QuestDependency": "The Elf Lord's Vengeance",
+    "AllowedClasses": [
+     "Champion"
+    ]
+   },
+   "unless": {
+    "Name": "The Empyrean Dilemma",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Champion"
+    ]
+   },
+   "why": "The Empyrean Dilemma (city epic 6, level 30) for Champion from Fagan: reward lv46746"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A Foot in the Door",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Champion"
+    ],
+    "QuestDependency": "The Elf Lord's Vengeance"
+   },
+   "set": {
+    "QuestDependency": "The Empyrean Dilemma"
+   },
+   "why": "A Foot in the Door for Champion now waits for chapter 6 (The Empyrean Dilemma) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Empyrean Dilemma",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "Empyrean",
+    "Description": "<Player>, our [Empyrean] friends are in trouble, and they are too proud to say so.",
+    "SourceName": "",
+    "SourceText": "Olane in Caille will tell you more than their elders would. Go to him.||||||",
+    "StepType": "4|4|0|4|4|2|5",
+    "StepText": "Speak with Olane in Caille, in the Valley of Bri Leith.|Speak with Keeper Rasa at the huts northeast of Caille.|Find Rasa's Watcher outside the Coruscating Mine, ask for [Danyc's tunnels] and kill Chieftain Danyc.|Find Sioldar in Danyc's tunnels and speak with him.|Tell Keeper Rasa that Sioldar is free.|Bring the Radiant Moonstone to Fagan in Mag Mell.|Return to Fagan.",
+    "StepItemTemplates": "||||dr_epic_radiant_moonstone||",
+    "AdvanceText": "||||||",
+    "TargetName": "Olane;200|Keeper Rasa;200|Chieftain Danyc;325|Sioldar;325|Keeper Rasa;200|Fagan;200|Fagan;200",
+    "TargetText": "Sioldar is missing. Keeper Rasa, at the huts northeast of here, thinks the siog have him.|Chieftain Danyc took him. There are tunnels beside the Coruscating Mine, and my watcher there can send you into [Danyc's tunnels]. Bring Sioldar back to us.|Danyc falls. Someone calls out from the next chamber.|Danyc is dead? Then I can walk out on my own feet. Tell Keeper Rasa I am coming.|You have done what we would not ask. Take this moonstone to Fagan, so he knows our friendship is real.|A moonstone! They do not give these lightly. Speak with me again.|",
+    "CollectItemTemplate": "|||||dr_epic_radiant_moonstone|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46714",
+    "FinishText": "The Empyreans will stand with us now. Take this jewel, <Player>.",
+    "QuestDependency": "The Elf Lord's Vengeance",
+    "AllowedClasses": [
+     "Enchanter"
+    ]
+   },
+   "unless": {
+    "Name": "The Empyrean Dilemma",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Enchanter"
+    ]
+   },
+   "why": "The Empyrean Dilemma (city epic 6, level 30) for Enchanter from Fagan: reward lv46714"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A Foot in the Door",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Enchanter"
+    ],
+    "QuestDependency": "The Elf Lord's Vengeance"
+   },
+   "set": {
+    "QuestDependency": "The Empyrean Dilemma"
+   },
+   "why": "A Foot in the Door for Enchanter now waits for chapter 6 (The Empyrean Dilemma) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "The Empyrean Dilemma",
+    "StartType": 0,
+    "StartName": "Fagan",
+    "StartRegionID": 200,
+    "AcceptText": "Empyrean",
+    "Description": "<Player>, our [Empyrean] friends are in trouble, and they are too proud to say so.",
+    "SourceName": "",
+    "SourceText": "Olane in Caille will tell you more than their elders would. Go to him.||||||",
+    "StepType": "4|4|0|4|4|2|5",
+    "StepText": "Speak with Olane in Caille, in the Valley of Bri Leith.|Speak with Keeper Rasa at the huts northeast of Caille.|Find Rasa's Watcher outside the Coruscating Mine, ask for [Danyc's tunnels] and kill Chieftain Danyc.|Find Sioldar in Danyc's tunnels and speak with him.|Tell Keeper Rasa that Sioldar is free.|Bring the Radiant Moonstone to Fagan in Mag Mell.|Return to Fagan.",
+    "StepItemTemplates": "||||dr_epic_radiant_moonstone||",
+    "AdvanceText": "||||||",
+    "TargetName": "Olane;200|Keeper Rasa;200|Chieftain Danyc;325|Sioldar;325|Keeper Rasa;200|Fagan;200|Fagan;200",
+    "TargetText": "Sioldar is missing. Keeper Rasa, at the huts northeast of here, thinks the siog have him.|Chieftain Danyc took him. There are tunnels beside the Coruscating Mine, and my watcher there can send you into [Danyc's tunnels]. Bring Sioldar back to us.|Danyc falls. Someone calls out from the next chamber.|Danyc is dead? Then I can walk out on my own feet. Tell Keeper Rasa I am coming.|You have done what we would not ask. Take this moonstone to Fagan, so he knows our friendship is real.|A moonstone! They do not give these lightly. Speak with me again.|",
+    "CollectItemTemplate": "|||||dr_epic_radiant_moonstone|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0|0|0|0",
+    "RewardXP": "0|0|0|0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46738",
+    "FinishText": "The Empyreans will stand with us now. Take this jewel, <Player>.",
+    "QuestDependency": "The Elf Lord's Vengeance",
+    "AllowedClasses": [
+     "Nightshade"
+    ]
+   },
+   "unless": {
+    "Name": "The Empyrean Dilemma",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Nightshade"
+    ]
+   },
+   "why": "The Empyrean Dilemma (city epic 6, level 30) for Nightshade from Fagan: reward lv46738"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "A Foot in the Door",
+    "StartName": "Fagan",
+    "AllowedClasses": [
+     "Nightshade"
+    ],
+    "QuestDependency": "The Elf Lord's Vengeance"
+   },
+   "set": {
+    "QuestDependency": "The Empyrean Dilemma"
+   },
+   "why": "A Foot in the Door for Nightshade now waits for chapter 6 (The Empyrean Dilemma) instead of chapter 5"
+  }
+ ]
+}

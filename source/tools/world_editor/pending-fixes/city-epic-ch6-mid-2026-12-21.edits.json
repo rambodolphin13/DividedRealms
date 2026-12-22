@@ -1,0 +1,1728 @@
+{
+ "about": "Midgard city epics chapter 6 at level 30 (Caught Redhanded, Eliminating Ingmar, Finding Freyvid, Searching for Skelder) for 14 classes; each path has its own area of region 328 with a teleporter in and out and the client's exit circle; Visions of Red (chapter 7) now waits for chapter 6. DR-659 / D8.",
+ "issue": "DR-659",
+ "edits": [
+  {
+   "recipe": "item",
+   "id": "dr_epic_arngeir_note",
+   "like": "cq_aegan_s_letter",
+   "name": "Arngeir's Note"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Garon",
+   "name": "Gudlor's Scout",
+   "level": 50,
+   "at": [
+    100,
+    688851,
+    776367,
+    6282,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 2,
+    "Guild": "Gudlor's Scout",
+    "PackageID": "Say the word and I will take you there:"
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Gudlor's Scout",
+    "TeleportID": "the hideout",
+    "Realm": 2,
+    "RegionID": 328,
+    "X": 22261,
+    "Y": 31934,
+    "Z": 9123,
+    "Heading": 0,
+    "Teleport_ID": "dr659_siv_ch6_in"
+   },
+   "unless": {
+    "Type": "Gudlor's Scout",
+    "TeleportID": "the hideout"
+   },
+   "why": "Gudlor's Scout: [the hideout]"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Garon",
+   "name": "Gudlor's Scout",
+   "level": 50,
+   "at": [
+    328,
+    22261,
+    32044,
+    9123,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 2,
+    "Guild": "Return: Gudlor's Scout",
+    "PackageID": "Whenever you are ready, I can send you [back]."
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Return: Gudlor's Scout",
+    "TeleportID": "back",
+    "Realm": 2,
+    "RegionID": 100,
+    "X": 688851,
+    "Y": 776517,
+    "Z": 6282,
+    "Heading": 0,
+    "Teleport_ID": "dr659_siv_ch6_out"
+   },
+   "unless": {
+    "Type": "Return: Gudlor's Scout",
+    "TeleportID": "back"
+   },
+   "why": "Return: Gudlor's Scout: [back]"
+  },
+  {
+   "table": "ZonePoint",
+   "insert": {
+    "Id": 688,
+    "TargetX": 688851,
+    "TargetY": 776517,
+    "TargetZ": 6282,
+    "TargetRegion": 100,
+    "TargetHeading": 0,
+    "SourceX": 0,
+    "SourceY": 0,
+    "SourceZ": 0,
+    "SourceRegion": 0,
+    "Realm": 0,
+    "ClassType": "",
+    "ZonePoint_ID": "dr659-ch6-688"
+   },
+   "unless": {
+    "Id": 688
+   },
+   "why": "exit circle 688 in region 328"
+  },
+  {
+   "recipe": "spawn",
+   "like": "blodfelag svard",
+   "name": "Redhands follower",
+   "level": 31,
+   "at": [
+    328,
+    21621,
+    30462,
+    9123,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "blodfelag svard",
+   "name": "Redhands follower",
+   "level": 31,
+   "at": [
+    328,
+    21621,
+    28926,
+    9123,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "blodfelag svard",
+   "name": "Redhands follower",
+   "level": 31,
+   "at": [
+    328,
+    22261,
+    26430,
+    9151,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "blodfelag svard",
+   "name": "Redhands follower",
+   "level": 31,
+   "at": [
+    328,
+    19509,
+    26494,
+    9578,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "blodfelag wolfwarrior",
+   "name": "Arngeir Redhands",
+   "level": 35,
+   "at": [
+    328,
+    18037,
+    27390,
+    9635,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Caught Redhanded",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "Redhands",
+    "Description": "<Player>, the Blodfelag answer to one man: Arngeir [Redhands]. The gods want him caught.",
+    "SourceName": "",
+    "SourceText": "Gudlor in Huginfel has been watching their hideout. Ask him where it is.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Gudlor in Huginfel, in West Svealand.|Find Gudlor's Scout at the Blodfelag camp west-northwest of Huginfel, ask for [the hideout] and kill Arngeir Redhands.|Bring Arngeir's note to Visindakona Siv in Jordheim.|Return to Visindakona Siv.",
+    "StepItemTemplates": "|dr_epic_arngeir_note||",
+    "AdvanceText": "|||",
+    "TargetName": "Gudlor;100|Arngeir Redhands;328|Visindakona Siv;101|Visindakona Siv;101",
+    "TargetText": "There is a concealed door at the Blodfelag camp west-northwest of here. My scout waits beside it with the key, and can take you into [the hideout].|Arngeir falls. A note is crushed in his red glove.|He was taking orders after all. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_arngeir_note|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46883",
+    "FinishText": "The Blodfelag have lost their head. Take this jewel, <Player>.",
+    "QuestDependency": "Blodfelag Brouhaha",
+    "AllowedClasses": [
+     "Warrior"
+    ]
+   },
+   "unless": {
+    "Name": "Caught Redhanded",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Warrior"
+    ]
+   },
+   "why": "Caught Redhanded (city epic 6, level 30) for Warrior from Visindakona Siv: reward lv46883"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Warrior"
+    ],
+    "QuestDependency": "Blodfelag Brouhaha"
+   },
+   "set": {
+    "QuestDependency": "Caught Redhanded"
+   },
+   "why": "Visions of Red for Warrior now waits for chapter 6 (Caught Redhanded) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Caught Redhanded",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "Redhands",
+    "Description": "<Player>, the Blodfelag answer to one man: Arngeir [Redhands]. The gods want him caught.",
+    "SourceName": "",
+    "SourceText": "Gudlor in Huginfel has been watching their hideout. Ask him where it is.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Gudlor in Huginfel, in West Svealand.|Find Gudlor's Scout at the Blodfelag camp west-northwest of Huginfel, ask for [the hideout] and kill Arngeir Redhands.|Bring Arngeir's note to Visindakona Siv in Jordheim.|Return to Visindakona Siv.",
+    "StepItemTemplates": "|dr_epic_arngeir_note||",
+    "AdvanceText": "|||",
+    "TargetName": "Gudlor;100|Arngeir Redhands;328|Visindakona Siv;101|Visindakona Siv;101",
+    "TargetText": "There is a concealed door at the Blodfelag camp west-northwest of here. My scout waits beside it with the key, and can take you into [the hideout].|Arngeir falls. A note is crushed in his red glove.|He was taking orders after all. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_arngeir_note|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46875",
+    "FinishText": "The Blodfelag have lost their head. Take this jewel, <Player>.",
+    "QuestDependency": "Blodfelag Brouhaha",
+    "AllowedClasses": [
+     "Berserker"
+    ]
+   },
+   "unless": {
+    "Name": "Caught Redhanded",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Berserker"
+    ]
+   },
+   "why": "Caught Redhanded (city epic 6, level 30) for Berserker from Visindakona Siv: reward lv46875"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Berserker"
+    ],
+    "QuestDependency": "Blodfelag Brouhaha"
+   },
+   "set": {
+    "QuestDependency": "Caught Redhanded"
+   },
+   "why": "Visions of Red for Berserker now waits for chapter 6 (Caught Redhanded) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Caught Redhanded",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "Redhands",
+    "Description": "<Player>, the Blodfelag answer to one man: Arngeir [Redhands]. The gods want him caught.",
+    "SourceName": "",
+    "SourceText": "Gudlor in Huginfel has been watching their hideout. Ask him where it is.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Gudlor in Huginfel, in West Svealand.|Find Gudlor's Scout at the Blodfelag camp west-northwest of Huginfel, ask for [the hideout] and kill Arngeir Redhands.|Bring Arngeir's note to Visindakona Siv in Jordheim.|Return to Visindakona Siv.",
+    "StepItemTemplates": "|dr_epic_arngeir_note||",
+    "AdvanceText": "|||",
+    "TargetName": "Gudlor;100|Arngeir Redhands;328|Visindakona Siv;101|Visindakona Siv;101",
+    "TargetText": "There is a concealed door at the Blodfelag camp west-northwest of here. My scout waits beside it with the key, and can take you into [the hideout].|Arngeir falls. A note is crushed in his red glove.|He was taking orders after all. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_arngeir_note|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46851",
+    "FinishText": "The Blodfelag have lost their head. Take this jewel, <Player>.",
+    "QuestDependency": "Blodfelag Brouhaha",
+    "AllowedClasses": [
+     "Hunter"
+    ]
+   },
+   "unless": {
+    "Name": "Caught Redhanded",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Hunter"
+    ]
+   },
+   "why": "Caught Redhanded (city epic 6, level 30) for Hunter from Visindakona Siv: reward lv46851"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Hunter"
+    ],
+    "QuestDependency": "Blodfelag Brouhaha"
+   },
+   "set": {
+    "QuestDependency": "Caught Redhanded"
+   },
+   "why": "Visions of Red for Hunter now waits for chapter 6 (Caught Redhanded) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Caught Redhanded",
+    "StartType": 0,
+    "StartName": "Visindakona Siv",
+    "StartRegionID": 101,
+    "AcceptText": "Redhands",
+    "Description": "<Player>, the Blodfelag answer to one man: Arngeir [Redhands]. The gods want him caught.",
+    "SourceName": "",
+    "SourceText": "Gudlor in Huginfel has been watching their hideout. Ask him where it is.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Gudlor in Huginfel, in West Svealand.|Find Gudlor's Scout at the Blodfelag camp west-northwest of Huginfel, ask for [the hideout] and kill Arngeir Redhands.|Bring Arngeir's note to Visindakona Siv in Jordheim.|Return to Visindakona Siv.",
+    "StepItemTemplates": "|dr_epic_arngeir_note||",
+    "AdvanceText": "|||",
+    "TargetName": "Gudlor;100|Arngeir Redhands;328|Visindakona Siv;101|Visindakona Siv;101",
+    "TargetText": "There is a concealed door at the Blodfelag camp west-northwest of here. My scout waits beside it with the key, and can take you into [the hideout].|Arngeir falls. A note is crushed in his red glove.|He was taking orders after all. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_arngeir_note|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46915",
+    "FinishText": "The Blodfelag have lost their head. Take this jewel, <Player>.",
+    "QuestDependency": "Blodfelag Brouhaha",
+    "AllowedClasses": [
+     "Savage"
+    ]
+   },
+   "unless": {
+    "Name": "Caught Redhanded",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Savage"
+    ]
+   },
+   "why": "Caught Redhanded (city epic 6, level 30) for Savage from Visindakona Siv: reward lv46915"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Siv",
+    "AllowedClasses": [
+     "Savage"
+    ],
+    "QuestDependency": "Blodfelag Brouhaha"
+   },
+   "set": {
+    "QuestDependency": "Caught Redhanded"
+   },
+   "why": "Visions of Red for Savage now waits for chapter 6 (Caught Redhanded) instead of chapter 5"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_ingmar_letter",
+   "like": "cq_aegan_s_letter",
+   "name": "Ingmar's Letter"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Dwarven Guard Eske",
+   "name": "Eske's Guard",
+   "level": 50,
+   "at": [
+    100,
+    763222,
+    782606,
+    4939,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 2,
+    "Guild": "Eske's Guard",
+    "PackageID": "Say the word and I will take you there:"
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Eske's Guard",
+    "TeleportID": "Ingmar's lair",
+    "Realm": 2,
+    "RegionID": 328,
+    "X": 34613,
+    "Y": 38206,
+    "Z": 9250,
+    "Heading": 0,
+    "Teleport_ID": "dr659_magna_ch6_in"
+   },
+   "unless": {
+    "Type": "Eske's Guard",
+    "TeleportID": "Ingmar's lair"
+   },
+   "why": "Eske's Guard: [Ingmar's lair]"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Dwarven Guard Eske",
+   "name": "Eske's Guard",
+   "level": 50,
+   "at": [
+    328,
+    34503,
+    38206,
+    9251,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 2,
+    "Guild": "Return: Eske's Guard",
+    "PackageID": "Whenever you are ready, I can send you [back]."
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Return: Eske's Guard",
+    "TeleportID": "back",
+    "Realm": 2,
+    "RegionID": 100,
+    "X": 763372,
+    "Y": 782606,
+    "Z": 4939,
+    "Heading": 0,
+    "Teleport_ID": "dr659_magna_ch6_out"
+   },
+   "unless": {
+    "Type": "Return: Eske's Guard",
+    "TeleportID": "back"
+   },
+   "why": "Return: Eske's Guard: [back]"
+  },
+  {
+   "table": "ZonePoint",
+   "insert": {
+    "Id": 693,
+    "TargetX": 763372,
+    "TargetY": 782606,
+    "TargetZ": 4939,
+    "TargetRegion": 100,
+    "TargetHeading": 0,
+    "SourceX": 0,
+    "SourceY": 0,
+    "SourceZ": 0,
+    "SourceRegion": 0,
+    "Realm": 0,
+    "ClassType": "",
+    "ZonePoint_ID": "dr659-ch6-693"
+   },
+   "unless": {
+    "Id": 693
+   },
+   "why": "exit circle 693 in region 328"
+  },
+  {
+   "recipe": "spawn",
+   "like": "tomte guard",
+   "name": "tomte zealot",
+   "level": 31,
+   "at": [
+    328,
+    32053,
+    39038,
+    9214,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "tomte guard",
+   "name": "tomte zealot",
+   "level": 31,
+   "at": [
+    328,
+    30133,
+    39038,
+    9113,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "tomte guard",
+   "name": "tomte zealot",
+   "level": 31,
+   "at": [
+    328,
+    29045,
+    38654,
+    8944,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "tomte jager",
+   "name": "Ingmar's guard",
+   "level": 31,
+   "at": [
+    328,
+    28533,
+    35902,
+    9074,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "tomte jager",
+   "name": "Ingmar's guard",
+   "level": 31,
+   "at": [
+    328,
+    26805,
+    36350,
+    9255,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Garon",
+   "name": "Ingmar",
+   "level": 35,
+   "at": [
+    328,
+    26549,
+    37886,
+    9102,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Eliminating Ingmar",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "Ingmar",
+    "Description": "<Player>, Matillo's babble was true. There is a man named [Ingmar], and he drives the tomte against us.",
+    "SourceName": "",
+    "SourceText": "Dwarven Guard Eske stands at Audliten. He has a report on Ingmar's lair. Go to him.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Dwarven Guard Eske at Audliten, in East Svealand.|Find Eske's Guard at the tomte fortress northeast of Nisse's Lair, ask for [Ingmar's lair] and kill Ingmar.|Bring the mysterious letter to Visindakona Magna in Jordheim.|Return to Visindakona Magna.",
+    "StepItemTemplates": "|dr_epic_ingmar_letter||",
+    "AdvanceText": "|||",
+    "TargetName": "Dwarven Guard Eske;100|Ingmar;328|Visindakona Magna;101|Visindakona Magna;101",
+    "TargetText": "Ingmar is under the tomte fortress, northeast of Nisse's Lair. One of my guards watches the door and can take you into [Ingmar's lair].|Ingmar falls. Beneath his cloak is a letter with a strange seal.|So Ingmar was not alone after all. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_ingmar_letter|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46867",
+    "FinishText": "Ingmar is gone, and the tomte are only tomte again. Take this jewel, <Player>.",
+    "QuestDependency": "Tomte Tumult",
+    "AllowedClasses": [
+     "Thane"
+    ]
+   },
+   "unless": {
+    "Name": "Eliminating Ingmar",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Thane"
+    ]
+   },
+   "why": "Eliminating Ingmar (city epic 6, level 30) for Thane from Visindakona Magna: reward lv46867"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Thane"
+    ],
+    "QuestDependency": "Tomte Tumult"
+   },
+   "set": {
+    "QuestDependency": "Eliminating Ingmar"
+   },
+   "why": "Visions of Red for Thane now waits for chapter 6 (Eliminating Ingmar) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Eliminating Ingmar",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "Ingmar",
+    "Description": "<Player>, Matillo's babble was true. There is a man named [Ingmar], and he drives the tomte against us.",
+    "SourceName": "",
+    "SourceText": "Dwarven Guard Eske stands at Audliten. He has a report on Ingmar's lair. Go to him.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Dwarven Guard Eske at Audliten, in East Svealand.|Find Eske's Guard at the tomte fortress northeast of Nisse's Lair, ask for [Ingmar's lair] and kill Ingmar.|Bring the mysterious letter to Visindakona Magna in Jordheim.|Return to Visindakona Magna.",
+    "StepItemTemplates": "|dr_epic_ingmar_letter||",
+    "AdvanceText": "|||",
+    "TargetName": "Dwarven Guard Eske;100|Ingmar;328|Visindakona Magna;101|Visindakona Magna;101",
+    "TargetText": "Ingmar is under the tomte fortress, northeast of Nisse's Lair. One of my guards watches the door and can take you into [Ingmar's lair].|Ingmar falls. Beneath his cloak is a letter with a strange seal.|So Ingmar was not alone after all. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_ingmar_letter|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46827",
+    "FinishText": "Ingmar is gone, and the tomte are only tomte again. Take this jewel, <Player>.",
+    "QuestDependency": "Tomte Tumult",
+    "AllowedClasses": [
+     "Runemaster"
+    ]
+   },
+   "unless": {
+    "Name": "Eliminating Ingmar",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Runemaster"
+    ]
+   },
+   "why": "Eliminating Ingmar (city epic 6, level 30) for Runemaster from Visindakona Magna: reward lv46827"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Runemaster"
+    ],
+    "QuestDependency": "Tomte Tumult"
+   },
+   "set": {
+    "QuestDependency": "Eliminating Ingmar"
+   },
+   "why": "Visions of Red for Runemaster now waits for chapter 6 (Eliminating Ingmar) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Eliminating Ingmar",
+    "StartType": 0,
+    "StartName": "Visindakona Magna",
+    "StartRegionID": 101,
+    "AcceptText": "Ingmar",
+    "Description": "<Player>, Matillo's babble was true. There is a man named [Ingmar], and he drives the tomte against us.",
+    "SourceName": "",
+    "SourceText": "Dwarven Guard Eske stands at Audliten. He has a report on Ingmar's lair. Go to him.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Dwarven Guard Eske at Audliten, in East Svealand.|Find Eske's Guard at the tomte fortress northeast of Nisse's Lair, ask for [Ingmar's lair] and kill Ingmar.|Bring the mysterious letter to Visindakona Magna in Jordheim.|Return to Visindakona Magna.",
+    "StepItemTemplates": "|dr_epic_ingmar_letter||",
+    "AdvanceText": "|||",
+    "TargetName": "Dwarven Guard Eske;100|Ingmar;328|Visindakona Magna;101|Visindakona Magna;101",
+    "TargetText": "Ingmar is under the tomte fortress, northeast of Nisse's Lair. One of my guards watches the door and can take you into [Ingmar's lair].|Ingmar falls. Beneath his cloak is a letter with a strange seal.|So Ingmar was not alone after all. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_ingmar_letter|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46899",
+    "FinishText": "Ingmar is gone, and the tomte are only tomte again. Take this jewel, <Player>.",
+    "QuestDependency": "Tomte Tumult",
+    "AllowedClasses": [
+     "Valkyrie"
+    ]
+   },
+   "unless": {
+    "Name": "Eliminating Ingmar",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Valkyrie"
+    ]
+   },
+   "why": "Eliminating Ingmar (city epic 6, level 30) for Valkyrie from Visindakona Magna: reward lv46899"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Magna",
+    "AllowedClasses": [
+     "Valkyrie"
+    ],
+    "QuestDependency": "Tomte Tumult"
+   },
+   "set": {
+    "QuestDependency": "Eliminating Ingmar"
+   },
+   "why": "Visions of Red for Valkyrie now waits for chapter 6 (Eliminating Ingmar) instead of chapter 5"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_freyvid_letter",
+   "like": "cq_aegan_s_letter",
+   "name": "Freyvid's Letter"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Finni",
+   "name": "Finni's Partner",
+   "level": 50,
+   "at": [
+    100,
+    742296,
+    844616,
+    4745,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 2,
+    "Guild": "Finni's Partner",
+    "PackageID": "Say the word and I will take you there:"
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Finni's Partner",
+    "TeleportID": "the tower",
+    "Realm": 2,
+    "RegionID": 328,
+    "X": 26549,
+    "Y": 31934,
+    "Z": 10655,
+    "Heading": 0,
+    "Teleport_ID": "dr659_sigyn_ch6_in"
+   },
+   "unless": {
+    "Type": "Finni's Partner",
+    "TeleportID": "the tower"
+   },
+   "why": "Finni's Partner: [the tower]"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Finni",
+   "name": "Finni's Partner",
+   "level": 50,
+   "at": [
+    328,
+    26659,
+    31934,
+    10656,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 2,
+    "Guild": "Return: Finni's Partner",
+    "PackageID": "Whenever you are ready, I can send you [back]."
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Return: Finni's Partner",
+    "TeleportID": "back",
+    "Realm": 2,
+    "RegionID": 100,
+    "X": 742296,
+    "Y": 844316,
+    "Z": 4745,
+    "Heading": 0,
+    "Teleport_ID": "dr659_sigyn_ch6_out"
+   },
+   "unless": {
+    "Type": "Return: Finni's Partner",
+    "TeleportID": "back"
+   },
+   "why": "Return: Finni's Partner: [back]"
+  },
+  {
+   "table": "ZonePoint",
+   "insert": {
+    "Id": 692,
+    "TargetX": 742296,
+    "TargetY": 844316,
+    "TargetZ": 4745,
+    "TargetRegion": 100,
+    "TargetHeading": 0,
+    "SourceX": 0,
+    "SourceY": 0,
+    "SourceZ": 0,
+    "SourceRegion": 0,
+    "Realm": 0,
+    "ClassType": "",
+    "ZonePoint_ID": "dr659-ch6-692"
+   },
+   "unless": {
+    "Id": 692
+   },
+   "why": "exit circle 692 in region 328"
+  },
+  {
+   "recipe": "spawn",
+   "like": "svartalf hunter",
+   "name": "Freyvid's svartalf",
+   "level": 31,
+   "at": [
+    328,
+    27893,
+    32830,
+    10659,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "svartalf hunter",
+   "name": "Freyvid's svartalf",
+   "level": 31,
+   "at": [
+    328,
+    30389,
+    33854,
+    10627,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "svartalf thrall",
+   "name": "Freyvid's thrall",
+   "level": 31,
+   "at": [
+    328,
+    31349,
+    33918,
+    10618,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "svartalf thrall",
+   "name": "Freyvid's thrall",
+   "level": 31,
+   "at": [
+    328,
+    34357,
+    34366,
+    10586,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "Garon",
+   "name": "Freyvid",
+   "level": 35,
+   "at": [
+    328,
+    34613,
+    31358,
+    10940,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Finding Freyvid",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "Freyvid",
+    "Description": "<Player>, the svartalf plans were in [Freyvid]'s hand. We must find him before he finds us.",
+    "SourceName": "",
+    "SourceText": "Finni, the hunter at Fort Atla, has tracked him. Ask him where to look.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Finni in the northeast hut at Fort Atla, in Gotar.|Find Finni's Partner at Nymvayas's tower, ask for [the tower] and kill Freyvid.|Bring the mysterious letter to Visindakona Sigyn in Jordheim.|Return to Visindakona Sigyn.",
+    "StepItemTemplates": "|dr_epic_freyvid_letter||",
+    "AdvanceText": "|||",
+    "TargetName": "Finni;100|Freyvid;328|Visindakona Sigyn;101|Visindakona Sigyn;101",
+    "TargetText": "Nymvayas's tower, southwest of the meandering ruins. Take three or four friends. My partner waits at the doors and can take you into [the tower].|Freyvid falls. A letter burns at one corner in his hand; you stamp it out.|The seal is the same one my sisters have seen. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_freyvid_letter|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46835",
+    "FinishText": "Freyvid is found and finished. Take this jewel, <Player>.",
+    "QuestDependency": "Svartalf Suppression",
+    "AllowedClasses": [
+     "Spiritmaster"
+    ]
+   },
+   "unless": {
+    "Name": "Finding Freyvid",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Spiritmaster"
+    ]
+   },
+   "why": "Finding Freyvid (city epic 6, level 30) for Spiritmaster from Visindakona Sigyn: reward lv46835"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Spiritmaster"
+    ],
+    "QuestDependency": "Svartalf Suppression"
+   },
+   "set": {
+    "QuestDependency": "Finding Freyvid"
+   },
+   "why": "Visions of Red for Spiritmaster now waits for chapter 6 (Finding Freyvid) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Finding Freyvid",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "Freyvid",
+    "Description": "<Player>, the svartalf plans were in [Freyvid]'s hand. We must find him before he finds us.",
+    "SourceName": "",
+    "SourceText": "Finni, the hunter at Fort Atla, has tracked him. Ask him where to look.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Finni in the northeast hut at Fort Atla, in Gotar.|Find Finni's Partner at Nymvayas's tower, ask for [the tower] and kill Freyvid.|Bring the mysterious letter to Visindakona Sigyn in Jordheim.|Return to Visindakona Sigyn.",
+    "StepItemTemplates": "|dr_epic_freyvid_letter||",
+    "AdvanceText": "|||",
+    "TargetName": "Finni;100|Freyvid;328|Visindakona Sigyn;101|Visindakona Sigyn;101",
+    "TargetText": "Nymvayas's tower, southwest of the meandering ruins. Take three or four friends. My partner waits at the doors and can take you into [the tower].|Freyvid falls. A letter burns at one corner in his hand; you stamp it out.|The seal is the same one my sisters have seen. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_freyvid_letter|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46843",
+    "FinishText": "Freyvid is found and finished. Take this jewel, <Player>.",
+    "QuestDependency": "Svartalf Suppression",
+    "AllowedClasses": [
+     "Bonedancer"
+    ]
+   },
+   "unless": {
+    "Name": "Finding Freyvid",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Bonedancer"
+    ]
+   },
+   "why": "Finding Freyvid (city epic 6, level 30) for Bonedancer from Visindakona Sigyn: reward lv46843"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Bonedancer"
+    ],
+    "QuestDependency": "Svartalf Suppression"
+   },
+   "set": {
+    "QuestDependency": "Finding Freyvid"
+   },
+   "why": "Visions of Red for Bonedancer now waits for chapter 6 (Finding Freyvid) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Finding Freyvid",
+    "StartType": 0,
+    "StartName": "Visindakona Sigyn",
+    "StartRegionID": 101,
+    "AcceptText": "Freyvid",
+    "Description": "<Player>, the svartalf plans were in [Freyvid]'s hand. We must find him before he finds us.",
+    "SourceName": "",
+    "SourceText": "Finni, the hunter at Fort Atla, has tracked him. Ask him where to look.|||",
+    "StepType": "4|0|2|5",
+    "StepText": "Speak with Finni in the northeast hut at Fort Atla, in Gotar.|Find Finni's Partner at Nymvayas's tower, ask for [the tower] and kill Freyvid.|Bring the mysterious letter to Visindakona Sigyn in Jordheim.|Return to Visindakona Sigyn.",
+    "StepItemTemplates": "|dr_epic_freyvid_letter||",
+    "AdvanceText": "|||",
+    "TargetName": "Finni;100|Freyvid;328|Visindakona Sigyn;101|Visindakona Sigyn;101",
+    "TargetText": "Nymvayas's tower, southwest of the meandering ruins. Take three or four friends. My partner waits at the doors and can take you into [the tower].|Freyvid falls. A letter burns at one corner in his hand; you stamp it out.|The seal is the same one my sisters have seen. Speak with me again.|",
+    "CollectItemTemplate": "||dr_epic_freyvid_letter|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0|0",
+    "RewardXP": "0|0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46923",
+    "FinishText": "Freyvid is found and finished. Take this jewel, <Player>.",
+    "QuestDependency": "Svartalf Suppression",
+    "AllowedClasses": [
+     "Warlock"
+    ]
+   },
+   "unless": {
+    "Name": "Finding Freyvid",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Warlock"
+    ]
+   },
+   "why": "Finding Freyvid (city epic 6, level 30) for Warlock from Visindakona Sigyn: reward lv46923"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Sigyn",
+    "AllowedClasses": [
+     "Warlock"
+    ],
+    "QuestDependency": "Svartalf Suppression"
+   },
+   "set": {
+    "QuestDependency": "Finding Freyvid"
+   },
+   "why": "Visions of Red for Warlock now waits for chapter 6 (Finding Freyvid) instead of chapter 5"
+  },
+  {
+   "recipe": "item",
+   "id": "dr_epic_skelder_letter",
+   "like": "cq_aegan_s_letter",
+   "name": "Skelder's Letter"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Garon",
+   "name": "Guri's Seer",
+   "level": 50,
+   "at": [
+    100,
+    778630,
+    679204,
+    6601,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 2,
+    "Guild": "Guri's Seer",
+    "PackageID": "Say the word and I will take you there:"
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Guri's Seer",
+    "TeleportID": "the hidden caverns",
+    "Realm": 2,
+    "RegionID": 328,
+    "X": 33141,
+    "Y": 30782,
+    "Z": 10021,
+    "Heading": 0,
+    "Teleport_ID": "dr659_guri_ch6_in"
+   },
+   "unless": {
+    "Type": "Guri's Seer",
+    "TeleportID": "the hidden caverns"
+   },
+   "why": "Guri's Seer: [the hidden caverns]"
+  },
+  {
+   "recipe": "spawn",
+   "like": "Garon",
+   "name": "Guri's Seer",
+   "level": 50,
+   "at": [
+    328,
+    33141,
+    30892,
+    10005,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.SimpleTeleporter",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 16,
+    "AggroLevel": 0,
+    "RoamingRange": 0,
+    "PathID": "",
+    "Realm": 2,
+    "Guild": "Return: Guri's Seer",
+    "PackageID": "Whenever you are ready, I can send you [back]."
+   }
+  },
+  {
+   "table": "Teleport",
+   "insert": {
+    "Type": "Return: Guri's Seer",
+    "TeleportID": "back",
+    "Realm": 2,
+    "RegionID": 100,
+    "X": 778736,
+    "Y": 679110,
+    "Z": 6578,
+    "Heading": 0,
+    "Teleport_ID": "dr659_guri_ch6_out"
+   },
+   "unless": {
+    "Type": "Return: Guri's Seer",
+    "TeleportID": "back"
+   },
+   "why": "Return: Guri's Seer: [back]"
+  },
+  {
+   "table": "ZonePoint",
+   "insert": {
+    "Id": 691,
+    "TargetX": 778736,
+    "TargetY": 679110,
+    "TargetZ": 6578,
+    "TargetRegion": 100,
+    "TargetHeading": 0,
+    "SourceX": 0,
+    "SourceY": 0,
+    "SourceZ": 0,
+    "SourceRegion": 0,
+    "Realm": 0,
+    "ClassType": "",
+    "ZonePoint_ID": "dr659-ch6-691"
+   },
+   "unless": {
+    "Id": 691
+   },
+   "why": "exit circle 691 in region 328"
+  },
+  {
+   "recipe": "spawn",
+   "like": "vendo warrior",
+   "name": "vendo marauder",
+   "level": 31,
+   "at": [
+    328,
+    31541,
+    29822,
+    10264,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "vendo warrior",
+   "name": "vendo marauder",
+   "level": 31,
+   "at": [
+    328,
+    29109,
+    29182,
+    10269,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "vendo warrior",
+   "name": "vendo marauder",
+   "level": 31,
+   "at": [
+    328,
+    27125,
+    29182,
+    10220,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "recipe": "spawn",
+   "like": "vendo shaman",
+   "name": "Skelder",
+   "level": 35,
+   "at": [
+    328,
+    27637,
+    27134,
+    9944,
+    0
+   ],
+   "set": {
+    "ClassType": "DOL.GS.GameNPC",
+    "ItemsListTemplateID": null,
+    "NPCTemplateID": -1,
+    "Brain": "",
+    "Flags": 0,
+    "AggroLevel": 100,
+    "AggroRange": 400,
+    "RespawnInterval": 60,
+    "Realm": 0
+   }
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Searching for Skelder",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "Skelder",
+    "Description": "<Player>, the vendo's shaman has a name now, and I have found his door. Will you go after [Skelder]?",
+    "SourceName": "",
+    "SourceText": "There is a hidden way beside the entrance to the Vendo Caverns. My seer waits there with an enchanted wand and can open [the hidden caverns]. Do not go alone.||",
+    "StepType": "0|2|5",
+    "StepText": "Find Guri's Seer outside the Vendo Caverns in the Vale of Mularn, ask for [the hidden caverns] and kill Skelder.|Bring the mysterious letter to Visindakona Guri in Jordheim.|Return to Visindakona Guri.",
+    "StepItemTemplates": "dr_epic_skelder_letter||",
+    "AdvanceText": "||",
+    "TargetName": "Skelder;328|Visindakona Guri;101|Visindakona Guri;101",
+    "TargetText": "The shaman falls. A letter is tied among the bones at his belt.|Vendo do not write letters. Someone wrote this to him. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_skelder_letter|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46891",
+    "FinishText": "Skelder is dead, but his master is not. Take this jewel, <Player>.",
+    "QuestDependency": "Vendo Vengeance",
+    "AllowedClasses": [
+     "Skald"
+    ]
+   },
+   "unless": {
+    "Name": "Searching for Skelder",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Skald"
+    ]
+   },
+   "why": "Searching for Skelder (city epic 6, level 30) for Skald from Visindakona Guri: reward lv46891"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Skald"
+    ],
+    "QuestDependency": "Vendo Vengeance"
+   },
+   "set": {
+    "QuestDependency": "Searching for Skelder"
+   },
+   "why": "Visions of Red for Skald now waits for chapter 6 (Searching for Skelder) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Searching for Skelder",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "Skelder",
+    "Description": "<Player>, the vendo's shaman has a name now, and I have found his door. Will you go after [Skelder]?",
+    "SourceName": "",
+    "SourceText": "There is a hidden way beside the entrance to the Vendo Caverns. My seer waits there with an enchanted wand and can open [the hidden caverns]. Do not go alone.||",
+    "StepType": "0|2|5",
+    "StepText": "Find Guri's Seer outside the Vendo Caverns in the Vale of Mularn, ask for [the hidden caverns] and kill Skelder.|Bring the mysterious letter to Visindakona Guri in Jordheim.|Return to Visindakona Guri.",
+    "StepItemTemplates": "dr_epic_skelder_letter||",
+    "AdvanceText": "||",
+    "TargetName": "Skelder;328|Visindakona Guri;101|Visindakona Guri;101",
+    "TargetText": "The shaman falls. A letter is tied among the bones at his belt.|Vendo do not write letters. Someone wrote this to him. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_skelder_letter|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46859",
+    "FinishText": "Skelder is dead, but his master is not. Take this jewel, <Player>.",
+    "QuestDependency": "Vendo Vengeance",
+    "AllowedClasses": [
+     "Shadowblade"
+    ]
+   },
+   "unless": {
+    "Name": "Searching for Skelder",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Shadowblade"
+    ]
+   },
+   "why": "Searching for Skelder (city epic 6, level 30) for Shadowblade from Visindakona Guri: reward lv46859"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Shadowblade"
+    ],
+    "QuestDependency": "Vendo Vengeance"
+   },
+   "set": {
+    "QuestDependency": "Searching for Skelder"
+   },
+   "why": "Visions of Red for Shadowblade now waits for chapter 6 (Searching for Skelder) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Searching for Skelder",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "Skelder",
+    "Description": "<Player>, the vendo's shaman has a name now, and I have found his door. Will you go after [Skelder]?",
+    "SourceName": "",
+    "SourceText": "There is a hidden way beside the entrance to the Vendo Caverns. My seer waits there with an enchanted wand and can open [the hidden caverns]. Do not go alone.||",
+    "StepType": "0|2|5",
+    "StepText": "Find Guri's Seer outside the Vendo Caverns in the Vale of Mularn, ask for [the hidden caverns] and kill Skelder.|Bring the mysterious letter to Visindakona Guri in Jordheim.|Return to Visindakona Guri.",
+    "StepItemTemplates": "dr_epic_skelder_letter||",
+    "AdvanceText": "||",
+    "TargetName": "Skelder;328|Visindakona Guri;101|Visindakona Guri;101",
+    "TargetText": "The shaman falls. A letter is tied among the bones at his belt.|Vendo do not write letters. Someone wrote this to him. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_skelder_letter|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46907",
+    "FinishText": "Skelder is dead, but his master is not. Take this jewel, <Player>.",
+    "QuestDependency": "Vendo Vengeance",
+    "AllowedClasses": [
+     "Healer"
+    ]
+   },
+   "unless": {
+    "Name": "Searching for Skelder",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Healer"
+    ]
+   },
+   "why": "Searching for Skelder (city epic 6, level 30) for Healer from Visindakona Guri: reward lv46907"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Healer"
+    ],
+    "QuestDependency": "Vendo Vengeance"
+   },
+   "set": {
+    "QuestDependency": "Searching for Skelder"
+   },
+   "why": "Visions of Red for Healer now waits for chapter 6 (Searching for Skelder) instead of chapter 5"
+  },
+  {
+   "table": "DataQuest",
+   "insert": {
+    "Name": "Searching for Skelder",
+    "StartType": 0,
+    "StartName": "Visindakona Guri",
+    "StartRegionID": 101,
+    "AcceptText": "Skelder",
+    "Description": "<Player>, the vendo's shaman has a name now, and I have found his door. Will you go after [Skelder]?",
+    "SourceName": "",
+    "SourceText": "There is a hidden way beside the entrance to the Vendo Caverns. My seer waits there with an enchanted wand and can open [the hidden caverns]. Do not go alone.||",
+    "StepType": "0|2|5",
+    "StepText": "Find Guri's Seer outside the Vendo Caverns in the Vale of Mularn, ask for [the hidden caverns] and kill Skelder.|Bring the mysterious letter to Visindakona Guri in Jordheim.|Return to Visindakona Guri.",
+    "StepItemTemplates": "dr_epic_skelder_letter||",
+    "AdvanceText": "||",
+    "TargetName": "Skelder;328|Visindakona Guri;101|Visindakona Guri;101",
+    "TargetText": "The shaman falls. A letter is tied among the bones at his belt.|Vendo do not write letters. Someone wrote this to him. Speak with me again.|",
+    "CollectItemTemplate": "|dr_epic_skelder_letter|",
+    "MaxCount": 1,
+    "MinLevel": 30,
+    "MaxLevel": 50,
+    "RewardMoney": "0|0|0",
+    "RewardXP": "0|0|23119656",
+    "OptionalRewardItemTemplates": "",
+    "FinalRewardItemTemplates": "lv46931",
+    "FinishText": "Skelder is dead, but his master is not. Take this jewel, <Player>.",
+    "QuestDependency": "Vendo Vengeance",
+    "AllowedClasses": [
+     "Shaman"
+    ]
+   },
+   "unless": {
+    "Name": "Searching for Skelder",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Shaman"
+    ]
+   },
+   "why": "Searching for Skelder (city epic 6, level 30) for Shaman from Visindakona Guri: reward lv46931"
+  },
+  {
+   "table": "DataQuest",
+   "where": {
+    "Name": "Visions of Red",
+    "StartName": "Visindakona Guri",
+    "AllowedClasses": [
+     "Shaman"
+    ],
+    "QuestDependency": "Vendo Vengeance"
+   },
+   "set": {
+    "QuestDependency": "Searching for Skelder"
+   },
+   "why": "Visions of Red for Shaman now waits for chapter 6 (Searching for Skelder) instead of chapter 5"
+  }
+ ]
+}
