@@ -213,6 +213,10 @@ namespace DOL.UnitTests
             Assert.That(AccountCompanionRules.Check(false, 2, 2, true, true, true, false), Is.EqualTo(AccountCompanionRules.SummonRefusal.AlreadySummoned));
             Assert.That(AccountCompanionRules.Check(false, 2, 2, true, true, false, true), Is.EqualTo(AccountCompanionRules.SummonRefusal.GroupFull));
             Assert.That(AccountCompanionRules.Check(false, 2, 2, true, true, false, false), Is.EqualTo(AccountCompanionRules.SummonRefusal.None));
+            // DR-760: on a passport trip, whatever else is true of it (a base class would otherwise offer a promotion).
+            Assert.That(AccountCompanionRules.Check(false, 2, 2, true, true, false, false, away: true), Is.EqualTo(AccountCompanionRules.SummonRefusal.Away));
+            Assert.That(AccountCompanionRules.Check(false, 2, 2, false, true, false, true, away: true), Is.EqualTo(AccountCompanionRules.SummonRefusal.Away));
+            Assert.That(AccountCompanionRules.RefusalMessage(AccountCompanionRules.SummonRefusal.Away, "Brannoc", "Bob's world"), Does.Contain("Brannoc is visiting Bob's world"));
         }
 
         [Test]

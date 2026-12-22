@@ -351,11 +351,11 @@ namespace DOL.GS.Commands
             foreach (DbCoreCharacter character in characters)
             {
                 string className = ScriptMgr.FindCharacterClass(character.Class)?.Name ?? "Unknown";
-                AccountCompanionRules.SummonRefusal refusal = AccountCompanionManager.Check(player, character);
+                AccountCompanionRules.SummonRefusal refusal = AccountCompanionManager.Check(player, character, out string where);
                 string state = AccountCompanionManager.IsSummoned(character.ObjectId) ? "with you"
                     : refusal == AccountCompanionRules.SummonRefusal.None ? "ready"
                     : refusal == AccountCompanionRules.SummonRefusal.GroupFull ? "group full"
-                    : AccountCompanionRules.RefusalMessage(refusal, character.Name);
+                    : AccountCompanionRules.RefusalMessage(refusal, character.Name, where);
                 // A summoned companion's bar lives on the bot until it is saved.
                 GameBot summoned = AccountCompanionManager.ActiveFor(player)
                     .FirstOrDefault(bot => string.Equals(bot.Name, character.Name, StringComparison.OrdinalIgnoreCase));
