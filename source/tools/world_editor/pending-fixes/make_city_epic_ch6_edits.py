@@ -76,7 +76,7 @@ ALB = [
           enemy("druid seeker", "Vaul's druid", (326, 32574, 34396, 10656), GUARD),
           enemy("druid seeker", "Vaul's druid", (326, 34110, 34332, 10655), GUARD),
           enemy("General Vaul", "General Vaul", (326, 35198, 31644, 10907), BOSS)],
-         ("Lady Nimue", "Handmaiden of the Lake", None, "the hidden lair", (1, 574247, 498158, 2427)),
+         ("Lady Nimue", "Handmaiden of the Lake", None, "the hidden lair", (1, 574097, 498308, 2427)),
          [("dr_epic_vaul_parchment", NOTE, "Mysterious Parchment")]),
     path("morrys", "Dostram", 10, "Into the Serpent's Lair", "serpent",
          "<Player>, we know where Morrys the Snake sleeps. It is time to walk into the [serpent]'s lair.",
@@ -122,7 +122,7 @@ ALB = [
           step(KILL, "Ansgar;326", "Kill Ansgar and close the portal.",
                "Ansgar falls. The portal folds in on itself and is gone.")],
          "The way is closed. Church and Temple both owe you, <Player>. Take this jewel.",
-         326, 701, (34558, 37852, 21638), (34551, 37957, 21638),
+         326, 701, (34430, 37852, 21638), (34558, 37852, 21638),
          [enemy("spectral Briton invader", "spectral defender", (326, 32894, 37852, 21638), GUARD),
           enemy("spectral Briton invader", "spectral defender", (326, 31934, 37788, 21398), GUARD),
           enemy("spectral feline", "Ansgar's pet", (326, 31038, 37788, 21366), 33),
@@ -305,7 +305,7 @@ HIB = [
           step(DELIVER, "Fagan;200", "Bring the Radiant Moonstone to Fagan in Mag Mell.",
                "A moonstone! They do not give these lightly. Speak with me again.", collect="dr_epic_radiant_moonstone")],
          "The Empyreans will stand with us now. Take this jewel, <Player>.",
-         325, 687, (10475, 19580, 2226), (10578, 19573, 2226),
+         325, 687, (10475, 19452, 2226), (10475, 19580, 2226),
          [enemy("siog seeker", "siog tribesman", (325, 11243, 18300, 2226), GUARD),
           enemy("siog seeker", "siog tribesman", (325, 10283, 16188, 2239), GUARD),
           enemy("siog seeker", "siog tribesman", (325, 11243, 14332, 2229), GUARD),
@@ -321,6 +321,12 @@ REALMS = {"alb": (1, "Albion", ALB), "mid": (2, "Midgard", MID), "hib": (3, "Hib
 def edits(key):
     realm, _, paths = REALMS[key]
     out = []
+    if key == "hib":
+        # Keeper Rasa is a quest contact (here and in Sile's Sight) but carried the hostile Empyrean faction and attacked a
+        # level 30 visitor in the trial; the template would overwrite the row's own values, so the row leaves it.
+        out.append({"table": "Mob", "where": {"Name": "Keeper Rasa", "Region": 200},
+                    "set": {"NPCTemplateID": -1, "FactionID": 0, "AggroLevel": 0, "Flags": 16, "RoamingRange": 0},
+                    "why": "Keeper Rasa attacked players who came to talk; now peaceful"})
     for p in paths:
         look, name, spot, keyword, back = p["entry"]
         out += [{"recipe": "item", "id": i, "like": like, "name": n} for i, like, n in p["items"]]

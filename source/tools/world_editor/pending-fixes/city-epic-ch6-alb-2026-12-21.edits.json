@@ -60,8 +60,8 @@
     "TeleportID": "back",
     "Realm": 1,
     "RegionID": 1,
-    "X": 574247,
-    "Y": 498158,
+    "X": 574097,
+    "Y": 498308,
     "Z": 2427,
     "Heading": 0,
     "Teleport_ID": "dr659_vaul_ch6_out"
@@ -76,8 +76,8 @@
    "table": "ZonePoint",
    "insert": {
     "Id": 702,
-    "TargetX": 574247,
-    "TargetY": 498158,
+    "TargetX": 574097,
+    "TargetY": 498308,
     "TargetZ": 2427,
     "TargetRegion": 1,
     "TargetHeading": 0,
@@ -1243,7 +1243,7 @@
     "TeleportID": "Ansgar's lair",
     "Realm": 1,
     "RegionID": 326,
-    "X": 34558,
+    "X": 34430,
     "Y": 37852,
     "Z": 21638,
     "Heading": 0,
@@ -1262,8 +1262,8 @@
    "level": 50,
    "at": [
     326,
-    34551,
-    37957,
+    34558,
+    37852,
     21638,
     0
    ],

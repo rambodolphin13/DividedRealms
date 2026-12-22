@@ -3,6 +3,21 @@
  "issue": "DR-659",
  "edits": [
   {
+   "table": "Mob",
+   "where": {
+    "Name": "Keeper Rasa",
+    "Region": 200
+   },
+   "set": {
+    "NPCTemplateID": -1,
+    "FactionID": 0,
+    "AggroLevel": 0,
+    "Flags": 16,
+    "RoamingRange": 0
+   },
+   "why": "Keeper Rasa attacked players who came to talk; now peaceful"
+  },
+  {
    "recipe": "item",
    "id": "dr_epic_gweoran_note",
    "like": "cq_aegan_s_letter",
@@ -1343,7 +1358,7 @@
     "Realm": 3,
     "RegionID": 325,
     "X": 10475,
-    "Y": 19580,
+    "Y": 19452,
     "Z": 2226,
     "Heading": 0,
     "Teleport_ID": "dr659_danyc_ch6_in"
@@ -1361,8 +1376,8 @@
    "level": 50,
    "at": [
     325,
-    10578,
-    19573,
+    10475,
+    19580,
     2226,
     0
    ],
