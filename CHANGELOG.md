@@ -112,7 +112,7 @@ Three fixes to the Fishing Update; it replaces DR-dev-0.1. The world is unchange
 ## DR-dev-0.1, the Fishing Update — 2026-11-04
 
 The first build under the Divided Realms numbering, for the original 1.130 client. It carries everything below,
-which has been built since 0.38-dev8 (the 0.38 line goes on under the new name). Discord: https://discord.gg/pq73ErExR
+which has been built since 0.38-dev8 (the 0.38 line goes on under the new name). Discord: https://discord.gg/3wHSmvtgT
 
 - Power regeneration is 1.5 times the classic rate and no longer halves below 50% power, for players and bots alike.
   A world that still has the old defaults is moved to the new ones once, at its first start; a value you changed

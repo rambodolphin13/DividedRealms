@@ -12,7 +12,7 @@ siege whether or not you log in. Bring friends along if you like: one of you hos
 
 > **[Download the latest test build](https://github.com/rambodolphin13/DividedRealms/releases)** (the newest DR-dev build is at the top of the page)
 > · [Report a bug](https://github.com/rambodolphin13/DividedRealms/issues/new/choose)
-> · **[Join us on Discord](https://discord.gg/pq73ErExR)**
+> · **[Join us on Discord](https://discord.gg/3wHSmvtgT)**
 >
 > **We're looking for testers.** These are development builds: the automated tests pass, but a lot of the newest work
 > needs people playing it.
