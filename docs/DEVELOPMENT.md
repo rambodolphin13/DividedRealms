@@ -60,6 +60,22 @@ The new client builds separately; see [source/new-client/README.md](../source/ne
    `new-client/runtime/`).
 5. **Test in game.** Automated tests are not a substitute for an in-game check.
 
+**Or let a script do steps 2 to 4 for a test folder of your own.** `source/tools/dev_test_install.py` builds the server
+and launcher (incremental), copies only the files that changed (server assemblies, launcher, language files, the
+world-update chain, and World Workshop with `--world-workshop`), and keeps what it replaced in
+`runtime/server-backups/dev-<time>/`. It never touches the played world and never starts anything. The first run
+seeds the folder from a release package:
+
+    python source/tools/dev_test_install.py --seed <DividedRealms-...zip>     # first run
+    python source/tools/dev_test_install.py                                   # after each change
+
+or double-click `UPDATE DEV TEST.cmd` at the top of the checkout. The folder is `DividedRealms-test` beside the main
+checkout (`--target` or the `DR_DEV_TEST` variable change it). It installs the checkout it lives in, so run it from the
+worktree you're working in. `DEV-BUILD.txt` in the folder names the commit installed. GameServer's build time is set
+to the commit's time, so a run with nothing changed copies nothing (a new commit changes every assembly's version).
+The package's `RELEASE.txt` and manifest are moved to `seed-package/`, so the launcher never offers a release update
+over the dev builds.
+
 ## Editions and the custom class
 
 - **The switch:** the server setting `classes / enable_sluaghbinder`
