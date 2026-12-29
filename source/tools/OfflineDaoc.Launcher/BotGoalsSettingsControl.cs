@@ -11,10 +11,11 @@ internal sealed class BotGoalsSettingsControl : UserControl
     private readonly CheckBox _spreadEnabled = new() { Text = "Stop some bots below level 50", AutoSize = true, Margin = new Padding(3, 3, 3, 8) };
     private readonly NumericUpDown[] _spread = new NumericUpDown[5];
     private readonly Label _spreadTotal = new() { AutoSize = true, Padding = new Padding(0, 8, 0, 8) };
-    private readonly Label _status = new() { AutoSize = true, MaximumSize = new Size(850, 0) };
-    private readonly Button _save = new() { Text = "Save settings", AutoSize = true };
-    private readonly Button _undo = new() { Text = "Undo edits", AutoSize = true };
-    private readonly Button _defaults = new() { Text = "Restore defaults", AutoSize = true };
+    private readonly SettingsActionBar _bar = new();
+    private readonly Label _status;
+    private readonly RuneButton _save = SettingsActionBar.Action("SAVE SETTINGS", DaocTheme.Gold);
+    private readonly RuneButton _undo = SettingsActionBar.Action("UNDO EDITS", DaocTheme.Iron);
+    private readonly RuneButton _defaults = SettingsActionBar.Action("RESTORE DEFAULTS", DaocTheme.Albion);
     private readonly System.Windows.Forms.Timer _poll = new() { Interval = 2000 };
     private BotGoalSettings _saved = BotGoalSettings.Defaults;
     private bool _loading, _loadFailed, _savedFile;
@@ -25,10 +26,10 @@ internal sealed class BotGoalsSettingsControl : UserControl
     {
         _path = path;
         _serverStopped = serverStopped;
+        _status = _bar.Message;
         Dock = DockStyle.Fill;
         BackColor = DaocTheme.Panel;
         ForeColor = DaocTheme.Text;
-        AutoScroll = true;
         var body = new FlowLayoutPanel
         {
             Dock = DockStyle.Top, AutoSize = true, FlowDirection = FlowDirection.TopDown,
@@ -41,20 +42,21 @@ internal sealed class BotGoalsSettingsControl : UserControl
         var table = new TableLayoutPanel { AutoSize = true, ColumnCount = 6, RowCount = 4, Margin = new Padding(3, 3, 3, 15) };
         foreach (int width in new[] { 150, 125, 125, 125, 140, 190 }) table.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, width));
         string[] headings = ["Level bracket", "Solo PvE %", "Group PvE %", "RvR %", "Battlegrounds %", "Row total"];
+        string[] brackets = ["Levels 1–19", "Levels 20–49", "Level 50"];
         for (int col = 0; col < 6; col++) table.Controls.Add(new Label { Text = headings[col], AutoSize = true, Padding = new Padding(0, 4, 0, 8) }, col, 0);
         for (int row = 0; row < 3; row++)
         {
-            table.Controls.Add(new Label { Text = new[] { "Levels 1–19", "Levels 20–49", "Level 50" }[row], AutoSize = true, Padding = new Padding(0, 8, 0, 8) }, 0, row + 1);
+            table.Controls.Add(new Label { Text = brackets[row], AutoSize = true, Padding = new Padding(0, 8, 0, 8) }, 0, row + 1);
             for (int col = 0; col < 4; col++)
             {
                 var value = new NumericUpDown { Minimum = 0, Maximum = 100, Width = 100,
-                    Margin = new Padding(3, 5, 3, 8), AccessibleName = headings[col] + " " + row,
+                    Margin = new Padding(3, 5, 3, 8), AccessibleName = headings[col + 1] + ", " + brackets[row],
                     BackColor = DaocTheme.Panel, ForeColor = DaocTheme.Text };
                 _values[row, col] = value;
                 value.ValueChanged += (_, _) => { if (!_loading) { _notice = ""; UpdateState(); } };
                 table.Controls.Add(value, col + 1, row + 1);
             }
-            _totals[row] = new Label { AutoSize = true, Padding = new Padding(0, 8, 0, 8) };
+            _totals[row] = new Label { AutoSize = true, Padding = new Padding(0, 8, 0, 8), AccessibleName = "Row total, " + brackets[row] };
             table.Controls.Add(_totals[row], 5, row + 1);
         }
         body.Controls.Add(table);
@@ -90,14 +92,15 @@ internal sealed class BotGoalsSettingsControl : UserControl
             Text = "A bot's stop level comes from its roster id, so it stays the same every start. Bots already past their stop\n" +
                 "keep their level. A world full of level 50s fills the lower ranges from new bots (+ Lv.1 / + Lv.25) and bots\n" +
                 "still levelling. Special Forces, account companions, players and /spawn companions are never held back." });
-        var buttons = new FlowLayoutPanel { AutoSize = true, Margin = new Padding(0, 14, 0, 10) };
-        buttons.Controls.AddRange([_save, _undo, _defaults]);
-        body.Controls.Add(buttons);
-        body.Controls.Add(_status);
-        Controls.Add(body);
+        _bar.AddActions(_undo, _defaults, _save);
+        var scroller = new Panel { Dock = DockStyle.Fill, AutoScroll = true, BackColor = DaocTheme.Panel };
+        scroller.Controls.Add(body);
+        Controls.Add(_bar);
+        Controls.Add(scroller);
+        scroller.BringToFront();
         _save.Click += (_, _) => SaveSettings();
         _undo.Click += (_, _) => LoadSettings();
-        _defaults.Click += (_, _) => { SetValues(BotGoalSettings.Defaults); _notice = "Default percentages loaded. Click Save settings to apply."; UpdateState(); };
+        _defaults.Click += (_, _) => { SetValues(BotGoalSettings.Defaults); _notice = "Default percentages loaded. Click SAVE SETTINGS to apply them."; UpdateState(); };
         LoadSettings();
         _poll.Tick += (_, _) => UpdateState();
         _poll.Start();
@@ -187,14 +190,40 @@ internal sealed class BotGoalsSettingsControl : UserControl
         _spreadTotal.ForeColor = spreadTotal == 100 ? Color.LightGreen : Color.Salmon;
         _spreadEnabled.Enabled = stopped;
         foreach (NumericUpDown value in _spread) value.Enabled = stopped;
-        _save.Enabled = stopped && valid;
+        bool folderMissing = SettingsActionBar.FolderMissing(_path, out string folder);
+        int edits = Edits();
+        _bar.SetDetail(folderMissing ? "Looked for " + folder : null);
+        _save.Enabled = stopped && valid && !folderMissing;
         _defaults.Enabled = _undo.Enabled = stopped;
-        _status.Text = !stopped ? "Locked: stop the server to change bot goals." :
+        _bar.ShowMessage(!stopped ? "LOCKED: stop the server to change bot goals." :
+            folderMissing ? "CAN'T SAVE: the server folder is missing. Unpack a Divided Realms release into this folder, " +
+                "or start the launcher from the folder you play in. Point here for the full path." :
             _notice.Length > 0 ? _notice : !valid ? "Not saved. Adjust each row and the level spread to exactly 100%." :
-            HasUnsavedChanges ? "Unsaved changes — click Save settings before starting the server." :
+            HasUnsavedChanges ? $"UNSAVED: {Math.Max(1, edits)} edit{(edits == 1 ? "" : "s")}. Click SAVE SETTINGS before starting the server." :
             _savedFile ? "Saved settings ready. Start the server when ready." :
-            "Current default percentages shown. Click Save settings to enable this goal policy (including back-to-back RvR).";
-        _status.ForeColor = stopped && valid && !_loadFailed ? DaocTheme.GoldLight : Color.Salmon;
+            "Current default percentages shown. Click SAVE SETTINGS to enable this goal policy (including back-to-back RvR).",
+            stopped && valid && !_loadFailed && !folderMissing ? DaocTheme.GoldLight : DaocTheme.Danger);
+    }
+
+    /// <summary>How many boxes differ from the saved settings.</summary>
+    private int Edits()
+    {
+        BotGoalSettings now = ReadValues();
+        BotGoalWeights[] a = [now.Levels1To19, now.Levels20To49, now.Level50];
+        BotGoalWeights[] b = [_saved.Levels1To19, _saved.Levels20To49, _saved.Level50];
+        int edits = 0;
+        for (int row = 0; row < 3; row++)
+        {
+            if (a[row].SoloPve != b[row].SoloPve) edits++;
+            if (a[row].GroupPve != b[row].GroupPve) edits++;
+            if (a[row].RvR != b[row].RvR) edits++;
+            if (a[row].Battlegrounds != b[row].Battlegrounds) edits++;
+        }
+        BotLevelSpread x = now.LevelSpread ?? BotLevelSpread.Defaults, y = _saved.LevelSpread ?? BotLevelSpread.Defaults;
+        int[] left = [x.Enabled ? 1 : 0, x.Stop1To9, x.Stop10To19, x.Stop20To34, x.Stop35To49, x.Reach50];
+        int[] right = [y.Enabled ? 1 : 0, y.Stop1To9, y.Stop10To19, y.Stop20To34, y.Stop35To49, y.Reach50];
+        for (int i = 0; i < left.Length; i++) if (left[i] != right[i]) edits++;
+        return edits;
     }
 
     protected override void Dispose(bool disposing)

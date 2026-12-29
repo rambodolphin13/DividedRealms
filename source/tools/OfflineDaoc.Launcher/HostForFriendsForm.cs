@@ -74,6 +74,8 @@ internal sealed class HostForFriendsForm : Form
         layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         foreach (float height in new[] { 38f, 28f, 44f, 56f, 26f, 44f, 22f, 36f })
             layout.RowStyles.Add(new RowStyle(SizeType.Absolute, height));
+        // The intro grows to fit its words, so a narrow window or larger text never cuts it off.
+        layout.RowStyles[2] = new RowStyle(SizeType.AutoSize);
         layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 43));
 
@@ -86,9 +88,12 @@ internal sealed class HostForFriendsForm : Form
             TextAlign = ContentAlignment.MiddleLeft,
         }, 0, 0);
         layout.Controls.Add(_state, 0, 1);
-        layout.Controls.Add(Note(
+        Label intro = Note(
             "Press START HOSTING, then send friends the invite code and the password. They paste the code into JOIN FRIEND and " +
-            "pick an account name. They can make a character in your world or bring one of their own, which goes home again."), 0, 2);
+            "pick an account name. They can make a character in your world or bring one of their own, which goes home again.");
+        intro.AutoSize = true;
+        intro.Margin = new Padding(3, 4, 3, 8);
+        layout.Controls.Add(intro, 0, 2);
 
         var passwordField = new Panel { Dock = DockStyle.Fill, BackColor = Color.Transparent, Padding = new Padding(2, 2, 2, 3) };
         passwordField.Controls.Add(new Label
@@ -105,6 +110,9 @@ internal sealed class HostForFriendsForm : Form
         layout.Controls.Add(_internet, 0, 4);
         layout.Controls.Add(_router, 0, 5);
         layout.Controls.Add(Note("Invite code:", bold: true), 0, 6);
+        _code.AccessibleName = "Invite code";
+        _password.AccessibleName = "Password for new friends";
+        _copy.Enabled = false;
         layout.Controls.Add(_code, 0, 7);
         layout.Controls.Add(_status, 0, 8);
 
@@ -140,8 +148,13 @@ internal sealed class HostForFriendsForm : Form
         }
         catch (Exception exception)
         {
-            SetStatus($"Could not read serverconfig.xml: {exception.Message}", DaocTheme.Danger);
+            string config = HostForFriends.ConfigPath(_runtime);
+            SetStatus(File.Exists(config)
+                    ? $"Can't host: the server settings file can't be read ({config}). Close other programs that use it, then open Host for Friends again."
+                    : $"Can't host: the server isn't set up in this folder (no {config}). Unpack a Divided Realms release here, then open Host for Friends again.",
+                DaocTheme.Danger);
             _toggle.Enabled = false;
+            _copy.Enabled = false;
             return;
         }
         _state.Text = _current.Hosting ? "You are hosting: friends can join while your server runs." : "Not hosting: only this PC can join your server.";

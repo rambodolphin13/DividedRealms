@@ -10,7 +10,7 @@ internal sealed class ExchangeSalesForm : Form
     private readonly DataGridView _grid = new();
     private readonly ComboBox _realm = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 135 };
     private readonly Label _status = new() { Dock = DockStyle.Fill, ForeColor = DaocTheme.GoldLight, TextAlign = ContentAlignment.MiddleLeft };
-    private readonly Button _refresh = new() { Text = "REFRESH", AutoSize = true, BackColor = DaocTheme.Panel, ForeColor = DaocTheme.GoldLight };
+    private readonly RuneButton _refresh = new() { Text = "REFRESH", AutoSize = true, MinimumSize = new Size(96, 28) };
     private List<SaleRow> _rows = [];
     private bool _loading;
 
@@ -47,11 +47,8 @@ internal sealed class ExchangeSalesForm : Form
         _grid.AutoGenerateColumns = false;
         _grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         _grid.RowHeadersVisible = false;
-        _grid.BackgroundColor = Color.FromArgb(205, 187, 144);
-        _grid.EnableHeadersVisualStyles = false;
-        _grid.ColumnHeadersDefaultCellStyle = new DataGridViewCellStyle { BackColor = Color.FromArgb(80, 59, 35), ForeColor = DaocTheme.GoldLight, Font = new Font("Georgia", 9f, FontStyle.Bold) };
-        _grid.DefaultCellStyle = new DataGridViewCellStyle { BackColor = Color.FromArgb(215, 199, 157), ForeColor = DaocTheme.Ink, SelectionBackColor = Color.FromArgb(117, 85, 45), SelectionForeColor = Color.White, Padding = new Padding(2) };
-        _grid.AlternatingRowsDefaultCellStyle = new DataGridViewCellStyle { BackColor = Color.FromArgb(201, 182, 138) };
+        GridTheme.ApplyDark(_grid);
+        _grid.AccessibleName = "Recent Realm Exchange sales";
         _grid.RowTemplate.Height = 27;
         AddColumn("Sold (local time)", nameof(SaleRow.Sold), 155);
         AddColumn("Realm", nameof(SaleRow.Realm), 85);
@@ -60,8 +57,9 @@ internal sealed class ExchangeSalesForm : Form
         AddColumn("Seller", nameof(SaleRow.Seller), 180);
         AddColumn("Buyer", nameof(SaleRow.Buyer), 180);
         AddColumn("Total paid", nameof(SaleRow.Price), 125);
-        _grid.Columns[2].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
         _grid.Columns[2].MinimumWidth = 170;
+        GridTheme.FillColumns(_grid);
+        GridTheme.ShowWhenEmpty(_grid, () => _loading ? "Reading sales…" : "No completed Realm Exchange sales yet.");
         layout.Controls.Add(_grid, 0, 1);
         layout.Controls.Add(_status, 0, 2);
         Controls.Add(layout);

@@ -48,4 +48,9 @@
     <EmbeddedResource Include="Assets\divided-realms-shield.png"
                       LogicalName="OfflineDaoc.Launcher.Assets.divided-realms-shield.png" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Update="SettingsActionBar.Designer.cs">
+      <DependentUpon>SettingsActionBar.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
 </Project>

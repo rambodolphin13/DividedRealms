@@ -23,10 +23,8 @@ internal sealed class ServerSettingsControl : UserControl
     private readonly Dictionary<string, Label> _descriptions = new(StringComparer.Ordinal);
     private readonly Dictionary<string, LinkLabel> _resets = new(StringComparer.Ordinal);
     private Dictionary<string, ServerSettingState> _states = new(StringComparer.Ordinal);
-    private readonly Label _status = new()
-    {
-        Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, Font = StatusFont, ForeColor = DaocTheme.Muted,
-    };
+    private readonly SettingsActionBar _bar = new();
+    private readonly Label _status;
     private readonly RuneButton _save = Action("SAVE SETTINGS", DaocTheme.Gold);
     private readonly RuneButton _undo = Action("UNDO EDITS", DaocTheme.Iron);
     private readonly RuneButton _resetAll = Action("RESET ALL", DaocTheme.Albion);
@@ -44,6 +42,8 @@ internal sealed class ServerSettingsControl : UserControl
     {
         _database = database;
         _serverStopped = serverStopped;
+        _status = _bar.Message;
+        _status.Font = StatusFont;
         Dock = DockStyle.Fill;
         BackColor = DaocTheme.Panel;
         ForeColor = DaocTheme.Text;
@@ -59,15 +59,7 @@ internal sealed class ServerSettingsControl : UserControl
             parts.Add((panel, height));
         }
 
-        var footer = new InsetPanel { Dock = DockStyle.Bottom, Height = 64, Accent = DaocTheme.Gold, Padding = new Padding(CardPadding, 8, CardPadding, 8) };
-        var footerGrid = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, BackColor = Color.Transparent };
-        footerGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        footerGrid.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-        var buttons = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Anchor = AnchorStyles.Right, BackColor = Color.Transparent, Margin = Padding.Empty };
-        buttons.Controls.AddRange([_undo, _resetAll, _save]);
-        footerGrid.Controls.Add(_status, 0, 0);
-        footerGrid.Controls.Add(buttons, 1, 0);
-        footer.Controls.Add(footerGrid);
+        _bar.AddActions(_undo, _resetAll, _save);
 
         var page = new TableLayoutPanel { Dock = DockStyle.Top, ColumnCount = 1, BackColor = Color.Transparent, RowCount = parts.Count };
         page.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
@@ -80,9 +72,10 @@ internal sealed class ServerSettingsControl : UserControl
             total += rowHeight;
         }
         page.Height = total;
+        CardRowFit.Attach(page);
         var scroller = new Panel { Dock = DockStyle.Fill, AutoScroll = true, BackColor = DaocTheme.Panel };
         scroller.Controls.Add(page);
-        Controls.Add(footer);
+        Controls.Add(_bar);
         Controls.Add(scroller);
         scroller.BringToFront();
 
@@ -218,6 +211,7 @@ internal sealed class ServerSettingsControl : UserControl
             var states = ServerSettings.Load(_database);
             _states = states.ToDictionary(s => s.Definition.Key, StringComparer.Ordinal);
             _loadFailed = false;
+            _bar.SetDetail(null);
             _loading = true;
             foreach (var state in states) SetInput(state.Definition, state.Value);
             _loading = false;
@@ -229,8 +223,11 @@ internal sealed class ServerSettingsControl : UserControl
             _loading = false;
             _loadFailed = true;
             _states = new(StringComparer.Ordinal);
-            SetNotice("CANNOT READ THE SERVER SETTINGS, so nothing can be saved here: " + ex.Message +
-                " Close other programs using the game's database, then click UNDO EDITS to read them again.", error: true);
+            SetNotice(File.Exists(_database)
+                ? "CAN'T READ THE SERVER SETTINGS, so nothing can be saved here: " + ex.Message +
+                    " Close other programs using the game's database, then click UNDO EDITS to read them again."
+                : SettingsActionBar.MissingDatabase(_database), error: true);
+            _bar.SetDetail("Looked for " + _database);
         }
         UpdateState();
     }
@@ -286,7 +283,7 @@ internal sealed class ServerSettingsControl : UserControl
         else if (_notice != "")
             Status(_notice, _noticeIsError ? DaocTheme.Danger : DaocTheme.Success);
         else if (edits > 0)
-            Status("UNSAVED EDITS. Click SAVE SETTINGS; they will be used on the next server startup.", DaocTheme.GoldLight);
+            Status($"UNSAVED: {edits} edit{(edits == 1 ? "" : "s")}. Click SAVE SETTINGS; they will be used on the next server startup.", DaocTheme.GoldLight);
         else if (changed > 0)
             Status($"{changed} setting(s) differ from how the world shipped (gold). They are listed in data\\{ServerSettings.ChangesFileName} for bug reports.", DaocTheme.Muted);
         else
@@ -344,8 +341,5 @@ internal sealed class ServerSettingsControl : UserControl
         input.Margin = new Padding(0, 0, 8, 0);
     }
 
-    private static RuneButton Action(string text, Color accent) => new()
-    {
-        Text = text, Accent = accent, AutoSize = true, MinimumSize = new Size(124, 32), Margin = new Padding(6, 0, 0, 0),
-    };
+    private static RuneButton Action(string text, Color accent) => SettingsActionBar.Action(text, accent);
 }

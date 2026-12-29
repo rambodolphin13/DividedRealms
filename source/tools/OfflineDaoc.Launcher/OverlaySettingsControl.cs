@@ -13,10 +13,11 @@ internal sealed class OverlaySettingsControl : UserControl
     private static readonly Size PreviewGame = new(1920, 1080);
     private readonly string _path;
     private readonly PictureBox _preview = new() { Size = new Size(640, 360), SizeMode = PictureBoxSizeMode.Zoom, BackColor = Color.Black };
-    private readonly Label _status = new() { AutoSize = true, MaximumSize = new Size(640, 0), ForeColor = DaocTheme.Muted };
-    private readonly Button _save = new() { Text = "Save", AutoSize = true };
-    private readonly Button _undo = new() { Text = "Undo edits", AutoSize = true };
-    private readonly Button _defaults = new() { Text = "Restore defaults", AutoSize = true };
+    private readonly SettingsActionBar _bar = new();
+    private readonly Label _status;
+    private readonly RuneButton _save = SettingsActionBar.Action("SAVE", DaocTheme.Gold);
+    private readonly RuneButton _undo = SettingsActionBar.Action("UNDO EDITS", DaocTheme.Iron);
+    private readonly RuneButton _defaults = SettingsActionBar.Action("RESTORE DEFAULTS", DaocTheme.Albion);
     private readonly Dictionary<string, Action<string>> _show = new();
     private OverlaySettings _saved;
     private OverlaySettings _editing;
@@ -25,6 +26,7 @@ internal sealed class OverlaySettingsControl : UserControl
     public OverlaySettingsControl(string path)
     {
         _path = path;
+        _status = _bar.Message;
         _saved = OverlaySettings.Load(path);
         _editing = _saved.Copy();
         Dock = DockStyle.Fill;
@@ -40,7 +42,10 @@ internal sealed class OverlaySettingsControl : UserControl
         settings.Controls.Add(BuildSettings());
         layout.Controls.Add(settings, 0, 0);
         layout.Controls.Add(BuildPreview(), 1, 0);
+        _bar.AddActions(_undo, _defaults, _save);
+        Controls.Add(_bar);
         Controls.Add(layout);
+        layout.BringToFront();
 
         _save.Click += (_, _) => Save();
         _undo.Click += (_, _) => { _editing = _saved.Copy(); ShowValues(); Changed(); };
@@ -75,7 +80,7 @@ internal sealed class OverlaySettingsControl : UserControl
         {
             case OverlaySettingKind.Toggle:
             {
-                var box = new CheckBox { Text = setting.Label, AutoSize = true, ForeColor = DaocTheme.Text, AccessibleName = setting.Key };
+                var box = new CheckBox { Text = setting.Label, AutoSize = true, ForeColor = DaocTheme.Text, Name = setting.Key, AccessibleName = setting.Label };
                 box.CheckedChanged += (_, _) => Set(setting.Key, box.Checked ? "True" : "False");
                 _show[setting.Key] = value => box.Checked = value == "True";
                 return box;
@@ -88,7 +93,7 @@ internal sealed class OverlaySettingsControl : UserControl
                 row.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 220));
                 row.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 60));
                 var bar = new TrackBar { Minimum = 0, Maximum = steps, TickStyle = TickStyle.None, Width = 210, AutoSize = false, Height = 26,
-                    AccessibleName = setting.Key };
+                    Name = setting.Key, AccessibleName = setting.Label };
                 var shown = new Label { AutoSize = true, Padding = new Padding(0, 4, 0, 0) };
                 row.Controls.Add(new Label { Text = setting.Label, AutoSize = true, Padding = new Padding(0, 4, 0, 0) }, 0, 0);
                 row.Controls.Add(bar, 1, 0);
@@ -110,7 +115,8 @@ internal sealed class OverlaySettingsControl : UserControl
             default:
             {
                 var row = new FlowLayoutPanel { AutoSize = true, Margin = new Padding(3, 0, 3, 0) };
-                var swatch = new Button { Width = 46, Height = 22, FlatStyle = FlatStyle.Flat, AccessibleName = setting.Key };
+                var swatch = new Button { Width = 46, Height = 22, FlatStyle = FlatStyle.Flat, Name = setting.Key,
+                    AccessibleName = setting.Label + " colour", AccessibleDescription = "Opens a colour picker" };
                 row.Controls.Add(swatch);
                 row.Controls.Add(new Label { Text = setting.Label, AutoSize = true, Padding = new Padding(0, 5, 0, 0) });
                 swatch.Click += (_, _) =>
@@ -131,10 +137,6 @@ internal sealed class OverlaySettingsControl : UserControl
         var body = new FlowLayoutPanel { AutoSize = true, FlowDirection = FlowDirection.TopDown, WrapContents = false, Margin = new Padding(16, 32, 3, 3) };
         body.Controls.Add(new Label { Text = "Preview", AutoSize = true, ForeColor = DaocTheme.Gold, Font = new Font(Font.FontFamily, 11, FontStyle.Bold) });
         body.Controls.Add(_preview);
-        var buttons = new FlowLayoutPanel { AutoSize = true, Margin = new Padding(0, 10, 0, 6) };
-        buttons.Controls.AddRange([_save, _undo, _defaults]);
-        body.Controls.Add(buttons);
-        body.Controls.Add(_status);
         return body;
     }
 
@@ -157,11 +159,21 @@ internal sealed class OverlaySettingsControl : UserControl
     private void Changed()
     {
         bool unsaved = HasUnsavedChanges;
-        _save.Enabled = unsaved;
+        bool folderMissing = SettingsActionBar.FolderMissing(_path, out string folder);
+        _save.Enabled = unsaved && !folderMissing;
         _undo.Enabled = unsaved;
         _defaults.Enabled = _editing.Changed.Count > 0;
-        if (unsaved)
-            _status.Text = "Not saved yet.";
+        _bar.SetDetail(folderMissing ? "Looked for " + folder : null);
+        if (folderMissing)
+            _bar.ShowMessage("CAN'T SAVE: the overlay's folder is missing. Start the launcher from the folder you play in. " +
+                "Point here for the full path.", DaocTheme.Danger);
+        else if (unsaved)
+        {
+            int edits = Edits(_editing, _saved);
+            _bar.ShowMessage($"UNSAVED: {edits} edit{(edits == 1 ? "" : "s")}. Click SAVE; a running overlay picks it up within a second.", DaocTheme.GoldLight);
+        }
+        else if (!_status.Text.StartsWith("Saved", StringComparison.Ordinal))
+            _bar.ShowMessage("Every overlay setting is saved.", DaocTheme.Muted);
         Image? old = _preview.Image;
         _preview.Image = Preview(_editing);
         old?.Dispose();
@@ -173,14 +185,19 @@ internal sealed class OverlaySettingsControl : UserControl
         {
             _editing.Save(_path);
             _saved = _editing.Copy();
-            _status.Text = "Saved. A running overlay picks it up within a second.";
+            _bar.ShowMessage("Saved. A running overlay picks it up within a second.", DaocTheme.Success);
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-            _status.Text = "Could not save " + _path + ": " + exception.Message;
+            Changed();
+            _bar.ShowMessage("NOT SAVED: couldn't write " + _path + ": " + exception.Message, DaocTheme.Danger);
+            return;
         }
         Changed();
     }
+
+    private static int Edits(OverlaySettings a, OverlaySettings b) =>
+        a.Changed.Keys.Union(b.Changed.Keys).Count(key => a[key] != b[key]);
 
     private static bool Same(OverlaySettings a, OverlaySettings b) =>
         a.Changed.Count == b.Changed.Count && a.Changed.All(pair => b.Changed.TryGetValue(pair.Key, out string? value) && value == pair.Value);

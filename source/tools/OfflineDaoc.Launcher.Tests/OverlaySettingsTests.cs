@@ -100,13 +100,15 @@ public class OverlaySettingsTests
     {
         var type = Assembly.Load("OfflineDAoC").GetType("OfflineDaoc.Launcher.OverlaySettingsControl")!;
         using var tab = (Control)Activator.CreateInstance(type, Path_)!;
-        var named = All(tab).Where(control => control.AccessibleName != null).ToDictionary(control => control.AccessibleName!);
+        var named = All(tab).Where(control => control.Name.Contains('.')).ToDictionary(control => control.Name);
 
         Assert.That(named.Keys, Is.SupersetOf(OverlaySettings.Schema.Select(setting => setting.Key)));
         ((CheckBox)named["card.enabled"]).Checked = false;
         ((TrackBar)named["panels.y"]).Value = 0;
         Assert.That((bool)type.GetProperty("HasUnsavedChanges")!.GetValue(tab)!, Is.True);
-        All(tab).OfType<Button>().Single(button => button.Text == "Save").PerformClick();
+        Assert.That(named.Values.All(control => !string.IsNullOrEmpty(control.AccessibleName) && !control.AccessibleName.Contains('.')), Is.True,
+            "Screen readers hear the setting's label, not its key.");
+        All(tab).OfType<Button>().Single(button => button.Text == "SAVE").PerformClick();
 
         var saved = OverlaySettings.Load(Path_);
         Assert.That(saved.On("card.enabled"), Is.False);

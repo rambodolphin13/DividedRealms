@@ -9,10 +9,10 @@ internal sealed class AccountsForm : Form
     private readonly string _runtime;
     private readonly ListBox _list = new()
     {
-        Dock = DockStyle.Fill, BackColor = DaocTheme.Parchment, ForeColor = DaocTheme.Ink, Font = new Font("Georgia", 10.5f),
+        Dock = DockStyle.Fill, BackColor = DaocTheme.StoneDark, ForeColor = DaocTheme.Text, Font = new Font("Georgia", 10.5f), AccessibleName = "Accounts",
         IntegralHeight = false, BorderStyle = BorderStyle.FixedSingle,
     };
-    private readonly TextBox _name = new() { Width = 200, MaxLength = PortableCredentials.MaxNameLength, Font = new Font("Georgia", 10f) };
+    private readonly TextBox _name = new() { Width = 200, MaxLength = PortableCredentials.MaxNameLength, Font = new Font("Georgia", 10f), AccessibleName = "New account name" };
     private readonly Button _use = Themed("USE THIS ACCOUNT");
     private readonly Button _make = Themed("MAKE ACCOUNT");
     private readonly Label _status = new() { Dock = DockStyle.Fill, ForeColor = DaocTheme.GoldLight, TextAlign = ContentAlignment.MiddleLeft };

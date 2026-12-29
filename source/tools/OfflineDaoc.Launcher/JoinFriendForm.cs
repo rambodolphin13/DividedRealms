@@ -177,6 +177,11 @@ internal sealed class JoinFriendForm : Form
         buttons.Controls.Add(_joinButton);
         buttons.Controls.Add(_comeHomeButton);
         buttons.Controls.Add(_recallButton);
+        // Tab follows the buttons left to right as they are drawn (the flow runs right to left).
+        _recallButton.TabIndex = 0;
+        _comeHomeButton.TabIndex = 1;
+        _joinButton.TabIndex = 2;
+        _closeButton.TabIndex = 3;
         layout.Controls.Add(buttons, 0, 9);
         frame.Controls.Add(layout);
 

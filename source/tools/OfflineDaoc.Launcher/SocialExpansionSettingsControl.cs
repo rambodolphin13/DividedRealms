@@ -58,11 +58,8 @@ internal sealed class SocialExpansionSettingsControl : UserControl
     private readonly NumericUpDown _lootWeight = Number(SocialExpansionSettings.MinPlayerLootWeight, SocialExpansionSettings.MaxPlayerLootWeight, "Your loot share");
     private readonly XpRow _playerXp = new("YOUR CHARACTERS", SocialExpansionSettings.SuggestedPlayerXp, "3× · 5× · 12×");
     private readonly XpRow _botXp = new("AUTONOMOUS BOTS", SocialExpansionSettings.SuggestedBotXp, "1.5× · 2.5× · 6×");
-    private readonly Label _status = new()
-    {
-        Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft,
-        Font = StatusFont, ForeColor = DaocTheme.Muted,
-    };
+    private readonly SettingsActionBar _bar = new();
+    private readonly Label _status;
     private readonly RuneButton _save = Action("SAVE SETTINGS", DaocTheme.Gold);
     private readonly RuneButton _undo = Action("UNDO EDITS", DaocTheme.Iron);
     private readonly RuneButton _allOff = Action("ALL OFF", DaocTheme.Albion);
@@ -90,6 +87,8 @@ internal sealed class SocialExpansionSettingsControl : UserControl
     {
         _database = database;
         _serverStopped = serverStopped;
+        _status = _bar.Message;
+        _status.Font = StatusFont;
         Dock = DockStyle.Fill;
         BackColor = DaocTheme.Panel;
         ForeColor = DaocTheme.Text;
@@ -170,15 +169,7 @@ internal sealed class SocialExpansionSettingsControl : UserControl
         xp.Grid.SetColumnSpan(note, 3);
 
         // The footer (status and buttons) stays at the bottom of the tab while the cards scroll above it.
-        var footer = new InsetPanel { Dock = DockStyle.Bottom, Height = 64, Accent = DaocTheme.Gold, Padding = new Padding(CardPadding, 8, CardPadding, 8) };
-        var footerGrid = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, BackColor = Color.Transparent };
-        footerGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        footerGrid.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-        var buttons = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Anchor = AnchorStyles.Right, BackColor = Color.Transparent, Margin = Padding.Empty };
-        buttons.Controls.AddRange([_herald, _undo, _allOff, _save]);
-        footerGrid.Controls.Add(_status, 0, 0);
-        footerGrid.Controls.Add(buttons, 1, 0);
-        footer.Controls.Add(footerGrid);
+        _bar.AddActions(_herald, _undo, _allOff, _save);
 
         // The intro line and the three cards, top to bottom, at fixed 96-DPI heights like the Options card.
         var page = new TableLayoutPanel { Dock = DockStyle.Top, ColumnCount = 1, BackColor = Color.Transparent };
@@ -203,9 +194,10 @@ internal sealed class SocialExpansionSettingsControl : UserControl
             total += rowHeight;
         }
         page.Height = total;
+        CardRowFit.Attach(page);
         var scroller = new Panel { Dock = DockStyle.Fill, AutoScroll = true, BackColor = DaocTheme.Panel };
         scroller.Controls.Add(page);
-        Controls.Add(footer);
+        Controls.Add(_bar);
         Controls.Add(scroller);
         scroller.BringToFront();   // docked last, so it fills what the footer leaves
 
@@ -350,6 +342,7 @@ internal sealed class SocialExpansionSettingsControl : UserControl
         {
             _saved = SocialExpansionSettings.Load(_database, problems, keys);
             _loadFailed = false;
+            _bar.SetDetail(null);
             _repairKeys.Clear();
             _repairKeys.UnionWith(keys);
             SetNotice(problems.Count == 0 ? "" : string.Join(" ", problems) + " SAVE SETTINGS repairs these rows.", error: problems.Count > 0);
@@ -361,8 +354,11 @@ internal sealed class SocialExpansionSettingsControl : UserControl
             _repairKeys.Clear();
             _saved = SocialExpansionSettings.Defaults;
             SetValues(_saved);
-            SetNotice("CANNOT READ THE SAVED SETTINGS, so nothing can be saved here: " + ex.Message +
-                " Close other programs using the game's database, then click UNDO EDITS to read them again.", error: true);
+            SetNotice(File.Exists(_database)
+                ? "CAN'T READ THE SAVED SETTINGS, so nothing can be saved here: " + ex.Message +
+                    " Close other programs using the game's database, then click UNDO EDITS to read them again."
+                : SettingsActionBar.MissingDatabase(_database), error: true);
+            _bar.SetDetail("Looked for " + _database);
         }
         UpdateState();
     }
@@ -617,11 +613,7 @@ internal sealed class SocialExpansionSettingsControl : UserControl
         if (input is TextBox textBox) textBox.BorderStyle = BorderStyle.FixedSingle;
     }
 
-    private static RuneButton Action(string text, Color accent) => new()
-    {
-        // Narrow enough that the status beside them still reads with the launcher's sidebar taking width.
-        Text = text, Accent = accent, AutoSize = true, MinimumSize = new Size(124, 32), Margin = new Padding(6, 0, 0, 0),
-    };
+    private static RuneButton Action(string text, Color accent) => SettingsActionBar.Action(text, accent);
 
     /// <summary>One XP-by-level row: Off, the suggested ranges, or custom ranges typed in, plus an error line under it.</summary>
     private sealed class XpRow

@@ -74,6 +74,11 @@ public static class JoinFriend
     public static bool TryParseTarget(string text, int clientPort, out IReadOnlyList<IPAddress> hosts, out string error)
     {
         hosts = [];
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            error = "Paste the invite code your friend sent (it starts with DR).";
+            return false;
+        }
         if (text.Contains('.'))
         {
             bool parsed = TryParseHost(text, out IPAddress address, out error);

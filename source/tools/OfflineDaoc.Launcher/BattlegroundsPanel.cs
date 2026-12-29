@@ -27,6 +27,8 @@ internal sealed class BattlegroundsPanel : UserControl
         Dock = DockStyle.Fill;
         BackColor = DaocTheme.Panel;
         var layout = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 3, ColumnCount = 1, Padding = new Padding(7) };
+        // One column as wide as the tab: without it the column sizes to the longest line and runs off the page.
+        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 34));
         layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
@@ -68,10 +70,13 @@ internal sealed class BattlegroundsPanel : UserControl
         _grid.Columns.Add(Column("Total inside", nameof(Row.Total), 85));
         _grid.Columns.Add(Column("On their way (Alb / Mid / Hib)", nameof(Row.OnTheirWay), 190));
         layout.Controls.Add(_grid, 0, 1);
+        _grid.AccessibleName = "Battlegrounds";
+        GridTheme.ShowWhenEmpty(_grid, () => "No battleground news yet. Who holds each keep and which bots are inside shows here while the server runs.");
 
         layout.Controls.Add(new Label
         {
-            AutoSize = true, MaximumSize = new Size(1100, 0), Margin = new Padding(6, 8, 6, 6), ForeColor = DaocTheme.Text,
+            // Fills the column, so the text wraps at the window's width instead of running past it.
+            AutoSize = true, Dock = DockStyle.Fill, Margin = new Padding(6, 8, 6, 6), ForeColor = DaocTheme.Text,
             Text = "Bots with a battleground goal take a realm teleporter's [Battlegrounds] choice to the battleground of their level, " +
                    "then roam it and attack or defend its central keep. Set how many bots do this with Battlegrounds % on the Bot Goals Setting tab " +
                    "(0% by default). Players reach the same battlegrounds from any realm teleporter.",
